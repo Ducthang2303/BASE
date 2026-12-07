@@ -1,0 +1,99 @@
+@use 'variables' as *;
+@use 'color-tokens' as color;
+
+.toast-container.toast-top-right {
+  top: calc(#{$header-height} + #{$content-padding} + 24px);
+  right: 40px;
+}
+
+.toast-container .ngx-toastr {
+  display: flex;
+  align-items: center;
+  width: 332px;
+  min-height: 56px;
+  margin: 0 0 12px;
+  padding: 12px 44px 12px 52px;
+  border: 1px solid color.$gray-200;
+  border-radius: 8px;
+  background-color: color.$gray-white;
+  background-position: 16px center;
+  background-repeat: no-repeat;
+  background-size: 28px 28px;
+  box-shadow: 0 24px 48px -12px rgba(16, 24, 40, 0.18);
+  color: color.$gray-900;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: $font-weight-medium;
+  line-height: 24px;
+}
+
+.toast-container .toast-success {
+  background-image: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='14' cy='14' r='11.667' fill='%2332D583'/%3E%3Cpath d='M9.333 14.292 12.25 17.208 18.667 10.792' stroke='white' stroke-width='2.333' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.toast-container .toast-error {
+  background-image: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='14' cy='14' r='11.667' fill='%23ED1B2F'/%3E%3Cpath d='m10.5 10.5 7 7m0-7-7 7' stroke='white' stroke-width='2.333' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.toast-container .toast-warning {
+  background-image: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='14' cy='14' r='11.667' fill='%23F89521'/%3E%3Cpath d='M14 8.75v7m0 3.5h.012' stroke='white' stroke-width='2.333' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.toast-container .toast-info {
+  background-image: url("data:image/svg+xml,%3Csvg width='28' height='28' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='14' cy='14' r='11.667' fill='%232D96FF'/%3E%3Cpath d='M14 12.833v5.834M14 9.333h.012' stroke='white' stroke-width='2.333' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.toast-container .toast-title {
+  margin-bottom: 2px;
+  color: color.$gray-900;
+  font-size: 16px;
+  font-weight: $font-weight-semibold;
+  line-height: 24px;
+}
+
+.toast-container .toast-message {
+  color: color.$gray-900;
+  font-size: 16px;
+  font-weight: $font-weight-medium;
+  line-height: 24px;
+  word-break: break-word;
+}
+
+.toast-container .toast-close-button {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 12px;
+  color: color.$gray-700;
+  font-size: 28px;
+  font-weight: $font-weight-normal;
+  line-height: 20px;
+  opacity: 1;
+  text-shadow: none;
+}
+
+.toast-container .toast-close-button:hover,
+.toast-container .toast-close-button:focus {
+  color: color.$gray-900;
+  opacity: 1;
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .toast-container.toast-top-right {
+    top: calc(#{$header-height} + #{$content-padding});
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+
+  .toast-container .ngx-toastr {
+    width: 100%;
+  }
+}

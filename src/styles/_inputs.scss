@@ -1,0 +1,616 @@
+@use 'variables' as *;
+@use 'color-tokens' as color;
+
+app-input,
+app-input-date,
+app-textarea {
+  display: block;
+  width: 100%;
+}
+
+
+
+// ══════════════════════════════════════════════════════════════════
+// 1. BASE TEXT FIELD (.inp)
+// ══════════════════════════════════════════════════════════════════
+
+.inp {
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 10px 12px;
+  border: 1px solid color.$gray-400;
+  border-radius: 8px;
+  background: color.$gray-white;
+  font-family: $font-family;
+  font-size: 14px;
+  line-height: 20px;
+  color: color.$gray-black;
+  outline: none;
+  transition: border-color 0.15s ease;
+
+  &::placeholder {
+    color: color.$gray-500;
+    font-weight: $font-weight-normal;
+  }
+
+  &:hover:not(:disabled):not([disabled]) {
+    border-color: color.$gray-600;
+  }
+
+  &:focus:not(:disabled):not([disabled]) {
+    border-color: color.$gray-black;
+  }
+
+  &:disabled,
+  &[disabled] {
+    background: color.$gray-200;
+    border-color: color.$gray-400;
+    color: color.$gray-600;
+    cursor: not-allowed;
+
+    &::placeholder {
+      color: color.$gray-500;
+    }
+  }
+
+  &--error {
+    border-color: color.$error-500 !important;
+  }
+}
+
+// ── Sizes ──────────────────────────────────────────────────────────
+
+.inp-sm {
+  height: 36px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.inp-lg {
+  height: 48px;
+  padding: 12px 16px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+// ── Filter input: icon + text inline (flex row, 32px) ──────────────
+// Dùng cho bộ lọc cột trong bảng, theo Figma: max-h 32px, gap 8px,
+// font 16px, search icon 20×20 cùng hàng với placeholder.
+
+.inp-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid color.$gray-400;
+  border-radius: 8px;
+  background: color.$gray-white;
+  cursor: text;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: color.$gray-600;
+  }
+
+  &:focus-within {
+    border-color: color.$gray-black;
+  }
+
+  .inp-filter-icon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    padding: 0;
+    font-family: $font-family;
+    font-size: 16px;
+    line-height: 24px;
+    color: color.$gray-900;
+    background: transparent;
+
+    &::placeholder {
+      color: color.$gray-600;
+    }
+  }
+}
+
+// ── With leading icon ──────────────────────────────────────────────
+
+.inp-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  .inp {
+    padding-left: 40px;
+  }
+
+  .inp-leading-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    pointer-events: none;
+  }
+
+  &.inp-sm .inp {
+    padding-left: 36px;
+  }
+
+  &.inp-sm .inp-leading-icon {
+    left: 12px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// 2. TEXT AREA (.inp-area)
+// ══════════════════════════════════════════════════════════════════
+
+.inp-area {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 10px 12px;
+  border: 1px solid color.$gray-400;
+  border-radius: 8px;
+  background: color.$gray-white;
+  font-family: $font-family;
+  font-size: 14px;
+  line-height: 20px;
+  color: color.$gray-black;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s ease;
+
+  &::placeholder {
+    color: color.$gray-500;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: color.$gray-600;
+  }
+
+  &:focus:not(:disabled) {
+    border-color: color.$gray-black;
+  }
+
+  &:disabled {
+    background: color.$gray-200;
+    border-color: color.$gray-400;
+    color: color.$gray-600;
+    cursor: not-allowed;
+    resize: none;
+  }
+
+  &--error {
+    border-color: color.$error-500 !important;
+  }
+
+  &--sm {
+    min-height: 80px;
+    font-size: 14px;
+  }
+}
+
+// ── AI icon wrapper ────────────────────────────────────────────────
+
+.inp-area-wrap {
+  position: relative;
+  display: flex;
+  width: 100%;
+
+  .inp-area {
+    padding-right: 40px;
+  }
+
+  .inp-area-icon {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// 3. SPLIT INPUT WRAPPER (.inp-wrap)
+// ══════════════════════════════════════════════════════════════════
+
+.inp-wrap {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 40px;
+  border: 1px solid color.$gray-400;
+  border-radius: 8px;
+  background: color.$gray-white;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+
+  &:hover:not(.inp-wrap--disabled):not(.inp-wrap--error) {
+    border-color: color.$gray-600;
+  }
+
+  &:focus-within:not(.inp-wrap--disabled) {
+    border-color: color.$gray-black;
+  }
+
+  &--error {
+    border-color: color.$error-500 !important;
+  }
+
+  &--disabled {
+    background: color.$gray-200;
+    border-color: color.$gray-400;
+    cursor: not-allowed;
+
+    .inp-field,
+    .inp-prefix,
+    .inp-suffix,
+    .inp-suffix-action {
+      background: color.$gray-200;
+      color: color.$gray-600;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// ── Size modifiers ─────────────────────────────────────────────────
+
+.inp-wrap-sm {
+  height: 36px;
+
+  .inp-field {
+    height: 34px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .inp-prefix,
+  .inp-suffix,
+  .inp-suffix-action {
+    height: 34px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+.inp-wrap-lg {
+  height: 48px;
+
+  .inp-field {
+    height: 46px;
+    padding: 12px 16px;
+    font-size: 18px;
+    line-height: 22px;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .inp-prefix {
+    height: 46px;
+    padding: 12px 16px;
+    font-size: 18px;
+    line-height: 22px;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .inp-suffix,
+  .inp-suffix-action {
+    height: 46px;
+    padding: 12px 16px;
+    font-size: 18px;
+    line-height: 22px;
+    border-radius: 0 12px 12px 0;
+  }
+}
+
+// ── Inner field ────────────────────────────────────────────────────
+
+.inp-field {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 10px 12px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: $font-family;
+  font-size: 14px;
+  line-height: 18px;
+  color: color.$gray-black;
+
+  &::placeholder {
+    color: color.$gray-500;
+  }
+
+  &:disabled {
+    background: transparent;
+    color: color.$gray-600;
+    cursor: not-allowed;
+  }
+}
+
+// ── Prefix (left badge) ────────────────────────────────────────────
+
+.inp-prefix {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 38px;
+  padding: 10px 12px;
+  border-right: 1px solid color.$gray-400;
+  background: color.$gray-300;
+  font-family: $font-family;
+  font-size: 14px;
+  line-height: 18px;
+  color: color.$gray-black;
+  white-space: nowrap;
+  cursor: default;
+
+  button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    line-height: 0;
+    cursor: pointer;
+    color: inherit;
+    display: flex;
+    align-items: center;
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+// ── Suffix (right badge) ───────────────────────────────────────────
+
+.inp-suffix {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 38px;
+  padding: 10px 12px;
+  border-left: 1px solid color.$gray-400;
+  background: color.$gray-300;
+  font-family: $font-family;
+  font-size: 14px;
+  line-height: 18px;
+  color: color.$gray-black;
+  white-space: nowrap;
+  cursor: default;
+
+  button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    line-height: 0;
+    cursor: pointer;
+    color: inherit;
+    display: flex;
+    align-items: center;
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+// Error state for split inputs: left border of suffix stays gray-500
+.inp-wrap--error .inp-suffix {
+  border-left-color: color.$gray-500;
+}
+
+// ── Action suffix (gray-200, clickable) ────────────────────────────
+
+.inp-suffix-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 38px;
+  padding: 10px 12px;
+  border: 0;
+  border-left: 1px solid color.$gray-400;
+  border-radius: 0;
+  background: color.$gray-200;
+  font-family: $font-family;
+  font-size: 14px;
+  line-height: 18px;
+  color: color.$gray-black;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: color.$gray-300;
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+  }
+}
+
+// ── Icon suffix (transparent bg, icon button) ──────────────────────
+
+.inp-suffix-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-left: 1px solid color.$gray-400;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: color.$gray-100;
+  }
+
+  img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// 4. MULTI / CHIP INPUT (.inp-chips-wrap)
+// ══════════════════════════════════════════════════════════════════
+
+.inp-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid color.$gray-400;
+  border-radius: 8px;
+  background: color.$gray-white;
+  transition: border-color 0.15s ease;
+  cursor: text;
+
+  &:hover:not(.inp-chips-wrap--disabled) {
+    border-color: color.$gray-600;
+  }
+
+  &:focus-within:not(.inp-chips-wrap--disabled) {
+    border-color: color.$gray-black;
+  }
+
+  &--error {
+    border-color: color.$error-500 !important;
+  }
+
+  &--disabled {
+    background: color.$gray-200;
+    cursor: not-allowed;
+  }
+
+  .inp-chips-input {
+    flex: 1;
+    min-width: 80px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-family: $font-family;
+    font-size: 14px;
+    line-height: 20px;
+    color: color.$gray-black;
+
+    &::placeholder {
+      color: color.$gray-500;
+    }
+  }
+}
+
+.inp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color.$gray-200;
+  font-family: $font-family;
+  font-size: 12px;
+  line-height: 18px;
+  color: color.$gray-black;
+  white-space: nowrap;
+
+  &-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    color: color.$gray-700;
+    font-size: 12px;
+    line-height: 1;
+
+    &:hover {
+      color: color.$gray-black;
+    }
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// 5. ERROR MESSAGE (.inp-error-msg)
+// ══════════════════════════════════════════════════════════════════
+
+.inp-error-msg {
+  margin-top: 4px;
+  font-family: $font-family;
+  font-size: 12px;
+  line-height: 16px;
+  color: color.$error-500;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// 6. LABEL (.inp-label)
+// ══════════════════════════════════════════════════════════════════
+
+.inp-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: $font-family;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: $font-weight-medium;
+  color: color.$gray-900;
+
+  &--required::after {
+    content: ' *';
+    color: color.$error-500;
+  }
+}
+
+// Native checkbox/radio — màu thương hiệu toàn hệ thống
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: color.$primary;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+input[type='radio'] {
+  margin: 0;
+
+  &:focus-visible {
+    outline: 2px solid color.$primary;
+    outline-offset: 2px;
+  }
+}

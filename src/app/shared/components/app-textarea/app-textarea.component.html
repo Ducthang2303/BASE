@@ -1,0 +1,16 @@
+<label *ngIf="label" class="inp-label" [class.inp-label--required]="required">{{
+  label
+}}</label>
+
+<textarea
+  [class]="areaClass"
+  [placeholder]="placeholder"
+  [disabled]="disabled"
+  [rows]="rows"
+  [attr.maxlength]="maxLength"
+  [value]="value"
+  (input)="onInput($event)"
+  (blur)="onTouched()"
+></textarea>
+
+<p *ngIf="error && errorMessage" class="inp-error-msg">{{ errorMessage }}</p>

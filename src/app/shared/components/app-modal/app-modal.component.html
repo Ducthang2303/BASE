@@ -1,0 +1,81 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  [nzFooter]="null"
+  [nzClosable]="closable"
+  [nzMaskClosable]="maskClosable"
+  [nzWidth]="width"
+  [nzCentered]="centered"
+  [nzClassName]="modalClassName"
+  (nzOnCancel)="onCancel()"
+>
+  <ng-container *nzModalContent>
+    <section class="app-modal-card">
+      <header
+        class="app-modal-header"
+        [class.app-modal-header--dark]="headerVariant === 'dark'"
+        *ngIf="showHeader"
+      >
+        <span class="app-modal-header-icon" *ngIf="icon">
+          <img [src]="icon" alt="" />
+        </span>
+        <div class="app-modal-header-text">
+          <h2>{{ title }}</h2>
+          <p class="app-modal-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+        </div>
+        <button
+          type="button"
+          class="app-modal-close"
+          aria-label="Đóng modal"
+          (click)="onCancel()"
+        >
+          <img [src]="icons.close" alt="" />
+        </button>
+      </header>
+
+      <div class="app-modal-body" [ngClass]="bodyClass">
+        <ng-container *ngIf="modalBodyTemplate">
+          <ng-container *ngTemplateOutlet="modalBodyTemplate"></ng-container>
+        </ng-container>
+      </div>
+
+      <footer
+        class="app-modal-actions"
+        [ngClass]="footerClass"
+        *ngIf="showFooter"
+      >
+        <ng-container *ngIf="modalFooterTemplate; else defaultModalFooter">
+          <ng-container *ngTemplateOutlet="modalFooterTemplate"></ng-container>
+        </ng-container>
+      </footer>
+    </section>
+  </ng-container>
+</nz-modal>
+
+<ng-template #defaultModalFooter>
+  <app-button
+    *ngIf="showCancelButton"
+    type="button"
+    variant="secondary"
+    [label]="cancelText"
+    (buttonClick)="onCancel()"
+  >
+  </app-button>
+  <app-button
+    *ngIf="showDraftButton"
+    type="button"
+    variant="primary"
+    [disabled]="isLoading"
+    [label]="draftText"
+    (buttonClick)="onSaveDraft()"
+  >
+  </app-button>
+  <app-button
+    *ngIf="showSubmitButton"
+    type="button"
+    variant="primary"
+    [disabled]="isLoading"
+    [label]="submitText"
+    (buttonClick)="onSubmit()"
+  >
+  </app-button>
+</ng-template>

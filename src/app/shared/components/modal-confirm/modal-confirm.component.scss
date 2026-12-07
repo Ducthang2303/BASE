@@ -1,0 +1,110 @@
+@use 'color-tokens' as color;
+@use 'variables' as *;
+.app-confirm-modal,
+.app-confirm-modal * {
+  box-sizing: border-box;
+}
+
+.app-confirm-modal {
+  .ant-modal-content {
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 0;
+    background: color.$gray-white;
+    box-shadow: 0 20px 48px rgba(16, 24, 40, 0.18);
+  }
+
+  .ant-modal-body {
+    padding: 0;
+  }
+
+  .confirm-modal-body {
+    padding: 0;
+  }
+}
+
+.confirm-card {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  border-radius: 16px;
+  background: color.$gray-white;
+}
+
+.confirm-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 20px 0;
+  background: color.$gray-white;
+}
+
+.confirm-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: color.$ext-b9000e;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+
+  img {
+    width: 24px;
+    height: 24px;
+    filter: brightness(0) invert(1);
+  }
+}
+
+.confirm-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding-bottom: 20px;
+  border-bottom: 1px solid color.$gray-300;
+
+  h2 {
+    margin: 0;
+    color: color.$gray-black;
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+  }
+
+  p {
+    margin: 0;
+    color: color.$gray-700;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    // 2026-12-02: căn giữa nội dung cho khớp tiêu đề (đang căn giữa) — trước lệch trái trông lệch bố cục
+    text-align: center;
+  }
+
+  strong {
+    color: color.$ext-b9000e;
+    font-weight: 500;
+  }
+}
+
+.confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 20px;
+  background: color.$gray-white;
+}
+
+.confirm-actions .btn {
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}

@@ -1,0 +1,51 @@
+<app-modal
+  [(isVisible)]="isVisible"
+  [width]="400"
+  [showHeader]="false"
+  [showFooter]="false"
+  modalClassName="app-confirm-modal"
+  bodyClass="confirm-modal-body"
+  (cancel)="onCancel()"
+>
+  <ng-template #modalBody>
+    <div class="confirm-card">
+      <div class="confirm-content">
+        <div class="confirm-icon">
+          <img [src]="icon" [alt]="iconAlt" />
+        </div>
+
+        <div class="confirm-copy">
+          <h2>{{ title }}</h2>
+          <p *ngIf="hasStructuredMessage; else plainMessage">
+            <span>{{ messagePrefix }}</span>
+            <strong *ngIf="highlightText">{{ highlightText }}</strong>
+            <span>{{ messageSuffix }}</span>
+          </p>
+          <ng-template #plainMessage>
+            <p>{{ content }}</p>
+          </ng-template>
+        </div>
+      </div>
+
+      <div class="confirm-actions">
+        <app-button
+          type="button"
+          variant="secondary"
+          [block]="true"
+          [label]="cancelText"
+          (buttonClick)="onCancel()"
+        >
+        </app-button>
+        <app-button
+          type="button"
+          variant="primary"
+          [block]="true"
+          [disabled]="isLoading"
+          [label]="confirmText"
+          (buttonClick)="onConfirm()"
+        >
+        </app-button>
+      </div>
+    </div>
+  </ng-template>
+</app-modal>

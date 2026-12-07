@@ -1,0 +1,498 @@
+@use 'variables' as *;
+@use 'color-tokens' as color;
+@use 'sass:color' as sassColor;
+
+// ── Button color tokens (Figma design system) ──────────────────────
+$btn-red:        color.$ext-c61f1b;
+$btn-red-hover:  color.$ext-b9000e;
+$btn-red-active: color.$ext-aa0b05;
+$btn-red-light:  color.$red-100;
+
+// ══════════════════════════════════════════════════════════════════
+// 1. REGULAR BUTTON (.btn)
+// ══════════════════════════════════════════════════════════════════
+
+// Base — Medium/Default size (40px)
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: $font-weight-medium;
+  line-height: 24px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:disabled,
+  &[disabled],
+  &.btn--disabled {
+    background: color.$gray-200 !important;
+    border-color: transparent !important;
+    color: color.$gray-700 !important;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.btn-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+
+  img,
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// ── Sizes ──────────────────────────────────────────────────────────
+
+// Small — 36px = py-8 + 14px font/20px line-height
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 14px;
+  line-height: 20px;
+
+  .btn-icon-wrap {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+  }
+}
+
+// Medium (default) — 40px = py-8 + 16px font/24px line-height (already set)
+
+// Large — 44px = py-10 + 16px font/24px line-height
+.btn-lg {
+  padding: 10px 18px;
+}
+
+// Extra Large — 48px = py-12 + 16px font/24px line-height
+.btn-xl {
+  padding: 12px 20px;
+}
+
+// Full width
+.btn-block {
+  width: 100%;
+}
+
+// ── Types ──────────────────────────────────────────────────────────
+
+// Primary: solid red fill
+.btn-primary {
+  background: $btn-red;
+  border-color: $btn-red;
+  color: color.$gray-white;
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: $btn-red-hover;
+    border-color: $btn-red-hover;
+  }
+
+  &:active:not(:disabled):not([disabled]) {
+    background: $btn-red-active;
+    border-color: $btn-red-active;
+  }
+}
+
+// Primary Outline: white bg, red border
+.btn-primary-outline {
+  background: color.$gray-white;
+  border-color: $btn-red;
+  color: $btn-red-hover;
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: $btn-red-light;
+  }
+
+  &:active:not(:disabled):not([disabled]) {
+    background: sassColor.adjust($btn-red-light, $lightness: -3%);
+  }
+}
+
+// Secondary: gray fill, black text
+.btn-secondary {
+  background: color.$gray-300;
+  border-color: color.$gray-300;
+  color: color.$gray-black;
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: color.$gray-400;
+    border-color: color.$gray-400;
+  }
+
+  &:active:not(:disabled):not([disabled]) {
+    background: color.$gray-500;
+    border-color: color.$gray-500;
+  }
+}
+
+// Secondary Outline: white bg, gray border
+.btn-secondary-outline {
+  background: color.$gray-white;
+  border-color: color.$gray-400;
+  color: color.$gray-900;
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: color.$gray-100;
+  }
+
+  &:active:not(:disabled):not([disabled]) {
+    background: color.$gray-200;
+  }
+}
+
+// Text button: no bg/border, red text
+.btn-text {
+  padding-left: 0;
+  padding-right: 0;
+  border-color: transparent;
+  background: transparent;
+  color: $btn-red-hover;
+  border-radius: 12px;
+
+  &:hover:not(:disabled):not([disabled]) {
+    color: $btn-red;
+    text-decoration: underline;
+  }
+
+  &:active:not(:disabled):not([disabled]) {
+    color: $btn-red-active;
+  }
+
+  &:disabled,
+  &[disabled],
+  &.btn--disabled {
+    background: transparent !important;
+    color: color.$gray-700 !important;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// 2. ICON BUTTON (.btn-icon)
+// ══════════════════════════════════════════════════════════════════
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;           // Default 40px = 10 + 20 + 10
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  img,
+  svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+
+  &:disabled,
+  &[disabled],
+  &.btn-icon--disabled {
+    background: color.$gray-200 !important;
+    border-color: transparent !important;
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+}
+
+// Shape
+.btn-icon--circle {
+  border-radius: 50%;
+}
+
+// Sizes — padding = (size - 20px icon) / 2
+.btn-icon-xs  { padding: 6px; }   // 32px = 6+20+6
+.btn-icon-sm  { padding: 8px; }   // 36px = 8+20+8
+// Default 40px base
+.btn-icon-lg  { padding: 12px; }  // 44px = 12+20+12
+.btn-icon-xl  { padding: 14px; }  // 48px = 14+20+14
+
+// Types
+.btn-icon-primary {
+  background: $btn-red;
+  border-color: $btn-red;
+
+  img,
+  svg {
+    filter: brightness(0) invert(1);
+  }
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: $btn-red-hover;
+    border-color: $btn-red-hover;
+  }
+
+  &:active:not(:disabled):not([disabled]) {
+    background: $btn-red-active;
+    border-color: $btn-red-active;
+  }
+}
+
+.btn-icon-secondary {
+  background: color.$gray-300;
+  border-color: color.$gray-300;
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: color.$gray-400;
+    border-color: color.$gray-400;
+  }
+
+  &:active:not(:disabled):not([disabled]) {
+    background: color.$gray-500;
+  }
+}
+
+.btn-icon-tertiary {
+  background: color.$gray-white;
+  border-color: $btn-red;
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: $btn-red-light;
+  }
+
+  &:active:not(:disabled):not([disabled]) {
+    background: sassColor.adjust($btn-red-light, $lightness: -3%);
+  }
+}
+
+.btn-icon-ghost {
+  background: transparent;
+  border-color: transparent;
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: color.$gray-200;
+  }
+
+  &:active:not(:disabled):not([disabled]) {
+    background: color.$gray-300;
+  }
+}
+
+.btn-icon-no-padding {
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  &:hover:not(:disabled):not([disabled]) {
+    opacity: 0.75;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// 3. BUTTON GROUP (.btn-group)
+// ══════════════════════════════════════════════════════════════════
+
+.btn-group {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid color.$gray-300;
+  border-radius: 12px;
+}
+
+.btn-group-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;     // Default size (40px)
+  border: 0;
+  border-right: 1px solid color.$gray-300;
+  border-radius: 0;
+  background: color.$gray-white;
+  color: color.$gray-black;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: $font-weight-medium;
+  line-height: 24px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  &:hover:not(:disabled):not([disabled]):not(.btn-group-item--disabled) {
+    background: color.$gray-100;
+  }
+
+  // Selected / active state
+  &--selected,
+  &.active {
+    background: $btn-red-light;
+    color: $btn-red-active;
+  }
+
+  // Disabled state
+  &--disabled,
+  &:disabled,
+  &[disabled] {
+    background: color.$gray-100;
+    color: color.$gray-600;
+    cursor: not-allowed;
+  }
+
+  // Icon-only variant (no text)
+  &--icon {
+    padding: 10px 14px;
+  }
+}
+
+// Group sizes
+.btn-group--sm .btn-group-item {
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 20px;
+
+  &--icon { padding: 8px 14px; }
+}
+
+.btn-group--lg .btn-group-item {
+  padding: 12px 16px;
+
+  &--icon { padding: 12px 14px; }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// 4. SELECTION BUTTON (.btn-selection)
+// Large card-style button: icon + title + description + chevron
+// ══════════════════════════════════════════════════════════════════
+
+.btn-selection {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 80px;
+  padding: 12px 20px;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-selection-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+
+  img,
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.btn-selection-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-selection-title {
+  display: block;
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: $font-weight-semibold;
+  line-height: 24px;
+}
+
+.btn-selection-desc {
+  display: block;
+  font-family: $font-family;
+  font-size: 14px;
+  font-weight: $font-weight-normal;
+  line-height: 20px;
+  margin-top: 2px;
+}
+
+.btn-selection-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+
+  img,
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Types
+.btn-selection-primary {
+  background: $btn-red-hover;
+  border-color: $btn-red-hover;
+  color: color.$gray-white;
+
+  .btn-selection-icon img,
+  .btn-selection-icon svg,
+  .btn-selection-arrow img,
+  .btn-selection-arrow svg {
+    filter: brightness(0) invert(1);
+  }
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: $btn-red-active;
+    border-color: $btn-red-active;
+  }
+}
+
+.btn-selection-primary-outline {
+  background: color.$gray-white;
+  border-color: $btn-red-hover;
+  color: $btn-red-hover;
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: $btn-red-light;
+  }
+}
+
+.btn-selection-secondary {
+  background: color.$gray-white;
+  border-color: transparent;
+  color: color.$gray-black;
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: color.$gray-100;
+    border-color: color.$gray-300;
+  }
+}
+
+.btn-selection-secondary-outline {
+  background: color.$gray-white;
+  border-color: color.$gray-400;
+  color: color.$gray-black;
+
+  &:hover:not(:disabled):not([disabled]) {
+    background: color.$gray-100;
+  }
+}

@@ -1,0 +1,71 @@
+@use 'color-tokens' as *;
+
+// Brand
+$main-color:        #9e2900;
+$main-color-darker: #722205;
+$submain-color:     #ff9f08;
+$title-search:      #00a6f9;
+$hover-color:       #d97f5f;
+$focus-color:       #d97f5f;
+
+// Status
+$error-color:        #ff4d4f;
+$focus-shadow:       #ffcfbe;
+$input-shadow:       rgba(255, 77, 79, 0.1);
+$input-shadow-focus: rgba(255, 77, 79, 0.2);
+
+// Neutral
+$white:            #fff;
+$gray:             #dfdfdf;
+$boder-color:      #e8e8e8;
+$text-color:       #282828;
+$text-bold-color:  #504545;
+$text-gray-color:  #6b7280;
+$place-hoder-color:#9ca3af;
+
+// Shadow
+$box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+
+// Border radius
+$border-radius:        6px;
+$border-radius-small:  6px;
+$border-radius-medium: 8px;
+
+// Font
+$font-family:          'Arial', sans-serif;
+$font-size-base:       16px;
+$font-size-xs:         13px;
+$font-size-label:      14px;
+$font-size-md:         18px;
+$font-size-lg:         20px;
+$font-weight-normal:   400;
+$font-weight-medium:   500;
+$font-weight-semibold: 600;
+$font-weight-bold:     700;
+
+// Spacing
+$padding-small:  10px;
+$padding-medium: 20px;
+$padding-large:  30px;
+$margin-small:   10px;
+$margin-medium:  20px;
+$margin-large:   30px;
+$gap-small:      4px;
+$gap-medium:     6px;
+$gap-large:      16px;
+
+// Responsive breakpoints
+$breakpoint-mobile:  576px;
+$breakpoint-tablet:  768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-laptop:  1024px;
+$breakpoint-large:   1400px;
+$container-width:    1200px;
+
+// ── Layout shell ──────────────────────────────────────────────────
+$sidebar-expand:    288px;
+$sidebar-collapse:  120px;
+$header-height:     86px;
+$content-padding:   16px;
+$grid-gutter:       20px;
+$container-fixed:   1160px;

@@ -1,0 +1,37 @@
+<div class="header-container">
+  <div class="header-left">
+    <app-button
+      variant="ghost"
+      buttonType="icon"
+      buttonClass="header-trigger"
+      ariaLabel="Thu gọn/mở rộng menu"
+      (buttonClick)="toggleSidebar.emit()"
+    >
+      <span nz-icon nzType="menu" nzTheme="outline"></span>
+    </app-button>
+    <img [src]="logoPath" alt="Logo" class="header-logo" />
+    <span class="header-title">{{ appName }}</span>
+  </div>
+
+  <app-button
+    variant="ghost"
+    buttonClass="header-user"
+    ariaLabel="Tài khoản"
+    nz-dropdown
+    [nzDropdownMenu]="userMenu"
+    nzTrigger="click"
+    nzPlacement="bottomRight"
+  >
+    <span class="header-user-name">{{ hoTen }}</span>
+    <img [src]="userIcon" alt="" class="header-user-icon" />
+  </app-button>
+
+  <nz-dropdown-menu #userMenu="nzDropdownMenu">
+    <ul nz-menu>
+      <li nz-menu-item class="header-logout" (click)="logout()">
+        <span nz-icon nzType="logout" nzTheme="outline"></span>
+        Đăng xuất
+      </li>
+    </ul>
+  </nz-dropdown-menu>
+</div>

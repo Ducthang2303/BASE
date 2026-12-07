@@ -1,0 +1,143 @@
+@use 'color-tokens' as color;
+@use 'variables' as *;
+:host {
+  display: block;
+  width: 100%;
+}
+
+.date-input {
+  width: 100%;
+}
+
+:host ::ng-deep {
+  .date-input .ant-picker {
+    width: 100%;
+    height: 42px;
+    padding: 8px 10px;
+    border-color: color.$ext-d0d5dd;
+    border-radius: 8px;
+    font-family: $font-family;
+    box-shadow: none;
+    color: color.$ext-1d1c1d;
+    background: color.$gray-white;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .date-input .ant-picker:hover,
+  .date-input .ant-picker-focused {
+    border-color: color.$gray-600;
+  }
+
+  .date-input .ant-picker-focused {
+    border-color: color.$ext-1d1c1d;
+  }
+
+  .date-input--sm .ant-picker {
+    height: 36px;
+    padding: 8px 12px;
+  }
+
+  .date-input--lg .ant-picker {
+    height: 52px;
+    padding: 12px 16px;
+  }
+
+  .date-input--daterangepicker.date-input--lg .ant-picker {
+    height: 48px;
+  }
+
+  .date-input--error .ant-picker {
+    border-color: color.$error-500;
+  }
+
+  .date-input--disabled .ant-picker {
+    background: color.$gray-200;
+    border-color: color.$gray-400;
+    cursor: not-allowed;
+  }
+
+  .ant-picker-input > input,
+  .ant-picker-range-separator {
+    font-family: $font-family;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: color.$ext-1d1c1d;
+  }
+
+  .ant-picker-input > input::placeholder {
+    color: color.$gray-500;
+    opacity: 1;
+  }
+
+  .ant-picker-input > input {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .date-input--lg .ant-picker-input > input,
+  .date-input--lg .ant-picker-range-separator {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .ant-picker-range {
+    gap: 4px;
+  }
+
+  .ant-picker-range .ant-picker-active-bar {
+    background: color.$ext-eb2f31;
+  }
+
+  .ant-picker-range .ant-picker-input {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .date-input--yearrangepicker .ant-picker-input > input {
+    text-align: center;
+  }
+
+  .ant-picker-range-separator {
+    min-width: 16px;
+    padding: 0 8px;
+    color: color.$gray-900;
+  }
+
+  .ant-picker-suffix {
+    width: 24px;
+    height: 24px;
+    margin-inline-start: 8px;
+    color: color.$gray-500;
+  }
+
+  .ant-picker-suffix .anticon,
+  .date-input-calendar-icon,
+  .date-input-range-separator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+  }
+
+  .date-input-calendar-icon svg,
+  .date-input-range-separator svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+
+  .ant-picker-clear {
+    color: color.$gray-700;
+  }
+
+  .date-input--disabled .ant-picker-input > input {
+    color: color.$gray-700;
+  }
+
+  .date-input--disabled .ant-picker-input > input::placeholder,
+  .date-input--disabled .ant-picker-suffix,
+  .date-input--disabled .ant-picker-range-separator {
+    color: color.$gray-500;
+  }
+}

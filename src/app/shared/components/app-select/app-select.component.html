@@ -1,0 +1,129 @@
+<nz-form-item class="app-select-form">
+  <nz-form-label *ngIf="label" class="app-select-label" [nzNoColon]="true">
+    <span class="app-select-label-text">{{ label }}</span>
+    <span *ngIf="required" class="app-select-required" aria-hidden="true"
+      >*</span
+    >
+  </nz-form-label>
+  <!-- 2026-12-03: set nzValidateStatus tường minh — trước đây nz-form-control lấy status từ ngModel bên trong (luôn valid)
+       nên không hiện nzErrorTip, và ghi đè nzStatus khiến có ô không bôi đỏ (vd. select multiple) -->
+  <nz-form-control
+    [nzErrorTip]="errorMessage"
+    [nzValidateStatus]="errorMessage ? 'error' : ''"
+  >
+    <nz-select
+      [ngClass]="selectClasses"
+      [nzSize]="nzSize"
+      [nzStatus]="errorMessage ? 'error' : ''"
+      [nzPlaceHolder]="placeholder"
+      [nzDisabled]="disabled"
+      [nzMode]="multiple ? 'multiple' : 'default'"
+      [nzAllowClear]="allowClear"
+      [nzShowSearch]="showSearch"
+      [nzFilterOption]="filterOption"
+      [nzDropdownClassName]="dropdownClassName"
+      [nzDropdownMatchSelectWidth]="true"
+      [nzOptionHeightPx]="variant === 'checkbox' ? 56 : 48"
+      [nzOptionOverflowSize]="8"
+      [nzSuffixIcon]="suffixIcon"
+      [nzRemoveIcon]="removeIcon"
+      [nzMenuItemSelectedIcon]="selectedIcon"
+      [nzCustomTemplate]="selectedTemplate"
+      [(ngModel)]="value"
+      (ngModelChange)="onNzModelChange($event)"
+      (nzOpenChange)="handleOpenChange($event)"
+      (nzBlur)="onTouched()"
+    >
+      <nz-option
+        *ngIf="showSelectAllOption"
+        nzCustomContent
+        [nzValue]="selectAllOptionValue"
+        [nzLabel]="selectAllLabel"
+        [nzTitle]="''"
+      >
+        <!-- 2026-12-04: chữ đổi theo trạng thái đã chọn hết hay chưa (QH-STORY-15) -->
+        <span
+          [class]="selectAllOptionClass"
+          role="button"
+          tabindex="0"
+          (mousedown)="onSelectAllPointerDown($event)"
+          (click)="onSelectAllClick($event)"
+          (keydown.enter)="onSelectAllPointerDown($event)"
+          (keydown.space)="onSelectAllPointerDown($event)"
+        >
+          <span class="app-select-option-label">{{ selectAllText }}</span>
+        </span>
+      </nz-option>
+      <nz-option
+        *ngFor="let opt of options; trackBy: trackByValue"
+        nzCustomContent
+        [nzValue]="opt.value"
+        [nzLabel]="opt.label"
+        [nzDisabled]="opt.disabled"
+        [nzTitle]="''"
+      >
+        <span [class]="optionClass(opt)">
+          <span
+            *ngIf="variant === 'checkbox'"
+            class="app-select-checkbox"
+            aria-hidden="true"
+          ></span>
+          <img
+            *ngIf="variant === 'icon-leading' && opt.icon"
+            [src]="opt.icon"
+            alt=""
+            class="app-select-option-icon"
+          />
+          <img
+            *ngIf="variant === 'avatar-leading' && opt.avatar"
+            [src]="opt.avatar"
+            alt=""
+            class="app-select-option-avatar"
+          />
+          <span
+            class="app-select-option-label"
+            nz-tooltip
+            [nzTooltipTitle]="opt.label"
+            nzTooltipPlacement="right"
+            >{{ opt.label }}</span
+          >
+        </span>
+      </nz-option>
+    </nz-select>
+  </nz-form-control>
+</nz-form-item>
+
+<ng-template #suffixIcon>
+  <span class="app-select-chevron" aria-hidden="true"></span>
+</ng-template>
+
+<ng-template #removeIcon>
+  <span class="app-select-remove" aria-hidden="true"></span>
+</ng-template>
+
+<ng-template #selectedIcon></ng-template>
+
+<ng-template #selectedTemplate let-selected>
+  <ng-container
+    *ngIf="findOption(selected.nzValue) as opt; else selectedFallback"
+  >
+    <span class="app-select-selected">
+      <img
+        *ngIf="variant === 'icon-leading' && opt.icon"
+        [src]="opt.icon"
+        alt=""
+        class="app-select-option-icon"
+      />
+      <img
+        *ngIf="variant === 'avatar-leading' && opt.avatar"
+        [src]="opt.avatar"
+        alt=""
+        class="app-select-option-avatar"
+      />
+      <span class="app-select-selected-label">{{ opt.label }}</span>
+    </span>
+  </ng-container>
+  <ng-template #selectedFallback>
+    <span class="app-select-selected-label">{{ selected.nzLabel }}</span>
+  </ng-template>
+</ng-template>

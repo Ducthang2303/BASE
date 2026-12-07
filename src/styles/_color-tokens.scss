@@ -1,0 +1,163 @@
+// ── Primary / Brand Red ───────────────────────────────────────────
+$red-000:  #fff7f9;
+$red-100:  #fff4f7;
+$red-150:  #fed7df;
+$red-200:  #ff859f;
+$red-300:  #ff466f;
+$red-400:  #ff1f4f;
+$red-500:  #ee0033;
+$red-600:  #c80029;
+$red-700:  #97001c;
+$red-800:  #740013;
+$red-900:  #56000b;
+$red-1000: #290009;
+
+$primary:        $red-500;
+$primary-hover:  $red-400;
+$primary-active: $red-600;
+$primary-light:  $red-150;
+$primary-bg:     $red-000;
+
+// ── Neutral / Gray ────────────────────────────────────────────────
+$gray-white: #ffffff;
+$gray-100:   #fafbfb;
+$gray-200:   #f3f4f5;
+$gray-300:   #e8e9ea;
+$gray-400:   #dcdee0;
+$gray-500:   #a9adb2;
+$gray-600:   #8c9198;
+$gray-700:   #6f767e;
+$gray-800:   #43474c;
+$gray-900:   #2c2f32;
+$gray-black: #000000;
+
+$text-primary:     $gray-900;
+$text-secondary:   $gray-700;
+$text-placeholder: $gray-500;
+$border-default:   $gray-400;
+$border-light:     $gray-300;
+$bg-page:          $gray-100;
+$bg-section:       $gray-200;
+
+// ── Semantic / Error ──────────────────────────────────────────────
+$error-000:  #f7acbc;
+$error-100:  #f3869b;
+$error-200:  #f27186;
+$error-300:  #f05b72;
+$error-400:  #ef4056;
+$error-500:  #ed1b2f;
+$error-600:  #d61f2b;
+$error-700:  #c42128;
+$error-800:  #b21f24;
+$error-900:  #9e1d20;
+$error-1000: #8b181b;
+
+$color-error: $error-500;
+
+// ── Semantic / Warning ────────────────────────────────────────────
+$warning-000: #ffe293;
+$warning-100: #ffce7b;
+$warning-200: #fcba63;
+$warning-300: #faa74a;
+$warning-400: #f79433;
+$warning-500: #f89521;
+$warning-600: #df8726;
+$warning-700: #cb7c29;
+$warning-800: #b77029;
+$warning-900: #a36427;
+
+$color-warning: $warning-500;
+
+// ── Semantic / Success ────────────────────────────────────────────
+$success-000:  #b7db9b;
+$success-100:  #acd58a;
+$success-200:  #a1d078;
+$success-300:  #89c765;
+$success-400:  #7ec352;
+$success-500:  #75c044;
+$success-600:  #66ae45;
+$success-700:  #5ca044;
+$success-800:  #529141;
+$success-900:  #46823d;
+$success-1000: #3c7337;
+
+$color-success: $success-500;
+
+// ── Semantic / Info ───────────────────────────────────────────────
+$info-000:  #fafdff;
+$info-100:  #ecf6ff;
+$info-200:  #b9dcff;
+$info-300:  #84c1ff;
+$info-400:  #50a7ff;
+$info-500:  #2d96ff;
+$info-600:  #0a84ff;
+$info-700:  #086acc;
+$info-800:  #064f99;
+$info-900:  #043566;
+$info-1000: #021a33;
+
+$color-info: $info-500;
+
+// ── Semantic / Army Green ─────────────────────────────────────────
+$army-000: #e7f1ea;
+$army-100: #b3d3be;
+$army-200: #8fbd9e;
+$army-300: #5c9f72;
+$army-400: #3c8d56;
+$army-500: #0b702c;
+$army-600: #0a6628;
+$army-700: #08501f;
+$army-800: #063e18;
+$army-900: #0c2a1d;
+$army-950: #071a12;
+
+$color-army: $army-500;
+
+// ── Semantic / Purple ─────────────────────────────────────────────
+$purple-000: #f2effe;
+$purple-100: #d6ccfd;
+$purple-200: #c2b3fc;
+$purple-300: #a690fa;
+$purple-400: #957bf9;
+$purple-500: #7a5af8;
+$purple-600: #6f52e2;
+$purple-700: #5740b0;
+$purple-800: #433288;
+$purple-900: #332668;
+
+$color-purple: $purple-500;
+
+// ── Bổ sung: màu đang dùng trong component, chưa có trong bảng Figma ──
+$ext-c61f1b: #c61f1b;
+$ext-b9000e: #b9000e;
+$ext-aa0b05: #aa0b05;
+$ext-ffe8c2: #ffe8c2;
+$ext-ffc66b: #ffc66b;
+$ext-d4d7dd: #d4d7dd;
+$ext-fff5f5: #fff5f5;
+$ext-a0a0a6: #a0a0a6;
+$ext-fff8ef: #fff8ef;
+$ext-fde8e8: #fde8e8;
+$ext-fff3cd: #fff3cd;
+$ext-fecdd3: #fecdd3;
+$ext-fff1f2: #fff1f2;
+$ext-ef4444: #ef4444;
+$ext-fde68a: #fde68a;
+$ext-fffbeb: #fffbeb;
+$ext-d97706: #d97706;
+$ext-bfdbfe: #bfdbfe;
+$ext-eff6ff: #eff6ff;
+$ext-2563eb: #2563eb;
+$ext-e9edf3: #e9edf3;
+$ext-eb2f31: #eb2f31;
+$ext-d0d5dd: #d0d5dd;
+$ext-1d1c1d: #1d1c1d;
+$ext-8a0700: #8a0700;
+$ext-8a7a6a: #8a7a6a;
+$ext-b81a17: #b81a17;
+$ext-d12424: #d12424;
+$ext-adb5bd: #adb5bd;
+$ext-282828: #282828;
+$ext-9ca3af: #9ca3af;
+$ext-111827: #111827;
+$ext-e5e7eb: #e5e7eb;

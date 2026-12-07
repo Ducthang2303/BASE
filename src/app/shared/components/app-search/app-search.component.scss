@@ -1,0 +1,68 @@
+@use 'color-tokens' as color;
+.app-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 6px 12px;
+  border: 1px solid color.$ext-d0d5dd;
+  border-radius: 8px;
+  background: color.$gray-white;
+  min-width: 240px;
+  transition: border-color 0.15s ease;
+
+  &:focus-within {
+    border-color: color.$ext-adb5bd;
+  }
+}
+
+.app-search-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  opacity: 0.5;
+}
+
+.app-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: color.$ext-282828;
+
+  &::placeholder {
+    color: color.$ext-9ca3af;
+  }
+}
+
+// 2026-12-01: icon x tròn xám nhạt giống nút clear của nz-select (app-select) cho đồng bộ
+.inp-clear-btn ::ng-deep img {
+  width: 14px;
+  height: 14px;
+  opacity: 0.25;
+  transition: opacity 0.15s ease;
+}
+
+.inp-clear-btn:hover ::ng-deep img {
+  opacity: 0.45;
+}
+
+.inp-clear-btn {
+  display: inline-flex;
+}
+
+// 2026-12-01: bỏ khung nền hover của ghost button — chỉ để icon (hover chỉ đậm icon)
+.inp-clear-btn ::ng-deep button {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+  line-height: 0;
+}

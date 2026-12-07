@@ -1,0 +1,16 @@
+.sidebar-menu {
+  border-right: 0;
+}
+
+// Icon SVG trong public/ có nét tối — đổi sang trắng trên nền menu
+.sidebar-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  vertical-align: middle;
+  filter: brightness(0) invert(1);
+}
+
+:host ::ng-deep .ant-menu-inline-collapsed .sidebar-icon {
+  margin-right: 0;
+}

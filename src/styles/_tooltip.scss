@@ -1,0 +1,117 @@
+@use 'variables' as *;
+@use 'color-tokens' as color;
+
+$tooltip-dark-bg: color.$gray-900;
+$tooltip-light-bg: color.$gray-white;
+$tooltip-light-text: color.$gray-black;
+$tooltip-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+
+.ant-tooltip {
+  max-width: 320px;
+  color: color.$gray-white;
+  font-family: $font-family;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  line-height: 20px;
+}
+
+.ant-tooltip-inner {
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: $tooltip-dark-bg;
+  box-shadow: $tooltip-shadow;
+  color: color.$gray-white;
+  font-family: $font-family;
+  font-size: 14px;
+  font-weight: $font-weight-medium;
+  line-height: 20px;
+  // 2026-10-15: trước đây nowrap nên nội dung dài (ví dụ tên kế hoạch ở danh sách) tràn ra ngoài khung max-width 320px thay vì xuống dòng;
+  // cho xuống dòng (kể cả chuỗi dài không có khoảng trắng), canh trái cho dễ đọc khi nhiều dòng — tooltip ngắn vẫn một dòng như cũ
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ant-tooltip-arrow-content {
+  --antd-arrow-background-color: #{$tooltip-dark-bg};
+}
+
+.ant-tooltip-arrow-content::before {
+  background: $tooltip-dark-bg;
+}
+
+.ant-tooltip-placement-top,
+.ant-tooltip-placement-topLeft,
+.ant-tooltip-placement-topRight {
+  padding-bottom: 8px;
+}
+
+.ant-tooltip-placement-right,
+.ant-tooltip-placement-rightTop,
+.ant-tooltip-placement-rightBottom {
+  padding-left: 8px;
+}
+
+.ant-tooltip-placement-bottom,
+.ant-tooltip-placement-bottomLeft,
+.ant-tooltip-placement-bottomRight {
+  padding-top: 8px;
+}
+
+.ant-tooltip-placement-left,
+.ant-tooltip-placement-leftTop,
+.ant-tooltip-placement-leftBottom {
+  padding-right: 8px;
+}
+
+.app-tooltip-light {
+  color: $tooltip-light-text;
+}
+
+.app-tooltip-light .ant-tooltip-inner {
+  background-color: $tooltip-light-bg;
+  color: $tooltip-light-text;
+  box-shadow: $tooltip-shadow;
+}
+
+.app-tooltip-light .ant-tooltip-arrow-content {
+  --antd-arrow-background-color: #{$tooltip-light-bg};
+}
+
+.app-tooltip-light .ant-tooltip-arrow-content::before {
+  background: $tooltip-light-bg;
+}
+
+.sidebar-tooltip {
+  max-width: 360px;
+
+  .ant-tooltip-inner {
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+.request-title-tooltip {
+  max-width: 360px;
+
+  .ant-tooltip-inner {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: left;
+  }
+}
+
+.tooltip-full-text {
+  max-width: 560px;
+
+  .ant-tooltip-inner {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: left;
+  }
+}

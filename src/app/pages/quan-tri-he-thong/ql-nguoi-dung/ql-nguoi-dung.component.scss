@@ -1,0 +1,31 @@
+@use 'variables' as *;
+
+.search-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $gap-large;
+  margin-bottom: $gap-large;
+
+  &__select {
+    width: 220px;
+  }
+
+  &__create {
+    margin-left: auto;
+  }
+}
+
+.action-cell {
+  white-space: nowrap;
+
+  app-button + app-button {
+    margin-left: $gap-medium;
+  }
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: $gap-large;
+}

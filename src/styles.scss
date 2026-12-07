@@ -1,0 +1,12 @@
+// src/styles.scss – chỉ import, KHÔNG import ng-zorro ở đây (đã có trong theme.less)
+@use 'styles/style_using';
+@use 'styles/buttons';
+@use 'styles/list-page';
+@use 'styles/datepicker';
+@use 'styles/inputs';
+@use 'styles/toast';
+@use 'styles/tooltip';
+@use 'styles/spin';
+@use 'styles/scrollbar';
+@use 'styles/divider';
+@use 'styles/breadcrumbs';

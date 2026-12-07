@@ -1,0 +1,299 @@
+@use 'variables' as *;
+@use 'color-tokens' as color;
+
+.app-date-picker-dropdown {
+  font-family: $font-family;
+
+  .ant-picker-panel-container {
+    overflow: hidden;
+    border-radius: 12px;
+    background: color.$gray-white;
+    box-shadow:
+      0 8px 8px -4px rgba(0, 0, 0, 0.05),
+      0 2px 8px -4px rgba(0, 0, 0, 0.08);
+  }
+
+  .ant-picker-panel {
+    border: 0;
+  }
+
+  .ant-picker-panels {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .ant-picker-range-wrapper .ant-picker-panels {
+    gap: 0;
+  }
+
+  .ant-picker-panel-container .ant-picker-panels .ant-picker-panel {
+    border-inline-end: 0;
+  }
+
+  .ant-picker-date-panel,
+  .ant-picker-month-panel,
+  .ant-picker-year-panel {
+    width: 280px;
+  }
+
+  .ant-picker-panel .ant-picker-header {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 0 12px;
+    border-bottom: 0;
+    color: color.$gray-black;
+  }
+
+  .ant-picker-header-super-prev-btn,
+  .ant-picker-header-super-next-btn {
+    display: none;
+  }
+
+  .ant-picker-header-prev-btn,
+  .ant-picker-header-next-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    color: color.$gray-black;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .ant-picker-header-prev-btn .ant-picker-prev-icon,
+  .ant-picker-header-next-btn .ant-picker-next-icon {
+    width: 8px;
+    height: 8px;
+  }
+
+  .ant-picker-header-prev-btn[style*='hidden'],
+  .ant-picker-header-next-btn[style*='hidden'] {
+    visibility: visible !important;
+  }
+
+  .ant-picker-header-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: color.$gray-black;
+    font-family: $font-family;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .ant-picker-header-view button {
+    color: inherit;
+    font: inherit;
+  }
+
+  .ant-picker-date-panel .ant-picker-header-view .ant-picker-month-btn {
+    order: 1;
+    text-transform: capitalize;
+  }
+
+  .ant-picker-date-panel .ant-picker-header-view .ant-picker-year-btn {
+    order: 2;
+  }
+
+  .ant-picker-date-panel .ant-picker-header-view .ant-picker-year-btn::before {
+    content: 'năm ';
+  }
+
+  .ant-picker-body {
+    padding: 0;
+  }
+
+  .ant-picker-content {
+    width: 280px;
+  }
+
+  .ant-picker-content th {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    color: color.$gray-black;
+    font-family: $font-family;
+    font-size: 14px;
+    font-weight: 600 !important;
+    line-height: 24px;
+    text-align: center;
+  }
+
+  .ant-picker-date-panel .ant-picker-content th {
+    font-family: $font-family;
+    font-weight: $font-weight-normal;
+  }
+
+  .ant-picker-cell {
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    color: color.$gray-black;
+    font-family: $font-family;
+    font-size: 14px;
+    font-weight: 500 !important;
+    line-height: 24px;
+  }
+
+  .ant-picker-cell::before {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    height: 40px;
+  }
+
+  .ant-picker-cell .ant-picker-cell-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 40px;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 500 !important;
+    line-height: 24px;
+  }
+
+  .ant-picker-cell:hover:not(.ant-picker-cell-disabled):not(.ant-picker-cell-selected):not(.ant-picker-cell-range-start):not(.ant-picker-cell-range-end) .ant-picker-cell-inner {
+    border: 1px solid color.$gray-700;
+    background: transparent;
+    color: color.$gray-black;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-today .ant-picker-cell-inner::before {
+    border: 1px solid color.$ext-eb2f31;
+    border-radius: 40px;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner,
+  .ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner,
+  .ant-picker-cell-in-view.ant-picker-cell-range-end .ant-picker-cell-inner {
+    border: 0;
+    border-radius: 40px !important;
+    background: color.$ext-eb2f31 !important;
+    color: color.$gray-white !important;
+    font-weight: $font-weight-normal;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner::before,
+  .ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner::before,
+  .ant-picker-cell-in-view.ant-picker-cell-range-end .ant-picker-cell-inner::before {
+    border: 0;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-in-range::before,
+  .ant-picker-cell-in-view.ant-picker-cell-range-start::before,
+  .ant-picker-cell-in-view.ant-picker-cell-range-end::before,
+  .ant-picker-cell-in-view.ant-picker-cell-range-hover::before,
+  .ant-picker-cell-in-view.ant-picker-cell-range-hover-start::before,
+  .ant-picker-cell-in-view.ant-picker-cell-range-hover-end::before {
+    background: rgba(170, 11, 5, 0.1) !important;
+    border: 0 !important;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-range-hover-start .ant-picker-cell-inner::after,
+  .ant-picker-cell-in-view.ant-picker-cell-range-hover-end .ant-picker-cell-inner::after,
+  .ant-picker-cell-in-view.ant-picker-cell-range-hover::after,
+  .ant-picker-cell-in-view.ant-picker-cell-range-hover-start::after,
+  .ant-picker-cell-in-view.ant-picker-cell-range-hover-end::after {
+    display: none !important;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-range-hover-start .ant-picker-cell-inner,
+  .ant-picker-cell-in-view.ant-picker-cell-range-hover-end .ant-picker-cell-inner {
+    border-radius: 40px !important;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-range-start::before {
+    left: 20px;
+    right: 0;
+    border-radius: 40px 0 0 40px;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-range-end::before {
+    left: 0;
+    right: 20px;
+    border-radius: 0 40px 40px 0;
+  }
+
+  // Cell month/year-panel rộng 93.333px (280px / 3 cột, khác 40px của date-panel) — offset cố định
+  // 20px ở trên lệch tâm, và số cố định 46.667px cũng không ổn vì trình duyệt làm tròn bề rộng cột
+  // lệch nhau vài px giữa các cột (280/3 không chia hết). Dùng 50% để luôn bám đúng tâm cell thật
+  // (khớp tâm vòng tròn đỏ đậm — cell-inner cũng được canh giữa cell) bất kể làm tròn px thế nào.
+  .ant-picker-month-panel .ant-picker-cell-in-view.ant-picker-cell-range-start::before,
+  .ant-picker-year-panel .ant-picker-cell-in-view.ant-picker-cell-range-start::before {
+    left: 50%;
+  }
+
+  .ant-picker-month-panel .ant-picker-cell-in-view.ant-picker-cell-range-end::before,
+  .ant-picker-year-panel .ant-picker-cell-in-view.ant-picker-cell-range-end::before {
+    right: 50%;
+  }
+
+  .ant-picker-cell-disabled {
+    color: color.$gray-700;
+  }
+
+  .ant-picker-cell-disabled::before {
+    background: color.$gray-200;
+  }
+
+  .ant-picker-month-panel .ant-picker-content,
+  .ant-picker-year-panel .ant-picker-content {
+    height: auto;
+  }
+
+  .ant-picker-month-panel .ant-picker-body,
+  .ant-picker-year-panel .ant-picker-body {
+    width: 280px;
+  }
+
+  .ant-picker-month-panel .ant-picker-cell,
+  .ant-picker-year-panel .ant-picker-cell {
+    min-width: 93.333px;
+    height: 56px;
+  }
+
+  .ant-picker-month-panel .ant-picker-cell .ant-picker-cell-inner,
+  .ant-picker-year-panel .ant-picker-cell .ant-picker-cell-inner {
+    width: 77.333px;
+    min-width: 77.333px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 40px;
+    font-family: $font-family;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .ant-picker-month-panel .ant-picker-cell-selected .ant-picker-cell-inner,
+  .ant-picker-year-panel .ant-picker-cell-selected .ant-picker-cell-inner {
+    background: color.$ext-eb2f31;
+    color: color.$gray-white;
+    font-weight: $font-weight-normal;
+  }
+
+  .ant-picker-footer {
+    display: none;
+  }
+}
+
+.app-date-picker-dropdown--yearpicker {
+  .ant-picker-panel-container {
+    border-radius: 12px;
+  }
+
+  .ant-picker-panels {
+    padding: 16px;
+  }
+}

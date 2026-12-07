@@ -1,0 +1,112 @@
+<label *ngIf="label" class="inp-label" [class.inp-label--required]="required">{{
+  label
+}}</label>
+
+<div [class]="hostClass">
+  <nz-range-picker
+    *ngIf="isRangePicker; else singlePicker"
+    appDateRangeFormat
+    [appDateRangeFormatMode]="rangeMode"
+    [ngModel]="pickerValue"
+    [nzPlaceHolder]="rangePlaceholder"
+    [nzFormat]="rangeFormat"
+    [nzMode]="rangeMode"
+    [nzDisabled]="disabled"
+    [nzInputReadOnly]="isInputReadOnly"
+    [nzDropdownClassName]="pickerDropdownClassName"
+    [nzSeparator]="rangeSeparatorTemplate"
+    [nzSuffixIcon]="calendarIconTemplate"
+    (ngModelChange)="onPickerChange($event)"
+    (nzOnOpenChange)="markTouched($event)"
+  >
+  </nz-range-picker>
+
+  <ng-template #singlePicker>
+    <nz-month-picker
+      *ngIf="isMonthPicker; else yearOrDatePicker"
+      [ngModel]="pickerValue"
+      [nzPlaceHolder]="singlePlaceholder"
+      [nzFormat]="format"
+      [nzDisabled]="disabled"
+      [nzInputReadOnly]="isInputReadOnly"
+      [nzDropdownClassName]="pickerDropdownClassName"
+      [nzSuffixIcon]="calendarIconTemplate"
+      (ngModelChange)="onPickerChange($event)"
+      (nzOnOpenChange)="markTouched($event)"
+    >
+    </nz-month-picker>
+
+    <ng-template #yearOrDatePicker>
+      <nz-year-picker
+        *ngIf="isYearPicker; else datePicker"
+        [ngModel]="pickerValue"
+        [nzPlaceHolder]="singlePlaceholder"
+        nzFormat="yyyy"
+        [nzDisabled]="disabled"
+        [nzInputReadOnly]="isInputReadOnly"
+        [nzDropdownClassName]="pickerDropdownClassName"
+        [nzSuffixIcon]="calendarIconTemplate"
+        (ngModelChange)="onPickerChange($event)"
+        (nzOnOpenChange)="markTouched($event)"
+      >
+      </nz-year-picker>
+    </ng-template>
+
+    <ng-template #datePicker>
+      <nz-date-picker
+        appDateFormat
+        [appDateFormatIncludeTime]="showTime"
+        [ngModel]="pickerValue"
+        [nzPlaceHolder]="singlePlaceholderWithTime"
+        [nzFormat]="effectiveFormat"
+        [nzDisabled]="disabled"
+        [nzInputReadOnly]="isInputReadOnly"
+        [nzDropdownClassName]="pickerDropdownClassName"
+        [nzSuffixIcon]="calendarIconTemplate"
+        [nzDisabledDate]="disabledDate"
+        [nzDisabledTime]="disabledTime ?? undefined"
+        [nzShowTime]="nzShowTimeConfig"
+        (ngModelChange)="onPickerChange($event)"
+        (nzOnOpenChange)="markTouched($event)"
+      >
+      </nz-date-picker>
+    </ng-template>
+  </ng-template>
+</div>
+
+<ng-template #calendarIconTemplate>
+  <span class="date-input-calendar-icon" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M8 2v3M16 2v3M3.5 9.09h17M21 8.5v8.5c0 3-1.5 5-5 5H8c-3.5 0-5-2-5-5V8.5c0-3 1.5-5 5-5h8c3.5 0 5 2 5 5Z"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M15.695 13.7h.009M15.695 16.7h.009M11.995 13.7h.009M11.995 16.7h.009M8.295 13.7h.01M8.295 16.7h.01"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </span>
+</ng-template>
+
+<ng-template #rangeSeparatorTemplate>
+  <span class="date-input-range-separator" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M5 12h14M14 7l5 5-5 5"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </span>
+</ng-template>
+
+<p *ngIf="error && errorMessage" class="inp-error-msg">{{ errorMessage }}</p>

@@ -1,0 +1,84 @@
+<div class="app-pagination">
+  <div class="app-pagination-left" *ngIf="showTotal">
+    <div class="app-pagination-total">
+      <strong>{{ total }}</strong>
+      <span>Tổng</span>
+    </div>
+
+    <div class="app-pagination-size" (click)="$event.stopPropagation()">
+      <button
+        type="button"
+        class="app-pagination-size-btn"
+        [class.app-pagination-size-btn--open]="isPageSizeOpen"
+        (click)="togglePageSize($event)"
+      >
+        <span>{{ pageSize }} / trang</span>
+        <img [src]="isPageSizeOpen ? icons.up : icons.down" alt="" />
+      </button>
+
+      <div class="app-pagination-menu" *ngIf="isPageSizeOpen">
+        <button
+          type="button"
+          class="app-pagination-menu-item"
+          *ngFor="let size of pageSizeOptions"
+          [class.app-pagination-menu-item--active]="size === pageSize"
+          (click)="selectPageSize(size)"
+        >
+          <span>{{ size }} / trang</span>
+          <span class="app-pagination-check" *ngIf="size === pageSize">✓</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-pagination-right">
+    <div class="app-pagination-pages">
+      <button
+        type="button"
+        class="app-pagination-nav"
+        aria-label="Trang trước"
+        [disabled]="normalizedPage === 1"
+        (click)="goToPreviousPage()"
+      >
+        <img [src]="icons.prev" alt="" />
+      </button>
+
+      <ng-container *ngFor="let item of pageItems; trackBy: trackPageItem">
+        <span class="app-pagination-ellipsis" *ngIf="item === 'ellipsis'"
+          >...</span
+        >
+        <button
+          type="button"
+          class="app-pagination-number"
+          *ngIf="item !== 'ellipsis'"
+          [class.app-pagination-number--active]="item === normalizedPage"
+          (click)="goToPage(item)"
+        >
+          {{ item }}
+        </button>
+      </ng-container>
+
+      <button
+        type="button"
+        class="app-pagination-nav"
+        aria-label="Trang sau"
+        [disabled]="normalizedPage === totalPages"
+        (click)="goToNextPage()"
+      >
+        <img [src]="icons.next" alt="" />
+      </button>
+    </div>
+
+    <div class="app-pagination-jump" *ngIf="showJump">
+      <span>Đi đến</span>
+      <input
+        type="text"
+        aria-label="Đi đến trang"
+        [appNumberOnly]="true"
+        [maxLength]="4"
+        [(ngModel)]="jumpPage"
+        (keyup.enter)="submitJumpPage()"
+      />
+    </div>
+  </div>
+</div>

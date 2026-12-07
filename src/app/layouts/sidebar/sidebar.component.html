@@ -1,0 +1,45 @@
+<ul
+  nz-menu
+  nzMode="inline"
+  class="sidebar-menu"
+  [nzInlineCollapsed]="collapsed"
+>
+  <ng-container *ngFor="let item of menuItems">
+    <li
+      *ngIf="!item.children; else group"
+      nz-menu-item
+      nzMatchRouter
+      nz-tooltip
+      nzTooltipPlacement="right"
+      [nzTooltipTitle]="collapsed ? item.label : ''"
+      [routerLink]="item.route"
+    >
+      <img *ngIf="item.icon" [src]="item.icon" alt="" class="sidebar-icon" />
+      <span>{{ item.label }}</span>
+    </li>
+
+    <ng-template #group>
+      <li nz-submenu [nzTitle]="groupTitle" [nzOpen]="true">
+        <ng-template #groupTitle>
+          <img
+            *ngIf="item.icon"
+            [src]="item.icon"
+            alt=""
+            class="sidebar-icon"
+          />
+          <span>{{ item.label }}</span>
+        </ng-template>
+        <ul>
+          <li
+            *ngFor="let child of item.children"
+            nz-menu-item
+            nzMatchRouter
+            [routerLink]="child.route"
+          >
+            {{ child.label }}
+          </li>
+        </ul>
+      </li>
+    </ng-template>
+  </ng-container>
+</ul>

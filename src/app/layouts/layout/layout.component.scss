@@ -1,0 +1,68 @@
+@use 'variables' as *;
+@use 'color-tokens' as color;
+
+.app-layout {
+  height: 100vh;
+  overflow: hidden;
+  background: color.$bg-section;
+}
+
+.app-header {
+  height: $header-height;
+  padding: 0;
+  line-height: normal;
+  background: color.$primary-active;
+}
+
+.app-body {
+  height: calc(100vh - #{$header-height});
+}
+
+.app-sider {
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: color.$primary;
+}
+
+.app-content {
+  min-width: 0;
+  padding: $content-padding;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+// Trễ 300ms mới hiện để thao tác nhanh không làm màn hình nháy
+.app-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000; // trên modal/dropdown của ng-zorro, dưới toast
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(color.$gray-white, 0.4);
+  animation: app-loading-fade-in 0.15s ease 0.3s both;
+}
+
+.app-loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid color.$gray-300;
+  border-top-color: color.$red-700;
+  border-radius: 50%;
+  animation: app-loading-spin 0.7s linear infinite;
+}
+
+@keyframes app-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes app-loading-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

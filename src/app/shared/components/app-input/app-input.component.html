@@ -1,0 +1,194 @@
+<label *ngIf="label" class="inp-label" [class.inp-label--required]="required">{{
+  label
+}}</label>
+
+<ng-container *ngIf="isSplitInput; else basicInput">
+  <div [class]="wrapClass">
+    <span *ngIf="type === 'link'" class="inp-prefix">{{ prefix }}</span>
+
+    <ng-container *ngIf="type === 'phone'">
+      <div class="inp-prefix inp-menu-anchor">
+        <span>{{ country }}</span>
+        <button
+          *ngIf="countryOptions.length"
+          type="button"
+          (click)="isCountryOpen = !isCountryOpen"
+          [disabled]="disabled"
+        >
+          ↓
+        </button>
+        <div
+          *ngIf="isCountryOpen && countryOptions.length"
+          class="inp-prefix-menu"
+        >
+          <button
+            type="button"
+            *ngFor="let opt of countryOptions"
+            (click)="selectCountry(opt)"
+          >
+            {{ opt.flag }} {{ opt.code }} {{ opt.dialCode }}
+          </button>
+        </div>
+      </div>
+
+      <span class="inp-prefix inp-prefix-transparent">{{ dialCode }}</span>
+    </ng-container>
+
+    <input
+      [type]="nativeType"
+      class="inp-field"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      [attr.maxlength]="maxLength"
+      [attr.autocomplete]="autocomplete"
+      [value]="value"
+      (input)="onInput($event)"
+      (blur)="onTouched()"
+    />
+
+    <div *ngIf="type === 'unit'" class="inp-suffix inp-menu-anchor">
+      <span>{{ unit }}</span>
+      <button
+        *ngIf="unitOptions.length"
+        type="button"
+        (click)="isUnitOpen = !isUnitOpen"
+        [disabled]="disabled"
+      >
+        ↓
+      </button>
+      <div *ngIf="isUnitOpen && unitOptions.length" class="inp-suffix-menu">
+        <button
+          type="button"
+          *ngFor="let opt of unitOptions"
+          (click)="selectUnit(opt)"
+        >
+          {{ opt }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="type === 'money'" class="inp-suffix inp-menu-anchor">
+      <span>{{ currency }}</span>
+      <button
+        *ngIf="currencyOptions.length"
+        type="button"
+        (click)="isCurrencyOpen = !isCurrencyOpen"
+        [disabled]="disabled"
+      >
+        ↓
+      </button>
+      <div
+        *ngIf="isCurrencyOpen && currencyOptions.length"
+        class="inp-suffix-menu"
+      >
+        <button
+          type="button"
+          *ngFor="let opt of currencyOptions"
+          (click)="selectCurrency(opt)"
+        >
+          {{ opt }}
+        </button>
+      </div>
+    </div>
+
+    <button
+      *ngIf="type === 'action'"
+      type="button"
+      class="inp-suffix-action"
+      [disabled]="disabled"
+      (click)="onActionClick()"
+    >
+      <img *ngIf="actionIcon" [src]="actionIcon" alt="" />
+      <span>{{ actionLabel }}</span>
+    </button>
+  </div>
+</ng-container>
+
+<ng-template #basicInput>
+  <div *ngIf="type === 'password'; else notPassword" [class]="wrapClass">
+    <input
+      [type]="nativeType"
+      class="inp-field"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      [attr.maxlength]="maxLength"
+      [attr.autocomplete]="autocomplete"
+      [value]="value"
+      (input)="onInput($event)"
+      (blur)="onTouched()"
+    />
+    <button
+      type="button"
+      class="inp-suffix-icon"
+      [disabled]="disabled"
+      [attr.aria-label]="showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'"
+      (click)="togglePasswordVisibility()"
+    >
+      <img [src]="toggleIcon" alt="" />
+    </button>
+  </div>
+
+  <ng-template #notPassword>
+    <div
+      *ngIf="leadingIcon; else plainInput"
+      class="inp-icon-wrap"
+      [class.inp-sm]="size === 'sm'"
+    >
+      <img [src]="leadingIcon" alt="" class="inp-leading-icon" />
+      <input
+        [type]="nativeType"
+        [class]="inputClass"
+        [placeholder]="placeholder"
+        [disabled]="disabled"
+        [attr.maxlength]="maxLength"
+        [attr.autocomplete]="autocomplete"
+        [value]="value"
+        (input)="onInput($event)"
+        (blur)="onTouched()"
+      />
+    </div>
+
+    <ng-template #plainInput>
+      <!-- 2026-12-01: clearable — nút x xóa nhanh nội dung (ô lọc tiêu đề), mặc định tắt để không đổi layout chỗ khác -->
+      <div *ngIf="clearable; else rawInput" class="inp-clear-wrap">
+        <input
+          [type]="nativeType"
+          [class]="inputClass"
+          [placeholder]="placeholder"
+          [disabled]="disabled"
+          [attr.maxlength]="maxLength"
+          [attr.autocomplete]="autocomplete"
+          [value]="value"
+          (input)="onInput($event)"
+          (blur)="onTouched()"
+        />
+        <span *ngIf="value && !disabled" class="inp-clear-btn">
+          <app-button
+            buttonType="icon"
+            variant="ghost"
+            size="xs"
+            [iconOnly]="true"
+            leadingIcon="/icons/iconsax/essetional/close-circle-bold.svg"
+            ariaLabel="Xóa nội dung"
+            (buttonClick)="onClear()"
+          ></app-button>
+        </span>
+      </div>
+      <ng-template #rawInput>
+        <input
+          [type]="nativeType"
+          [class]="inputClass"
+          [placeholder]="placeholder"
+          [disabled]="disabled"
+          [attr.maxlength]="maxLength"
+          [attr.autocomplete]="autocomplete"
+          [value]="value"
+          (input)="onInput($event)"
+          (blur)="onTouched()"
+        />
+      </ng-template>
+    </ng-template>
+  </ng-template>
+</ng-template>
+
+<p *ngIf="error && errorMessage" class="inp-error-msg">{{ errorMessage }}</p>

@@ -1,0 +1,80 @@
+<div class="tree-select-container">
+  <!-- Search Input -->
+  <div class="tree-search" *ngIf="searchable">
+    <app-input
+      [placeholder]="placeholder"
+      [leadingIcon]="icons.search"
+      [(ngModel)]="searchKeyword"
+      (ngModelChange)="onSearchChange()"
+    >
+    </app-input>
+  </div>
+
+  <!-- Tree List -->
+  <div class="tree-list">
+    <ng-container
+      *ngTemplateOutlet="
+        treeTemplate;
+        context: { $implicit: filteredNodes, level: 0 }
+      "
+    ></ng-container>
+  </div>
+
+  <!-- Recursive Template -->
+  <ng-template #treeTemplate let-nodes let-level="level">
+    <div
+      *ngFor="let node of nodes"
+      class="tree-node"
+      [class.tree-node--expanded]="node.expanded"
+      [class.tree-node--selected]="node.selected"
+      [class.tree-node--disabled]="node.disabled"
+      [style.padding-left.px]="level * 24"
+    >
+      <div class="tree-node-content" (click)="selectNode(node)">
+        <div class="tree-node-main">
+          <!-- Expand/Collapse Icon (only if has children) -->
+          <button
+            type="button"
+            class="tree-toggle-btn"
+            [class.invisible]="!node.children || node.children.length === 0"
+            (click)="toggleNode(node, $event)"
+          >
+            <img [src]="icons.arrowDown" alt="" class="tree-toggle-icon" />
+          </button>
+
+          <!-- Node Label — tooltip cho tên dài (>30 ký tự) dễ bị cắt trên cây phân cấp -->
+          <span
+            class="tree-node-label"
+            [title]="node.label"
+            nz-tooltip
+            [nzTooltipTitle]="node.label.length > 30 ? node.label : null"
+            >{{ node.label }}</span
+          >
+        </div>
+
+        <!-- Action Icon -->
+        <button
+          *ngIf="node.hasAction"
+          type="button"
+          class="tree-action-btn"
+          (click)="onActionClick(node, $event)"
+        >
+          <img [src]="icons.moreVertical" alt="Action" />
+        </button>
+      </div>
+
+      <!-- Render Children -->
+      <div
+        class="tree-node-children"
+        *ngIf="node.expanded && node.children && node.children.length > 0"
+      >
+        <ng-container
+          *ngTemplateOutlet="
+            treeTemplate;
+            context: { $implicit: node.children, level: level + 1 }
+          "
+        ></ng-container>
+      </div>
+    </div>
+  </ng-template>
+</div>

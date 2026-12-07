@@ -1,0 +1,18 @@
+<button
+  [type]="type"
+  [class]="computedClass"
+  [disabled]="disabled"
+  [attr.aria-label]="computedAriaLabel"
+  (click)="onClick($event)"
+>
+  <span *ngIf="leadingIcon" class="btn-icon-wrap">
+    <img [src]="leadingIcon" [alt]="iconAlt" />
+  </span>
+
+  <span *ngIf="label">{{ label }}</span>
+  <ng-content></ng-content>
+
+  <span *ngIf="trailingIcon" class="btn-icon-wrap">
+    <img [src]="trailingIcon" [alt]="iconAlt" />
+  </span>
+</button>

@@ -1,0 +1,159 @@
+<section class="list-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <span class="breadcrumb-item breadcrumb-item--default"
+      >Quản trị hệ thống</span
+    >
+    <span class="breadcrumb-chevron">/</span>
+    <span class="breadcrumb-item breadcrumb-item--active">{{ title }}</span>
+  </nav>
+  <h1 class="page-title">{{ title }}</h1>
+
+  <!-- Khối tìm kiếm -->
+  <div class="search-panel">
+    <app-search
+      placeholder="Tên đăng nhập, họ tên..."
+      [(value)]="tuKhoa"
+      (search)="onSearch()"
+    ></app-search>
+    <app-select
+      class="search-panel__select"
+      placeholder="Vai trò"
+      [options]="vaiTroOptions"
+      [(ngModel)]="vaiTro"
+      (ngModelChange)="onSearch()"
+    ></app-select>
+    <app-button
+      variant="secondary"
+      label="Làm mới"
+      (buttonClick)="resetFilter()"
+    ></app-button>
+    <div *ngIf="canEdit" class="search-panel__create">
+      <app-button
+        variant="primary"
+        label="Thêm mới"
+        (buttonClick)="openCreate()"
+      ></app-button>
+    </div>
+  </div>
+
+  <!-- Bảng -->
+  <nz-table
+    #table
+    [nzData]="items"
+    [nzLoading]="isLoading"
+    [nzFrontPagination]="false"
+    [nzShowPagination]="false"
+    nzNoResult="Không có dữ liệu"
+  >
+    <thead>
+      <tr>
+        <th nzWidth="70px" nzAlign="center">STT</th>
+        <th>Tên đăng nhập</th>
+        <th>Họ tên</th>
+        <th>Vai trò</th>
+        <th nzWidth="180px" nzAlign="center">Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of table.data; let i = index">
+        <td nzAlign="center">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+        <td>{{ item.tenDangNhap }}</td>
+        <td>{{ item.hoTen }}</td>
+        <td>{{ getVaiTroLabel(item.vaiTro) }}</td>
+        <td nzAlign="center" class="action-cell">
+          <app-button
+            *ngIf="canEdit"
+            variant="secondary"
+            size="sm"
+            label="Sửa"
+            (buttonClick)="openEdit(item)"
+          ></app-button>
+          <app-button
+            *ngIf="canDelete"
+            variant="outline-danger"
+            size="sm"
+            label="Xoá"
+            (buttonClick)="openDelete(item)"
+          ></app-button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <app-pagination
+    *ngIf="totalItems > 0"
+    [total]="totalItems"
+    [pageIndex]="pageIndex"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizeOptions"
+    (pageIndexChange)="goToPage($event)"
+    (pageSizeChange)="setPageSize($event)"
+  ></app-pagination>
+</section>
+
+<!-- Modal thêm/sửa -->
+<app-modal
+  [(isVisible)]="showModal"
+  [title]="isEditMode ? titleUpdate : titleCreate"
+  submitText="Lưu"
+  cancelText="Huỷ"
+  [showDraftButton]="false"
+  [isLoading]="isSubmitting"
+  [width]="640"
+  (cancel)="closeModal()"
+  (submitModal)="onSubmit()"
+>
+  <ng-template #modalBody>
+    <div class="modal-form">
+      <app-input
+        label="Tên đăng nhập"
+        placeholder="Nhập tên đăng nhập"
+        [required]="true"
+        [disabled]="isEditMode"
+        [(ngModel)]="form.tenDangNhap"
+        [error]="!!errorMessages['tenDangNhap']"
+        [errorMessage]="errorMessages['tenDangNhap'] || ''"
+        (ngModelChange)="clearError('tenDangNhap')"
+      ></app-input>
+      <app-input
+        label="Họ tên"
+        placeholder="Nhập họ tên"
+        [required]="true"
+        [(ngModel)]="form.hoTen"
+        [error]="!!errorMessages['hoTen']"
+        [errorMessage]="errorMessages['hoTen'] || ''"
+        (ngModelChange)="clearError('hoTen')"
+      ></app-input>
+      <app-select
+        label="Vai trò"
+        placeholder="Chọn vai trò"
+        [required]="true"
+        [options]="vaiTroOptions"
+        [(ngModel)]="form.vaiTro"
+        [errorMessage]="errorMessages['vaiTro'] || ''"
+        (ngModelChange)="clearError('vaiTro')"
+      ></app-select>
+      <app-textarea
+        label="Ghi chú"
+        placeholder="Nhập ghi chú"
+        [rows]="3"
+        [(ngModel)]="form.ghiChu"
+      ></app-textarea>
+    </div>
+  </ng-template>
+</app-modal>
+
+<!-- Xác nhận xoá -->
+<app-modal-confirm
+  *ngIf="deletingItem"
+  [isVisible]="true"
+  title="Xác nhận xoá"
+  messagePrefix="Bạn có chắc muốn xoá người dùng "
+  [highlightText]="deletingItem.tenDangNhap"
+  messageSuffix="?"
+  confirmText="Xoá"
+  cancelText="Huỷ"
+  [isLoading]="isDeleting"
+  (confirm)="onConfirmDelete()"
+  (cancel)="closeDelete()"
+></app-modal-confirm>

@@ -1,0 +1,24 @@
+<div class="app-search-wrap">
+  <img src="/icons/sidebar/search.svg" alt="" class="app-search-icon" />
+  <input
+    class="app-search-input"
+    type="text"
+    [placeholder]="placeholder"
+    [value]="value"
+    (input)="onInput($event)"
+    (keyup.enter)="onSearch()"
+  />
+  <!-- 2026-12-01: nút x xóa nhanh từ khóa — người dùng phải xóa tay từng ký tự để quay lại danh sách đầy đủ -->
+  <!-- 2026-12-01: đổi sang icon x tròn giống app-select -->
+  <span *ngIf="value" class="inp-clear-btn">
+    <app-button
+      buttonType="icon"
+      variant="ghost"
+      size="xs"
+      [iconOnly]="true"
+      leadingIcon="/icons/iconsax/essetional/close-circle-bold.svg"
+      ariaLabel="Xóa từ khóa"
+      (buttonClick)="onClear()"
+    ></app-button>
+  </span>
+</div>

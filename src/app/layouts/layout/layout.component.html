@@ -1,0 +1,31 @@
+<nz-layout class="app-layout">
+  <nz-header class="app-header">
+    <app-header (toggleSidebar)="isCollapsed = !isCollapsed"></app-header>
+  </nz-header>
+
+  <nz-layout class="app-body">
+    <nz-sider
+      class="app-sider"
+      [nzWidth]="264"
+      [nzCollapsedWidth]="80"
+      [(nzCollapsed)]="isCollapsed"
+    >
+      <app-sidebar [collapsed]="isCollapsed"></app-sidebar>
+    </nz-sider>
+
+    <nz-content class="app-content">
+      <router-outlet></router-outlet>
+    </nz-content>
+  </nz-layout>
+</nz-layout>
+
+<!-- Overlay loading toàn cục: chỉ hiện khi code gọi loader.show() tường minh -->
+<div
+  class="app-loading-overlay"
+  *ngIf="isLoading$ | async"
+  role="status"
+  aria-live="polite"
+  aria-label="Đang tải"
+>
+  <div class="app-loading-spinner"></div>
+</div>

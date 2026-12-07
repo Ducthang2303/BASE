@@ -1,0 +1,10 @@
+@use 'color-tokens' as color;
+
+// 2026-10-16: spinner của bảng (nz-spin) mặc định màu xanh của ng-zorro — đổi sang đỏ thương hiệu cho đồng bộ với loader toàn cục và các nút chính
+.ant-spin {
+  color: color.$primary;
+}
+
+.ant-spin-dot-item {
+  background-color: color.$primary;
+}

@@ -1,0 +1,101 @@
+@use 'color-tokens' as color;
+@use 'variables' as *;
+// Divider component styles
+.divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &--horizontal {
+    width: 100%;
+    min-height: 1px;
+
+    &.divider--default {
+      height: 1px;
+      background-color: color.$gray-300;
+    }
+
+    &.divider--left {
+      justify-content: flex-start;
+
+      .divider__line {
+        flex: 0 0 auto;
+      }
+
+      .divider__content {
+        flex: 1 0 0;
+      }
+    }
+
+    &.divider--center {
+      justify-content: center;
+
+      .divider__line {
+        flex: 1 0 0;
+      }
+
+      .divider__content {
+        flex: 0 0 auto;
+      }
+    }
+  }
+
+  &--vertical {
+    height: 35px;
+    width: 0;
+    border-left: 1px solid color.$gray-300;
+  }
+}
+
+.divider__line {
+  height: 1px;
+  background-color: color.$gray-300;
+  flex-shrink: 0;
+
+  &--vertical {
+    width: 1px;
+    height: 100%;
+  }
+}
+
+.divider__content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.divider__text {
+  font-family: $font-family;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  color: color.$gray-black;
+  white-space: nowrap;
+}
+
+.divider__icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  background-color: color.$gray-white;
+  border: 1px solid color.$gray-300;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: color.$gray-400;
+    background-color: color.$gray-100;
+  }
+
+  svg,
+  img {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+}
