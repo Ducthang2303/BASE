@@ -1,0 +1,115 @@
+'use client'
+
+/**
+ * Danh sách form `/e-form`: tạo form mới / form mẫu, link Điền / Sửa / Bài nộp / Xoá theo quyền.
+ */
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { PlusOutlined } from '@ant-design/icons'
+import {
+  App,
+  Empty,
+  Flex,
+  Popconfirm,
+  Space,
+  Table,
+  Tooltip,
+  type TableColumnsType,
+} from '@/shared/components/ui/antd'
+import { AppButton } from '@/shared/components/ui/AppButton'
+import { allFields } from '@/core/utils/helpers/e-form-conditions'
+import { createEmptyForm, createSampleForm } from '@/core/utils/helpers/e-form-factory'
+import { deleteForm, listForms, saveForm } from '@/core/services/e-form'
+import type { FormSchema } from '@/core/types/e-form'
+import { useRole } from './useRole'
+
+const formatDate = (iso: string) => new Date(iso).toLocaleString('vi-VN')
+
+export function FormList() {
+  const { message } = App.useApp()
+  const router = useRouter()
+  const { can, ready } = useRole()
+  const [forms, setForms] = useState<FormSchema[] | null>(null)
+
+  const reload = () => listForms().then(setForms)
+  useEffect(() => {
+    listForms().then(setForms)
+  }, [])
+
+  const create = async (form: FormSchema) => {
+    await saveForm(form)
+    router.push(`/e-form/${form.id}/edit`)
+  }
+
+  const columns: TableColumnsType<FormSchema> = [
+    {
+      title: 'Tên form',
+      dataIndex: 'title',
+      ellipsis: { showTitle: false },
+      render: (title: string, form) => (
+        <Tooltip title={title} placement="topLeft">
+          <Link href={`/e-form/${form.id}`}>{title}</Link>
+        </Tooltip>
+      ),
+    },
+    { title: 'Số bước', render: (_, form) => form.steps.length, width: 90 },
+    { title: 'Số trường', render: (_, form) => allFields(form).length, width: 100 },
+    { title: 'Cập nhật', dataIndex: 'updatedAt', render: formatDate, width: 180 },
+    {
+      title: 'Thao tác',
+      width: 260,
+      render: (_, form) => (
+        <Space wrap>
+          <Link href={`/e-form/${form.id}`}>Điền</Link>
+          {can('form:edit') && <Link href={`/e-form/${form.id}/edit`}>Sửa</Link>}
+          {can('submission:view') && <Link href={`/e-form/${form.id}/submissions`}>Bài nộp</Link>}
+          {can('form:delete') && (
+            <Popconfirm
+              title="Xoá form và toàn bộ bài nộp?"
+              okText="Xoá"
+              cancelText="Huỷ"
+              onConfirm={async () => {
+                await deleteForm(form.id)
+                message.success('Đã xoá form')
+                reload()
+              }}
+            >
+              <AppButton variant="danger-link" size="sm" style={{ padding: 0 }} label="Xoá" />
+            </Popconfirm>
+          )}
+        </Space>
+      ),
+    },
+  ]
+
+  return (
+    <>
+      {ready && can('form:create') && (
+        <Flex gap={8} justify="flex-end" style={{ marginBottom: 16 }}>
+          <AppButton variant="secondary-outline" label="Tạo form mẫu" onClick={() => create(createSampleForm())} />
+          <AppButton leadingIcon={<PlusOutlined />} label="Tạo form mới" onClick={() => create(createEmptyForm())} />
+        </Flex>
+      )}
+      <Table<FormSchema>
+        rowKey="id"
+        loading={forms === null}
+        dataSource={forms ?? []}
+        columns={columns}
+        pagination={false}
+        scroll={{ x: 720 }}
+        locale={{
+          emptyText: (
+            <Empty
+              description={
+                can('form:create')
+                  ? 'Chưa có form nào. Bấm "Tạo form mẫu" để thử nhanh.'
+                  : 'Chưa có form nào. Chuyển sang vai trò Quản trị để tạo form.'
+              }
+            />
+          ),
+        }}
+      />
+    </>
+  )
+}

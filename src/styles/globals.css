@@ -217,3 +217,359 @@ img {
   text-align: center;
   color: #595959;
 }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* ===== features/e-form ===== */
+/* Có màu dự phòng: class này cũng dùng ngoài builder, nơi không có biến --eform-*. */
+.eform-muted {
+  color: var(--eform-text-tertiary, #8c8c8c);
+}
+
+/* Builder rộng hơn khung 1040px của site để đủ chỗ cho 3 cột. */
+.eform-wide {
+  margin-inline: calc((100% - min(1360px, 100vw - 32px)) / 2);
+}
+
+.eform-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.eform-builder {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.eform-canvas {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.eform-preview {
+  position: sticky;
+  top: 16px;
+}
+
+.eform-preview-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+/* Bảng loại trường */
+.eform-palette {
+  position: sticky;
+  top: 16px;
+}
+
+.eform-palette-hint {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--eform-text-tertiary);
+}
+
+.eform-palette-list {
+  display: grid;
+  gap: 6px;
+}
+
+.eform-palette-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--eform-border-secondary);
+  border-radius: 8px;
+  background: var(--eform-bg);
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  text-align: left;
+  cursor: grab;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.eform-palette-item:hover {
+  border-color: var(--eform-primary);
+  background: var(--eform-primary-bg);
+}
+
+.eform-palette-item:focus-visible,
+.eform-field-row:focus-visible {
+  outline: 2px solid var(--eform-primary);
+  outline-offset: 2px;
+}
+
+.eform-palette-label {
+  white-space: nowrap;
+}
+
+.eform-palette-icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--eform-primary-bg);
+  color: var(--eform-primary);
+}
+
+/* Bước + danh sách trường */
+.eform-step-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.eform-step-number {
+  flex: none;
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--eform-primary);
+  color: var(--eform-on-primary);
+  font-size: 12px;
+}
+
+.eform-field-list {
+  display: grid;
+  gap: 6px;
+  min-height: 48px;
+  border-radius: 8px;
+}
+
+.eform-field-list > * {
+  min-width: 0;
+}
+
+.eform-builder.is-dragging .eform-field-list {
+  outline: 1px dashed var(--eform-primary-border);
+  outline-offset: 4px;
+}
+
+.eform-empty-step {
+  padding: 14px;
+  border: 1px dashed var(--eform-border);
+  border-radius: 8px;
+  color: var(--eform-text-tertiary);
+  text-align: center;
+  pointer-events: none;
+}
+
+.eform-field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 10px;
+  border: 1px solid var(--eform-border-secondary);
+  border-radius: 8px;
+  background: var(--eform-bg);
+  cursor: pointer;
+}
+
+.eform-field-row:hover {
+  border-color: var(--eform-border);
+}
+
+.eform-field-row.is-selected {
+  border-color: var(--eform-primary);
+  background: var(--eform-primary-bg);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.eform-field-row.is-dragging {
+  opacity: 0.4;
+}
+
+.eform-drag-handle {
+  cursor: grab;
+  color: var(--eform-text-quaternary);
+}
+
+.eform-field-icon {
+  display: inline-flex;
+  color: var(--eform-text-tertiary);
+}
+
+.eform-required {
+  color: var(--eform-error);
+}
+
+.eform-cond {
+  color: var(--eform-primary);
+}
+
+.eform-cond-warn {
+  color: var(--eform-warning);
+}
+
+.eform-expand {
+  display: inline-flex;
+  transition: transform 0.2s;
+}
+
+/* Mũi tên xoay lên khi panel đang mở: báo trạng thái mở/đóng của hàng. */
+.eform-field-row.is-selected .eform-expand {
+  transform: rotate(180deg);
+}
+
+.eform-drop-line {
+  height: 3px;
+  margin: 1px 0;
+  border-radius: 2px;
+  background: var(--eform-primary);
+}
+
+/* Panel sửa trường: gắn liền dưới hàng đang chọn */
+.eform-editor {
+  border: 1px solid var(--eform-primary);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: var(--eform-bg-subtle);
+  padding: 16px 16px 8px;
+  margin-bottom: 6px;
+}
+
+.eform-editor-grid {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: center;
+}
+
+.eform-editor-grid > label,
+.eform-editor-grid > span {
+  color: var(--eform-text-secondary);
+  font-size: 13px;
+}
+
+.eform-editor-top {
+  align-self: start;
+  padding-top: 5px;
+}
+
+.eform-editor-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.eform-editor-options {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.eform-editor-option {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+
+.eform-editor-toggles {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--eform-border-secondary);
+}
+
+.eform-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.eform-condition {
+  display: grid;
+  gap: 8px;
+  margin-left: 36px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--eform-primary-border);
+  border-radius: 0 6px 6px 0;
+  background: var(--eform-bg);
+}
+
+.eform-editor-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+@media (max-width: 1100px) {
+  .eform-builder {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .eform-palette {
+    grid-column: 1 / -1;
+    position: static;
+  }
+
+  .eform-palette-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .eform-palette-item {
+    width: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .eform-builder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eform-preview {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .eform-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .eform-editor-grid > label,
+  .eform-editor-grid > span {
+    margin-top: 6px;
+  }
+
+  .eform-condition {
+    margin-left: 0;
+  }
+
+  .eform-editor-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eform-palette-item,
+  .eform-expand {
+    transition: none;
+  }
+}

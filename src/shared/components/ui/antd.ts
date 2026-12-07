@@ -6,4 +6,37 @@
  * Chỉ dùng component cấp cao (Card, không phải Card.Meta) từ Server Component.
  */
 
-export { Button, Card, Tag } from 'antd'
+// Phần sau 'Tag' do e-form (features/e-form) cần: Client Component cũng đi qua cổng này
+// để cả app chỉ có một nơi import antd.
+export {
+  Alert,
+  App,
+  Button,
+  Card,
+  Checkbox,
+  DatePicker,
+  Descriptions,
+  Drawer,
+  Empty,
+  Flex,
+  Form,
+  Input,
+  InputNumber,
+  Popconfirm,
+  Radio,
+  Result,
+  Segmented,
+  Select,
+  Space,
+  Spin,
+  Steps,
+  Switch,
+  Table,
+  Tag,
+  Tooltip,
+  Typography,
+  Upload,
+} from 'antd'
+// antdTheme: đọc token màu của theme hiện tại (theme.useToken), tránh trùng tên với styles/theme.
+export { theme as antdTheme } from 'antd'
+export type { FormInstance, FormItemProps, TableColumnsType, UploadFile } from 'antd'

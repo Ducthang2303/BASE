@@ -5,6 +5,7 @@
 import Link from 'next/link'
 import { siteConfig } from '@/core/constants/site'
 import { Nav } from '@/layouts/header/Nav'
+import { RoleSwitcher } from '@/features/e-form/RoleSwitcher'
 
 export function Header() {
   return (
@@ -13,7 +14,11 @@ export function Header() {
         <Link href="/" className="logo">
           {siteConfig.name}
         </Link>
-        <Nav />
+        {/* RoleSwitcher: vai trò MÔ PHỎNG của e-form, bỏ khi e-form dùng đăng nhập thật (authService). */}
+        <div className="header-actions">
+          <Nav />
+          <RoleSwitcher />
+        </div>
       </div>
     </header>
   )

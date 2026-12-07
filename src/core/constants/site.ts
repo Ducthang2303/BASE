@@ -16,5 +16,6 @@ export const siteConfig = {
     { href: '/', label: 'Trang chủ' },
     { href: '/about', label: 'Giới thiệu' },
     { href: '/blog', label: 'Blog' },
+    { href: '/e-form', label: 'E-form' },
   ],
 }

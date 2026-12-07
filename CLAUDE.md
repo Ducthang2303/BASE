@@ -25,6 +25,10 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/app/(marketing)/blog/page.tsx` | `/blog`, danh sách bài viết |
 | `src/app/(marketing)/blog/[slug]/page.tsx` | `/blog/[slug]`, mẫu trang chi tiết / route động (generateStaticParams, generateMetadata, Breadcrumb, JSON-LD) |
 | `src/app/not-found.tsx` | Trang 404 (noIndex) |
+| `src/app/(marketing)/e-form/page.tsx` | `/e-form`, danh sách form (noIndex, không vào sitemap vì dữ liệu nằm ở trình duyệt) |
+| `src/app/(marketing)/e-form/[id]/page.tsx` | `/e-form/[id]`, điền form |
+| `src/app/(marketing)/e-form/[id]/edit/page.tsx` | `/e-form/[id]/edit`, builder (chỉ Quản trị) |
+| `src/app/(marketing)/e-form/[id]/submissions/page.tsx` | `/e-form/[id]/submissions`, bài nộp (chỉ Quản trị) |
 | `src/app/sitemap.ts` | `/sitemap.xml`, thêm route tĩnh vào `staticRoutes` |
 | `src/app/robots.ts` | `/robots.txt` |
 | `src/proxy.ts` | Proxy Next 16 (middleware cũ): gọi `authGuard` cho route trong `config.matcher` |
@@ -55,6 +59,11 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/interceptors/response-normalize.ts` | Điền `message` cho `BaseResponse` khi backend để trống |
 | `src/core/types/api.ts` | `BaseResponse<T>`, `PagingDto<T>`, `PagingModel` |
 | `src/core/types/post.ts` | Kiểu `Post` |
+| `src/core/types/e-form.ts` | Kiểu e-form: `FormSchema`, `FormStep`, `FormField`, `Condition`, `Submission`, `Role` |
+| `src/core/services/e-form.ts` | Lưu trữ e-form (form + bài nộp), hiện localStorage; chuyển server chỉ viết lại file này |
+| `src/core/utils/helpers/e-form-conditions.ts` | Điều kiện hiển thị: trường đang hiện, bỏ giá trị trường ẩn, phép so sánh theo loại trường |
+| `src/core/utils/helpers/e-form-factory.ts` | Tạo trường/bước/form rỗng/form mẫu, `fieldTypeLabels` |
+| `src/core/utils/helpers/e-form-permissions.ts` | Bảng quyền e-form theo vai trò, `can(role, action)` |
 | `src/core/utils/constants/auth.ts` | `TOKEN_KEY`, `USER_KEY`, `REMEMBER_USERNAME_KEY`, `LOGIN_PATH` |
 | `src/core/utils/helpers/jwt.ts` | `decodeJwt`, `isTokenExpired` |
 | `src/core/utils/helpers/seo-metadata.ts` | `buildMetadata`, `absoluteUrl` |
@@ -81,6 +90,19 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/shared/components/ui/Breadcrumb.tsx` | Wrapper client của Breadcrumb antd |
 | `src/shared/components/seo/Breadcrumb.tsx` | Breadcrumb trang chi tiết: UI + JSON-LD BreadcrumbList |
 | `src/shared/components/seo/JsonLd.tsx` | Thẻ `<script type="application/ld+json">` (đã escape XSS) |
+
+### features: màn hình theo tính năng (không dùng chung)
+| File | Dùng để làm gì |
+|---|---|
+| `src/features/e-form/FormList.tsx` | Danh sách form, thao tác theo quyền |
+| `src/features/e-form/FormBuilder.tsx` | Builder 3 cột, kéo thả trường, lưu form |
+| `src/features/e-form/FieldPalette.tsx` | Bảng loại trường kéo thả, `fieldTypeIcons` |
+| `src/features/e-form/FieldEditor.tsx` | Panel sửa một trường (kể cả điều kiện hiển thị) |
+| `src/features/e-form/FormRenderer.tsx` | Vẽ form để điền: nhiều bước, điều kiện, validate (dùng cho trang điền + xem trước) |
+| `src/features/e-form/FileInput.tsx` | Control tải file trong form |
+| `src/features/e-form/FillForm.tsx` | Trang điền form + lưu bài nộp |
+| `src/features/e-form/SubmissionList.tsx` | Bảng bài nộp, xem chi tiết, tải file |
+| `src/features/e-form/useRole.ts`, `RoleSwitcher.tsx`, `RequireRole.tsx` | Phân quyền MÔ PHỎNG (công tắc vai trò trên header), bỏ khi có đăng nhập thật |
 
 Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng lúc.
 
