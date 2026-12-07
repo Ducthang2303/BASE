@@ -1,11 +1,18 @@
+/**
+ * Trang chi tiết bài viết "/blog/[slug]". Mẫu cho mọi trang chi tiết / route động:
+ * - generateStaticParams: prerender sẵn các slug.
+ * - generateMetadata: metadata riêng từng bài, gọi notFound() nếu slug không tồn tại.
+ * - Breadcrumb (UI + JSON-LD BreadcrumbList) và JSON-LD Article.
+ */
+
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getPost, posts } from '@/lib/data/posts'
-import { buildMetadata } from '@/lib/seo/metadata'
-import { articleSchema } from '@/lib/seo/schema'
-import { Breadcrumb } from '@/components/seo/Breadcrumb'
-import { JsonLd } from '@/components/seo/JsonLd'
-import { Tag } from '@/components/ui/antd'
+import { getPost, posts } from '@/core/services/posts'
+import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
+import { articleSchema } from '@/core/utils/helpers/seo-schema'
+import { Breadcrumb } from '@/shared/components/seo/Breadcrumb'
+import { JsonLd } from '@/shared/components/seo/JsonLd'
+import { Tag } from '@/shared/components/ui/antd'
 
 type Props = { params: Promise<{ slug: string }> }
 

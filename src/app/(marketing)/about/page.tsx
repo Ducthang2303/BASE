@@ -1,4 +1,9 @@
-import { buildMetadata } from '@/lib/seo/metadata'
+/**
+ * Trang giới thiệu "/about". Mẫu đơn giản nhất để copy khi thêm trang tĩnh mới
+ * (nhớ thêm path vào staticRoutes trong src/app/sitemap.ts).
+ */
+
+import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 
 export const metadata = buildMetadata({
   title: 'Giới thiệu',

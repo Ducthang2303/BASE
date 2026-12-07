@@ -1,7 +1,12 @@
+/**
+ * Trang chủ "/". Nhóm (marketing) chỉ để gom route, không xuất hiện trên URL.
+ * Mẫu trang tĩnh chuẩn SEO: buildMetadata, 1 thẻ <h1>, ảnh dùng next/image có alt/width/height.
+ */
+
 import Image from 'next/image'
-import { siteConfig } from '@/config/site'
-import { buildMetadata } from '@/lib/seo/metadata'
-import { Button } from '@/components/ui/antd'
+import { siteConfig } from '@/core/constants/site'
+import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
+import { Button } from '@/shared/components/ui/antd'
 
 export const metadata = buildMetadata({ path: '/' })
 

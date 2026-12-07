@@ -1,7 +1,11 @@
+/**
+ * Trang danh sách bài viết "/blog": liệt kê posts, mỗi bài là một Card link tới trang chi tiết.
+ */
+
 import Link from 'next/link'
-import { posts } from '@/lib/data/posts'
-import { buildMetadata } from '@/lib/seo/metadata'
-import { Card } from '@/components/ui/antd'
+import { posts } from '@/core/services/posts'
+import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
+import { Card } from '@/shared/components/ui/antd'
 
 export const metadata = buildMetadata({
   title: 'Blog',

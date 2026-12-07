@@ -1,6 +1,12 @@
+/**
+ * Sinh /sitemap.xml cho Google.
+ * - Trang tĩnh mới: thêm vào staticRoutes (kèm ngày sửa nội dung).
+ * - Trang động (blog...): map từ dữ liệu như posts bên dưới.
+ */
+
 import type { MetadataRoute } from 'next'
-import { posts } from '@/lib/data/posts'
-import { absoluteUrl } from '@/lib/seo/metadata'
+import { posts } from '@/core/services/posts'
+import { absoluteUrl } from '@/core/utils/helpers/seo-metadata'
 
 // Thêm route tĩnh mới vào đây. Sửa nội dung trang thì cập nhật lastModified (YYYY-MM-DD).
 const staticRoutes = [

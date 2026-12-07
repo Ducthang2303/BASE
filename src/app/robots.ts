@@ -1,5 +1,9 @@
+/**
+ * Sinh /robots.txt: cho phép crawl toàn site, chặn /api, trỏ tới sitemap.xml.
+ */
+
 import type { MetadataRoute } from 'next'
-import { absoluteUrl } from '@/lib/seo/metadata'
+import { absoluteUrl } from '@/core/utils/helpers/seo-metadata'
 
 export default function robots(): MetadataRoute.Robots {
   return {

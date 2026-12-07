@@ -1,14 +1,23 @@
+/**
+ * Root layout: khung HTML chung cho mọi trang.
+ * - Khai báo metadataBase + title template (mọi page kế thừa qua buildMetadata).
+ * - Nạp font Inter, globals.css, AntdRegistry (trích CSS antd khi SSR, tránh FOUC) và AntdProvider (theme, locale vi).
+ * - Render Header, <main>, Footer, GlobalLoader (overlay khi đang gọi API) và JSON-LD Organization + WebSite.
+ * Server Component: KHÔNG thêm 'use client'.
+ */
+
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import { AntdRegistry } from '@ant-design/nextjs-registry'
-import { siteConfig } from '@/config/site'
-import { buildMetadata } from '@/lib/seo/metadata'
-import { organizationSchema, websiteSchema } from '@/lib/seo/schema'
-import { AntdProvider } from '@/providers/AntdProvider'
-import { JsonLd } from '@/components/seo/JsonLd'
-import { Header } from '@/components/layout/Header'
-import { Footer } from '@/components/layout/Footer'
-import './globals.css'
+import { siteConfig } from '@/core/constants/site'
+import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
+import { organizationSchema, websiteSchema } from '@/core/utils/helpers/seo-schema'
+import { AntdProvider } from '@/shared/providers/AntdProvider'
+import { JsonLd } from '@/shared/components/seo/JsonLd'
+import { GlobalLoader } from '@/shared/components/ui/GlobalLoader'
+import { Header } from '@/layouts/header/Header'
+import { Footer } from '@/layouts/footer/Footer'
+import '@/styles/globals.css'
 
 const inter = Inter({
   subsets: ['latin', 'vietnamese'],
@@ -31,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Header />
             <main className="container site-main">{children}</main>
             <Footer />
+            <GlobalLoader />
           </AntdProvider>
         </AntdRegistry>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
