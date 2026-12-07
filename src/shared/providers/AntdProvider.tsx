@@ -3,6 +3,8 @@
 /**
  * Provider antd cho toàn app (bọc trong app/layout.tsx):
  * - ConfigProvider: theme (styles/theme.ts) + ngôn ngữ tiếng Việt cho component antd.
+ * - form.requiredMark: dấu * bắt buộc của <Form.Item> đặt SAU label (mặc định antd đặt trước),
+ *   cho đồng bộ với FormField của AppInput/AppSelect...
  * - dayjs locale vi: tên tháng/thứ tiếng Việt trong DatePicker.
  * - <App>: để App.useApp() (message, notification, modal) dùng đúng theme/locale.
  * - NotifyBridge: đưa `message` của App.useApp() cho notify (core/services/notify.ts),
@@ -27,9 +29,24 @@ function NotifyBridge() {
   return null
 }
 
+/**
+ * Label của <Form.Item>: "Họ và tên *" thay vì "* Họ và tên".
+ * Dùng hàm requiredMark thì antd tự bỏ dấu * mặc định ở trước (class required-mark-optional).
+ */
+const renderRequiredMark = (label: React.ReactNode, { required }: { required: boolean }) => (
+  <>
+    {label}
+    {required && (
+      <span className="app-field-required" aria-hidden="true">
+        *
+      </span>
+    )}
+  </>
+)
+
 export function AntdProvider({ children }: { children: React.ReactNode }) {
   return (
-    <ConfigProvider locale={viVN} theme={theme}>
+    <ConfigProvider locale={viVN} theme={theme} form={{ requiredMark: renderRequiredMark }}>
       {/* App: cho phép App.useApp() (message, notification, modal) dùng theme/locale ở trên. */}
       <App component={false}>
         <NotifyBridge />
