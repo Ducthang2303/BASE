@@ -1,0 +1,45 @@
+@use 'sass:color';
+
+// Color Variables
+$main-color: #006391;
+$white: #fff;
+$black: #000;
+$green-status: #03C95A;
+$green-status-bg: #D4F1E1;
+$yellow-status: #FFC107;
+$yellow-status-bg: #FDF7E6;
+$red-status: #E70D0D;
+$red-status-bg: #FAE7E7;
+$blue-status: #1B84FF;
+$blue-status-bg: #EBF4FF;
+$orange-status: #F89500;
+$orange-status-bg: #F8950045;
+$gray-status: #8C8C8C;
+$gray-status-bg: #F0F0F0;
+
+// btn
+$green-btn: #198754;
+$green-btn-hover: color.adjust($green-btn, $lightness: -5%);
+$red-btn: #dc3545;
+$red-btn-hover: color.adjust($red-btn, $lightness: -5%);
+$yellow-btn: #FFC107;
+$yellow-btn-hover: color.adjust($yellow-btn, $lightness: -5%);
+
+// Font Variables
+$font-family-primary: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+// Background Colors
+$bg-light: #ffffff;
+$bg-layout: #f5f5f5;
+
+// Text Colors
+$docs-text-color: #6B7280;
+$text-color-dark: #111827;
+
+$border-color-light: #e0e0e0;
+
+// scroll color
+$color-scrollbar-thumb-ccc: #ccc;
+
+// Layout
+$container-width: 1200px;

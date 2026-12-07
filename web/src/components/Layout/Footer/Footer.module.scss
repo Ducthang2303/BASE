@@ -1,0 +1,27 @@
+@use "../../../styles/variables" as *;
+
+.footer {
+  background: $bg-light;
+  border-top: 1px solid $border-color-light;
+}
+
+.inner {
+  max-width: $container-width;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.copyright {
+  margin: 0;
+  color: $docs-text-color;
+}

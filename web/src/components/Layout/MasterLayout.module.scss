@@ -1,0 +1,14 @@
+@use "../../styles/variables" as *;
+
+.layout {
+  min-height: 100vh;
+}
+
+.content {
+  padding: 24px 16px;
+}
+
+.container {
+  max-width: $container-width;
+  margin: 0 auto;
+}

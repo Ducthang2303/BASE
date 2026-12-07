@@ -1,0 +1,29 @@
+@use "../../styles/variables" as *;
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid $border-color-light;
+
+  @media (max-width: 576px) {
+    flex-direction: column;
+  }
+}
+
+.thumb {
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.title {
+  font-size: 20px !important;
+  margin-top: 0 !important;
+}

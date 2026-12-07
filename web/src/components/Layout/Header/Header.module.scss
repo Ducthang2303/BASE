@@ -1,0 +1,49 @@
+@use "../../../styles/variables" as *;
+
+.header {
+  background: $main-color;
+  padding: 0 16px;
+}
+
+.inner {
+  max-width: $container-width;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 100%;
+}
+
+.logo {
+  color: $white;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &:hover {
+    color: $white;
+  }
+}
+
+.menu {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuLink {
+  display: block;
+  padding: 0 12px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+
+  &:hover,
+  &.active {
+    color: $white;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
