@@ -5,6 +5,7 @@
  * - options: { label, value, icon?, avatar?, disabled? }; multiple cho chọn nhiều.
  * - variant: default, icon-leading, avatar-leading, checkbox.
  * - showSearch: tìm KHÔNG DẤU theo label; showSelectAll: dòng "Chọn tất cả / Bỏ chọn tất cả" (khi multiple).
+ * - Nhãn đang chọn có `title` = label nên bị cắt chữ vẫn xem được khi rê chuột.
  */
 
 import { useId } from 'react'
@@ -42,6 +43,15 @@ export type AppSelectProps<V> = FieldProps & {
   showSelectAll?: boolean
   selectAllLabel?: string
   deselectAllLabel?: string
+  /** Khi không có label hiển thị (vd select đặt cạnh select khác), để trình đọc màn hình biết đây là gì. */
+  'aria-label'?: string
+  /**
+   * false: dropdown rộng theo nội dung thay vì bằng ô select, để lựa chọn dài không bị cắt
+   * (thêm cho builder e-form, nơi các ô select hẹp).
+   */
+  popupMatchSelectWidth?: boolean
+  /** Nội dung đứng trước giá trị trong ô (vd chữ "Bước" mờ). */
+  prefix?: React.ReactNode
 }
 
 export function AppSelect<V extends string | number>({
@@ -62,6 +72,9 @@ export function AppSelect<V extends string | number>({
   showSelectAll,
   selectAllLabel = 'Chọn tất cả',
   deselectAllLabel = 'Bỏ chọn tất cả',
+  'aria-label': ariaLabel,
+  popupMatchSelectWidth,
+  prefix,
 }: AppSelectProps<V>) {
   const autoId = useId()
   const inputId = id ?? autoId
@@ -75,7 +88,7 @@ export function AppSelect<V extends string | number>({
       {inDropdown && variant === 'checkbox' && <Checkbox checked={selected.includes(o.value)} />}
       {variant === 'icon-leading' && o.icon}
       {variant === 'avatar-leading' && o.avatar && <Avatar src={o.avatar} size={20} alt="" />}
-      <span>{o.label}</span>
+      <span title={o.label}>{o.label}</span>
     </span>
   )
 
@@ -83,6 +96,9 @@ export function AppSelect<V extends string | number>({
     <FormField id={inputId} label={label} required={required} errorMessage={errorMessage}>
       <Select
         id={inputId}
+        aria-label={ariaLabel}
+        popupMatchSelectWidth={popupMatchSelectWidth}
+        prefix={prefix}
         style={{ width: '100%' }}
         mode={multiple ? 'multiple' : undefined}
         size={SIZES[size]}
