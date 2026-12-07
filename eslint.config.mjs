@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Project native do Capacitor sinh ra (có native-bridge.js được chép vào), không phải code của mình.
+    "android/**",
+    "ios/**",
+    // Sinh tự động bởi capacitor.config.ts.
+    "mobile/www/server-url.js",
   ]),
 ]);
 

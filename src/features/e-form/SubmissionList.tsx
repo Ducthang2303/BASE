@@ -15,9 +15,11 @@ import {
   Spin,
   Table,
   Tag,
-  Tooltip,
   type TableColumnsType,
 } from '@/shared/components/ui/antd'
+// AppTooltip: trên cảm ứng bỏ tooltip để chạm 1 lần là bấm được (iOS nuốt lần chạm đầu).
+import { AppTooltip } from '@/shared/components/ui/AppTooltip'
+import { useIsTouch } from '@/shared/hooks/useIsTouch'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { allFields } from '@/core/utils/helpers/e-form-conditions'
 import { roleLabels } from '@/core/utils/helpers/e-form-permissions'
@@ -48,6 +50,7 @@ function formatValue(field: FormField, value: unknown): React.ReactNode {
 }
 
 function Submissions({ formId }: { formId: string }) {
+  const touch = useIsTouch()
   const { message } = App.useApp()
   const [schema, setSchema] = useState<FormSchema | null | undefined>(undefined)
   const [items, setItems] = useState<Submission[]>([])
@@ -88,17 +91,17 @@ function Submissions({ formId }: { formId: string }) {
     },
     ...previewFields.map((f) => ({
       title: (
-        <Tooltip title={f.label} placement="topLeft">
+        <AppTooltip title={f.label} placement="topLeft">
           {f.label}
-        </Tooltip>
+        </AppTooltip>
       ),
       ellipsis: { showTitle: false },
       render: (_: unknown, s: Submission) => {
         const value = formatValue(f, s.values[f.id])
         return (
-          <Tooltip title={value} placement="topLeft">
+          <AppTooltip title={value} placement="topLeft">
             <span>{value}</span>
-          </Tooltip>
+          </AppTooltip>
         )
       },
     })),
@@ -140,6 +143,9 @@ function Submissions({ formId }: { formId: string }) {
       </Space>
       <Table<Submission>
         rowKey="id"
+        // Cảm ứng: tắt hiệu ứng rê chuột của hàng. Bảng đổi class khi "rê chuột" nên iOS coi lần chạm
+        // đầu là rê chuột và nuốt cú bấm vào link trong hàng (phải chạm 2 lần).
+        rowHoverable={!touch}
         dataSource={items}
         columns={columns}
         scroll={{ x: 640 }}

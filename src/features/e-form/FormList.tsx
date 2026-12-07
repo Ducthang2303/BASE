@@ -14,9 +14,11 @@ import {
   Popconfirm,
   Space,
   Table,
-  Tooltip,
   type TableColumnsType,
 } from '@/shared/components/ui/antd'
+// AppTooltip: trên cảm ứng bỏ tooltip để chạm 1 lần là bấm được (iOS nuốt lần chạm đầu).
+import { AppTooltip } from '@/shared/components/ui/AppTooltip'
+import { useIsTouch } from '@/shared/hooks/useIsTouch'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { allFields } from '@/core/utils/helpers/e-form-conditions'
 import { createEmptyForm, createSampleForm } from '@/core/utils/helpers/e-form-factory'
@@ -29,6 +31,7 @@ const formatDate = (iso: string) => new Date(iso).toLocaleString('vi-VN')
 export function FormList() {
   const { message } = App.useApp()
   const router = useRouter()
+  const touch = useIsTouch()
   const { can, ready } = useRole()
   const [forms, setForms] = useState<FormSchema[] | null>(null)
 
@@ -48,9 +51,9 @@ export function FormList() {
       dataIndex: 'title',
       ellipsis: { showTitle: false },
       render: (title: string, form) => (
-        <Tooltip title={title} placement="topLeft">
+        <AppTooltip title={title} placement="topLeft">
           <Link href={`/e-form/${form.id}`}>{title}</Link>
-        </Tooltip>
+        </AppTooltip>
       ),
     },
     { title: 'Số bước', render: (_, form) => form.steps.length, width: 90 },
@@ -93,6 +96,9 @@ export function FormList() {
       )}
       <Table<FormSchema>
         rowKey="id"
+        // Cảm ứng: tắt hiệu ứng rê chuột của hàng. Bảng đổi class khi "rê chuột" nên iOS coi lần chạm
+        // đầu là rê chuột và nuốt cú bấm vào link trong hàng (phải chạm 2 lần).
+        rowHoverable={!touch}
         loading={forms === null}
         dataSource={forms ?? []}
         columns={columns}

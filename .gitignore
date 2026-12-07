@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Capacitor: sinh bởi capacitor.config.ts mỗi lần cap sync
+/mobile/www/server-url.js

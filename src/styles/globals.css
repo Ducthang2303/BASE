@@ -18,6 +18,20 @@ body {
   line-height: 1.6;
   color: #1f1f1f;
   background: #fff;
+  /* Tai thỏ / thanh home (viewport-fit=cover ở app/layout.tsx): trong app iOS trang phủ cả màn hình,
+     không chừa thì nội dung nằm dưới giờ/tai thỏ. Trên máy tính env() = 0 nên không ảnh hưởng. */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Dải nền cố định che vùng thanh trạng thái: khi cuộn, nội dung không chạy lên đè vào giờ và pin. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: #fff;
+  z-index: 1000;
 }
 
 a {
@@ -89,6 +103,55 @@ img {
 }
 
 /* ===== shared/components/ui ===== */
+
+/* WheelDatePicker: cột cuộn snap từng dòng (40px = ITEM_HEIGHT), hiện 5 dòng, dòng giữa là giá trị.
+   Đệm trên/dưới 2 dòng để dòng đầu/cuối cũng cuộn được vào giữa. */
+.app-wheel {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  height: 200px;
+  /* Mờ dần trên/dưới như bánh xe iOS. */
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+}
+
+.app-wheel-band {
+  position: absolute;
+  inset: 80px 0 auto;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+}
+
+.app-wheel-column {
+  flex: 1;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  padding: 80px 0;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.app-wheel-column::-webkit-scrollbar {
+  display: none;
+}
+
+.app-wheel-item {
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  font-size: 18px;
+  color: #8c8c8c;
+  scroll-snap-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.app-wheel-item.is-selected {
+  color: #1f1f1f;
+  font-weight: 600;
+}
 .app-field {
   display: flex;
   flex-direction: column;
@@ -517,6 +580,74 @@ img {
   margin-top: 8px;
 }
 
+/* Nhãn + dòng mô tả của hàng trường (mô tả hiện sẵn vì điện thoại không có hover/tooltip). */
+.eform-field-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.eform-field-summary {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--eform-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Modal thêm trường (khổ điện thoại) */
+.eform-add-target {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.eform-add-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* Ô hẹp (2 cột trên điện thoại): cho nhãn xuống dòng thay vì tràn ra ngoài; bấm chứ không kéo. */
+.eform-add-grid .eform-palette-item {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.eform-add-grid .eform-palette-label {
+  white-space: normal;
+}
+
+button.eform-empty-step {
+  width: 100%;
+  /* .eform-empty-step tắt pointer-events (để không chặn thả khi kéo); bản nút thì phải bấm được. */
+  pointer-events: auto;
+  background: none;
+  font: inherit;
+  color: var(--eform-primary);
+  cursor: pointer;
+}
+
+/* Nút "+" nổi; chừa thanh home của iPhone. position: fixed đặt inline (antd đè position). */
+.eform-fab {
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 20;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Chỉ ẩn, không đặt display khi hiện: để nút antd giữ display của nó.
+   !important vì CSS của antd được chèn lúc chạy, thứ tự so với file này không cố định. */
+@media (min-width: 861px) {
+  .eform-mobile-only {
+    display: none !important;
+  }
+}
+
 @media (max-width: 1100px) {
   .eform-builder {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -540,6 +671,19 @@ img {
 @media (max-width: 860px) {
   .eform-builder {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Điện thoại: kéo thả không chạy trên cảm ứng → bỏ bảng loại trường, tay kéo và cột xem trước;
+     thay bằng nút "+", menu ⋮ và màn xem trước phủ kín (FormBuilder). */
+  .eform-desktop-only,
+  .eform-palette,
+  .eform-drag-handle {
+    display: none !important;
+  }
+
+  /* Chừa chỗ để nút "+" nổi không che trường cuối. */
+  .eform-canvas {
+    padding-bottom: 72px;
   }
 
   .eform-preview {

@@ -33,6 +33,12 @@ type Props = {
   /** Nhận giá trị đã lọc trường ẩn. Ném lỗi để giữ nguyên dữ liệu đang nhập. */
   onSubmit?: (values: FormValues) => Promise<void> | void
   submitLabel?: string
+  /**
+   * Điều khiển bước đang hiện từ bên ngoài (màn xem trước trên điện thoại mở thẳng tới bước của
+   * trường đang chọn). Không truyền thì renderer tự giữ bước.
+   */
+  step?: number
+  onStepChange?: (step: number) => void
 }
 
 function control(field: FormField) {
@@ -87,9 +93,11 @@ const dateProps: Pick<FormItemProps, 'getValueProps' | 'normalize'> = {
     typeof v === 'string' && /^\d{2}\/\d{2}\/\d{4}$/.test(v) ? v.split('/').reverse().join('-') : v || undefined,
 }
 
-export function FormRenderer({ schema, onSubmit, submitLabel = 'Gửi' }: Props) {
+export function FormRenderer({ schema, onSubmit, submitLabel = 'Gửi', step, onStepChange }: Props) {
   const [form] = Form.useForm()
-  const [stepIndex, setStepIndex] = useState(0)
+  const [innerStep, setInnerStep] = useState(0)
+  const stepIndex = step ?? innerStep
+  const setStepIndex = onStepChange ?? setInnerStep
   const [submitting, setSubmitting] = useState(false)
   const values = (Form.useWatch([], { form, preserve: true }) ?? {}) as FormValues
 

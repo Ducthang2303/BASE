@@ -41,7 +41,11 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/config/env.ts` | Nơi DUY NHẤT đọc `process.env` (`siteUrl`, `apiBaseUrl`) |
 | `src/styles/theme.ts` | Theme antd (màu chủ đạo, bo góc, font) |
 | `src/styles/globals.css` | CSS toàn cục + class cho component App* |
-| `src/shared/providers/AntdProvider.tsx` | ConfigProvider (theme, locale vi), dayjs locale vi, `<App>` cho `App.useApp()` |
+| `src/shared/providers/AntdProvider.tsx` | ConfigProvider (theme, locale vi), dayjs locale vi, `<App>` cho `App.useApp()`; cảm ứng: chữ ô nhập 16px |
+| `capacitor.config.ts` | Cấu hình mobile app Capacitor: appId, `server.url` (env `CAP_SERVER_URL`), trang mất mạng |
+| `mobile/www/` | Trang tĩnh của app: `offline.html` (mất mạng), `index.html` (bắt buộc có) |
+| `android/`, `ios/` | Project native do Capacitor sinh ra; mở bằng `npm run cap:android` / `npm run cap:ios` |
+| `src/shared/providers/NativeAppBridge.tsx` | Chỉ chạy trong app: class `is-native-app` trên `<html>`, nút Back Android |
 
 ### core: logic không có giao diện
 | File | Dùng để làm gì |
@@ -69,6 +73,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/utils/helpers/seo-metadata.ts` | `buildMetadata`, `absoluteUrl` |
 | `src/core/utils/helpers/seo-schema.ts` | Builder JSON-LD: Organization, WebSite, BreadcrumbList, Article |
 | `src/core/utils/helpers/slugify.ts` | `normalizeText` (bỏ dấu, tìm không dấu), `slugify` (tạo URL) |
+| `src/core/utils/helpers/platform.ts` | `isNativeApp()`, `getPlatform()`: nơi DUY NHẤT phân biệt app/web (chỉ đúng phía client) |
 
 ### shared: component dùng chung
 | File | Dùng để làm gì |
@@ -77,7 +82,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/shared/components/ui/FormField.tsx` | Khung label + `*` bắt buộc + dòng lỗi cho các control |
 | `src/shared/components/ui/AppButton.tsx` | Nút: `variant` = `<màu>-<kiểu>` (6 màu × 6 kiểu, vd `primary-outline`, `danger-soft`) + tên tắt; size xs–xl; icon trái/phải |
 | `src/shared/components/ui/AppInput.tsx` | Ô nhập: text, password, link, money, phone, unit, action...; `clearable` |
-| `src/shared/components/ui/AppInputDate.tsx` | Chọn ngày/tháng/năm/khoảng; giá trị là chuỗi `DD/MM/YYYY`... |
+| `src/shared/components/ui/AppInputDate.tsx` | Chọn ngày/tháng/năm/khoảng; giá trị là chuỗi `DD/MM/YYYY`...; cảm ứng: bánh xe từ đáy |
 | `src/shared/components/ui/AppSelect.tsx` | Select: chọn nhiều, checkbox/icon/avatar, tìm không dấu, chọn tất cả |
 | `src/shared/components/ui/AppTextarea.tsx` | Ô nhập nhiều dòng |
 | `src/shared/components/ui/AppSearch.tsx` | Ô tìm kiếm: `onChange` khi gõ, `onSearch` khi Enter / xoá |
@@ -86,6 +91,9 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/shared/components/ui/ModalConfirm.tsx` | Hộp thoại xác nhận (xoá...) |
 | `src/shared/components/ui/AppTreeSelect.tsx` | Cây phân cấp có tìm kiếm, chọn node, nút ⋮ |
 | `src/shared/components/ui/AppFilePreview.tsx` | Xem trước PDF, tải file |
+| `src/shared/components/ui/AppTooltip.tsx` | Tooltip antd, trên cảm ứng bỏ đi (iOS nuốt lần chạm đầu). Dùng thay `Tooltip` |
+| `src/shared/components/ui/WheelDatePicker.tsx` | Bảng từ đáy cuộn cột Ngày/Tháng/Năm; AppInputDate dùng trên cảm ứng |
+| `src/shared/hooks/useIsTouch.ts` | `useIsTouch()`: thiết bị cảm ứng (`pointer: coarse`), server luôn false |
 | `src/shared/components/ui/GlobalLoader.tsx` | Overlay loading toàn màn hình (đã gắn ở layout) |
 | `src/shared/components/ui/Breadcrumb.tsx` | Wrapper client của Breadcrumb antd |
 | `src/shared/components/seo/Breadcrumb.tsx` | Breadcrumb trang chi tiết: UI + JSON-LD BreadcrumbList |
@@ -95,8 +103,10 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | File | Dùng để làm gì |
 |---|---|
 | `src/features/e-form/FormList.tsx` | Danh sách form, thao tác theo quyền |
-| `src/features/e-form/FormBuilder.tsx` | Builder 3 cột, kéo thả trường, lưu form |
-| `src/features/e-form/FieldPalette.tsx` | Bảng loại trường kéo thả, `fieldTypeIcons` |
+| `src/features/e-form/FormBuilder.tsx` | Builder: máy tính 3 cột kéo thả; điện thoại (≤ 860px) nút "+", menu ⋮, xem trước phủ kín; lưu form |
+| `src/features/e-form/AddFieldModal.tsx` | Bảng trượt từ đáy (bottom sheet) chọn loại trường + vị trí thêm (builder khổ điện thoại) |
+| `src/features/e-form/useThemeVars.ts` | Biến CSS `--eform-*` từ theme antd; gắn lại trong modal/drawer vì render qua portal |
+| `src/features/e-form/FieldPalette.tsx` | Bảng loại trường kéo thả, `fieldTypeIcons`, `PaletteLabel` |
 | `src/features/e-form/FieldEditor.tsx` | Panel sửa một trường (kể cả điều kiện hiển thị) |
 | `src/features/e-form/FormRenderer.tsx` | Vẽ form để điền: nhiều bước, điều kiện, validate (dùng cho trang điền + xem trước) |
 | `src/features/e-form/FileInput.tsx` | Control tải file trong form |
@@ -149,6 +159,18 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 - Mỗi commit một việc; không gộp sửa lỗi với refactor không liên quan.
 - Trước khi commit: `npm run lint` và `npm run build` phải qua.
 
+## Mobile app (Capacitor)
+ĐỌC `docs/mobile-app.md` trước khi sửa bất cứ thứ gì liên quan đến app hoặc thêm màn hình mới.
+- App iOS/Android dùng lại giao diện web: WebView mở web đã deploy (`server.url`), không export tĩnh.
+  Mọi trang phải chạy tốt ở khổ điện thoại (375px) vì app hiển thị chính trang đó.
+- Không dựa vào hover hay kéo thả cho thao tác chính: trong app không có chuột, kéo thả HTML5 không chạy trên cảm ứng.
+- Phân biệt app/web chỉ qua `core/utils/helpers/platform.ts`; giao diện khác trong app dùng CSS `.is-native-app`
+  (không rẽ nhánh lúc render, tránh lệch hydrate). Tính năng native gom một lớp, component không import plugin trực tiếp.
+- Bảng "Khác biệt web và app" trong `docs/mobile-app.md`: xử lý xong mục nào thì cập nhật cột Trạng thái.
+- Tooltip dùng `AppTooltip`; bảng có link trong hàng đặt `rowHoverable={!touch}` (iOS nuốt lần chạm đầu nếu trang đổi khi "rê chuột").
+- Chọn ngày dùng `AppInputDate`; ô nhập giữ chữ ≥ 16px trên cảm ứng (iOS tự phóng to trang nếu nhỏ hơn).
+- Sửa `capacitor.config.ts` hoặc cài plugin Capacitor: chạy `npm run cap:sync`.
+
 ## Không thêm khi chưa được yêu cầu
 dark mode, i18n, state management, CMS, database, analytics, test framework, Tailwind.
 
@@ -160,3 +182,5 @@ dark mode, i18n, state management, CMS, database, analytics, test framework, Tai
 - `npm run dev`: dev server
 - `npm run build`: build production
 - `npm run lint`: ESLint
+- `npm run cap:sync`: chép cấu hình + plugin sang `android/`, `ios/` (đặt `CAP_SERVER_URL` để đổi web app mở)
+- `npm run cap:ios` / `npm run cap:android`: mở project native bằng Xcode / Android Studio

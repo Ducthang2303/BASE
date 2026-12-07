@@ -12,3 +12,10 @@ export const theme: ThemeConfig = {
     fontFamily: 'var(--font-sans), system-ui, sans-serif',
   },
 }
+
+/**
+ * Cỡ chữ ô nhập trên màn cảm ứng (AntdProvider áp dụng khi `(pointer: coarse)`).
+ * Phải ≥ 16px: iOS (Safari và app) tự phóng to cả trang khi focus ô có chữ nhỏ hơn,
+ * làm lệch bố cục và nội dung đè lên thanh trạng thái.
+ */
+export const touchInputFontSize = 16

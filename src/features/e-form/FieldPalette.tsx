@@ -66,8 +66,8 @@ export function FieldPalette({ onDragStart, onDragEnd, onAdd }: Props) {
   )
 }
 
-/** "Checkbox (chọn nhiều)" → tên chính + phần chú thích màu xám. */
-function PaletteLabel({ text }: { text: string }) {
+/** "Checkbox (chọn nhiều)" → tên chính + phần chú thích màu xám. Dùng cả ở modal thêm trường (điện thoại). */
+export function PaletteLabel({ text }: { text: string }) {
   const i = text.indexOf(' (')
   if (i < 0) return <span>{text}</span>
   return (

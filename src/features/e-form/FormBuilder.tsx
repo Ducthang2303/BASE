@@ -4,6 +4,11 @@
  * Builder `/e-form/[id]/edit` (3 cột): bảng loại trường | form đang thiết kế | xem trước.
  * Kéo thả: loại trường mới từ bảng trái hoặc sắp xếp/chuyển bước trường có sẵn (HTML5 drag & drop).
  * Thay đổi chỉ ghi khi bấm "Lưu form".
+ *
+ * Khổ điện thoại (≤ 860px, kể cả trong app): kéo thả HTML5 không chạy trên cảm ứng, nên CSS ẩn bảng
+ * loại trường và cột xem trước, thay bằng nút "+" nổi (mở AddFieldModal), menu ⋮ trên mỗi trường
+ * (Lên / Xuống / Chuyển bước / Xoá) và nút "Xem trước" mở màn phủ kín. Đổi bằng CSS theo độ rộng
+ * nên trình duyệt điện thoại và app chạy giống nhau, không lệch hydrate. Xem docs/mobile-app.md.
  */
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -11,22 +16,26 @@ import {
   BranchesOutlined,
   DeleteOutlined,
   DownOutlined,
+  EyeOutlined,
   HolderOutlined,
+  MoreOutlined,
   PlusOutlined,
   WarningOutlined,
 } from '@ant-design/icons'
 import {
-  antdTheme,
   App,
   Card,
+  Drawer,
+  Dropdown,
   Popconfirm,
   Result,
   Space,
   Spin,
   Tag,
-  Tooltip,
   Typography,
 } from '@/shared/components/ui/antd'
+// AppTooltip: trên cảm ứng bỏ tooltip để chạm 1 lần là bấm được (iOS nuốt lần chạm đầu).
+import { AppTooltip } from '@/shared/components/ui/AppTooltip'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppInput } from '@/shared/components/ui/AppInput'
 import { AppTextarea } from '@/shared/components/ui/AppTextarea'
@@ -34,9 +43,12 @@ import { allFields, describeCondition, fieldsBefore } from '@/core/utils/helpers
 import { createField, createStep, fieldTypeLabels } from '@/core/utils/helpers/e-form-factory'
 import { getForm, saveForm, StorageFullError } from '@/core/services/e-form'
 import type { FieldType, FormField, FormSchema } from '@/core/types/e-form'
+import { AddFieldModal } from './AddFieldModal'
 import { FieldEditor } from './FieldEditor'
 import { FieldPalette, fieldTypeIcons } from './FieldPalette'
 import { FormRenderer } from './FormRenderer'
+import { useIsTouch } from '@/shared/hooks/useIsTouch'
+import { useThemeVars } from './useThemeVars'
 
 type DropTarget = { stepId: string; index: number }
 /** Đang kéo: một trường có sẵn (sắp xếp lại) hoặc một loại trường mới từ bảng bên trái. */
@@ -56,6 +68,19 @@ function insertField(schema: FormSchema, field: FormField, target: DropTarget): 
   }
 }
 
+/**
+ * Dòng mô tả ngắn dưới nhãn trường, vd "Radio · 2 lựa chọn · Hiện khi ...".
+ * Trên điện thoại không có hover để xem tooltip, nên thông tin chính phải hiện sẵn.
+ */
+function summarizeField(field: FormField, fields: FormField[]): string {
+  const typeName = fieldTypeLabels[field.type].replace(/ \(.*\)$/, '')
+  const parts = [typeName]
+  if (field.options) parts.push(`${field.options.length} lựa chọn`)
+  if (field.type === 'file') parts.push(`tối đa ${field.maxFiles ?? 3} file`)
+  if (field.visibleIf) parts.push(describeCondition(field.visibleIf, fields))
+  return parts.join(' · ')
+}
+
 /** Bỏ field khỏi bước nguồn rồi chèn vào (stepId, index). */
 function moveField(schema: FormSchema, fieldId: string, target: DropTarget): FormSchema {
   const from = schema.steps.find((s) => s.fields.some((f) => f.id === fieldId))
@@ -73,12 +98,22 @@ function moveField(schema: FormSchema, fieldId: string, target: DropTarget): For
 
 export function FormBuilder({ formId }: { formId: string }) {
   const { message } = App.useApp()
-  const { token } = antdTheme.useToken()
+  // Biến --eform-* từ theme antd; gọi ở đầu component vì là hook (trước các return sớm).
+  const themeVars = useThemeVars()
+  // Cảm ứng: bỏ tooltip của nhãn bị cắt (iOS nuốt lần chạm đầu); dòng mô tả bên dưới đã hiện sẵn.
+  const touch = useIsTouch()
   const [schema, setSchema] = useState<FormSchema | null | undefined>(undefined)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [dirty, setDirty] = useState(false)
   const [drag, setDrag] = useState<Drag | null>(null)
   const [drop, setDrop] = useState<DropTarget | null>(null)
+  // Khổ điện thoại: modal thêm trường và màn xem trước phủ kín.
+  const [addOpen, setAddOpen] = useState(false)
+  const [addTarget, setAddTarget] = useState<DropTarget | null>(null)
+  const [previewOpen, setPreviewOpen] = useState(false)
+  const [previewStep, setPreviewStep] = useState(0)
+  // Đổi key để dựng lại renderer xem trước = xoá câu trả lời thử (renderer giữ form bên trong).
+  const [previewKey, setPreviewKey] = useState(0)
 
   useEffect(() => {
     getForm(formId).then(setSchema)
@@ -119,17 +154,57 @@ export function FormBuilder({ formId }: { formId: string }) {
     const field = createField(type)
     update(insertField(schema, field, target))
     setSelectedId(field.id)
+    // Cuộn tới trường mới (đang mở panel sửa): trên điện thoại nó thường nằm ngoài màn hình.
+    requestAnimationFrame(() =>
+      document.getElementById(`eform-field-${field.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+    )
   }
 
-  /** Bấm ở bảng loại trường: chèn ngay sau trường đang chọn, nếu không thì cuối bước cuối. */
-  const addFromPalette = (type: FieldType) => {
+  /** Vị trí thêm mặc định: ngay sau trường đang chọn, nếu không thì cuối bước cuối. */
+  const defaultTarget = (): DropTarget => {
     const step = schema.steps.find((s) => s.fields.some((f) => f.id === selectedId))
-    if (step) {
-      const index = step.fields.findIndex((f) => f.id === selectedId) + 1
-      return addField(type, { stepId: step.id, index })
-    }
+    if (step) return { stepId: step.id, index: step.fields.findIndex((f) => f.id === selectedId) + 1 }
     const last = schema.steps[schema.steps.length - 1]
-    addField(type, { stepId: last.id, index: last.fields.length })
+    return { stepId: last.id, index: last.fields.length }
+  }
+
+  /** Bấm ở bảng loại trường (máy tính). */
+  const addFromPalette = (type: FieldType) => addField(type, defaultTarget())
+
+  /**
+   * Lên/Xuống một vị trí (menu ⋮, thay kéo thả trên điện thoại). Ở đầu/cuối bước thì sang
+   * cuối bước trước / đầu bước sau, để đi được qua mọi vị trí chỉ bằng hai nút này.
+   */
+  const moveBy = (fieldId: string, dir: -1 | 1) => {
+    const stepIndex = schema.steps.findIndex((s) => s.fields.some((f) => f.id === fieldId))
+    const step = schema.steps[stepIndex]
+    const index = step.fields.findIndex((f) => f.id === fieldId)
+    let target: DropTarget | null = null
+    // moveField nhận vị trí tính TRƯỚC khi bỏ trường ra, nên xuống 1 bậc là index + 2.
+    if (dir === -1 && index > 0) target = { stepId: step.id, index: index - 1 }
+    else if (dir === 1 && index < step.fields.length - 1) target = { stepId: step.id, index: index + 2 }
+    else if (dir === -1 && stepIndex > 0) {
+      const prev = schema.steps[stepIndex - 1]
+      target = { stepId: prev.id, index: prev.fields.length }
+    } else if (dir === 1 && stepIndex < schema.steps.length - 1) {
+      target = { stepId: schema.steps[stepIndex + 1].id, index: 0 }
+    }
+    if (target) update(moveField(schema, fieldId, target))
+  }
+
+  const moveToStep = (fieldId: string, stepId: string) =>
+    update(
+      moveField(schema, fieldId, {
+        stepId,
+        index: schema.steps.find((s) => s.id === stepId)!.fields.length,
+      }),
+    )
+
+  const openPreview = () => {
+    // Mở thẳng tới bước của trường đang chọn để xem ngay chỗ vừa sửa.
+    const index = schema.steps.findIndex((s) => s.fields.some((f) => f.id === selectedId))
+    if (index >= 0) setPreviewStep(index)
+    setPreviewOpen(true)
   }
 
   const deleteField = (fieldId: string) => {
@@ -174,25 +249,6 @@ export function FormBuilder({ formId }: { formId: string }) {
     return null
   }
 
-  // Biến CSS màu lấy từ theme antd (styles/theme.ts): CSS var của antd chỉ có trong phần tử antd,
-  // còn class eform-* là CSS riêng, nên phải truyền token xuống để đổi theme thì builder đổi theo.
-  const themeVars = {
-    '--eform-primary': token.colorPrimary,
-    '--eform-primary-bg': token.colorPrimaryBg,
-    '--eform-primary-bg-hover': token.colorPrimaryBgHover,
-    '--eform-primary-border': token.colorPrimaryBorder,
-    '--eform-text': token.colorText,
-    '--eform-text-secondary': token.colorTextSecondary,
-    '--eform-text-tertiary': token.colorTextTertiary,
-    '--eform-text-quaternary': token.colorTextQuaternary,
-    '--eform-border': token.colorBorder,
-    '--eform-border-secondary': token.colorBorderSecondary,
-    '--eform-bg': token.colorBgContainer,
-    '--eform-bg-subtle': token.colorFillQuaternary,
-    '--eform-error': token.colorError,
-    '--eform-warning': token.colorWarning,
-    '--eform-on-primary': token.colorTextLightSolid,
-  } as React.CSSProperties
 
   return (
     <div style={themeVars}>
@@ -202,7 +258,14 @@ export function FormBuilder({ formId }: { formId: string }) {
           {dirty && <Tag color="orange">Chưa lưu</Tag>}
         </Space>
         <Space>
-          <Link href={`/e-form/${schema.id}`}>
+          <AppButton
+            className="eform-mobile-only"
+            variant="secondary-outline"
+            leadingIcon={<EyeOutlined />}
+            label="Xem trước"
+            onClick={openPreview}
+          />
+          <Link href={`/e-form/${schema.id}`} className="eform-desktop-only">
             <AppButton variant="secondary-outline" label="Mở trang điền" />
           </Link>
           <AppButton label="Lưu form" onClick={save} disabled={!dirty} />
@@ -270,9 +333,9 @@ export function FormBuilder({ formId }: { formId: string }) {
                       update({ ...schema, steps: schema.steps.filter((s) => s.id !== step.id) })
                     }
                   >
-                    <Tooltip title="Xoá bước">
+                    <AppTooltip title="Xoá bước">
                       <AppButton variant="danger-text" leadingIcon={<DeleteOutlined />} aria-label="Xoá bước" />
-                    </Tooltip>
+                    </AppTooltip>
                   </Popconfirm>
                 )
               }
@@ -295,12 +358,15 @@ export function FormBuilder({ formId }: { formId: string }) {
                 {step.fields.map((field, index) => {
                   const problem = conditionProblem(field)
                   const selected = selectedId === field.id
+                  const isFirst = stepIndex === 0 && index === 0
+                  const isLast = stepIndex === schema.steps.length - 1 && index === step.fields.length - 1
                   return (
                     <div key={field.id}>
                       {drop?.stepId === step.id && drop.index === index && (
                         <div className="eform-drop-line" />
                       )}
                       <div
+                        id={`eform-field-${field.id}`}
                         className={[
                           'eform-field-row',
                           selected && 'is-selected',
@@ -334,31 +400,33 @@ export function FormBuilder({ formId }: { formId: string }) {
                           }
                         }}
                       >
-                        <Tooltip title="Kéo để sắp xếp">
+                        <AppTooltip title="Kéo để sắp xếp">
                           <HolderOutlined className="eform-drag-handle" />
-                        </Tooltip>
-                        <Tooltip title={fieldTypeLabels[field.type]}>
+                        </AppTooltip>
+                        <AppTooltip title={fieldTypeLabels[field.type]}>
                           <span className="eform-field-icon">{fieldTypeIcons[field.type]}</span>
-                        </Tooltip>
-                        <Typography.Text
-                          style={{ flex: 1, minWidth: 0, margin: 0 }}
-                          ellipsis={{ tooltip: field.label }}
-                        >
-                          {field.label || '(chưa có nhãn)'}
-                        </Typography.Text>
+                        </AppTooltip>
+                        <div className="eform-field-text">
+                          <Typography.Text style={{ margin: 0 }} ellipsis={{ tooltip: touch ? false : field.label }}>
+                            {field.label || '(chưa có nhãn)'}
+                          </Typography.Text>
+                          <span className="eform-field-summary">
+                            {problem ?? summarizeField(field, fields)}
+                          </span>
+                        </div>
                         {field.required && (
-                          <Tooltip title="Bắt buộc">
+                          <AppTooltip title="Bắt buộc">
                             <span className="eform-required">*</span>
-                          </Tooltip>
+                          </AppTooltip>
                         )}
                         {field.visibleIf && (
-                          <Tooltip title={problem ?? describeCondition(field.visibleIf, fields)}>
+                          <AppTooltip title={problem ?? describeCondition(field.visibleIf, fields)}>
                             {problem ? (
                               <WarningOutlined className="eform-cond-warn" />
                             ) : (
                               <BranchesOutlined className="eform-cond" />
                             )}
-                          </Tooltip>
+                          </AppTooltip>
                         )}
                         {/* Mũi tên mở/đóng panel sửa trường. Bỏ nút ↑↓ vì người dùng dễ nhầm là
                             mở/đóng; sắp xếp dùng kéo thả, chuyển bước dùng ô "Bước" trong panel. */}
@@ -369,6 +437,45 @@ export function FormBuilder({ formId }: { formId: string }) {
                           aria-hidden
                           leadingIcon={<DownOutlined className="eform-expand" />}
                         />
+                        {/* Menu ⋮ thay kéo thả trên cảm ứng; hiện cả trên máy tính cho người dùng bàn phím.
+                            Chặn click lan lên hàng để mở menu không đồng thời mở/đóng panel sửa. */}
+                        <span onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                          <Dropdown
+                            trigger={['click']}
+                            menu={{
+                              items: [
+                                { key: 'up', label: 'Lên', disabled: isFirst },
+                                { key: 'down', label: 'Xuống', disabled: isLast },
+                                ...(schema.steps.length > 1
+                                  ? [
+                                      {
+                                        key: 'step',
+                                        label: 'Chuyển sang bước',
+                                        children: schema.steps
+                                          .filter((s) => s.id !== step.id)
+                                          .map((s) => ({ key: `step:${s.id}`, label: s.title })),
+                                      },
+                                    ]
+                                  : []),
+                                { type: 'divider' as const },
+                                { key: 'delete', label: 'Xoá trường', danger: true },
+                              ],
+                              onClick: ({ key }) => {
+                                if (key === 'up') moveBy(field.id, -1)
+                                else if (key === 'down') moveBy(field.id, 1)
+                                else if (key === 'delete') deleteField(field.id)
+                                else if (key.startsWith('step:')) moveToStep(field.id, key.slice(5))
+                              },
+                            }}
+                          >
+                            <AppButton
+                              size="sm"
+                              variant="secondary-text"
+                              leadingIcon={<MoreOutlined />}
+                              aria-label={`Thao tác với trường ${field.label}`}
+                            />
+                          </Dropdown>
+                        </span>
                       </div>
                       {selected && (
                         <FieldEditor
@@ -378,14 +485,7 @@ export function FormBuilder({ formId }: { formId: string }) {
                           conditionSources={fieldsBefore(schema, field.id)}
                           conditionProblem={problem}
                           onChange={(patch) => updateField(field.id, patch)}
-                          onMoveToStep={(stepId) =>
-                            update(
-                              moveField(schema, field.id, {
-                                stepId,
-                                index: schema.steps.find((s) => s.id === stepId)!.fields.length,
-                              }),
-                            )
-                          }
+                          onMoveToStep={(stepId) => moveToStep(field.id, stepId)}
                           onDelete={() => deleteField(field.id)}
                         />
                       )}
@@ -396,7 +496,23 @@ export function FormBuilder({ formId }: { formId: string }) {
                   <div className="eform-drop-line" />
                 )}
                 {step.fields.length === 0 && (
-                  <div className="eform-empty-step">Kéo một loại trường từ bên trái vào đây</div>
+                  <>
+                    <div className="eform-empty-step eform-desktop-only">
+                      Kéo một loại trường từ bên trái vào đây
+                    </div>
+                    {/* Điện thoại: không có bảng bên trái để kéo, bấm để mở modal thêm vào bước này. */}
+                    <button
+                      type="button"
+                      className="eform-empty-step eform-mobile-only"
+                      onClick={() => {
+                        setSelectedId(null)
+                        setAddTarget({ stepId: step.id, index: 0 })
+                        setAddOpen(true)
+                      }}
+                    >
+                      Bấm để thêm trường vào bước này
+                    </button>
+                  </>
                 )}
               </div>
             </Card>
@@ -413,7 +529,7 @@ export function FormBuilder({ formId }: { formId: string }) {
           />
         </div>
 
-        <Card size="small" title="Xem trước" className="eform-preview">
+        <Card size="small" title="Xem trước" className="eform-preview eform-desktop-only">
           <h2 className="eform-preview-title">{schema.title}</h2>
           {schema.description && <p className="eform-muted">{schema.description}</p>}
           <FormRenderer
@@ -425,6 +541,69 @@ export function FormBuilder({ formId }: { formId: string }) {
           />
         </Card>
       </div>
+
+      {/* ===== Khổ điện thoại ===== */}
+      <AppButton
+        className="eform-fab eform-mobile-only"
+        size="lg"
+        circle
+        // Đặt inline: class .ant-btn của antd tự đặt position: relative và cỡ nút tròn, đè CSS ngoài.
+        // Vị trí (right/bottom, chừa thanh home) vẫn ở .eform-fab trong globals.css.
+        style={{ position: 'fixed', width: 56, height: 56, fontSize: 22 }}
+        leadingIcon={<PlusOutlined />}
+        aria-label="Thêm trường"
+        onClick={() => {
+          setAddTarget(null)
+          setAddOpen(true)
+        }}
+      />
+      <AddFieldModal
+        open={addOpen}
+        steps={schema.steps}
+        defaultTarget={addTarget ?? defaultTarget()}
+        onClose={() => setAddOpen(false)}
+        onPick={(type, target) => {
+          setAddOpen(false)
+          addField(type, target)
+        }}
+      />
+      {/* Drawer phủ kín thay vì tab: đóng lại vẫn ở đúng chỗ đang sửa. Không huỷ nội dung khi đóng
+          để câu trả lời thử còn giữ, sửa điều kiện xong mở lại thấy ngay kết quả. */}
+      <Drawer
+        open={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        placement="bottom"
+        size="100%"
+        title="Xem trước"
+        extra={
+          <AppButton
+            variant="secondary-text"
+            size="sm"
+            label="Xoá câu trả lời"
+            onClick={() => {
+              setPreviewKey((k) => k + 1)
+              setPreviewStep(0)
+            }}
+          />
+        }
+        // Chừa tai thỏ / thanh trạng thái: Drawer phủ cả màn hình nên header nằm sát mép trên.
+        styles={{ header: { paddingTop: 'calc(16px + env(safe-area-inset-top))' } }}
+      >
+        <div style={themeVars}>
+          <h2 className="eform-preview-title">{schema.title}</h2>
+          {schema.description && <p className="eform-muted">{schema.description}</p>}
+          <FormRenderer
+            key={previewKey}
+            schema={schema}
+            submitLabel="Thử gửi"
+            step={previewStep}
+            onStepChange={setPreviewStep}
+            onSubmit={() => {
+              message.info('Dữ liệu hợp lệ. Đây là bản xem trước nên không lưu bài nộp.')
+            }}
+          />
+        </div>
+      </Drawer>
     </div>
   )
 }

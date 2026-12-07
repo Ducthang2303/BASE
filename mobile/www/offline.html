@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  Trang hiện trong app (Capacitor) khi không tải được web: mất mạng hoặc server lỗi.
+  Khai báo ở capacitor.config.ts (server.errorPath). File tĩnh, không dùng được plugin Capacitor
+  trên Android, nên "Thử lại" mở lại địa chỉ web trong server-url.js (sinh khi chạy cap sync).
+-->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mất kết nối</title>
+    <script src="server-url.js"></script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: -apple-system, system-ui, sans-serif;
+        color: #1f1f1f;
+        text-align: center;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      h1 { font-size: 20px; margin: 0 0 8px; }
+      p { color: #595959; margin: 0 0 24px; line-height: 1.5; }
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-size: 16px;
+        background: #ff1616;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>Không kết nối được</h1>
+      <p>Kiểm tra mạng của thiết bị rồi thử lại.</p>
+      <button type="button" onclick="location.href = window.CAP_SERVER_URL || '/'">Thử lại</button>
+    </div>
+  </body>
+</html>
