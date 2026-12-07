@@ -1,6 +1,6 @@
 /**
  * Mọi đường dẫn API khai báo tại đây, nhóm theo service backend. Không viết URL trực tiếp trong component/service.
- * - Chỉ ghi path, base URL lấy từ env (NEXT_PUBLIC_API_BASE_URL) trong http-client.
+ * - Chỉ ghi path, base URL là baseURL của axiosClient (core/services/axios-client.ts).
  * - Path có id: viết thành hàm. Query string: truyền `params` cho api.getList(...), không tự nối chuỗi.
  *
  * @example

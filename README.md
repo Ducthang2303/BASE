@@ -15,7 +15,7 @@ Copy `.env.example` thành `.env.local`:
 | Biến | Ý nghĩa | Ví dụ |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Domain gốc, dùng cho `metadataBase`, canonical, sitemap, JSON-LD | `https://example.com` |
-| `NEXT_PUBLIC_API_BASE_URL` | Gốc API backend cho `core/services/http-client.ts` | `http://localhost:6001` |
+| `NEXT_PUBLIC_API_BASE_URL` | baseURL của `axiosClient` (`core/services/axios-client.ts`) | `http://localhost:6001` |
 
 Nếu thiếu biến này, app dùng `http://localhost:3000`. Biến được nhúng lúc **build**, nên phải đặt trước khi chạy `npm run build`.
 
@@ -36,10 +36,9 @@ src/app/layout.tsx            root layout: metadataBase, font, AntdRegistry, Glo
 src/app/sitemap.ts | robots.ts | not-found.tsx
 src/config/env.ts             siteUrl, apiBaseUrl (đọc env)
 src/styles/                   globals.css, theme.ts (antd theme)
-src/core/constants/           api-endpoints.ts (mọi path API), site.ts (tên, mô tả, domain, OG, menu)
+src/core/constants/           api-endpoints.ts (mọi path API), http.ts (HTTP_STATUS, ERROR_MESSAGES), site.ts (tên, mô tả, domain, OG, menu)
 src/core/types/               api.ts (BaseResponse, PagingDto), post.ts
-src/core/services/            http-client (fetch + interceptor), api, auth, loader, posts
-src/core/interceptors/        auth (Bearer + 401 → logout), loader, response-normalize
+src/core/services/            axios-client (axios + interceptor, theo NKT), api, auth, loader, notify, posts
 src/core/guard/               auth-guard.ts (redirect /login)
 src/core/utils/constants/     auth.ts (TOKEN_KEY, USER_KEY, LOGIN_PATH)
 src/core/utils/helpers/       jwt, slugify, seo-metadata (buildMetadata), seo-schema (JSON-LD)
@@ -82,8 +81,23 @@ import { api } from '@/core/services/api'
 import { API } from '@/core/constants/api-endpoints'
 const res = await api.getList<PagingDto<DonVi>>(API.DANH_MUC.DON_VI.DANH_SACH, { page: 1, size: 20 })
 ```
-Thứ tự interceptor: `responseNormalize → loader → auth → fetch`.
-Status ngoài 2xx ném `HttpError`. 401 → `authService.logout()` → `/login?returnUrl=...`.
+HTTP client là class `AxiosClient` (`core/services/axios-client.ts`) làm theo `api/axiosClient.ts` của NKT portal-ui.
+Interceptor nằm tập trung trong `setupInterceptors()`:
+- Request: gắn `Bearer token`, bật overlay loading (`{ skipLoader: true }` để bỏ qua).
+- Response: tắt loading, điền `message` cho `BaseResponse` thiếu message.
+- Lỗi: `handleError()` đổi thành `ApiError { message, status, errors }` với câu tiếng Việt (`core/constants/http.ts`);
+  401 khi có gửi token → toast "Phiên đăng nhập đã hết hạn" + `logout()`; 403 → toast "không có quyền"
+  (`{ skipErrorToast: true }` để màn hình tự báo).
+- `paramsSerializer` kiểu ASP.NET (`key=v1&key=v2`), bỏ param rỗng.
+
+```ts
+try {
+  const res = await api.saveOrUpdate(API.DANH_MUC.DON_VI.LUU, form)
+  notify.success(res.message!)
+} catch (e) {
+  notify.error((e as ApiError).message)
+}
+```
 Token lưu ở cookie `APP_TOKEN_KEY` để `proxy.ts` đọc được.
 
 ## Thêm một trang chuẩn SEO

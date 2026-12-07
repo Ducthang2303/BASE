@@ -1,7 +1,7 @@
 /**
  * Nơi DUY NHẤT đọc biến môi trường (process.env). Code khác import `env` từ đây.
  * - siteUrl: domain site (NEXT_PUBLIC_SITE_URL), dùng cho canonical, sitemap, JSON-LD.
- * - apiBaseUrl: gốc API backend (NEXT_PUBLIC_API_BASE_URL), dùng trong http-client.
+ * - apiBaseUrl: gốc API backend (NEXT_PUBLIC_API_BASE_URL), baseURL của axiosClient (core/services/axios-client.ts).
  * Biến NEXT_PUBLIC_* được nhúng vào bundle lúc build: đổi giá trị phải build lại.
  */
 

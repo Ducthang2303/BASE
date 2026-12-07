@@ -3,7 +3,8 @@
 /**
  * Modal xem trước file (bản React của app-file-preview bên quân huấn).
  * PDF hiển thị trong iframe; định dạng khác chỉ cho tải xuống.
- * Không gắn với service cụ thể: truyền loadFile: () => Promise<Blob> (vd request<Blob>({ url, method: 'GET' })).
+ * Không gắn với service cụ thể: truyền loadFile: () => Promise<Blob>
+ * (vd () => axiosClient.getInstance().get<Blob>(API.FILE(id), { responseType: 'blob' }).then((r) => r.data)).
  */
 
 import { useEffect, useState } from 'react'
@@ -18,7 +19,7 @@ export type AppFilePreviewProps = {
   fileName: string
   /** Đuôi file, vd "pdf", "docx". Chỉ PDF xem trực tiếp được. */
   fileType: string
-  /** Tải nội dung file, vd `() => request<Blob>({ url: API.FILE(id), method: 'GET' })`. */
+  /** Tải nội dung file, vd `() => axiosClient.getInstance().get<Blob>(url, { responseType: 'blob' }).then((r) => r.data)`. */
   loadFile: () => Promise<Blob>
 }
 

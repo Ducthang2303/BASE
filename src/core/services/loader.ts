@@ -1,6 +1,6 @@
 /**
  * State dùng chung "đang tải" (tương đương LoaderService bên quân huấn).
- * Bộ đếm số request đang chạy + danh sách listener. loaderInterceptor gọi show()/hide(),
+ * Bộ đếm số request đang chạy + danh sách listener. axiosClient (interceptor) gọi show()/hide(),
  * GlobalLoader đọc qua useSyncExternalStore(subscribe, isLoading).
  * Mẫu này dùng lại được cho state chung khác mà không cần thư viện state management.
  */

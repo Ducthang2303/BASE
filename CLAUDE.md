@@ -45,14 +45,13 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/constants/api-endpoints.ts` | `API`: MỌI path API, nhóm theo service backend |
 | `src/core/constants/site.ts` | `siteConfig`: tên, mô tả, domain, ảnh OG, menu |
 | `src/core/guard/auth-guard.ts` | Chặn route chưa đăng nhập → `/login?returnUrl=`; đã đăng nhập vào `/login` → `/` |
-| `src/core/services/http-client.ts` | `request()`: fetch + chuỗi interceptor, ném `HttpError` khi status ngoài 2xx |
-| `src/core/services/api.ts` | `api.getList / getDetail / saveOrUpdate / delete`: gọi API từ màn hình |
+| `src/core/constants/http.ts` | `HTTP_STATUS`, `REQUEST_TIMEOUT`, `ERROR_MESSAGES` |
+| `src/core/services/axios-client.ts` | `axiosClient` (class theo NKT): interceptor request/response, `handleError` → `ApiError`, toast 401/403, get/post/put/patch/delete/upload/download |
+| `src/core/services/api.ts` | `api.getList / getDetail / saveOrUpdate / delete`: gọi API từ màn hình (chạy trên axiosClient), trả thẳng body |
+| `src/core/services/notify.ts` | `notify.success/error/...`: toast antd gọi được ngoài component |
 | `src/core/services/auth.ts` | `authService`: token (cookie), user (localStorage), `logout()` |
 | `src/core/services/loader.ts` | `loaderService`: state "đang tải" dùng chung (mẫu cho state chung khác) |
 | `src/core/services/posts.ts` | Dữ liệu blog mẫu + `getPost(slug)` |
-| `src/core/interceptors/auth.ts` | Gắn `Bearer token`; 401 → `logout()` |
-| `src/core/interceptors/loader.ts` | Bật/tắt overlay loading theo request (`skipLoader: true` để tắt) |
-| `src/core/interceptors/response-normalize.ts` | Điền `message` cho `BaseResponse` khi backend để trống |
 | `src/core/types/api.ts` | `BaseResponse<T>`, `PagingDto<T>`, `PagingModel` |
 | `src/core/types/post.ts` | Kiểu `Post` |
 | `src/core/utils/constants/auth.ts` | `TOKEN_KEY`, `USER_KEY`, `REMEMBER_USERNAME_KEY`, `LOGIN_PATH` |
@@ -86,8 +85,12 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 
 ## Gọi API
 - Path API khai báo trong `API` (`core/constants/api-endpoints.ts`), không viết URL trong component/service.
-- Luôn qua `api` (`core/services/api.ts`) hoặc `request()` (`core/services/http-client.ts`), không gọi `fetch` thẳng.
-- Interceptor mới: viết `HttpInterceptorFn` trong `core/interceptors/`, thêm vào mảng `interceptors` trong `core/services/http-client.ts`.
+- Luôn qua `api` (`core/services/api.ts`) hoặc `axiosClient` (`core/services/axios-client.ts`); không gọi `fetch`/`axios` thẳng
+  (sẽ mất baseURL, token, loading, xử lý lỗi).
+- Interceptor viết tập trung trong `setupInterceptors()` của `AxiosClient` (theo mẫu NKT portal-ui).
+  Lỗi chung theo status (401, 403, 500...) xử lý trong `handleError()`, không lặp lại ở từng màn hình.
+- Bắt lỗi ở màn hình: `catch (e) { notify.error((e as ApiError).message) }`. Request không muốn toast tự động:
+  `{ skipErrorToast: true }`; không muốn overlay loading: `{ skipLoader: true }`.
 
 ## SEO cho mỗi page mới
 - Metadata PHẢI qua `buildMetadata` (`src/core/utils/helpers/seo-metadata.ts`):
