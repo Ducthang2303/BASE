@@ -1,0 +1,216 @@
+{
+  "realm": "aed",
+  "enabled": true,
+  "displayName": "AED",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      {
+        "name": "congdn:quan-tri",
+        "description": "P1 – Quản trị hệ thống"
+      },
+      {
+        "name": "congdn:bien-tap-vien",
+        "description": "P1 – Biên tập viên"
+      },
+      {
+        "name": "congdn:kiem-duyet",
+        "description": "P1 – Kiểm duyệt nội dung (CTTDN 07)"
+      },
+      {
+        "name": "congdn:nguoi-dung-su-kien",
+        "description": "P1 – Người dùng doanh nghiệp tham gia sự kiện"
+      },
+      {
+        "name": "congdn:nguoi-dung-dnnvv",
+        "description": "P1 – Người dùng DNNVV"
+      },
+      {
+        "name": "congdn:nguoi-dung-kttt",
+        "description": "P1 – Người dùng kinh tế tập thể"
+      },
+      {
+        "name": "congdn:tu-van-vien",
+        "description": "P1 – Tư vấn viên (CTTDN 05)"
+      },
+      {
+        "name": "dnnvv:quan-tri",
+        "description": "P2 – Quản trị hệ thống"
+      },
+      {
+        "name": "dnnvv:can-bo-de-xuat",
+        "description": "P2 – Cán bộ đề xuất cơ quan hỗ trợ DNNVV"
+      },
+      {
+        "name": "dnnvv:can-bo-tong-hop",
+        "description": "P2 – Cán bộ tổng hợp cơ quan hỗ trợ DNNVV"
+      },
+      {
+        "name": "dnnvv:lanh-dao",
+        "description": "P2 – Lãnh đạo cơ quan hỗ trợ DNNVV"
+      },
+      {
+        "name": "dnnvv:chuyen-vien-ho-tro",
+        "description": "P2 – Chuyên viên hỗ trợ DNNVV"
+      },
+      {
+        "name": "dnnvv:lanh-dao-phong",
+        "description": "P2 – Lãnh đạo phòng Hỗ trợ DN, HKD (QLHTDNNVV 06)"
+      },
+      {
+        "name": "dnnvv:nguoi-dung-dnnvv",
+        "description": "P2 – Người dùng DNNVV (QLHTDNNVV 01, 07)"
+      },
+      {
+        "name": "conghtx:quan-tri",
+        "description": "P4 – Quản trị hệ thống"
+      },
+      {
+        "name": "conghtx:lanh-dao",
+        "description": "P4 – Lãnh đạo đơn vị"
+      },
+      {
+        "name": "conghtx:bien-tap-vien",
+        "description": "P4 – Biên tập viên"
+      },
+      {
+        "name": "conghtx:kiem-duyet",
+        "description": "P4 – Cán bộ chuyên môn kiểm duyệt"
+      },
+      {
+        "name": "conghtx:xuat-ban",
+        "description": "P4 – Cán bộ chuyên môn xuất bản"
+      },
+      {
+        "name": "conghtx:hoc-vien",
+        "description": "P4 – Người đăng ký khóa học"
+      },
+      {
+        "name": "conghtx:nguoi-dung-su-kien",
+        "description": "P4 – Người dùng đơn vị tham gia sự kiện"
+      },
+      {
+        "name": "csdlhtx:quan-tri",
+        "description": "P5 – Quản trị hệ thống"
+      },
+      {
+        "name": "csdlhtx:can-bo-quan-ly",
+        "description": "P5 – Cán bộ quản lý"
+      },
+      {
+        "name": "csdlhtx:chuyen-vien",
+        "description": "P5 – Chuyên viên đơn vị"
+      },
+      {
+        "name": "csdlhtx:lanh-dao",
+        "description": "P5 – Lãnh đạo đơn vị"
+      },
+      {
+        "name": "csdlhtx:bien-tap-vien",
+        "description": "P5 – Biên tập viên (CSDLHTX 01)"
+      },
+      {
+        "name": "csdlhtx:nguoi-dung-su-kien",
+        "description": "P5 – Người dùng đơn vị tham gia sự kiện (CSDLHTX 01)"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "aed-web",
+      "name": "AED web (P1, P2, P4, P5)",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/*",
+        "http://localhost:5174/*",
+        "http://localhost:5175/*",
+        "http://localhost:5176/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*##http://localhost:5174/*##http://localhost:5175/*##http://localhost:5176/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience aed-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "aed-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "realm roles phẳng",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "aed-mobile",
+      "name": "AED ứng dụng di động (P3)",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "aedmobile://*"
+      ],
+      "webOrigins": [],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "aedmobile://*"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience aed-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "aed-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
+        {
+          "name": "realm roles phẳng",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

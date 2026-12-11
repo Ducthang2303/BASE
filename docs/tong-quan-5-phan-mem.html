@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản đồ cụm phần mềm PTDN</title>
+<meta name="claude:search" content="Bản đồ năm phần mềm của Hệ thống thông tin quốc gia về phát triển doanh nghiệp: hai cổng thông tin, hai hệ thống nghiệp vụ và một ứng dụng di động. Người xem bấm vào từng phần mềm hoặc đường nối để xem dữ liệu trao đổi, đổi lớp giữa luồng dữ liệu, đăng nhập và các điểm cần chốt; bên dưới có ma trận nhóm người dùng, mục đích từng phần mềm, bảng tác nhân và việc họ làm trên từng phần mềm. Trình bày như bản đồ khảo sát với hai hòn đảo trên nền biển xanh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical map for the team that has to split the work
+   IDEA a survey map: two islands (two national systems), stations (software), routes (API flows), a legend panel
+   PICTURE the map itself, clickable stations and routes, three layers: data, login, open issues
+   COLOUR sea #bfe3ee, land #fbfbf2, contour brown routes #a8551b, ink #13242e, magenta #d6127e for selection and issues
+   TYPE Overpass 800 + Overpass
+   LAYOUT laptop: map left (sticky), legend panel right; under 1180px: title, map, panel stacked */
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0f2530);--shoal:light-dark(#d8eef3,#163644);--land:light-dark(#fbfbf2,#1b2c33);--hill:light-dark(#f0efd9,#213740);--paper:light-dark(#fbfbf2,#0d1c24);--card:light-dark(#ffffff,#284450);--ink:light-dark(#13242e,#e3eef1);--mute:light-dark(#4a5a62,#a9bcc3);--brown:light-dark(#a8551b,#e39a62);--mag:light-dark(#d6127e,#ff5cae);--rule:light-dark(#dcd9c6,#2a4049)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--sea);display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"map head" "map panel";grid-template-rows:auto 1fr;column-gap:32px;row-gap:18px}
+.head{grid-area:head}
+h1{font-weight:800;font-size:clamp(30px,3.1vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lede{margin:0;max-width:62ch}
+.fig{grid-area:map;position:sticky;top:16px;align-self:start;min-height:460px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{grid-area:panel;align-self:start;background:var(--land);border:1px solid var(--rule);border-radius:10px;padding:16px 18px 10px;max-width:760px}
+@media(max-width:1220px){.top{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "map" "panel";grid-template-rows:auto}.fig{position:relative;top:0}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 15px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.key{font-size:14px;color:var(--mute);margin:12px 0 4px}
+#detail h2{font-size:20px;font-weight:800;line-height:1.2;margin:14px 0 4px}
+#detail h3{font-size:14px;font-weight:600;color:var(--mute);margin:14px 0 2px}
+#detail ul{margin:0;padding-left:18px}
+#detail li{margin:5px 0;font-size:15px}
+#detail p{margin:6px 0;font-size:15px}
+.meta{color:var(--mute);font-size:14px}
+.ref{color:var(--mute);font-size:13px}
+svg text{font-family:Overpass,system-ui,sans-serif}
+.edge .hit{stroke:transparent;stroke-width:18;cursor:pointer}
+.edge .ln{stroke:var(--brown);stroke-width:2.2;fill:none}
+.edge.on .ln{stroke:var(--mag);stroke-width:3.2;stroke-dasharray:12 7;animation:run 1s linear infinite}
+.edge.fade{opacity:.35}
+@keyframes run{to{stroke-dashoffset:-19}}
+@media(prefers-reduced-motion:reduce){.edge.on .ln{animation:none}}
+.lab{font-size:13px;font-weight:600;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.lab.on{fill:var(--mag)}
+.il{font-size:14px;font-style:italic;font-weight:600;fill:var(--brown);paint-order:stroke;stroke:var(--sea);stroke-width:4px}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.bx{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.nodb .bx{stroke-dasharray:6 4}
+.node.on .bx,.node:focus-visible .bx{stroke:var(--mag);stroke-width:3}
+.sh{fill:var(--brown);opacity:.22}
+.cd{font-weight:800;font-size:17px;text-anchor:middle;fill:var(--ink)}
+.nm{font-size:13px;text-anchor:middle;fill:var(--ink)}
+.iss{cursor:pointer}
+.iss:focus{outline:none}
+.iss circle{fill:var(--mag);stroke:var(--land);stroke-width:3}
+.iss.on circle,.iss:focus-visible circle{stroke:var(--ink)}
+.iss text{fill:var(--paper);font-weight:800;font-size:14px;text-anchor:middle}
+.nav{display:flex;gap:22px;overflow-x:auto;padding-block:12px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.nav a{flex:none;color:var(--ink);font-weight:600;text-decoration:none;padding:8px 0}
+.nav a:hover{color:var(--brown)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:2}}
+.in{max-width:1240px;margin:0 auto}
+section h2{font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+section>.in>p{max-width:70ch;margin:0 0 18px}
+section+section{border-top:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--mute);padding:8px 14px 8px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td ul{margin:0;padding-left:18px}
+td li{margin:2px 0}
+.code{font-weight:800;white-space:nowrap}
+.go{font:inherit;font-weight:800;color:var(--brown);background:none;border:0;padding:8px 0;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px;white-space:nowrap}
+.scroll{overflow-x:auto}
+.mx{min-width:700px}
+.mx th:first-child,.mx td:first-child{width:22%}
+.c{display:inline-block;padding:1px 9px;border-radius:12px;background:color-mix(in srgb,var(--brown) 16%,transparent);font-size:14px}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mag);color:var(--paper);font-weight:800;font-size:13px;text-decoration:none;vertical-align:1px;margin-left:6px}
+ol.issues{padding-left:0;list-style:none;margin:0;display:grid;gap:18px;max-width:80ch}
+ol.issues h3{font-size:18px;font-weight:800;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+ol.issues h3 .n{margin:0;flex:none}
+ol.issues p{margin:4px 0}
+.grp td{text-align:center}
+.grp td:first-child,.grp th:first-child{text-align:left;width:40%}
+.grp th{text-align:center}
+.dot{font-size:20px;line-height:1;color:var(--brown)}
+.sw{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px;padding-block:28px;border-top:1px solid var(--rule)}
+.sw:first-child{border-top:0;padding-top:8px}
+.sw h3{font-size:22px;font-weight:800;line-height:1.2;margin:0 0 4px}
+.sw h4{font-size:14px;font-weight:600;color:var(--mute);margin:16px 0 4px}
+.sw ul{padding-left:18px;margin:0}
+.sw p{margin:6px 0}
+.act td:first-child{width:24%}
+.act td:last-child{width:24%;font-size:14px}
+.gap{color:var(--mag);font-weight:600}
+@media(max-width:900px){.sw{grid-template-columns:minmax(0,1fr);gap:12px}}
+.rec{font-weight:600}
+ul.base{max-width:80ch;padding-left:20px;margin:0}
+ul.base li{margin:8px 0}
+code{font-size:.92em;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mute)}
+footer p{max-width:80ch;margin:4px 0}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;text-align:start;width:auto;padding-inline-start:104px}.stack td::before{content:attr(data-l);float:inline-start;width:96px;margin-inline-start:-104px;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td:first-child,.stack td:last-child{width:auto}}
+</style>
+</head>
+<body>
+<div class="top band">
+  <header class="head">
+    <h1>Năm phần mềm, hai hệ thống, nối nhau qua P1 và API Gateway</h1>
+    <p class="lede">P1 cấp đăng nhập và quyền cho cả cụm. P2 (DNNVV) và P5 (HTX) giữ dữ liệu nghiệp vụ, hai cổng P1 và P4 đưa thông tin ra công chúng. P3 không có CSDL, chỉ gọi API của P1, P2 và P4.</p>
+  </header>
+  <div class="fig" id="map"><svg id="svg" role="group" aria-label="Bản đồ 5 phần mềm và các đường trao đổi dữ liệu giữa chúng"></svg></div>
+  <aside class="panel" aria-label="Chú giải và chi tiết">
+    <div class="seg" role="group" aria-label="Lớp bản đồ">
+      <button type="button" data-layer="data" aria-pressed="true">Luồng dữ liệu</button>
+      <button type="button" data-layer="sso" aria-pressed="false">Đăng nhập</button>
+      <button type="button" data-layer="issue" aria-pressed="false">Cần chốt</button>
+    </div>
+    <p class="key" id="key"></p>
+    <div id="detail" aria-live="polite"></div>
+  </aside>
+</div>
+<nav class="nav band" aria-label="Các phần">
+  <a href="#nguoi-dung">Nhóm người dùng</a><a href="#phan-mem">Ai làm gì</a><a href="#luong">Luồng dữ liệu</a><a href="#trung">Trùng chức năng</a><a href="#ra-ngoai">Ra ngoài</a><a href="#can-chot">Cần chốt</a><a href="#base">Base</a><a href="#nguon">Nguồn</a>
+</nav>
+<main>
+  <section class="band" id="nguoi-dung"><div class="in">
+    <h2>Mười nhóm người dùng, phần lớn chỉ làm việc trên một hai phần mềm</h2>
+    <p>YCKT ghi tác nhân riêng cho từng phần mềm. Bảng này gom chúng theo người thật ngoài đời, để thấy một nhóm đi qua những phần mềm nào. Mỗi người có một tài khoản do P1 cấp; quyền vào từng phần mềm được gán riêng.</p>
+    <table class="stack grp"><thead><tr><th>Nhóm người dùng</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th></tr></thead><tbody id="grt"></tbody></table>
+    <p class="meta" style="margin-top:12px">● làm việc trực tiếp trên phần mềm. ○ gián tiếp: dữ liệu của họ nằm ở đây, hoặc họ làm trên phần mềm khác để nội dung hiện ra ở đây.</p>
+  </div></section>
+  <section class="band" id="phan-mem"><div class="in">
+    <h2>Từng phần mềm: để làm gì, và mỗi tác nhân làm gì trên đó</h2>
+    <p>Tác nhân lấy từ lớp người dùng (mục x.x.2), bảng tác nhân (x.x.4) và các bước của quy trình. Cột cuối là realm role Keycloak đang khai trong base; chữ hồng là chỗ base chưa khớp YCKT.</p>
+    <div id="swb"></div>
+  </div></section>
+  <section class="band" id="luong"><div class="in">
+    <h2>Luồng dữ liệu trong cụm đều đi qua API Gateway</h2>
+    <p>Bấm vào cột đầu của một dòng để xem đường đó trên bản đồ.</p>
+    <table class="stack"><thead><tr><th>Từ → đến</th><th>Dữ liệu</th><th>Căn cứ</th></tr></thead><tbody id="flt"></tbody></table>
+  </div></section>
+  <section class="band" id="trung"><div class="in">
+    <h2>Một chức năng, nhiều nơi làm</h2>
+    <p>Sheet “Map dữ liệu” đặt UC của P1, P3, P4 cạnh nhau. Đó là cùng một chức năng xây ở nhiều phần mềm, không phải dữ liệu chảy giữa chúng. Sự kiện, tin bài và danh mục nên làm thành module dùng chung thay vì viết hai, ba lần.</p>
+    <div class="scroll"><table class="mx"><thead><tr><th>Chức năng</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th></tr></thead><tbody id="mxt"></tbody></table></div>
+  </div></section>
+  <section class="band" id="ra-ngoai"><div class="in">
+    <h2>Kết nối ra ngoài: P1 nhiều nhất, P3 không có</h2>
+    <table class="stack"><thead><tr><th>Phần mềm</th><th>Hệ thống bên ngoài</th><th>Qua</th><th>Để làm gì</th></tr></thead><tbody id="ext"></tbody></table>
+    <p style="margin-top:16px">Chung cho cả cụm: hạ tầng Trung tâm Dữ liệu quốc gia (Bộ Công an), an toàn thông tin cấp độ 3, dịch vụ dùng chung (SSO, danh mục, nhật ký, thông báo, lưu trữ tệp, tìm kiếm, ký số, giám sát).</p>
+  </div></section>
+  <section class="band" id="can-chot"><div class="in">
+    <h2>Năm điểm cần chốt trước khi làm luồng nghiệp vụ</h2>
+    <ol class="issues" id="isl"></ol>
+  </div></section>
+  <section class="band" id="base"><div class="in">
+    <h2>Với base aed-platform: khung đã khớp, phần nối nghiệp vụ chưa có</h2>
+    <ul class="base">
+      <li><b>Đã khớp.</b> Bốn service: congdn = P1, dnnvv = P2, conghtx = P4, csdlhtx = P5. P3 không có service, đúng lớp dữ liệu ở mục 1.3.2. Mọi liên kết đi qua gateway, mỗi service chỉ ghi vào schema của mình.</li>
+      <li><b>Phân hệ quản lý người dùng tập trung chưa làm.</b> CTTDN 06 khai báo các phần mềm tích hợp rồi gán phần mềm cho từng người dùng: đúng mô hình role có tiền tố <code>&lt;svc&gt;:</code> trên Keycloak. Còn thiếu ở congdn: API quản trị người dùng (gọi Keycloak Admin API) và xác minh người dùng với CSDL dân cư qua trục tích hợp Bộ Tài chính.</li>
+      <li><b>Role chưa khớp YCKT.</b> Thiếu role cho chuyên viên tiếp nhận hồ sơ và chuyên viên phòng xử lý hồ sơ (P2), nhà cung cấp báo cáo (P1), chuyên viên nghiệp vụ KTTT (làm trên P4 cho app). Thừa <code>csdlhtx:bien-tap-vien</code> và <code>csdlhtx:nguoi-dung-su-kien</code>, sinh ra từ CSDLHTX 01 bị chép nhầm. Chưa sửa trong code, chờ chốt điểm 5.</li>
+      <li><b>Chưa có luồng nghiệp vụ nào giữa các service.</b> Nên làm trước luồng bộ công cụ đánh giá (P2 với P1, P3), sau khi chốt điểm 1.</li>
+    </ul>
+  </div></section>
+</main>
+<footer class="band" id="nguon"><div class="in">
+  <p>Nguồn: Phụ lục 01.1, Mô tả yêu cầu kỹ thuật (YCKT, bản 01/12/2026) và sheet “HTTTQGvPTDN_DS map chức năng” (sửa lần cuối 05/12/2026). Sheet chỉ có P1 (247 UC), P3 (54 UC), P4 (149 UC) và bảng map giữa chúng; phần P2, P5 lấy từ YCKT.</p>
+  <p>Chưa có trong tay: danh sách UC chi tiết (Phụ lục 03–05) và Thiết kế cơ sở, nơi YCKT dẫn tới cho danh sách API và luồng dữ liệu cụ thể. Những chỗ ghi “suy luận” là cách hiểu, không phải câu chữ của tài liệu.</p>
+</div></footer>
+<script>
+{
+const SW={
+P1:{short:'Cổng TTDN',full:'Cổng thông tin doanh nghiệp',sys:'HTTT QG về hỗ trợ DNNVV',src:'YCKT 1.1; sheet: 247 UC (157 tái sử dụng, 13 nâng cấp, 77 bổ sung)',role:'Cổng cho công chúng và doanh nghiệp, kiêm cửa đăng nhập và phân quyền cho cả 5 phần mềm.',purpose:'Kênh thông tin chính thức của Cục cho cộng đồng doanh nghiệp: tin tức, chương trình hỗ trợ, báo cáo ngành và thị trường, sự kiện, phản ánh. Đồng thời là cửa đăng nhập chung: một tài khoản (kể cả VNeID) dùng cho cả 5 phần mềm và các trang hiện có của Cục.',fn:['Tin bài (kể cả tin tự thu thập trên mạng), trang bài viết, quản trị giao diện (menu, widget)','Sự kiện: đăng ký tham dự, check-in bằng QR','Báo cáo ngành, phân tích thị trường, nhà cung cấp báo cáo','Hồ sơ DNNVV: lọc, phê duyệt, xuất danh sách','Phản ánh, kiến nghị; theo dõi tình hình xử lý thủ tục hành chính','Dashboard; danh mục lĩnh vực nghiên cứu, hiệp hội, đối tác, khối sự kiện','Phân hệ quản lý người dùng tập trung: tài khoản DN, cán bộ, người dân; cấp quyền vào từng phần mềm; SSO, VNeID; nhật ký (CTTDN 06, sheet nhóm B, 22 UC)'],data:'Tin tức, sự kiện; báo cáo ngành; hồ sơ DN; người dùng tập trung. Suy luận: 157 UC “tái sử dụng” cho thấy P1 là bản nâng cấp business.gov.vn hiện tại.'},
+P2:{short:'QL & hỗ trợ DNNVV',full:'Hệ thống quản lý và hỗ trợ DNNVV',sys:'HTTT QG về hỗ trợ DNNVV',src:'YCKT 1.2; không có trong sheet',role:'Hệ thống nghiệp vụ cho cơ quan hỗ trợ DNNVV: chương trình hỗ trợ, đánh giá doanh nghiệp, kế hoạch và ngân sách.',purpose:'Công cụ quản lý nhà nước về hỗ trợ DNNVV. Cơ quan hỗ trợ ở bộ, ngành, địa phương lập kế hoạch, dự toán và báo cáo triển khai; Cục tổng hợp, phân bổ, quản lý chương trình, đánh giá DN tiềm năng tham gia chuỗi giá trị, phân loại DNNVV và có số liệu để điều hành.',fn:['Chương trình hỗ trợ DNNVV: tạo, đăng tải, thống kê','Chuỗi giá trị: bộ công cụ đánh giá, chấm điểm, xếp loại DNNVV tiềm năng (QLHTDNNVV 01)','Kế hoạch, dự toán ngân sách hằng năm, phân bổ, ký số (02)','Phân loại DNNVV theo bộ chỉ tiêu cấu hình được (05)','Báo cáo tổ chức triển khai có phê duyệt (06); hỗ trợ khởi nghiệp (07)','Thủ tục hành chính về hỗ trợ DNNVV; báo cáo thống kê (03), dashboard, danh mục'],data:'DNNVV (đồng bộ từ đăng ký DN, thêm thông tin phân loại); chương trình và kết quả hỗ trợ; kế hoạch, ngân sách.'},
+P3:{short:'Ứng dụng di động',full:'Hệ thống ứng dụng trên nền tảng di động',sys:'HTTT QG về hỗ trợ DNNVV',src:'YCKT 1.3; sheet: 54 UC',role:'Kênh di động cho doanh nghiệp và người dùng kinh tế tập thể; không có CSDL, chỉ gọi API của P1, P2, P4.',purpose:'Đưa thông tin và tiện ích hỗ trợ đến doanh nghiệp, HTX trên điện thoại: tra cứu, tự đánh giá, sự kiện, học trực tuyến. Không làm dịch vụ công, không giữ dữ liệu riêng; phần quản trị nằm trên web.',fn:['Tin tức, sự kiện, báo cáo ngành và thị trường, nhà cung cấp, đối tác','Tra cứu chương trình hỗ trợ, hiệp hội ngành nghề','Làm bộ công cụ đánh giá, xem kết quả','Cập nhật hồ sơ DN, tài khoản; đăng ký sự kiện','E-learning: đăng ký khóa học, lộ trình, vào học, chứng nhận','Android, iOS bằng React Native, không WebView; không làm dịch vụ công để không trùng VNeID; chức năng quản trị chuyển sang web'],data:'Không có CSDL riêng. Chỉ lưu tạm phiên đăng nhập và dữ liệu hiển thị trên máy.'},
+P4:{short:'Cổng TT QG về HTX',full:'Cổng thông tin quốc gia về hợp tác xã',sys:'HTTT QG về Hợp tác xã',src:'YCKT 2.1; sheet: 149 UC',role:'Cổng cho khu vực kinh tế tập thể, nơi đặt hệ thống đào tạo trực tuyến.',purpose:'Kênh thông tin chính thức về kinh tế tập thể: tin tức, chính sách, văn bản, hỏi đáp và sự kiện cho tổ hợp tác, HTX, liên hiệp HTX. Đây cũng là nơi đặt hệ thống đào tạo trực tuyến; app học qua đây.',fn:['Tin bài qua 3 bước biên tập, kiểm duyệt, xuất bản; bình luận, hỏi đáp','Bình chọn, quảng cáo, thư viện ảnh, video, audio; văn bản pháp luật','Sự kiện cho tổ hợp tác, HTX, liên hiệp HTX','E-learning: khóa học, ngân hàng câu hỏi, đề thi, lộ trình, chứng nhận, thống kê','Thông tin HTX; thủ tục hành chính; dashboard; 12 danh mục'],data:'Tin tức, sự kiện; E-learning; danh mục.'},
+P5:{short:'CSDL về HTX',full:'CSDL về tổ hợp tác, hợp tác xã, liên hiệp HTX',sys:'HTTT QG về Hợp tác xã',src:'YCKT 2.2; không có trong sheet',role:'Kho dữ liệu gốc về HTX, nơi các đơn vị khai báo và báo cáo theo bộ chỉ tiêu.',purpose:'CSDL quản lý nhà nước về tổ hợp tác, HTX, liên hiệp HTX. Các đơn vị từ bộ, ngành đến UBND cấp xã khai báo dữ liệu và báo cáo theo bộ chỉ tiêu; Cục tổng hợp, thống kê và chia sẻ cho cơ quan có thẩm quyền.',fn:['Hồ sơ HTX: thông tin chung, chi nhánh, văn phòng đại diện, thành viên, tài sản, tài chính, kết quả sản xuất kinh doanh','Bộ chỉ tiêu thu thập và bộ chỉ tiêu tổng hợp, có trình và phê duyệt (CSDLHTX 02, 03)','Báo cáo thống kê 11 loại (04)','Thủ tục hành chính; danh mục'],data:'Dữ liệu tổ chức HTX; bộ chỉ tiêu; số liệu báo cáo, thống kê.'}};
+const PUB='không cần, dùng endpoint <code>public/</code>';
+const ACT={
+P1:[
+{a:'Bạn đọc',w:'Người dân, tổ chức, DN tìm và đọc tin tức, sự kiện, báo cáo ngành và thị trường công khai; xem, đánh giá bài viết.',r:'1.1.2; CTTDN 01 B3; 07 B5–B6',role:PUB},
+{a:'Người dùng DNNVV',w:'Đăng ký tài khoản (đối chiếu với hệ thống đăng ký DN), cập nhật hồ sơ doanh nghiệp; tra cứu thông tin, chương trình hỗ trợ; làm bộ công cụ đánh giá, xem kết quả; gửi và theo dõi phản ánh; học trực tuyến.',r:'1.1.2; CTTDN 05; QLHTDNNVV 01 B4',role:'<code>congdn:nguoi-dung-dnnvv</code>'},
+{a:'DN tham gia sự kiện',w:'Nhận thông tin sự kiện, đăng ký tham dự, check-in bằng mã QR, xem các sự kiện đã tham gia.',r:'1.1.2; CTTDN 02 B4–B6',role:'<code>congdn:nguoi-dung-su-kien</code>'},
+{a:'Người dùng kinh tế tập thể',w:'Tổ hợp tác, HTX, liên hiệp HTX dùng tài khoản tập trung để khai thác thông tin, học trực tuyến.',r:'1.1.2',role:'<code>congdn:nguoi-dung-kttt</code>'},
+{a:'Tư vấn viên',w:'Cùng DNNVV gửi phản ánh, kiến nghị; cập nhật, theo dõi và nhận thông báo kết quả xử lý.',r:'CTTDN 05 B1–B4, B7 (không có trong bảng 1.1.4)',role:'<code>congdn:tu-van-vien</code>'},
+{a:'Nhà cung cấp báo cáo',w:'Đăng tải báo cáo ngành, phân tích thị trường; quản lý tài khoản và hồ sơ nhà cung cấp.',r:'1.1.2 (lớp ứng dụng); sheet VIII.3, VIII.8',role:'chưa có role; YCKT chưa ghi là tác nhân',gap:1},
+{a:'Biên tập viên',w:'Soạn, lưu tạm, xem trước, xuất bản bài viết; quản lý trang bài viết; tạo, đăng sự kiện và quản lý danh sách tham dự; cấu hình tiêu chí thu thập tin tự động, xóa tin thu thập; quản lý ấn phẩm báo cáo ngành theo phân quyền.',r:'1.1.2; CTTDN 01, 02, 07',role:'<code>congdn:bien-tap-vien</code>'},
+{a:'Kiểm duyệt nội dung',w:'Duyệt tin thu thập tự động; kiểm tra, phê duyệt hoặc từ chối bài viết trước khi đăng.',r:'CTTDN 01 B2, B2.2; 07 B4 (không có trong bảng 1.1.4)',role:'<code>congdn:kiem-duyet</code>'},
+{a:'Quản trị hệ thống',w:'Quản lý người dùng tập trung: khai báo phần mềm tích hợp, tạo tài khoản, xác minh với CSDL dân cư, gán phần mềm được vào. Vai trò, nhật ký, thiết lập hệ thống; widget, menu, khối sự kiện; danh mục; tiếp nhận, phân loại, đóng phản ánh; khai thác báo cáo thống kê; cùng kiểm duyệt phê duyệt bài viết.',r:'1.1.2; CTTDN 03–09',role:'<code>congdn:quan-tri</code>'}],
+P2:[
+{a:'Cán bộ đề xuất (cơ quan hỗ trợ DNNVV)',w:'Khai báo kế hoạch, dự toán ngân sách hằng năm và chuyển phê duyệt; nhận số liệu phân bổ; cập nhật thông tin chương trình; lập, sửa, gửi báo cáo tổ chức triển khai hỗ trợ.',r:'1.2.2; QLHTDNNVV 02 B1–B2, B5; 06 B1–B4',role:'<code>dnnvv:can-bo-de-xuat</code>'},
+{a:'Cán bộ tổng hợp (cơ quan hỗ trợ DNNVV)',w:'Tổng hợp kế hoạch, dự toán, số liệu, báo cáo của cơ quan để trình lãnh đạo; quản lý và chuyển phê duyệt phân bổ số liệu.',r:'1.2.2; QLHTDNNVV 02 B3–B4',role:'<code>dnnvv:can-bo-tong-hop</code>'},
+{a:'Lãnh đạo cơ quan hỗ trợ DNNVV',w:'Phê duyệt, ký số kế hoạch, dự toán, báo cáo trước khi gửi Cục; xem danh sách DNNVV đã phân loại.',r:'1.2.2; QLHTDNNVV 05 B4–B5',role:'<code>dnnvv:lanh-dao</code>'},
+{a:'Chuyên viên hỗ trợ DNNVV',w:'Tiếp nhận, tổng hợp kế hoạch, dự toán; phân bổ số liệu; quản lý chương trình hỗ trợ; tạo bộ công cụ đánh giá; cấu hình và chạy phân loại DNNVV; quản lý thông tin hỗ trợ khởi nghiệp.',r:'1.2.2; QLHTDNNVV 01 B1; 05; 07 B1–B3',role:'<code>dnnvv:chuyen-vien-ho-tro</code>'},
+{a:'Lãnh đạo phòng Hỗ trợ DN, HKD',w:'Kiểm tra, yêu cầu bổ sung, phê duyệt báo cáo tổ chức triển khai hỗ trợ.',r:'QLHTDNNVV 06 B5–B6 (không có trong 1.2.2, 1.2.4)',role:'<code>dnnvv:lanh-dao-phong</code>'},
+{a:'Chuyên viên tiếp nhận hồ sơ hỗ trợ DNNVV',w:'Tiếp nhận, kiểm tra hồ sơ đề nghị hỗ trợ (thủ tục hành chính).',r:'1.2.2',role:'chưa có role',gap:1},
+{a:'Chuyên viên phòng xử lý hồ sơ hỗ trợ DNNVV',w:'Thẩm định, xử lý hồ sơ và trả kết quả.',r:'1.2.2',role:'chưa có role',gap:1},
+{a:'Người dùng DNNVV',w:'Không làm trực tiếp trên P2. Trả lời bộ công cụ đánh giá, xem hỗ trợ khởi nghiệp qua P1 hoặc app; dữ liệu và kết quả nằm ở P2.',r:'QLHTDNNVV 01 B3–B4; 07 B4–B5',role:'<code>dnnvv:nguoi-dung-dnnvv</code> (suy luận: cần khi P1, app gọi API P2 bằng token của DN)'},
+{a:'Quản trị hệ thống',w:'Quản trị hệ thống, phân quyền nghiệp vụ, danh mục; cùng chuyên viên quản lý bộ công cụ đánh giá.',r:'1.2.2; QLHTDNNVV 01 B1; 04',role:'<code>dnnvv:quan-tri</code>'}],
+P3:[
+{a:'Bạn đọc',w:'Xem giới thiệu, tin tức, sự kiện, báo cáo công khai; chia sẻ bài viết lên mạng xã hội.',r:'1.3.2; UDTNTDD 01',role:PUB},
+{a:'Người dùng DNNVV',w:'Tra cứu chương trình hỗ trợ, hiệp hội ngành nghề; làm bộ công cụ đánh giá, xem kết quả; cập nhật hồ sơ, tài khoản; học trực tuyến.',r:'1.3.2; UDTNTDD 02, 03, 04, 07',role:'<code>congdn:nguoi-dung-dnnvv</code> (P3 không có role riêng)'},
+{a:'DN tham gia sự kiện',w:'Xem thông tin, đăng ký tham dự sự kiện.',r:'1.3.2; UDTNTDD 05 B4–B6',role:'<code>congdn:nguoi-dung-su-kien</code>'},
+{a:'Người dùng kinh tế tập thể',w:'Học khóa học trực tuyến; khai thác thông tin.',r:'1.3.2; UDTNTDD 07',role:'<code>congdn:nguoi-dung-kttt</code>, <code>conghtx:hoc-vien</code>'},
+{a:'Cán bộ cơ quan hỗ trợ DNNVV',w:'Xem thông tin chương trình hỗ trợ, kết quả đánh giá doanh nghiệp.',r:'1.3.2',role:'các role <code>dnnvv:*</code>'},
+{a:'Biên tập viên',w:'Không làm trên app: cập nhật tin tức, sự kiện trên cổng P1, P4 để hiện lên app.',r:'1.3.2',role:'<code>congdn:bien-tap-vien</code>, <code>conghtx:bien-tap-vien</code>'},
+{a:'Chuyên viên nghiệp vụ KTTT',w:'Quản lý nội dung, khóa học trực tuyến cho khu vực kinh tế tập thể (làm trên P4) để khai thác trên app.',r:'1.3.2',role:'chưa có role riêng; CTTHTX 06 giao việc tạo khóa học cho quản trị P4',gap:1},
+{a:'Quản trị hệ thống',w:'Quản trị tài khoản, phân quyền, cấu hình ứng dụng; làm trên web.',r:'1.3.2',role:'<code>congdn:quan-tri</code>'}],
+P4:[
+{a:'Bạn đọc',w:'Đọc tin tức, văn bản; gửi bình luận, câu hỏi, góp ý; xem câu trả lời.',r:'2.1.2; CTTHTX 03 B4–B5; 04 B1, B10',role:PUB},
+{a:'Người dùng đơn vị tham gia sự kiện',w:'Tổ hợp tác, HTX, liên hiệp HTX nhận thông tin, đăng ký và tham gia sự kiện.',r:'2.1.2; CTTHTX 05 B4–B6',role:'<code>conghtx:nguoi-dung-su-kien</code>'},
+{a:'Người đăng ký khóa học (học viên)',w:'Tìm, đăng ký khóa học, lộ trình; vào học, làm bài tập; nhận và xem chứng nhận.',r:'2.1.2; CTTHTX 06 B5–B14',role:'<code>conghtx:hoc-vien</code>'},
+{a:'Biên tập viên',w:'Soạn tin bài, xếp chuyên mục, trình kiểm duyệt; kiểm tra và xuất bản bình luận; tiếp nhận, phân loại, dự thảo trả lời hỏi đáp; tạo, đăng sự kiện, quản lý danh sách tham dự; cập nhật nội dung giao diện.',r:'2.1.2; CTTHTX 01, 03, 04, 05',role:'<code>conghtx:bien-tap-vien</code>'},
+{a:'Cán bộ chuyên môn kiểm duyệt',w:'Kiểm duyệt tin bài; phê duyệt câu trả lời hỏi đáp.',r:'2.1.2; CTTHTX 03 B3.2; 04 B5',role:'<code>conghtx:kiem-duyet</code>'},
+{a:'Cán bộ chuyên môn xuất bản',w:'Xuất bản tin bài đã được phê duyệt.',r:'2.1.2; CTTHTX 03 B3.2',role:'<code>conghtx:xuat-ban</code>'},
+{a:'Lãnh đạo đơn vị',w:'Phê duyệt tin bài trước khi xuất bản; chỉ đạo trả lời hỏi đáp.',r:'2.1.2',role:'<code>conghtx:lanh-dao</code>'},
+{a:'Quản trị hệ thống',w:'Cấu hình cổng, giao diện, trang thành phần và quyền trên từng trang; người dùng; danh mục; tạo khóa học, lộ trình, ngân hàng câu hỏi, đề thi; phát hành chứng nhận.',r:'2.1.2; CTTHTX 01, 02, 06, 07',role:'<code>conghtx:quan-tri</code>'}],
+P5:[
+{a:'Cán bộ quản lý (Cục)',w:'Quản lý bộ chỉ tiêu, yêu cầu các đơn vị cung cấp dữ liệu; tiếp nhận, tổng hợp, khai thác số liệu và báo cáo thống kê.',r:'2.2.2; CSDLHTX 04',role:'<code>csdlhtx:can-bo-quan-ly</code>'},
+{a:'Chuyên viên đơn vị (bộ, ngành, tỉnh, UBND cấp xã)',w:'Khai báo, cập nhật dữ liệu tổ hợp tác, HTX, liên hiệp HTX; báo cáo theo bộ chỉ tiêu; tạo và trình duyệt bộ chỉ tiêu; tiếp nhận, giải quyết hồ sơ thủ tục hành chính.',r:'2.2.2; CSDLHTX 02, 03 B1, B3, B7',role:'<code>csdlhtx:chuyen-vien</code>'},
+{a:'Lãnh đạo đơn vị',w:'Phê duyệt dữ liệu, báo cáo, bộ chỉ tiêu của đơn vị trước khi gửi; khai thác báo cáo.',r:'2.2.2; CSDLHTX 02, 03 B4–B5; 04',role:'<code>csdlhtx:lanh-dao</code>'},
+{a:'Quản trị hệ thống',w:'Quản trị hệ thống, người dùng, danh mục.',r:'2.2.2; CSDLHTX 05',role:'<code>csdlhtx:quan-tri</code>'},
+{a:'Biên tập viên, người dùng đơn vị tham gia sự kiện',w:'Chỉ có trong CSDLHTX 01, phần bị chép nhầm từ quy trình sự kiện; không có trong danh sách tác nhân 2.2.2.',r:'CSDLHTX 01',role:'<code>csdlhtx:bien-tap-vien</code>, <code>csdlhtx:nguoi-dung-su-kien</code> đang có trong base: nên bỏ khi YCKT sửa',gap:1}]};
+const GROUPS=[
+['Công chúng','người dân, tổ chức, doanh nghiệp đọc thông tin công khai, không cần đăng nhập',['●','','●','●','']],
+['Doanh nghiệp nhỏ và vừa','tài khoản doanh nghiệp: hồ sơ, tự đánh giá, sự kiện, phản ánh, học trực tuyến',['●','○','●','','']],
+['Tổ hợp tác, HTX, liên hiệp HTX','khu vực kinh tế tập thể: thông tin, sự kiện, học trực tuyến',['●','','●','●','○']],
+['Tư vấn viên','gửi, theo dõi phản ánh cùng doanh nghiệp',['●','','','','']],
+['Nhà cung cấp báo cáo','đăng báo cáo ngành, phân tích thị trường',['●','','','','']],
+['Cán bộ nội dung','biên tập viên, kiểm duyệt, xuất bản, lãnh đạo duyệt tin; chuyên viên nghiệp vụ KTTT',['●','','○','●','']],
+['Cơ quan hỗ trợ DNNVV','cán bộ đề xuất, cán bộ tổng hợp, lãnh đạo ở bộ, ngành, địa phương',['','●','●','','']],
+['Cán bộ phụ trách hỗ trợ DNNVV','chuyên viên hỗ trợ, tiếp nhận, xử lý hồ sơ; lãnh đạo phòng Hỗ trợ DN, HKD (suy luận: thuộc Cục)',['','●','','','']],
+['Cán bộ quản lý HTX','cán bộ quản lý của Cục; chuyên viên, lãnh đạo đơn vị ở bộ, ngành, tỉnh, UBND cấp xã',['','','','','●']],
+['Quản trị hệ thống','mỗi phần mềm một nhóm; quản trị P1 giữ tài khoản chung của cả cụm',['●','●','○','●','●']]];
+const FLOWS=[
+{f:'P1',t:'P2, P3, P4, P5',k:['P1P2','P1P3','P1P4','P1P5'],sso:1,w:'Đăng nhập một lần (kể cả VNeID), tài khoản, quyền vào từng phần mềm',r:'1.1.2; CTTDN 06; mục kết nối của 1.2.2, 1.3.2, 2.1.2'},
+{f:'P2',t:'P1, P3',k:['P1P2','P2P3'],w:'Bộ công cụ đánh giá DNNVV tiềm năng tham gia chuỗi giá trị',r:'QLHTDNNVV 01 B2–B3; UDTNTDD 03 B1–B2'},
+{f:'P1, P3',t:'P2',k:['P1P2','P2P3'],w:'Câu trả lời đánh giá của doanh nghiệp',r:'QLHTDNNVV 01 B4.2–B5; UDTNTDD 03 B4'},
+{f:'P2',t:'P1, P3',k:['P1P2','P2P3'],w:'Kết quả đánh giá, xếp loại',r:'QLHTDNNVV 01 B8; UDTNTDD 03 B6'},
+{f:'P2',t:'P1, P3',k:['P1P2','P2P3'],w:'Chương trình hỗ trợ DNNVV',r:'1.2.2 (tác nhân); UDTNTDD 02 B2'},
+{f:'P1',t:'P3',k:['P1P3'],w:'Tin tức, sự kiện, báo cáo ngành và thị trường, nhà cung cấp, đối tác, hiệp hội ngành nghề',r:'UDTNTDD 01 B1; 02 B1'},
+{f:'P3',t:'P1',k:['P1P3'],w:'Cập nhật hồ sơ DN, tài khoản (suy luận: ghi qua API của P1, vì app không có CSDL)',r:'UDTNTDD 04; sheet: UC app 27–28 ↔ P1 nhóm IX'},
+{f:'P4',t:'P3',k:['P3P4'],w:'Khóa học, lộ trình, tiến trình học, chứng nhận',r:'2.1.2 (kênh giao tiếp); sheet: app VI ↔ HTX II'},
+{f:'P4',t:'P5',k:['P4P5'],w:'Đồng bộ dữ liệu tổ hợp tác, HTX, liên hiệp HTX',r:'2.1.2; 2.2.2; sheet: HTX UC 115–116'},
+{f:'P5',t:'P4',k:['P4P5'],w:'Số liệu thống kê để công bố trên cổng',r:'2.1.2; 2.2.2'},
+{f:'P4',t:'P1',d:'⇄',k:['P1P4'],w:'Tin tức, khóa học, quá trình học',r:'2.1.2 (kết nối, tích hợp)'}];
+const EXT=[
+{s:'P1',sys:'HT thông tin quốc gia về đăng ký DN',via:'ESB đăng ký DN',why:'Xác thực doanh nghiệp khi đăng ký tài khoản'},
+{s:'P1',sys:'HT giải quyết TTHC của Bộ Tài chính, Cổng Dịch vụ công quốc gia',via:'LGSP, NDXP',why:'Đồng bộ tình hình xử lý thủ tục hành chính'},
+{s:'P1',sys:'CSDL quốc gia về dân cư',via:'Trục tích hợp Bộ Tài chính',why:'Xác minh người dùng tập trung (CTTDN 06)'},
+{s:'P1',sys:'VNeID',via:'NDOP, NDXP',why:'Đăng nhập bằng định danh điện tử'},
+{s:'P1',sys:'Trang hiện có của Cục: E-learning, Chuyển đổi số, A2F',via:'',why:'Đăng nhập một lần, đồng bộ người dùng'},
+{s:'P1',sys:'EMC, giám sát dịch vụ chính phủ số',via:'',why:'Gửi lượt truy cập, lượt xem trang, người dùng, tỷ lệ thoát (1.1.8.7.5)'},
+{s:'P2',sys:'HT thông tin quốc gia về đăng ký DN',via:'ESB đăng ký DN',why:'Đồng bộ danh mục ngành nghề kinh doanh'},
+{s:'P2',sys:'HT khai thác và chia sẻ CSDL phát triển DN',via:'ESB đăng ký DN',why:'Cung cấp API chia sẻ thông tin doanh nghiệp'},
+{s:'P2',sys:'Chứng thực chữ ký số chuyên dùng công vụ',via:'',why:'Ký số, kiểm tra chữ ký kế hoạch, dự toán, báo cáo'},
+{s:'P3',sys:'Không có',via:'',why:'Không kết nối trực tiếp; mọi dữ liệu qua API Gateway của cụm'},
+{s:'P4',sys:'HT thông tin quốc gia về đăng ký HTX',via:'ESB đăng ký DN',why:'Đồng bộ dữ liệu tổ hợp tác, HTX, liên hiệp HTX'},
+{s:'P4',sys:'CSDL chuyên ngành: thuế, hải quan, ngân hàng, tòa án',via:'LGSP, NDXP',why:'Bổ sung dữ liệu HTX'},
+{s:'P5',sys:'Cơ quan có thẩm quyền',via:'LGSP, NDXP',why:'06 API: thống kê; thông tin chung, thành viên, chi nhánh, văn phòng đại diện, doanh nghiệp của HTX'}];
+const ISS=[
+{t:'Ai sở hữu bộ công cụ đánh giá?',d:'Sheet đặt “Quản lý bộ công cụ đánh giá” và “Tra cứu kết quả đánh giá” ở P1 (nhóm I.6, I.7; 5 UC bổ sung). YCKT (QLHTDNNVV 01, UDTNTDD 03) cho P2 tạo bộ công cụ, chấm điểm và xếp loại; P1 và P3 chỉ hiển thị và thu câu trả lời.',rec:'Đề xuất: dữ liệu và chấm điểm đặt ở P2; 5 UC của P1 là giao diện gọi API của P2.'},
+{t:'Hồ sơ doanh nghiệp gốc nằm ở đâu?',d:'P1 quản lý và phê duyệt hồ sơ DNNVV (nhóm IX), app cập nhật hồ sơ qua P1. P2 cũng giữ dữ liệu DNNVV (đồng bộ từ đăng ký DN, thêm phân loại) và chia sẻ thông tin DN ra ngoài.',rec:'Cần chọn một nơi làm gốc; nơi kia đọc qua API.'},
+{t:'Thủ tục hành chính của HTX do P4 hay P5 xử lý?',d:'Thủ tục hành chính có ở cả 4 phần mềm web. P1 chỉ theo dõi, P2 xử lý hồ sơ hỗ trợ DNNVV. P4 ghi “nộp hồ sơ; tiếp nhận, xử lý”, P5 ghi “tiếp nhận, xử lý hồ sơ về hỗ trợ HTX”: hai bên chồng nhau.',rec:'Suy luận: P4 nhận hồ sơ nộp trực tuyến, P5 cho cán bộ đơn vị xử lý.'},
+{t:'App lấy sự kiện từ đâu, và có quản lý sự kiện không?',d:'YCKT 1.3.2 tự mâu thuẫn: lớp nghiệp vụ ghi app “tạo lập, phê duyệt, đăng tải” sự kiện, lớp ứng dụng chỉ ghi “xem”. Sheet cho app 13 UC sự kiện gồm cả quản lý và phê duyệt, map với cả P1 (I.5) và P4 (III).',rec:'Cần chốt nguồn sự kiện (P1, P4 hay cả hai) và app có làm phần quản lý hay không.'},
+{t:'Các chỗ YCKT chép nhầm hoặc tự mâu thuẫn',list:['Bộ chỉ tiêu: 2.2.2 giao cho cán bộ quản lý của Cục, còn CSDLHTX 02, 03 giao cho chuyên viên đơn vị tạo và lãnh đạo đơn vị duyệt.','Tư vấn viên (CTTDN 05), kiểm duyệt nội dung (CTTDN 01, 07), lãnh đạo phòng (QLHTDNNVV 06) có trong quy trình nhưng không có trong bảng tác nhân; chuyên viên tiếp nhận, xử lý hồ sơ có ở 1.2.2 nhưng không có ở bảng 1.2.4.','CSDLHTX 01 tên “Quản lý HTX” nhưng các bước là quy trình sự kiện: thiếu quy trình quản lý HTX thật.','UDTNTDD 06 (báo cáo triển khai trên app) chép từ QLHTDNNVV 06, không có trong 1.3.2 lẫn 54 UC app của sheet.','CTTDN 06 (quản lý người dùng tập trung của P1) ghi tác nhân là “Quản trị hệ thống (HT QL&HT DNNVV)”.','Bảng tác nhân 1.2.4 thiếu STT 2; ba tác nhân hệ thống cùng một mô tả “trao đổi dữ liệu với HT ứng dụng di động”.'],rec:'Đề nghị bên lập YCKT sửa trước khi chốt phạm vi.'}];
+const MX=[
+['Tin bài, trang, giao diện','quản lý','','xem','quản lý, duyệt 3 bước',''],
+['Sự kiện, đăng ký tham dự','quản lý','','quản lý, đăng ký','quản lý','',4],
+['E-learning','','','học','quản lý',''],
+['Bộ công cụ đánh giá','làm, xem kết quả','tạo, chấm điểm','làm, xem kết quả','','',1],
+['Chương trình hỗ trợ DNNVV','công bố, nhận đăng ký','tạo, đăng tải','tra cứu','',''],
+['Hồ sơ doanh nghiệp','quản lý, phê duyệt','DNNVV, phân loại','cập nhật','','',2],
+['Thông tin HTX','','','','thu thập','quản lý (gốc)'],
+['Thủ tục hành chính','theo dõi','xử lý','','nộp, xử lý','xử lý',3],
+['Báo cáo thống kê, dashboard','có','có','','có','có'],
+['Danh mục','riêng','riêng','','riêng','riêng'],
+['Tài khoản, phân quyền','quản lý tập trung','dùng SSO','dùng SSO','dùng SSO','dùng SSO']];
+const EDGES={P1P2:{a:'P1',b:'P2',both:1,lab:['đánh giá,','chương trình']},P1P3:{a:'P1',b:'P3',both:1,lab:['tin, sự kiện,','hồ sơ DN']},P2P3:{a:'P2',b:'P3',both:1,lab:['đánh giá,','chương trình']},P3P4:{a:'P4',b:'P3',both:0,lab:['E-learning']},P4P5:{a:'P4',b:'P5',both:1,lab:['dữ liệu HTX ⇄','thống kê']},P1P4:{a:'P1',b:'P4',both:1,lab:['tin tức, khóa học']}};
+const SSO=['P2','P3','P4','P5'];
+const L={wide:{P1:[.16,.27],P2:[.13,.74],P3:[.52,.66],P4:[.82,.27],P5:[.84,.74],A:[.03,.07,'start'],B:[.97,.07,'end']},narrow:{P1:[.25,.08],P2:[.75,.22],P3:[.62,.45],P4:[.25,.70],P5:[.56,.90],A:[.04,.028,'start'],B:[.96,.985,'end']}};
+const KEY={data:'Đường nâu là dữ liệu đi qua API Gateway; mũi tên chỉ chiều. Khung nét đứt: không có CSDL riêng. Bấm một phần mềm hoặc một đường để xem chi tiết.',sso:'P1 giữ tài khoản và quyền. Bốn phần mềm còn lại đăng nhập qua P1 (SSO, VNeID); quyền vào từng phần mềm do P1 gán.',issue:'Số hồng là chỗ YCKT và sheet chưa khớp, cần chốt trước khi làm.'};
+const st={layer:'data',sel:{type:'node',id:'P1'}};
+const fig=document.getElementById('map'),svg=document.getElementById('svg'),detailEl=document.getElementById('detail');
+const ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+function draw(){
+  const W=fig.clientWidth;if(!W)return;
+  const wide=W>=700,H=wide?Math.round(Math.min(600,Math.max(460,W*.6))):(W<480?760:820);
+  if(fig.style.height!==H+'px')fig.style.height=H+'px';
+  const lay=wide?L.wide:L.narrow,nw=W<520?140:156,nh=56,P={};
+  for(const id in SW)P[id]={x:lay[id][0]*W,y:lay[id][1]*H};
+  const R=wide?Math.min(W,H)*.17:Math.min(W*.17,66);
+  const isl=(ids,pairs)=>{const pts=ids.map(i=>P[i]);for(const [a,b] of pairs){const p=P[a],q=P[b],n=Math.ceil(Math.hypot(q.x-p.x,q.y-p.y)/(R*.7));for(let i=1;i<n;i++)pts.push({x:p.x+(q.x-p.x)*i/n,y:p.y+(q.y-p.y)*i/n})}return pts};
+  const land=[...isl(['P1','P2','P3'],[['P1','P2'],['P1','P3'],['P2','P3']]),...isl(['P4','P5'],[['P4','P5']])];
+  const circ=(pts,r,f)=>pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${f}"/>`).join('');
+  const clip=(p,q)=>{const dx=q.x-p.x,dy=q.y-p.y,t=Math.min((nw/2+7)/Math.abs(dx||1e-6),(nh/2+7)/Math.abs(dy||1e-6));return{x:p.x+dx*t,y:p.y+dy*t}};
+  const at=(a,b,t)=>{const s=clip(P[a],P[b]),e=clip(P[b],P[a]);return{s,e,x:s.x+(e.x-s.x)*t,y:s.y+(e.y-s.y)*t}};
+  let out=`<defs><marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--brown)"/></marker><marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mag)"/></marker></defs>`;
+  out+=circ(land,R+16,'var(--shoal)')+circ(land,R,'var(--land)')+circ(Object.keys(SW).map(i=>P[i]),R*.62,'var(--hill)');
+  out+=`<text class="il" x="${lay.A[0]*W}" y="${lay.A[1]*H}" text-anchor="${lay.A[2]}">HTTT QG về hỗ trợ DNNVV</text><text class="il" x="${lay.B[0]*W}" y="${lay.B[1]*H}" text-anchor="${lay.B[2]}">HTTT QG về Hợp tác xã</text>`;
+  const list=st.layer==='sso'?SSO.map(id=>({k:'P1'+id,a:'P1',b:id,both:0,lab:['SSO, quyền'],t:.6})):Object.entries(EDGES).map(([k,e])=>({k,...e,t:.5}));
+  let labs='';
+  for(const e of list){
+    const g=at(e.a,e.b,e.t),on=st.sel.type==='edge'&&st.sel.k===e.k,m=on?'mm':'mb';
+    const xy=`x1="${g.s.x.toFixed(1)}" y1="${g.s.y.toFixed(1)}" x2="${g.e.x.toFixed(1)}" y2="${g.e.y.toFixed(1)}"`;
+    out+=`<g class="edge${on?' on':''}${st.layer==='issue'?' fade':''}" data-k="${e.k}"><line class="hit" ${xy}/><line class="ln" ${xy} marker-end="url(#${m})"${e.both?` marker-start="url(#${m})"`:''}/></g>`;
+    if(st.layer!=='issue'){const y0=g.y-(e.lab.length-1)*8+4;labs+=`<text class="lab${on?' on':''}" x="${g.x.toFixed(1)}" y="${y0.toFixed(1)}">${e.lab.map((l,i)=>`<tspan x="${g.x.toFixed(1)}" dy="${i?16:0}">${l}</tspan>`).join('')}</text>`}
+  }
+  for(const id in SW){
+    const {x,y}=P[id],on=st.sel.type==='node'&&st.sel.id===id;
+    out+=`<g class="node${on?' on':''}${id==='P3'?' nodb':''}" data-id="${id}" tabindex="0" role="button" aria-label="${id} ${SW[id].full}"><rect class="sh" x="${x-nw/2+4}" y="${y-nh/2+5}" width="${nw}" height="${nh}" rx="10"/><rect class="bx" x="${x-nw/2}" y="${y-nh/2}" width="${nw}" height="${nh}" rx="10"/><text class="cd" x="${x}" y="${y-4}">${id}</text><text class="nm" x="${x}" y="${y+16}">${SW[id].short}</text></g>`;
+  }
+  out+=labs;
+  if(st.layer==='issue'){
+    const pos=[at('P1','P2',.5),{x:P.P2.x+nw/2-4,y:P.P2.y-nh/2-4},at('P4','P5',.5),{x:P.P3.x+nw/2-4,y:P.P3.y-nh/2-4}];
+    pos.forEach((p,i)=>{const on=st.sel.type==='issue'&&st.sel.n===i+1;out+=`<g class="iss${on?' on':''}" data-i="${i+1}" tabindex="0" role="button" aria-label="Cần chốt ${i+1}: ${ISS[i].t}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="14"/><text x="${p.x.toFixed(1)}" y="${(p.y+5).toFixed(1)}">${i+1}</text></g>`});
+  }
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=out;
+}
+function detail(){
+  const s=st.sel;let h='';
+  if(s.type==='node'){
+    const w=SW[s.id],fl=FLOWS.filter(f=>f.f.includes(s.id)||f.t.includes(s.id)),ex=EXT.filter(e=>e.s===s.id);
+    h=`<h2>${s.id}: ${w.full}</h2><p class="meta">${w.sys}. ${w.src}</p><p>${w.role} <a href="#sw-${s.id}">Ai làm gì trên ${s.id}</a></p><h3>Trong cụm</h3>`+ul(fl.map(f=>`<b>${f.f} ${f.d||'→'} ${f.t}</b>: ${f.w}`))+'<h3>Ra ngoài</h3>'+ul(ex.map(e=>`<b>${e.sys}</b>: ${e.why}`));
+  }else if(s.type==='edge'){
+    const sso=st.layer==='sso',e=sso?{a:'P1',b:s.k.slice(2),both:0}:EDGES[s.k];
+    const fl=FLOWS.filter(f=>f.k.includes(s.k)&&!!f.sso===sso);
+    h=`<h2>${e.a} ${e.both?'⇄':'→'} ${e.b}</h2><p class="meta">${SW[e.a].full} và ${SW[e.b].full}</p>`+ul(fl.map(f=>`<b>${f.f} ${f.d||'→'} ${f.t}</b>: ${f.w}<br><span class="ref">${f.r}</span>`));
+  }else{
+    const i=ISS[s.n-1];
+    h=`<h2>${s.n}. ${i.t}</h2><p>${i.d}</p><p class="rec">${i.rec}</p>`;
+  }
+  detailEl.innerHTML=h;
+}
+function render(){
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layer===st.layer));
+  document.getElementById('key').textContent=KEY[st.layer];
+  draw();detail();
+}
+function setLayer(l){st.layer=l;st.sel=l==='issue'?{type:'issue',n:1}:{type:'node',id:st.sel.id||'P1'};render()}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLayer(b.dataset.layer)});
+function pick(t){
+  const n=t.closest('[data-id]'),k=t.closest('[data-k]'),i=t.closest('[data-i]');
+  if(n)st.sel={type:'node',id:n.dataset.id};else if(i)st.sel={type:'issue',n:+i.dataset.i};else if(k)st.sel={type:'edge',k:k.dataset.k};else return false;
+  render();const f=svg.querySelector(n?`[data-id="${n.dataset.id}"]`:i?`[data-i="${i.dataset.i}"]`:null);if(f)f.focus({preventScroll:true});return true;
+}
+svg.addEventListener('click',e=>pick(e.target));
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&pick(e.target))e.preventDefault()});
+document.getElementById('grt').innerHTML=GROUPS.map(g=>`<tr><td data-l="Nhóm"><b>${g[0]}</b><br><span class="ref">${g[1]}</span></td>${g[2].map((c,i)=>`<td data-l="P${i+1}">${c?`<span class="dot" title="${c==='●'?'trực tiếp':'gián tiếp'}">${c}</span>`:''}</td>`).join('')}</tr>`).join('');
+document.getElementById('swb').innerHTML=Object.entries(SW).map(([id,w])=>`<article class="sw" id="sw-${id}"><div><h3><span class="code">${id}</span> ${w.full}</h3><p class="meta">${w.sys}. ${w.src}</p><p>${w.purpose}</p><h4>Chức năng chính</h4>${ul(w.fn)}<h4>Giữ dữ liệu</h4><p>${w.data}</p></div><div class="scroll"><table class="stack act"><thead><tr><th>Tác nhân</th><th>Làm gì trên ${id}</th><th>Căn cứ</th><th>Role trong base</th></tr></thead><tbody>${ACT[id].map(a=>`<tr><td data-l="Tác nhân"><b>${a.a}</b></td><td data-l="Làm gì">${a.w}</td><td data-l="Căn cứ" class="ref">${a.r}</td><td data-l="Role"${a.gap?' class="gap"':''}>${a.role}</td></tr>`).join('')}</tbody></table></div></article>`).join('');
+document.getElementById('flt').innerHTML=FLOWS.map((f,i)=>`<tr><td data-l="Từ → đến"><button type="button" class="go" data-row="${i}">${f.f} ${f.d||'→'} ${f.t}</button></td><td data-l="Dữ liệu">${f.w}</td><td data-l="Căn cứ" class="ref">${f.r}</td></tr>`).join('');
+document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;const f=FLOWS[+b.dataset.row];st.layer=f.sso?'sso':'data';st.sel={type:'edge',k:f.k[0]};render();fig.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
+document.getElementById('mxt').innerHTML=MX.map(r=>`<tr><td>${r[0]}${r[6]?`<a class="n" href="#cc${r[6]}" aria-label="Cần chốt ${r[6]}">${r[6]}</a>`:''}</td>${r.slice(1,6).map(c=>`<td>${c?`<span class="c">${c}</span>`:''}</td>`).join('')}</tr>`).join('');
+document.getElementById('ext').innerHTML=EXT.map(e=>`<tr><td data-l="Phần mềm" class="code">${e.s}</td><td data-l="Hệ thống">${e.sys}</td><td data-l="Qua">${e.via}</td><td data-l="Để làm gì">${e.why}</td></tr>`).join('');
+document.getElementById('isl').innerHTML=ISS.map((x,i)=>`<li id="cc${i+1}"><h3><span class="n">${i+1}</span>${x.t}</h3>${x.d?`<p>${x.d}</p>`:''}${x.list?ul(x.list):''}<p class="rec">${x.rec}</p></li>`).join('');
+const ro=new ResizeObserver(()=>draw());ro.observe(fig);
+render();
+}
+</script>
+</body>
+</html>

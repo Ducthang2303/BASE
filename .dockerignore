@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/logs/
+**/TestResults/
+**/.vs/
+.git/
+.env
+deploy/
+**/node_modules/
+**/dist/

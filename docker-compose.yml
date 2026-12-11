@@ -1,0 +1,135 @@
+# Môi trường dev đầy đủ: Oracle + Keycloak + gateway + 4 service + 4 web.
+# P3 (ứng dụng di động) không có backend/CSDL riêng: app ở src/mobile gọi API của P1, P2, P4 qua gateway.
+# Chuẩn bị: cp .env.example .env rồi điền mật khẩu. Chạy: docker compose up -d --build
+# Chỉ hạ tầng (để chạy service bằng dotnet run / IDE): docker compose up -d oracle keycloak
+name: aed
+
+x-service: &service
+  restart: unless-stopped
+  depends_on:
+    oracle:
+      condition: service_healthy
+    keycloak:
+      condition: service_started
+
+x-service-env: &service-env
+  ASPNETCORE_ENVIRONMENT: Development
+  # Token do trình duyệt lấy qua localhost:8180 nên issuer là URL đó; còn trong mạng docker
+  # service đọc metadata/khóa ký qua tên nội bộ keycloak:8080.
+  Auth__Authority: http://localhost:8180/realms/aed
+  Auth__MetadataAddress: http://keycloak:8080/realms/aed/.well-known/openid-configuration
+  Auth__RequireHttpsMetadata: "false"
+
+x-web-env: &web-env
+  # Origin đưa vào CSP của nginx (connect-src, frame-src); phải khớp public/config.json.
+  API_ORIGIN: http://localhost:8080
+  KEYCLOAK_ORIGIN: http://localhost:8180
+
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_SYS_PASSWORD:?Điền ORACLE_SYS_PASSWORD trong .env}
+      AED_DB_PASSWORD: ${AED_DB_PASSWORD:?Điền AED_DB_PASSWORD trong .env}
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./deploy/oracle/init:/container-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Điền KEYCLOAK_ADMIN_PASSWORD trong .env}
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./deploy/keycloak/aed-realm.json:/opt/keycloak/data/import/aed-realm.json:ro
+
+  gateway:
+    build: { context: ., dockerfile: src/services/gateway/Dockerfile }
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      ReverseProxy__Clusters__congdn__Destinations__d1__Address: http://congdn-service:8080
+      ReverseProxy__Clusters__dnnvv__Destinations__d1__Address: http://dnnvv-service:8080
+      ReverseProxy__Clusters__conghtx__Destinations__d1__Address: http://conghtx-service:8080
+      ReverseProxy__Clusters__csdlhtx__Destinations__d1__Address: http://csdlhtx-service:8080
+    ports:
+      - "8080:8080"
+    depends_on: [keycloak]
+
+  congdn-service:
+    <<: *service
+    build: { context: ., dockerfile: src/services/congdn-service/Dockerfile }
+    environment:
+      <<: *service-env
+      ConnectionStrings__Oracle: User Id=DN;Password=${AED_DB_PASSWORD};Data Source=oracle:1521/FREEPDB1
+    ports:
+      - "8081:8080"
+
+  dnnvv-service:
+    <<: *service
+    build: { context: ., dockerfile: src/services/dnnvv-service/Dockerfile }
+    environment:
+      <<: *service-env
+      ConnectionStrings__Oracle: User Id=DNNVV;Password=${AED_DB_PASSWORD};Data Source=oracle:1521/FREEPDB1
+    ports:
+      - "8082:8080"
+
+  conghtx-service:
+    <<: *service
+    build: { context: ., dockerfile: src/services/conghtx-service/Dockerfile }
+    environment:
+      <<: *service-env
+      ConnectionStrings__Oracle: User Id=HTX;Password=${AED_DB_PASSWORD};Data Source=oracle:1521/FREEPDB1
+    ports:
+      - "8084:8080"
+
+  csdlhtx-service:
+    <<: *service
+    build: { context: ., dockerfile: src/services/csdlhtx-service/Dockerfile }
+    environment:
+      <<: *service-env
+      ConnectionStrings__Oracle: User Id=HTXDB;Password=${AED_DB_PASSWORD};Data Source=oracle:1521/FREEPDB1
+    ports:
+      - "8085:8080"
+
+  # Web (P3 là app di động nên không có web). Cổng cố định vì Keycloak và CORS gateway đã khai báo.
+  # Cấu hình runtime: public/config.json của từng app; môi trường khác thì mount đè /usr/share/nginx/html/config.json.
+  congdn-web:
+    build: { context: src/frontend, args: { APP: congdn-web } }
+    environment: *web-env
+    ports:
+      - "5173:80"
+
+  dnnvv-web:
+    build: { context: src/frontend, args: { APP: dnnvv-web } }
+    environment: *web-env
+    ports:
+      - "5174:80"
+
+  conghtx-web:
+    build: { context: src/frontend, args: { APP: conghtx-web } }
+    environment: *web-env
+    ports:
+      - "5175:80"
+
+  csdlhtx-web:
+    build: { context: src/frontend, args: { APP: csdlhtx-web } }
+    environment: *web-env
+    ports:
+      - "5176:80"
+
+volumes:
+  oracle-data:

@@ -1,0 +1,24 @@
+# Image nginx thay ${API_ORIGIN}, ${KEYCLOAK_ORIGIN} bằng biến môi trường lúc khởi động
+# (envsubst trên /etc/nginx/templates). Biến của nginx như $uri không bị đụng.
+server {
+    listen 80;
+    listen [::]:80;
+    root /usr/share/nginx/html;
+
+    # YCKT 3.2: script chỉ từ tên miền của trang, cấm script nội tuyến và eval; khung nhúng chỉ từ
+    # danh sách cho phép (Keycloak cho SSO). connect-src: gateway API + Keycloak (lấy/làm mới token).
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' ${API_ORIGIN} ${KEYCLOAK_ORIGIN}; frame-src 'self' ${KEYCLOAK_ORIGIN}; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # config.json thay theo môi trường (mount đè khi deploy), không cache.
+    location = /config.json {
+        add_header Cache-Control "no-store";
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    # SPA: đường dẫn không phải file tĩnh trả index.html để React Router xử lý.
+    location / {
+        try_files $uri /index.html;
+    }
+}

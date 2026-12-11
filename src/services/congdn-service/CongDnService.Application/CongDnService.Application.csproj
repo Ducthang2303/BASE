@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\shared\AED.Common\AED.Common.csproj" />
+    <ProjectReference Include="..\..\..\shared\AED.Contracts\AED.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\shared\AED.Domain\AED.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

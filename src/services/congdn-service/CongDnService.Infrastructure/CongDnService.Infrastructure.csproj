@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\CongDnService.Application\CongDnService.Application.csproj" />
+    <ProjectReference Include="..\..\..\shared\AED.Infrastructure\AED.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

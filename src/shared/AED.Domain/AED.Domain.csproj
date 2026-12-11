@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\AED.Common\AED.Common.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,33 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.nupkg
+*.snupkg
+TestResults/
+logs/
+
+# Frontend
+node_modules/
+dist/
+.angular/
+.vite/
+
+# Env / Secrets
+.env
+.env.local
+.env.*.local
+appsettings.Development.json
+appsettings.Staging.json
+appsettings.Production.json
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
