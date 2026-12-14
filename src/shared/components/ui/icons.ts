@@ -23,6 +23,7 @@ export {
   LineChartOutlined,
   MailOutlined,
   MessageOutlined,
+  ProfileOutlined,
   QuestionCircleOutlined,
   ReadOutlined,
   RightOutlined,
