@@ -3,6 +3,8 @@
  * Bố cục: banner (h1 + ô tìm kiếm + tìm kiếm phổ biến) → 2 cột:
  *   trái: Tin tức, Dịch vụ hỗ trợ doanh nghiệp, Thông tin tư liệu; phải: Sự kiện, khối Hỗ trợ doanh nghiệp.
  * Header/menu/footer nằm ở app/layout.tsx. Khối nội dung dùng SectionCard (shared/components/ui).
+ * Điện thoại (≤ 860px, Figma "phone-content"): cùng HTML, CSS đổi bố cục: tin dạng hàng, sự kiện vuốt ngang,
+ * dịch vụ lưới 2×2, ẩn khối Hỗ trợ doanh nghiệp cột phải (Figma mobile không có; các link này vẫn có ở footer).
  * Server Component: nội dung có sẵn trong HTML cho SEO; 1 thẻ <h1> duy nhất (trong banner).
  */
 
@@ -55,9 +57,6 @@ const SUPPORT_LINKS = [
   { href: '/lien-he', label: 'Liên hệ bộ phận hỗ trợ', icon: <CustomerServiceOutlined /> },
 ]
 
-// Chiều cao cột biểu đồ trang trí ở banner, lấy từ Figma (px).
-const HERO_BARS = [54, 86, 66, 108, 74, 92, 115]
-
 /** Ngày + địa điểm của tin/sự kiện. */
 function Meta({ date, location }: { date?: string; location?: string }) {
   if (!date && !location) return null
@@ -83,15 +82,10 @@ export default async function HomePage() {
   return (
     <div className="home">
       <section className="home-hero">
-        <div className="home-hero-art" aria-hidden>
-          <div className="home-hero-bars">
-            {HERO_BARS.map((h, i) => (
-              <span key={i} style={{ height: h }} />
-            ))}
-          </div>
-          <div className="home-hero-building" />
-        </div>
-        <div className="container home-hero-inner">
+        {/* Hình trang trí (Figma "Container + Shadow", ảnh 3x 1635×402); alt rỗng vì chỉ để trang trí. */}
+        <Image src="/images/hero-art.png" alt="" width={545} height={134} className="home-hero-art" priority />
+        {/* container-wide (lề 50px như header): chữ banner thẳng hàng với logo APED. */}
+        <div className="container-wide home-hero-inner">
           <h1 className="home-hero-title">
             Cổng thông tin doanh nghiệp <span>nhỏ và vừa</span>
           </h1>
@@ -104,7 +98,11 @@ export default async function HomePage() {
               placeholder="Tìm kiếm tin tức, văn bản pháp luật, báo cáo, dịch vụ hỗ trợ..."
               aria-label="Từ khoá tìm kiếm"
             />
-            <button type="submit">Tìm kiếm</button>
+            {/* Điện thoại chỉ hiện icon kính lúp (Figma mobile), nên có aria-label. */}
+            <button type="submit" aria-label="Tìm kiếm">
+              <span className="home-search-btn-text">Tìm kiếm</span>
+              <SearchOutlined className="home-search-btn-icon" />
+            </button>
           </form>
           <p className="home-popular">
             <span>Tìm kiếm phổ biến:</span>
@@ -117,7 +115,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div className="container home-grid">
+      <div className="container-wide home-grid">
         <div className="home-col">
           <SectionCard title="Tin tức" moreHref="/blog">
             <article className="home-featured">
@@ -134,16 +132,27 @@ export default async function HomePage() {
                   Đọc tiếp →
                 </Link>
               </div>
+              {/* Mũi tên › chỉ hiện trên điện thoại, nơi tin hiển thị dạng hàng (Figma mobile). */}
+              <RightOutlined className="home-row-arrow" aria-hidden />
             </article>
             <ul className="home-news-cards">
               {news.map((item, i) => (
                 <li key={i} className="home-news-card">
                   {/* Chưa có ảnh: khối gradient giữ chỗ như Figma. */}
-                  <div className="home-thumb" />
-                  <h3>
-                    <Link href={item.href}>{item.title}</Link>
-                  </h3>
-                  <p>{item.summary}</p>
+                  {item.image ? (
+                    <Image src={item.image} alt={item.title} width={108} height={75} className="home-thumb" />
+                  ) : (
+                    <div className="home-thumb" />
+                  )}
+                  <div>
+                    <h3>
+                      <Link href={item.href}>{item.title}</Link>
+                    </h3>
+                    <p>{item.summary}</p>
+                    {/* Ngày chỉ hiện trên điện thoại (thẻ desktop trong Figma không có ngày). */}
+                    <Meta date={item.date} location={item.location} />
+                  </div>
+                  <RightOutlined className="home-row-arrow" aria-hidden />
                 </li>
               ))}
             </ul>
@@ -158,7 +167,7 @@ export default async function HomePage() {
             ))}
           </SectionCard>
 
-          <SectionCard title="Thông tin, tư liệu doanh nghiệp" moreHref="/van-ban-phap-luat" bodyClassName="home-tiles">
+          <SectionCard title="Thông tin, tư liệu doanh nghiệp" moreHref="/van-ban-phap-luat" bodyClassName="home-tiles home-docs">
             {DOCUMENTS.map((d) => (
               <Link key={d.href} href={d.href} className="home-doc">
                 <span className="home-doc-icon">{d.icon}</span>
@@ -169,6 +178,7 @@ export default async function HomePage() {
         </div>
 
         <aside className="home-col">
+          {/* Điện thoại: danh sách sự kiện thành dải vuốt ngang (scroll-snap), xem CSS .home-events. */}
           <SectionCard title="Sự kiện doanh nghiệp" moreHref="/su-kien">
             <ul className="home-events">
               {events.map((e) => (

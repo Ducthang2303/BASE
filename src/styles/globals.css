@@ -60,7 +60,7 @@ img {
   --brand-footer: linear-gradient(90deg, #0b5fa8, #0b3163);
   --brand-thumb: linear-gradient(155deg, #08639b 15%, #2ab3d5 61%, #045382 85%);
   /* Chiều cao thanh tab đáy trên điện thoại (MobileTabBar); body chừa đúng khoảng này. */
-  --tabbar-height: 60px;
+  --tabbar-height: 70px;
 }
 
 /* 1260px nội dung + 2 × 16px lề = khung Figma. */
@@ -71,9 +71,26 @@ img {
   padding: 0 16px;
 }
 
+/* Khung rộng của Figma (frame 1440px) cho header, banner trang chủ, footer, lưới trang chủ: rộng hơn
+   .container (1260px, chỉ menu chính dùng). Lề 50px theo Figma header/footer, banner dùng chung để chữ
+   thẳng hàng với logo; lưới trang chủ tự đặt lề 24px. */
+.container-wide {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 50px;
+}
+
 /* ----- Header (layouts/header) ----- */
+/* Sticky: dòng logo + menu chính luôn ở đầu màn hình khi cuộn.
+   top = env(safe-area-inset-top): trong app iOS dừng ngay dưới tai thỏ (body::before đã che vùng đó).
+   z-index 800: trên nội dung trang, dưới Drawer/Modal của antd (1000) và dải che tai thỏ (1000). */
 .site-header {
+  position: sticky;
+  top: env(safe-area-inset-top);
+  z-index: 800;
   background: #fff;
+  box-shadow: 0 2px 8px rgba(17, 53, 90, 0.12);
 }
 
 .header-top {
@@ -135,7 +152,17 @@ img {
   font-size: 10px;
 }
 
-/* Menu chính: dải gradient, các mục giãn đều trong khung 1260px. */
+/* Nút Đăng nhập theo Figma: cao 37px (padding 10px 18px), bo 6px, chữ 14px semibold.
+   Selector 2 class để thắng CSS-in-JS của antd (:where nên chỉ 1 class), không sửa class .ant-*. */
+.header-actions .header-login {
+  height: 37px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Menu chính (Figma "Menu chính", node 872:5601): cao 44px, 7 mục giãn đều (space-between)
+   trong khung 1260px, mỗi mục padding ngang 16px, chữ 13px đậm. */
 .main-nav {
   background: var(--brand-menu);
 }
@@ -168,10 +195,6 @@ img {
 .main-nav-item.has-children:hover > .main-nav-link,
 .main-nav-item.has-children:focus-within > .main-nav-link {
   background: rgba(255, 255, 255, 0.18);
-}
-
-.main-nav-caret {
-  font-size: 10px;
 }
 
 /* Danh mục thả xuống: mở bằng :hover / :focus-within (Nav.tsx), mục cuối hàng thì canh phải để không tràn. */
@@ -1163,54 +1186,16 @@ button.eform-empty-step {
   background: rgba(255, 255, 255, 0.6);
 }
 
-/* Hình trang trí bên phải banner: cột biểu đồ + toà nhà, chỉ CSS (Figma vẽ bằng khối, không có ảnh). */
+/* Hình trang trí bên phải banner (Figma node 2005:5779): 545×134px bám đáy-phải, banner cao 188px nên
+   phía trên chừa ~54px như Figma (không kéo cao bằng banner). Màn hẹp thì thu nhỏ giữ tỉ lệ (max-width). */
 .home-hero-art {
   position: absolute;
-  inset: 0 0 0 62%;
-  opacity: 0.85;
+  right: 0;
+  bottom: 0;
+  width: 545px;
+  max-width: 45%;
+  height: auto;
   pointer-events: none;
-}
-
-.home-hero-bars {
-  position: absolute;
-  bottom: 0;
-  left: 16px;
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  opacity: 0.38;
-}
-
-.home-hero-bars span {
-  width: 30px;
-  border: 1px solid #2b8cc0;
-  background: repeating-linear-gradient(90deg, #4ba4d9 0 5px, #8bd0fa 5px 10px);
-}
-
-.home-hero-building {
-  position: absolute;
-  bottom: 0;
-  right: -22px;
-  width: 279px;
-  height: 98px;
-  border: 4px solid #9db9c9;
-  border-bottom-width: 12px;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 15px, #b9cfdf 15px 40px) 0 12px / 100% 62px no-repeat,
-    linear-gradient(180deg, #fff, #e8eff5);
-  box-shadow: -5px 2px 7px #93bac8;
-}
-
-.home-hero-building::before {
-  content: '';
-  position: absolute;
-  left: -4px;
-  right: -4px;
-  top: -30px;
-  height: 26px;
-  background: #fff;
-  border: 3px solid #90afc4;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .home-grid {
@@ -1218,7 +1203,7 @@ button.eform-empty-step {
   grid-template-columns: minmax(0, 1fr) 419px;
   gap: 20px;
   align-items: start;
-  padding-top: 26px;
+  padding: 26px 24px 0;
 }
 
 .home-col {
@@ -1241,7 +1226,7 @@ button.eform-empty-step {
 
 .home-featured {
   display: grid;
-  grid-template-columns: 343px minmax(0, 1fr);
+  grid-template-columns: 342px minmax(0, 1fr);
   gap: 16px;
   padding-bottom: 13px;
   border-bottom: 1px solid #e0eaf2;
@@ -1295,7 +1280,8 @@ button.eform-empty-step {
 }
 
 .home-news-card {
-  padding: 7px;
+  min-height: 197px;
+  padding: 7px 7px 7px 13px;
   border: 1px solid #d6e5ef;
   border-radius: 7px;
 }
@@ -1353,7 +1339,7 @@ button.eform-empty-step {
 }
 
 .home-tile-icon {
-  font-size: 30px;
+  font-size: 32px;
   color: #1d5f96;
 }
 
@@ -1372,7 +1358,7 @@ button.eform-empty-step {
   flex-direction: column;
   justify-content: center;
   gap: 9px;
-  min-height: 82px;
+  min-height: 92px;
   padding: 9px;
   border-color: #d9e8f4;
   background: linear-gradient(180deg, #fff, #edf5fa);
@@ -1383,8 +1369,14 @@ button.eform-empty-step {
 }
 
 .home-doc-icon {
-  font-size: 28px;
+  font-size: 30px;
   color: #1d5f96;
+}
+
+/* Khối Tư liệu: Figma gap 7px, lề ngang 10px (khác lưới Dịch vụ 9px / 12px). */
+.home-docs {
+  gap: 7px;
+  padding: 0 10px 12px;
 }
 
 .home-events {
@@ -1472,6 +1464,20 @@ button.eform-empty-step {
   font-size: 10px;
 }
 
+/* Phần chỉ hiện trên điện thoại (mũi tên ›, ngày trong thẻ tin, icon nút tìm kiếm); @media ≤ 860px bật lại.
+   Có tiền tố .home: CSS .anticon của antd chèn lúc chạy (display: inline-flex) sẽ đè selector 1 class. */
+.home .home-row-arrow,
+.home .home-news-card .home-meta,
+.home .home-search-btn-icon {
+  display: none;
+}
+
+.home-news-card img.home-thumb {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
 /* ===== Responsive khung trang + trang chủ ===== */
 @media (max-width: 1200px) {
   .main-nav-link {
@@ -1511,50 +1517,373 @@ button.eform-empty-step {
   }
 }
 
-/* Điện thoại: ẩn menu chính + liên kết nhanh, điều hướng bằng thanh tab đáy. */
+/* ===== Điện thoại (Figma "phone-content", khung 390px) =====
+   Cùng HTML với desktop, chỉ đổi bố cục bằng CSS để không phải render 2 bản (SEO, hydrate). */
 @media (max-width: 860px) {
+  /* Lề 50px của khung rộng quá lớn trên điện thoại. */
+  .container-wide {
+    padding: 0 16px;
+  }
+
   body {
+    background: #f5f8fb;
     padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
   }
 
-  .header-top {
-    min-height: 64px;
+  /* Header: dải navy, logo + tên cơ quan chữ trắng; ẩn liên kết nhanh, ngôn ngữ, Đăng nhập
+     (Tài khoản nằm trong tab "Thêm"); menu chính thay bằng thanh tab đáy. */
+  .site-header {
+    background: #0a3770;
   }
 
-  .brand-divider,
+  .header-top {
+    min-height: 63px;
+    padding: 8px 12px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-divider {
+    width: 1px;
+    height: 28px;
+    background: #fff;
+  }
+
   .brand-agency,
+  .brand-parent {
+    font-size: 8px;
+    line-height: 9.44px;
+    letter-spacing: 0;
+    color: #fff;
+  }
+
+  .brand-parent {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .header-actions,
   .main-nav {
     display: none;
   }
 
+  /* Thanh tab đáy: thẻ trắng bo góc trên, mục đang chọn nền xanh nhạt (Figma "bottom-nav"). */
   .mobile-tabbar {
     position: fixed;
     inset: auto 0 0;
     z-index: 900;
     display: flex;
     height: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
-    padding: 0 6px env(safe-area-inset-bottom);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     background: #fff;
-    border-top: 1px solid #e3ebf2;
-    box-shadow: 0 -4px 12px rgba(17, 53, 90, 0.06);
+    border: 1px solid #dce7f1;
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -5px 18px rgba(19, 62, 110, 0.08);
   }
 
-  .home-hero-art {
+  .mobile-tab {
+    margin: 0;
+    gap: 4px;
+    border-radius: 11px;
+    font-size: 12px;
+    letter-spacing: -0.12px;
+    color: #8999a9;
+  }
+
+  .mobile-tab .anticon {
+    font-size: 22px;
+  }
+
+  .mobile-tab.is-active {
+    background: #e7f2fc;
+    color: #0865ad;
+  }
+
+  /* SectionCard: thẻ bo 12px, tiêu đề chữ thường, không nền gradient. */
+  .section-card {
+    border-color: #e3edf5;
+    border-radius: 12px;
+    box-shadow: 0 2px 3px rgba(18, 61, 96, 0.08);
+  }
+
+  .section-card-head {
+    min-height: 0;
+    padding: 12px 10px;
+    background: none;
+  }
+
+  .section-card-title {
+    gap: 7px;
+    font-size: 16px;
+    line-height: 20.8px;
+    text-transform: none;
+    color: #092c58;
+  }
+
+  .section-card-title::before {
+    width: 4px;
+    border-radius: 4px;
+    background: #ed1b38;
+  }
+
+  .section-card-more {
+    font-size: 11px;
+    color: #0067ae;
+  }
+
+  .section-card-body {
+    padding: 0 10px 12px;
+  }
+
+  /* Banner: căn giữa, không hình trang trí, nút tìm kiếm chỉ có icon. */
+  .home-hero {
+    background: linear-gradient(131deg, #e6f5ff 12%, #bee4ff 88%);
+  }
+
+  .home-hero-art,
+  .home-search-icon,
+  .home-search-btn-text {
     display: none;
   }
 
-  .home-hero-title {
-    font-size: 26px;
+  .home-hero-inner {
+    gap: 0;
+    min-height: 0;
+    padding: 17px 15px 15px;
   }
 
+  .home-hero-title {
+    margin-bottom: 14px;
+    font-size: 23px;
+    line-height: 28px;
+    letter-spacing: -0.45px;
+    text-align: center;
+    color: #064c89;
+  }
+
+  /* Figma mobile ngắt dòng trước "nhỏ và vừa". */
+  .home-hero-title span {
+    display: block;
+  }
+
+  .home-search {
+    gap: 10px;
+    max-width: none;
+    height: 42px;
+    padding-left: 14px;
+    border: 0;
+    border-radius: 25px;
+    box-shadow: 0 2px 8px rgba(18, 77, 124, 0.14);
+  }
+
+  /* < 16px thì iOS tự phóng to trang khi focus ô nhập. */
+  .home-search input {
+    font-size: 16px;
+  }
+
+  .home-search button {
+    width: 68px;
+    padding: 0;
+    background: #056aac;
+  }
+
+  .home .home-search-btn-icon {
+    display: inline-block;
+    font-size: 20px;
+  }
+
+  .home-search input::placeholder {
+    font-size: 12px;
+  }
+
+  .home-popular {
+    gap: 6px;
+    padding-top: 10px;
+    font-size: 11px;
+  }
+
+  .home-popular > span {
+    flex-basis: 100%;
+    font-weight: 700;
+    color: #102d4f;
+  }
+
+  .home-popular a {
+    padding: 4px 8px;
+    border-color: #77b3db;
+    border-radius: 12px;
+    background: #e0f1ff;
+    font-size: 11px;
+    font-weight: 400;
+    color: #102d4f;
+  }
+
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 9px 8px 0;
+  }
+
+  /* Bỏ 2 cột: các khối thành con trực tiếp của lưới để xếp lại thứ tự theo Figma mobile
+     (Tin tức → Sự kiện → Dịch vụ → Tư liệu). Phụ thuộc thứ tự khối trong page.tsx. */
+  .home-col {
+    display: contents;
+  }
+
+  .home-col:first-child > :nth-child(1) {
+    order: 1;
+  }
+
+  .home-col:last-child > :nth-child(1) {
+    order: 2;
+  }
+
+  .home-col:first-child > :nth-child(2) {
+    order: 3;
+  }
+
+  .home-col:first-child > :nth-child(3) {
+    order: 4;
+  }
+
+  /* Khối Hỗ trợ doanh nghiệp không có trong Figma mobile; link của nó vẫn có ở footer. */
+  .home-support {
+    display: none;
+  }
+
+  /* Tin tức: tin nổi bật + thẻ tin đều thành hàng (ảnh 108px | tiêu đề + ngày | ›). */
   .home-featured,
+  .home-news-card {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px;
+    padding: 9px 0;
+    min-height: 0; /* bỏ chiều cao 197px của thẻ desktop */
+    border: 0;
+    border-bottom: 1px solid #e7edf3;
+    border-radius: 0;
+  }
+
+  .home-featured {
+    padding-top: 0;
+  }
+
+  .home-news-card:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
   .home-news-cards {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
   }
 
-  .home-featured-title {
-    font-size: 20px;
-    line-height: 26px;
+  .home-featured-img,
+  .home-news-card .home-thumb {
+    width: 108px;
+    height: 69px;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+
+  .home-featured-title,
+  .home-news-card h3 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .home-featured-title a,
+  .home-news-card h3 a {
+    color: #092b55;
+  }
+
+  .home-featured-summary,
+  .home-read-more,
+  .home-news-card p:not(.home-meta) {
+    display: none;
+  }
+
+  .home .home-news-card .home-meta,
+  .home-featured .home-meta {
+    display: flex;
+    font-size: 11px;
+    color: #5a758d;
+  }
+
+  .home .home-row-arrow {
+    display: block;
+    padding-top: 4px;
+    font-size: 12px;
+    color: #155c8d;
+  }
+
+  /* Sự kiện: dải vuốt ngang, mỗi lần một thẻ (scroll-snap, không cần JS).
+     ponytail: chưa có chấm chỉ trang như Figma; thêm khi cần (phải theo dõi vị trí cuộn bằng JS). */
+  .home-events {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .home-events::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-event {
+    flex: 0 0 100%;
+    grid-template-columns: 100px minmax(0, 1fr);
+    scroll-snap-align: start;
+  }
+
+  .home-event .home-thumb {
+    height: 40px;
+  }
+
+  /* Dịch vụ: lưới 2×2, chữ giữa, không icon (Figma mobile). */
+  .home-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 0 10px 12px;
+  }
+
+  .home-tile {
+    min-height: 65px;
+    padding: 6px;
+    border-color: #dce8f3;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .home-tile-icon {
+    display: none;
+  }
+
+  /* Tư liệu: 4 ô một hàng. Figma dùng chữ 8px; nâng lên 10px cho đọc được trên máy thật. */
+  .home-tiles:has(.home-doc) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .home-doc {
+    justify-content: flex-start;
+    gap: 5px;
+    min-height: 105px;
+    padding: 18px 3px 7px;
+    border-color: #dce8f3;
+    border-radius: 8px;
+    font-size: 10px;
+    line-height: 12px;
+    color: #102d4f;
+  }
+
+  .home-doc-icon {
+    font-size: 24px;
   }
 }
 

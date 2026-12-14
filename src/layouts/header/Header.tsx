@@ -22,7 +22,7 @@ export function Header() {
   const { agency } = siteConfig
   return (
     <header className="site-header">
-      <div className="container header-top">
+      <div className="container-wide header-top">
         <Link href="/" className="brand" aria-label={`${siteConfig.name} - Trang chủ`}>
           <Image src={agency.logo} alt="Biểu trưng APED" width={121} height={43} priority />
           <span className="brand-divider" aria-hidden />
@@ -46,7 +46,7 @@ export function Header() {
             Tiếng Việt
             <DownOutlined className="header-link-caret" />
           </span>
-          <AppButton href={LOGIN_PATH} label="Đăng nhập" />
+          <AppButton href={LOGIN_PATH} label="Đăng nhập" className="header-login" />
         </div>
       </div>
       <Nav />

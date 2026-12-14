@@ -13,7 +13,6 @@ import { usePathname } from 'next/navigation'
 import {
   BankOutlined,
   BarChartOutlined,
-  DownOutlined,
   GiftOutlined,
   LinkOutlined,
   RightOutlined,
@@ -91,8 +90,8 @@ export function Nav() {
                 className={`main-nav-link${active ? ' is-active' : ''}`}
                 aria-current={active ? 'page' : undefined}
               >
+                {/* Không có mũi tên ▾: Figma menu chính chỉ có chữ; danh mục vẫn mở khi rê chuột / Tab. */}
                 {item.label}
-                {item.children && <DownOutlined className="main-nav-caret" />}
               </Link>
               {item.children && (
                 <div className="main-nav-dropdown">
