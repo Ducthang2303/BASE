@@ -56,8 +56,15 @@ img {
   --brand-muted: #536879;
   --brand-red: #e01a33;
   --brand-border: #cbddec;
-  --brand-menu: linear-gradient(90deg, #0b6bbf, #0a2a5c);
-  --brand-footer: linear-gradient(90deg, #0b5fa8, #0b3163);
+  /* 7 gradient dùng chung lấy đúng điểm màu từ Figma "Màu sắc" (node 879:5648).
+     Góc (deg) giữ theo từng khối trên trang thiết kế, vì bảng màu chỉ vẽ mẫu ngang. */
+  --brand-menu: linear-gradient(90deg, #0c6cbf 0%, #0b539b 45%, #0b3871 75%, #0a2a5d 100%);
+  --brand-hero: linear-gradient(103deg, #e6f4ff 0%, #c6e5fb 50%, #9fd4f7 100%);
+  --brand-footer: linear-gradient(90deg, #0b5fa7 0%, #0c4682 50%, #0b3064 100%);
+  --brand-section-header: linear-gradient(180deg, #197cba, #085793);
+  --brand-accent-red: linear-gradient(118deg, #d62831 0%, #c51b27 50%, #be1523 100%);
+  --brand-section-bg: linear-gradient(180deg, #effafd 0%, #f8fcff 50%, #fff 100%);
+  --brand-service-card: linear-gradient(180deg, #fff, #f0f6fb);
   --brand-thumb: linear-gradient(155deg, #08639b 15%, #2ab3d5 61%, #045382 85%);
   /* Chiều cao thanh tab đáy trên điện thoại (MobileTabBar); body chừa đúng khoảng này. */
   --tabbar-height: 70px;
@@ -1047,7 +1054,7 @@ button.eform-empty-step {
   gap: 12px;
   min-height: 44px;
   padding: 11px 15px;
-  background: linear-gradient(180deg, #eff8ff, #fff);
+  background: var(--brand-section-bg);
 }
 
 /* Vạch đỏ trước tiêu đề (Figma "bar" 5px). */
@@ -1086,7 +1093,7 @@ button.eform-empty-step {
 .home-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(103deg, #e8f5ff 2%, #c4e4fb 58%, #9cd4f7 100%);
+  background: var(--brand-hero);
 }
 
 .home-hero-inner {
@@ -1333,7 +1340,7 @@ button.eform-empty-step {
   gap: 9px;
   min-height: 76px;
   padding: 10px;
-  background: linear-gradient(177deg, #fff 7%, #edf7fd 93%);
+  background: var(--brand-service-card);
   font-size: 12px;
   line-height: 15.6px;
 }
@@ -1346,7 +1353,7 @@ button.eform-empty-step {
 /* Ô nổi bật nền đỏ (Figma "Nút chức năng nổi bật"). */
 .home-tile.is-featured {
   border-color: #c31829;
-  background: linear-gradient(118deg, #d92933, #b91120);
+  background: var(--brand-accent-red);
   color: #fff;
 }
 
@@ -1361,7 +1368,7 @@ button.eform-empty-step {
   min-height: 92px;
   padding: 9px;
   border-color: #d9e8f4;
-  background: linear-gradient(180deg, #fff, #edf5fa);
+  background: var(--brand-service-card);
   font-size: 11px;
   line-height: 15.95px;
   text-align: center;
@@ -1421,7 +1428,7 @@ button.eform-empty-step {
   gap: 10px;
   margin: 0;
   padding: 12px 14px;
-  background: linear-gradient(180deg, #197fbd, #075491);
+  background: var(--brand-section-header);
   font-size: 15px;
   text-transform: uppercase;
   color: #fff;
