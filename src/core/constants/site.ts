@@ -11,7 +11,7 @@ import { env } from '@/config/env'
  * Tên icon của mục menu con. Lưu tên (chuỗi) thay vì component icon để file này vẫn là dữ liệu thuần,
  * import được cả ở server (metadata) lẫn client; Nav map tên → icon antd.
  */
-export type NavIcon = 'profile' | 'market' | 'partner' | 'program' | 'account' | 'news' | 'event'
+export type NavIcon = 'profile' | 'market' | 'partner' | 'program' | 'account' | 'news' | 'event' | 'approve'
 
 export type NavLink = {
   href: string
@@ -32,6 +32,13 @@ const newsChildren: NavLink[] = [
     label: 'Quản lý sự kiện',
     description: 'Tạo, duyệt, đăng tải sự kiện và bài tổng hợp',
     icon: 'event',
+  },
+  // Màn của vai trò Kiểm duyệt nội dung; chưa có phân quyền thật nên ai cũng thấy (giống Quản lý sự kiện).
+  {
+    href: '/phe-duyet-su-kien',
+    label: 'Phê duyệt sự kiện',
+    description: 'Duyệt sự kiện và bài tổng hợp chờ phê duyệt',
+    icon: 'approve',
   },
 ]
 

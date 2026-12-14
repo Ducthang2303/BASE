@@ -14,6 +14,8 @@ import { ConfigProvider } from '@/shared/components/ui/antd'
 import { Breadcrumb } from '@/shared/components/ui/Breadcrumb'
 
 export const EVENTS_PATH = '/quan-ly-su-kien'
+/** Màn Kiểm duyệt nội dung (phê duyệt sự kiện và bài tổng hợp), dùng chung khung này. */
+export const REVIEW_PATH = '/phe-duyet-su-kien'
 
 const EVENT_THEME = {
   token: {

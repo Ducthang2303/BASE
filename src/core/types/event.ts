@@ -60,9 +60,27 @@ export interface EventSummaryPost {
   author: string
   sections: { heading: string; paragraphs?: string[]; bullets?: string[] }[]
   documents: EventDocument[]
-  approvedAt: string
-  approvedBy: string
+  /** Trống khi bài còn chờ duyệt. */
+  approvedAt?: string
+  approvedBy?: string
   slug: string
+  /** Số ảnh / tệp đính kèm bài (Figma "12 ảnh · 3 tệp" ở màn kiểm duyệt). */
+  photos?: number
+}
+
+/**
+ * Yêu cầu đang chờ Kiểm duyệt nội dung xử lý. Áp cho sự kiện khi status = pending,
+ * cho bài tổng hợp khi summary = pending (một sự kiện không chờ duyệt cả hai cùng lúc nên dùng chung một trường).
+ */
+export interface EventReviewRequest {
+  by: string
+  at: string
+  /** Hạn xử lý dd/mm/yyyy. */
+  due: string
+  /** Số ngày quá hạn; ponytail: để sẵn trong dữ liệu mẫu, có API thì tính từ due lúc render phía client. */
+  overdue?: number
+  /** Lần đầu gửi hay gửi lại sau khi bị từ chối. */
+  resubmit?: boolean
 }
 
 export interface EventItem {
@@ -104,4 +122,5 @@ export interface EventItem {
   /** Số liệu sau sự kiện cho bài tổng hợp. */
   questions?: number
   petitions?: number
+  review?: EventReviewRequest
 }

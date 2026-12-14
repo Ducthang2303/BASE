@@ -8,7 +8,7 @@
 import { CheckOutlined, CloudUploadOutlined, PictureOutlined } from '@ant-design/icons'
 import { Upload } from '@/shared/components/ui/antd'
 import type { EventTone } from '@/core/services/events'
-import type { EventHistoryItem } from '@/core/types/event'
+import type { EventAgendaItem, EventHistoryItem } from '@/core/types/event'
 
 /** Thẻ bo tròn có chấm màu (Figma "Nhãn · ..."); dot=false cho thẻ hình thức (Trực tiếp/Kết hợp). */
 export function EvTag({ tone, label, dot = true }: { tone: EventTone; label: string; dot?: boolean }) {
@@ -58,6 +58,45 @@ export function InfoGrid({ items }: { items: [string, React.ReactNode][] }) {
       ))}
     </dl>
   )
+}
+
+/** Bảng chương trình (Thời gian / Nội dung / Người trình bày); dùng ở chi tiết sự kiện và màn phê duyệt. */
+export function AgendaTable({ items }: { items: EventAgendaItem[] }) {
+  if (!items.length) return null
+  return (
+    <table className="ev-agenda">
+      <thead>
+        <tr>
+          <th>Thời gian</th>
+          <th>Nội dung</th>
+          <th>Người trình bày</th>
+        </tr>
+      </thead>
+      <tbody>
+        {items.map((a) => (
+          <tr key={a.time}>
+            <td>{a.time}</td>
+            <td>
+              <strong>{a.content}</strong>
+            </td>
+            <td>{a.speaker}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/**
+ * Tải CSV (Excel mở được, có BOM để giữ tiếng Việt). Dùng cho nút "Kết xuất Excel".
+ * ponytail: CSV thay .xlsx, đổi khi có API kết xuất.
+ */
+export function downloadCsv(filename: string, rows: (string | number)[][]) {
+  const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n')
+  const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }))
+  const a = Object.assign(document.createElement('a'), { href: url, download: filename })
+  a.click()
+  URL.revokeObjectURL(url)
 }
 
 /** Dòng thời gian "Lịch sử xử lý": chấm màu theo tone, việc mới nhất ở trên. */
