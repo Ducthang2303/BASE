@@ -3095,3 +3095,190 @@ button.eform-empty-step {
     padding-left: 0;
   }
 }
+
+/* ----- Nộp hồ sơ, bước 3: kiểm tra (features/procedures/ReviewForm) ----- */
+.summary-grid.review-grid {
+  margin: 0;
+  font-size: 13px;
+}
+
+.review-grid > div {
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+}
+
+.review-grid dd {
+  overflow-wrap: anywhere;
+}
+
+.review-warning {
+  margin: 12px 0 0;
+  color: #b80d1f;
+}
+
+.review-hint {
+  margin: -6px 0 26px;
+  padding: 0 14px;
+  border-left: 3px solid #60a2cf;
+  font-size: 12px;
+  color: #5b7287;
+}
+
+.review-more {
+  margin-bottom: 36px;
+  border-radius: 6px;
+  background: #f5fafd;
+}
+
+.review-more summary {
+  padding: 18px 38px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #126095;
+  cursor: pointer;
+}
+
+.review-more > div {
+  padding: 0 38px 18px;
+  font-size: 13px;
+}
+
+.review-more h3 {
+  margin: 16px 0 8px;
+  font-size: 13px;
+  color: #174d77;
+}
+
+.review-more dl {
+  margin: 0;
+}
+
+.review-more dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 6px 0;
+  border-bottom: 1px solid #e4ecf4;
+}
+
+.review-more dt {
+  color: #5b7287;
+}
+
+.review-more dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.review-more ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.review-more li strong {
+  display: block;
+  font-size: 12px;
+  color: #126095;
+  overflow-wrap: anywhere;
+}
+
+.review-captcha > p {
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+
+.review-confirm {
+  padding: 8px 0 16px;
+  line-height: 1.8;
+}
+
+.review-captcha {
+  padding-top: 16px;
+  padding-bottom: 46px;
+}
+
+.review-captcha > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.application-section .review-captcha .application-input {
+  width: 350px;
+  max-width: 100%;
+  height: 41px;
+  border-color: #d4e4ef;
+  border-radius: 4px;
+}
+
+.review-captcha output {
+  min-width: 95px;
+  padding: 0 18px;
+  background: #ebf3fa;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 41px;
+  letter-spacing: 2px;
+  text-align: center;
+  color: #143c62;
+  user-select: none;
+}
+
+.review-captcha button {
+  width: 46px;
+  height: 41px;
+  border: 1px solid #9cbcd4;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 17px;
+  color: #1268a9;
+  cursor: pointer;
+}
+
+/* Thanh thao tác bước 3: khung viền, "Quay lại" nằm bên trái. */
+.application-actions.review-actions {
+  padding: 18px 20px;
+  border: 1px solid #d4e4ef;
+  border-radius: 6px;
+}
+
+.review-actions > :first-child {
+  margin-right: auto;
+}
+
+@media (max-width: 860px) {
+  .review-grid > div {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .review-more summary,
+  .review-more > div {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .review-more dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-captcha {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .application-actions.review-actions {
+    padding: 0;
+    border: 0;
+  }
+
+  .review-actions > :first-child {
+    margin-right: 0;
+  }
+}
+
+.review-confirm-title {
+  font-size: 21px;
+  color: #00599b;
+}
