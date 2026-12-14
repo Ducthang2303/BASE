@@ -9,6 +9,7 @@
 
 export {
   AuditOutlined,
+  BellOutlined,
   BankOutlined,
   BarChartOutlined,
   BookOutlined,
@@ -16,7 +17,9 @@ export {
   CustomerServiceOutlined,
   DownOutlined,
   EnvironmentOutlined,
+  FileTextOutlined,
   GlobalOutlined,
+  LeftOutlined,
   LineChartOutlined,
   MailOutlined,
   MessageOutlined,

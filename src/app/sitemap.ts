@@ -12,6 +12,7 @@ import { absoluteUrl } from '@/core/utils/helpers/seo-metadata'
 const staticRoutes = [
   { path: '/', lastModified: '2026-12-04' },
   { path: '/about', lastModified: '2026-12-04' },
+  { path: '/thu-tuc-hanh-chinh', lastModified: '2026-12-14' },
 ]
 
 const postDate = (p: (typeof posts)[number]) => p.updatedAt ?? p.publishedAt

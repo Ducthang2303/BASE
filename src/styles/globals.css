@@ -1905,3 +1905,432 @@ button.eform-empty-step {
     transition: none;
   }
 }
+
+/* ===== Trang Thủ tục hành chính (app/(marketing)/thu-tuc-hanh-chinh/page.tsx) ===== */
+/* Banner tràn viền như trang chủ. */
+.site-main:has(> .procedures) {
+  max-width: none;
+  padding: 0 0 48px;
+}
+
+/* Thanh tiêu đề riêng của điện thoại. */
+.procedures-appbar {
+  display: none;
+}
+
+.procedures-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(103deg, #e8f5ff 2%, #c4e4fb 58%, #9cd4f7 100%);
+}
+
+.procedures-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 176px;
+  /* Figma khung 1440px: chữ banner thụt 106px. */
+  max-width: 1440px;
+  padding: 24px clamp(16px, 7.4vw, 106px);
+}
+
+.procedures-title {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #0b4b8e;
+}
+
+.procedures-title-long span {
+  color: #0865a6;
+}
+
+.procedures-hero-inner p {
+  max-width: 900px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--brand-text);
+}
+
+/* Chỉ lấy phần cột biểu đồ bên trái của ảnh trang chủ (cắt bỏ toà nhà). */
+.procedures-hero-art {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  width: 240px;
+  height: 120px;
+  object-fit: cover;
+  object-position: left bottom;
+  pointer-events: none;
+}
+
+/* Figma "section.container.content": khối rộng gần hết khung 1440px (nội dung cách mép 65px), cao ~500px.
+   Đè max-width/padding của .container (1260px). */
+.procedures-panel {
+  max-width: 1440px;
+  min-height: 500px;
+  margin-top: 32px;
+  padding: 0 clamp(16px, 4.5vw, 65px);
+}
+
+/* Desktop không có tiêu đề/số lượng trong Figma: ẩn khỏi mắt, vẫn giữ <h2> cho trình đọc màn hình. */
+.procedures-head,
+.procedures-count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.procedures-search-row {
+  display: flex;
+  gap: 16px;
+}
+
+.procedures-search {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  background: #fff;
+  border: 1px solid var(--brand-border);
+  border-radius: 8px;
+}
+
+.procedures-search:focus-within {
+  border-color: var(--brand-primary);
+}
+
+.procedures-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 0 16px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--brand-text);
+}
+
+.procedures-search button {
+  width: 52px;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  color: var(--brand-navy);
+  cursor: pointer;
+}
+
+.procedures-portal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border-radius: 8px;
+  background: #c8162c;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.procedures-portal:hover {
+  background: #a91124;
+}
+
+.procedures-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.procedure-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+  min-height: 146px;
+  padding: 24px 28px;
+  background: #fff;
+  border: 1px solid #dce7f1;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(19, 62, 110, 0.07);
+  color: var(--brand-text);
+  transition: box-shadow 0.15s;
+}
+
+.procedure-card:hover {
+  box-shadow: 0 6px 16px rgba(34, 91, 131, 0.16);
+}
+
+.procedure-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-size: 36px;
+  color: #14618f;
+}
+
+.procedure-card h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Có tiền tố .procedures: CSS .anticon của antd chèn lúc chạy sẽ đè selector 1 class. */
+.procedures .procedure-arrow {
+  display: none;
+}
+
+.procedures-empty {
+  margin: 28px 0 0;
+  text-align: center;
+  color: var(--brand-muted);
+}
+
+@media (max-width: 1100px) {
+  /* Giữ 3 cột (3 thủ tục vừa một hàng), thu gọn thẻ. */
+  .procedure-card {
+    gap: 12px;
+    padding: 18px 14px;
+  }
+
+  .procedure-card h3 {
+    font-size: 14px;
+  }
+
+  .procedures-title {
+    font-size: 30px;
+  }
+
+  /* Chừa chỗ để chữ không đè lên hình cột. */
+  .procedures-hero-inner {
+    padding-right: 260px;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Figma mobile: thay đầu trang logo bằng thanh "‹ Thủ tục hành chính". Chỉ ẩn .header-top,
+     vì MobileTabBar cũng nằm trong <header>. */
+  body:has(.procedures) .header-top {
+    display: none;
+  }
+
+  body:has(.procedures) .site-header {
+    box-shadow: none;
+  }
+
+  .site-main:has(> .procedures) {
+    padding-bottom: 16px;
+  }
+
+  .procedures-appbar {
+    position: sticky;
+    top: env(safe-area-inset-top);
+    z-index: 800;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 52px;
+    padding: 0 8px;
+    background: #0a3770;
+    color: #fff;
+    font-size: 20px;
+  }
+
+  .procedures-appbar p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .procedures-appbar > a,
+  .procedures-appbar > label,
+  .procedures-appbar > span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 44px;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .procedures-appbar > span {
+    cursor: default;
+  }
+
+  .procedures-hero-inner {
+    justify-content: flex-start;
+    min-height: 122px;
+    padding: 18px 12px;
+  }
+
+  .procedures-title {
+    font-size: 20px;
+    letter-spacing: -0.3px;
+  }
+
+  .procedures-title-long {
+    display: none;
+  }
+
+  .procedures-title::after {
+    content: ' DNNVV';
+  }
+
+  .procedures-hero-inner p {
+    max-width: 440px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .procedures-hero-art {
+    width: 125px;
+    height: 62px;
+  }
+
+  .procedures-panel {
+    width: auto;
+    min-height: 0;
+    margin: 8px 8px 0;
+    padding: 14px 10px;
+    background: #fff;
+    border: 1px solid #e3edf5;
+    border-radius: 12px;
+    box-shadow: 0 2px 3px rgba(18, 61, 96, 0.08);
+  }
+
+  .procedures-head {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    margin-bottom: 12px;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .procedures-head h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #092c58;
+  }
+
+  .procedures-head span {
+    font-size: 12px;
+    color: var(--brand-muted);
+  }
+
+  .procedures-search-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Kính lúp chuyển sang trái ô nhập. */
+  .procedures-search {
+    flex: none;
+    height: 44px;
+  }
+
+  .procedures-search button {
+    order: -1;
+    width: 40px;
+    font-size: 18px;
+  }
+
+  /* < 16px thì iOS tự phóng to trang khi focus ô nhập. */
+  .procedures-search input {
+    padding: 0 10px 0 0;
+    font-size: 16px;
+  }
+
+  .procedures-portal {
+    min-height: 44px;
+  }
+
+  .procedures-count {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 12px 0 8px;
+    overflow: visible;
+    clip-path: none;
+    font-size: 12px;
+    color: var(--brand-muted);
+  }
+
+  .procedures-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 0;
+  }
+
+  .procedure-card {
+    gap: 12px;
+    min-height: 64px;
+    padding: 12px 10px;
+    box-shadow: none;
+  }
+
+  .procedure-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: #e7f2fc;
+    font-size: 18px;
+  }
+
+  .procedure-card h3 {
+    font-size: 13px;
+  }
+
+  .procedures .procedure-arrow {
+    display: block;
+    font-size: 12px;
+    color: #155c8d;
+  }
+
+  .procedures-empty {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+}
+
+/* Màn hẹp: hình cột nhỏ lại và nằm dưới đoạn mô tả, không đè chữ. */
+@media (max-width: 480px) {
+  .procedures-hero-inner {
+    padding-bottom: 40px;
+  }
+
+  .procedures-hero-art {
+    width: 81px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .procedure-card {
+    transition: none;
+  }
+}
