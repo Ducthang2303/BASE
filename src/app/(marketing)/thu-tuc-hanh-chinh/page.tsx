@@ -16,11 +16,11 @@ import {
 } from '@/shared/components/ui/icons'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { normalizeText } from '@/core/utils/helpers/slugify'
-import { getProcedures } from '@/core/services/procedures'
+import { PUBLIC_SERVICE_URL, getProcedures } from '@/core/services/procedures'
 
 const PATH = '/thu-tuc-hanh-chinh'
-// Cổng Dịch vụ công Quốc gia (site ngoài).
-const PUBLIC_SERVICE_URL = 'https://dichvucong.gov.vn'
+// Chiều cao 8 cột của hình trang trí trên điện thoại (Figma "div.skyline").
+const SKYLINE = [30, 61, 41, 74, 54, 87, 67, 47]
 
 export const metadata = buildMetadata({
   title: 'Thủ tục hành chính',
@@ -73,6 +73,11 @@ export default async function ProceduresPage({
           </p>
         </div>
         <Image src="/images/hero-art.png" alt="" width={545} height={134} className="procedures-hero-art" priority />
+        <div className="procedures-skyline" aria-hidden>
+          {SKYLINE.map((height) => (
+            <i key={height} style={{ height }} />
+          ))}
+        </div>
       </section>
 
       <section className="container procedures-panel" aria-labelledby="procedure-list-title">
@@ -101,6 +106,12 @@ export default async function ProceduresPage({
           </a>
         </div>
 
+        {query && (
+          <Link href={PATH} className="procedures-clear">
+            Xóa tìm kiếm
+          </Link>
+        )}
+
         <p className="procedures-count">
           Hiển thị {items.length} trong tổng số {all.length} thủ tục
         </p>
@@ -109,7 +120,7 @@ export default async function ProceduresPage({
           <ul className="procedures-list">
             {items.map((p) => (
               <li key={p.slug}>
-                {/* ponytail: trang chi tiết chưa có (404); tạo [slug]/page.tsx khi có nội dung. */}
+                {/* Trang chi tiết: [slug]/page.tsx (thủ tục chưa có nội dung sẽ ra 404). */}
                 <Link href={`${PATH}/${p.slug}`} className="procedure-card">
                   <span className="procedure-icon">
                     <FileTextOutlined />
@@ -122,7 +133,7 @@ export default async function ProceduresPage({
           </ul>
         ) : (
           <p className="procedures-empty">
-            Không tìm thấy thủ tục phù hợp. <Link href={PATH}>Xem tất cả</Link>
+            Không tìm thấy thủ tục phù hợp.
           </p>
         )}
       </section>

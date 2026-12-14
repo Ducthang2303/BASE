@@ -1931,15 +1931,15 @@ button.eform-empty-step {
   flex-direction: column;
   justify-content: center;
   gap: 4px;
-  min-height: 176px;
-  /* Figma khung 1440px: chữ banner thụt 106px. */
+  min-height: 188px;
+  /* Figma khung 1440px: chữ banner thụt 112px. */
   max-width: 1440px;
-  padding: 24px clamp(16px, 7.4vw, 106px);
+  padding: 24px clamp(16px, 7.8vw, 112px);
 }
 
 .procedures-title {
   margin: 0;
-  font-size: 36px;
+  font-size: 38px;
   line-height: 1.2;
   letter-spacing: -0.5px;
   color: #0b4b8e;
@@ -1956,25 +1956,29 @@ button.eform-empty-step {
   color: var(--brand-text);
 }
 
+.procedures-skyline {
+  display: none;
+}
+
 /* Chỉ lấy phần cột biểu đồ bên trái của ảnh trang chủ (cắt bỏ toà nhà). */
 .procedures-hero-art {
   position: absolute;
   right: 12px;
   bottom: 0;
-  width: 240px;
-  height: 120px;
+  width: 272px;
+  height: 134px;
   object-fit: cover;
   object-position: left bottom;
   pointer-events: none;
 }
 
-/* Figma "section.container.content": khối rộng gần hết khung 1440px (nội dung cách mép 65px), cao ~500px.
+/* Figma "section.container.content": khối rộng gần hết khung 1440px (nội dung cách mép 69px), cao ~500px.
    Đè max-width/padding của .container (1260px). */
 .procedures-panel {
   max-width: 1440px;
   min-height: 500px;
-  margin-top: 32px;
-  padding: 0 clamp(16px, 4.5vw, 65px);
+  margin-top: 36px;
+  padding: 0 clamp(16px, 4.8vw, 69px);
 }
 
 /* Desktop không có tiêu đề/số lượng trong Figma: ẩn khỏi mắt, vẫn giữ <h2> cho trình đọc màn hình. */
@@ -2016,7 +2020,7 @@ button.eform-empty-step {
   outline: 0;
   background: none;
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--brand-text);
 }
 
@@ -2037,7 +2041,7 @@ button.eform-empty-step {
   padding: 0 28px;
   border-radius: 8px;
   background: #c8162c;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: #fff;
 }
@@ -2058,10 +2062,10 @@ button.eform-empty-step {
 .procedure-card {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 30px;
   height: 100%;
-  min-height: 146px;
-  padding: 24px 28px;
+  min-height: 151px;
+  padding: 24px 12px 24px 36px;
   background: #fff;
   border: 1px solid #dce7f1;
   border-radius: 10px;
@@ -2078,7 +2082,7 @@ button.eform-empty-step {
   display: grid;
   place-items: center;
   flex: none;
-  font-size: 36px;
+  font-size: 38px;
   color: #14618f;
 }
 
@@ -2086,13 +2090,22 @@ button.eform-empty-step {
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 16px;
-  line-height: 1.45;
+  font-size: 18px;
+  line-height: 1.4;
 }
 
 /* Có tiền tố .procedures: CSS .anticon của antd chèn lúc chạy sẽ đè selector 1 class. */
 .procedures .procedure-arrow {
   display: none;
+}
+
+.procedures-clear {
+  display: block;
+  margin-top: 10px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0862a2;
 }
 
 .procedures-empty {
@@ -2118,7 +2131,7 @@ button.eform-empty-step {
 
   /* Chừa chỗ để chữ không đè lên hình cột. */
   .procedures-hero-inner {
-    padding-right: 260px;
+    padding-right: 290px;
   }
 }
 
@@ -2144,9 +2157,9 @@ button.eform-empty-step {
     display: flex;
     align-items: center;
     gap: 4px;
-    min-height: 52px;
-    padding: 0 8px;
-    background: #0a3770;
+    min-height: 64px;
+    padding: 0 12px;
+    background: #173b63;
     color: #fff;
     font-size: 20px;
   }
@@ -2156,7 +2169,7 @@ button.eform-empty-step {
     min-width: 0;
     margin: 0;
     overflow: hidden;
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2177,15 +2190,22 @@ button.eform-empty-step {
     cursor: default;
   }
 
+  .procedures-hero {
+    margin-top: 12px;
+    background: linear-gradient(#e0f3ff, #cfedff 64%, #9fd9fb);
+  }
+
   .procedures-hero-inner {
     justify-content: flex-start;
-    min-height: 122px;
-    padding: 18px 12px;
+    gap: 8px;
+    min-height: 127px;
+    padding: 18px clamp(14px, 4vw, 26px);
   }
 
   .procedures-title {
-    font-size: 20px;
+    font-size: 23px;
     letter-spacing: -0.3px;
+    color: #075691;
   }
 
   .procedures-title-long {
@@ -2199,22 +2219,38 @@ button.eform-empty-step {
   .procedures-hero-inner p {
     max-width: 440px;
     font-size: 12px;
-    line-height: 1.5;
+    line-height: 1.45;
+    color: #10365b;
   }
 
   .procedures-hero-art {
-    width: 125px;
-    height: 62px;
+    display: none;
+  }
+
+  .procedures-skyline {
+    position: absolute;
+    right: clamp(12px, 5vw, 34px);
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 7.5px;
+    opacity: 0.37;
+    pointer-events: none;
+  }
+
+  .procedures-skyline i {
+    width: 15px;
+    background: #41a9df;
   }
 
   .procedures-panel {
     width: auto;
     min-height: 0;
-    margin: 8px 8px 0;
-    padding: 14px 10px;
+    margin: 13px clamp(10px, 3vw, 19px) 0;
+    padding: 20px clamp(12px, 3.2vw, 20px);
     background: #fff;
-    border: 1px solid #e3edf5;
-    border-radius: 12px;
+    border: 1px solid #dce7f0;
+    border-radius: 14px;
     box-shadow: 0 2px 3px rgba(18, 61, 96, 0.08);
   }
 
@@ -2233,24 +2269,28 @@ button.eform-empty-step {
 
   .procedures-head h2 {
     margin: 0;
-    font-size: 16px;
-    color: #092c58;
+    font-size: 18px;
+    font-weight: 800;
+    color: #14365c;
   }
 
   .procedures-head span {
     font-size: 12px;
-    color: var(--brand-muted);
+    font-weight: 600;
+    color: #71869a;
   }
 
   .procedures-search-row {
     flex-direction: column;
-    gap: 10px;
+    gap: 16px;
   }
 
   /* Kính lúp chuyển sang trái ô nhập. */
   .procedures-search {
     flex: none;
-    height: 44px;
+    height: 48px;
+    border-color: #cbdde9;
+    border-radius: 10px;
   }
 
   .procedures-search button {
@@ -2265,44 +2305,57 @@ button.eform-empty-step {
     font-size: 16px;
   }
 
+  /* Figma mobile: ô tìm kiếm để trống, chỉ có kính lúp (vẫn còn aria-label). */
+  .procedures-search input::placeholder {
+    color: transparent;
+  }
+
   .procedures-portal {
-    min-height: 44px;
+    min-height: 52px;
+    border-radius: 10px;
+    background: #d91532;
+    font-size: 15px;
+    font-weight: 800;
   }
 
   .procedures-count {
     position: static;
     width: auto;
     height: auto;
-    margin: 12px 0 8px;
+    margin: 16px 0;
     overflow: visible;
     clip-path: none;
-    font-size: 12px;
-    color: var(--brand-muted);
+    font-size: 13px;
+    font-weight: 700;
+    color: #31526e;
   }
 
   .procedures-list {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: 16px;
     margin-top: 0;
   }
 
   .procedure-card {
-    gap: 12px;
-    min-height: 64px;
-    padding: 12px 10px;
+    gap: 15px;
+    min-height: 84px;
+    padding: 15px;
+    border-color: #dce7f0;
+    border-radius: 11px;
     box-shadow: none;
+    color: #153c60;
   }
 
   .procedure-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    background: #e7f2fc;
-    font-size: 18px;
+    width: 49px;
+    height: 52px;
+    border-radius: 10px;
+    background: #eaf4fd;
+    font-size: 22px;
   }
 
   .procedure-card h3 {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .procedures .procedure-arrow {
@@ -2317,20 +2370,311 @@ button.eform-empty-step {
   }
 }
 
-/* Màn hẹp: hình cột nhỏ lại và nằm dưới đoạn mô tả, không đè chữ. */
+/* Màn hẹp: hình cột thu nhỏ và nằm dưới đoạn mô tả, không đè chữ. */
 @media (max-width: 480px) {
   .procedures-hero-inner {
     padding-bottom: 40px;
   }
 
-  .procedures-hero-art {
-    width: 81px;
-    height: 40px;
+  .procedures-skyline {
+    transform: scale(0.45);
+    transform-origin: right bottom;
+  }
+}
+
+@media (max-width: 360px) {
+  .procedures-appbar p {
+    font-size: 17px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .procedure-card {
     transition: none;
+  }
+}
+
+/* ===== Trang chi tiết thủ tục (app/(marketing)/thu-tuc-hanh-chinh/[slug]/page.tsx) =====
+   Số đo lấy từ Figma (khung 1440px). */
+.site-main:has(> .procedure-detail) {
+  max-width: 1440px;
+  padding: 20px clamp(16px, 3.1vw, 45px) 48px;
+  color: #15314d;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.title-row h1 {
+  max-width: 1260px;
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.6;
+  color: #102b4d;
+}
+
+.title-action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 30px;
+  border-radius: 4px;
+  background: #c8172a;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.title-action:hover {
+  background: #a91124;
+}
+
+/* Đường kẻ giữa các ô = nền lưới lộ qua gap 1px. */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 28px 0 32px;
+  background: #ccd8e4;
+  border: 1px solid #ccd8e4;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.summary-grid > div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  background: #fff;
+}
+
+.summary-grid dt {
+  padding: 12px 16px;
+  background: #e8f1f8;
+  font-weight: 700;
+}
+
+.summary-grid dd {
+  margin: 0;
+  padding: 12px 16px;
+}
+
+.a-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 26px;
+  align-items: start;
+}
+
+.a-left {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+}
+
+.info-section > h2 {
+  margin: 0 0 14px;
+  padding: 0 0 8px 22px;
+  border-bottom: 1px solid #dce7f1;
+  font-size: 17px;
+  color: #b80d20;
+}
+
+.info-section > p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  font-size: 13px;
+}
+
+.steps li {
+  display: flex;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e4ecf4;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0b73b8;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.doc-group + .doc-group {
+  margin-top: 24px;
+}
+
+.doc-group > h3 {
+  margin: 0;
+  padding: 9px 12px;
+  background: #d9ecfb;
+  font-size: 13px;
+  color: #0a4b86;
+}
+
+.data-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Tên bảng chỉ cho trình đọc màn hình (tiêu đề đã hiện ở h2/h3 phía trên). */
+.data-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.data-table th,
+.data-table td {
+  padding: 9px 10px;
+  border: 1px solid #cbd8e2;
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: #e1ebf5;
+  color: #193b5d;
+}
+
+.data-table td {
+  color: #273f55;
+}
+
+.doc-group .data-table th:first-child,
+.doc-group .data-table td:first-child {
+  text-align: center;
+}
+
+.related-panel {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #cbd8e3;
+  border-radius: 6px;
+}
+
+.related-panel h2 {
+  margin: 0;
+  padding: 11px 14px;
+  background: #dceafa;
+  font-size: 13px;
+  color: #073b70;
+}
+
+.related-panel ul {
+  margin: 0;
+  padding: 8px 14px 12px;
+  list-style: none;
+  font-size: 12px;
+}
+
+.related-panel li + li {
+  border-top: 1px solid #e4ecf4;
+}
+
+.related-panel a {
+  display: block;
+  padding: 10px 0;
+  color: #245177;
+}
+
+@media (max-width: 1100px) {
+  .a-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .title-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .title-row h1 {
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 16px 0 20px;
+  }
+
+  .summary-grid > div {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .summary-grid dt,
+  .summary-grid dd {
+    padding: 10px;
+  }
+
+  .info-section > h2 {
+    padding-left: 0;
+  }
+
+  /* Mỗi dòng bảng thành một thẻ, nhãn cột đứng trước giá trị. */
+  .data-table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;
+  }
+
+  .data-table colgroup,
+  .data-table thead {
+    display: none;
+  }
+
+  .data-table tr {
+    margin-top: 8px;
+    background: #fff;
+    border: 1px solid #cbd8e2;
+    border-radius: 8px;
+  }
+
+  .data-table td,
+  .doc-group .data-table td:first-child {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 8px;
+    padding: 6px 10px;
+    border: 0;
+    text-align: left;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #193b5d;
   }
 }
