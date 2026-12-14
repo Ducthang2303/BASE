@@ -2678,3 +2678,270 @@ button.eform-empty-step {
     color: #193b5d;
   }
 }
+
+/* ===== Nộp hồ sơ (thu-tuc-hanh-chinh/[slug]/nop-ho-so + features/procedures/ApplicationForm) =====
+   Số đo theo Figma khung 1440px. Ô nhập/nút chỉnh bằng class riêng, không override .ant-*. */
+.site-main:has(> .application) {
+  max-width: 1440px;
+  padding: 20px clamp(16px, 4.86vw, 70px) 56px;
+  color: #123b58;
+}
+
+.application > h1 {
+  margin: 0 0 18px;
+  font-size: 25px;
+  line-height: 1.35;
+  color: #08639d;
+}
+
+.application-progress {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 35px;
+  padding: 19px 16px 17px;
+  list-style: none;
+  border: 1px solid #d4e4ef;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.application-progress li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.4;
+}
+
+.application-step-number {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: #e0eaf1;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.application-progress li[aria-current] .application-step-number {
+  background: #bd0928;
+  color: #fff;
+}
+
+.application-progress strong {
+  font-size: 16px;
+}
+
+.application-progress small {
+  font-size: 13px;
+  color: #677e91;
+}
+
+.application-section {
+  overflow: hidden;
+  margin-bottom: 36px;
+  border: 1px solid #d4e4ef;
+  border-radius: 4px;
+}
+
+.application-section summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 45px;
+  padding: 8px 16px;
+  background: #e5f2fa;
+  list-style: none;
+  cursor: pointer;
+  color: #174f76;
+}
+
+.application-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.application-section summary::after {
+  content: '⌃';
+  font-weight: 700;
+}
+
+.application-section:not([open]) summary::after {
+  content: '⌄';
+}
+
+.application-section h2 {
+  margin: 0;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.application-section-body {
+  padding: 18px 20px 16px;
+}
+
+.application-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+}
+
+.application-grid .is-wide {
+  grid-column: 1 / -1;
+}
+
+.application-form .application-field {
+  margin-bottom: 18px;
+}
+
+.application-label {
+  font-weight: 700;
+  color: #123b58;
+}
+
+.application-form .application-input {
+  height: 39px;
+  border-color: #d4e4ef;
+  border-radius: 4px;
+}
+
+.application-form .application-input[aria-invalid='true'] {
+  border-color: #ff4d4f;
+}
+
+.application-form .application-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  width: 100%;
+  min-height: 37px;
+  padding: 6px 16px;
+  border: 1px solid #d4e4ef;
+  border-radius: 4px;
+}
+
+.application-note {
+  margin: 0;
+  padding: 11px 13px;
+  background: #f0f7fc;
+  font-size: 13px;
+}
+
+.application-support {
+  margin-bottom: 10px;
+  padding: 10px 20px;
+  border: 1px solid #d4e4ef;
+  border-radius: 4px;
+}
+
+.application-form .application-support-detail {
+  margin: 6px 0 4px;
+  padding-left: 24px;
+}
+
+.application-form .application-check {
+  margin: 0 0 10px;
+}
+
+.application-pledge-title {
+  margin: 0 0 16px;
+  padding: 9px 13px;
+  background: #edf7fc;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: #08639d;
+}
+
+.application-terms {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  line-height: 1.85;
+}
+
+.application-agree {
+  padding-left: 20px;
+}
+
+.application-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.application-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  padding: 0 20px;
+  border: 1px solid #9cbcd4;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #08639d;
+  cursor: pointer;
+}
+
+.application-button.is-primary {
+  border-color: #08639d;
+  background: #08639d;
+  color: #fff;
+}
+
+@media (max-width: 860px) {
+  .application > h1 {
+    font-size: 18px;
+  }
+
+  .application-progress {
+    margin-bottom: 16px;
+    padding: 12px 4px;
+  }
+
+  .application-step-number {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .application-progress strong {
+    font-size: 12px;
+  }
+
+  /* Chỗ hẹp: bỏ dòng mô tả dưới tên bước. */
+  .application-progress small {
+    display: none;
+  }
+
+  .application-section {
+    margin-bottom: 14px;
+    background: #fff;
+  }
+
+  .application-section-body {
+    padding: 14px 12px 8px;
+  }
+
+  .application-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .application-support {
+    padding: 10px 12px;
+  }
+
+  .application-form .application-support-detail,
+  .application-agree {
+    padding-left: 0;
+  }
+
+  .application-actions {
+    flex-direction: column-reverse;
+  }
+}

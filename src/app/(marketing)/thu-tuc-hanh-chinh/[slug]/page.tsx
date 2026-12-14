@@ -9,7 +9,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PUBLIC_SERVICE_URL, getProcedureDetail, getProcedures, procedureDetails } from '@/core/services/procedures'
+import { getProcedureDetail, getProcedures, procedureDetails } from '@/core/services/procedures'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { Breadcrumb } from '@/shared/components/seo/Breadcrumb'
 import { FileTextOutlined } from '@/shared/components/ui/icons'
@@ -95,9 +95,9 @@ export default async function ProcedureDetailPage({ params }: Props) {
 
       <div className="title-row">
         <h1>{procedure.fullTitle}</h1>
-        <a href={PUBLIC_SERVICE_URL} className="title-action" target="_blank" rel="noopener noreferrer">
+        <Link href={`${LIST_PATH}/${slug}/nop-ho-so`} className="title-action">
           <FileTextOutlined /> Nộp hồ sơ trực tuyến
-        </a>
+        </Link>
       </div>
 
       <dl className="summary-grid">
