@@ -29,12 +29,16 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/app/(marketing)/e-form/[id]/page.tsx` | `/e-form/[id]`, điền form |
 | `src/app/(marketing)/e-form/[id]/edit/page.tsx` | `/e-form/[id]/edit`, builder (chỉ Quản trị) |
 | `src/app/(marketing)/e-form/[id]/submissions/page.tsx` | `/e-form/[id]/submissions`, bài nộp (chỉ Quản trị) |
+| `src/app/(marketing)/quan-ly-su-kien/page.tsx` | `/quan-ly-su-kien`, quản lý sự kiện của Biên tập viên (noIndex, không vào sitemap); vào từ dropdown "Tin tức" |
+| `src/app/(marketing)/quan-ly-su-kien/them-moi/page.tsx`, `[id]/sua/page.tsx` | Thêm mới / cập nhật sự kiện (dùng chung `EventForm`) |
+| `src/app/(marketing)/quan-ly-su-kien/[id]/page.tsx` | Chi tiết sự kiện; `?tab=attendees\|summary` mở thẳng tab |
+| `src/app/(marketing)/quan-ly-su-kien/[id]/tong-hop/page.tsx` | Soạn bài tổng hợp (chỉ sự kiện đã diễn ra) |
 | `src/app/sitemap.ts` | `/sitemap.xml`, thêm route tĩnh vào `staticRoutes` |
 | `src/app/robots.ts` | `/robots.txt` |
 | `src/proxy.ts` | Proxy Next 16 (middleware cũ): gọi `authGuard` cho route trong `config.matcher` |
 | `src/layouts/header/Header.tsx` | Header: logo APED + tên cơ quan, liên kết nhanh, nút Đăng nhập; gắn Nav + MobileTabBar |
 | `src/layouts/header/Nav.tsx` | Menu chính dải xanh từ `siteConfig.nav` (tô mục đang xem, danh mục thả xuống); `NavMenuList`, `isActivePath` dùng chung |
-| `src/layouts/header/MobileTabBar.tsx` | Tab đáy trên điện thoại (≤ 860px) + bottom sheet Hỗ trợ DN / Thêm |
+| `src/layouts/header/MobileTabBar.tsx` | Tab đáy trên điện thoại (≤ 860px) + bottom sheet Tin tức / Hỗ trợ DN / Thêm |
 | `src/layouts/footer/Footer.tsx` | Footer gradient 4 cột từ `siteConfig.footer` |
 
 ### Cấu hình
@@ -60,12 +64,14 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/services/auth.ts` | `authService`: token (cookie), user (localStorage), `logout()` |
 | `src/core/services/loader.ts` | `loaderService`: state "đang tải" dùng chung (mẫu cho state chung khác) |
 | `src/core/services/posts.ts` | Dữ liệu blog mẫu + `getPost(slug)` |
+| `src/core/services/events.ts` | `getEvents()`, `getEvent(id)` (dữ liệu mẫu) + nhãn/tông trạng thái sự kiện, bài tổng hợp, hình thức, danh mục chọn |
 | `src/core/services/home.ts` | `getHomeData()`: tin nổi bật, tin mới, sự kiện cho trang chủ (dữ liệu mẫu) |
 | `src/core/interceptors/auth.ts` | Gắn `Bearer token`; 401 → `logout()` |
 | `src/core/interceptors/loader.ts` | Bật/tắt overlay loading theo request (`skipLoader: true` để tắt) |
 | `src/core/interceptors/response-normalize.ts` | Điền `message` cho `BaseResponse` khi backend để trống |
 | `src/core/types/api.ts` | `BaseResponse<T>`, `PagingDto<T>`, `PagingModel` |
 | `src/core/types/post.ts` | Kiểu `Post` |
+| `src/core/types/event.ts` | Kiểu sự kiện: `EventItem`, `EventStatus`, `SummaryStatus`, `EventAttendee`, `EventSummaryPost` |
 | `src/core/types/e-form.ts` | Kiểu e-form: `FormSchema`, `FormStep`, `FormField`, `Condition`, `Submission`, `Role` |
 | `src/core/services/e-form.ts` | Lưu trữ e-form (form + bài nộp), hiện localStorage; chuyển server chỉ viết lại file này |
 | `src/core/utils/helpers/e-form-conditions.ts` | Điều kiện hiển thị: trường đang hiện, bỏ giá trị trường ẩn, phép so sánh theo loại trường |
@@ -93,7 +99,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/shared/components/ui/AppPagination.tsx` | Phân trang: tổng, số dòng/trang, đi đến trang |
 | `src/shared/components/ui/AppModal.tsx` | Modal form: Hủy bỏ / Lưu nháp / Xác nhận |
 | `src/shared/components/ui/ModalConfirm.tsx` | Hộp thoại xác nhận (xoá...) |
-| `src/shared/components/ui/SectionCard.tsx` | Khung khối nội dung: vạch đỏ + tiêu đề + "Xem tất cả →" (HTML thuần, dùng được từ Server Component) |
+| `src/shared/components/ui/SectionCard.tsx` | Khung khối nội dung: vạch đỏ + tiêu đề + "Xem tất cả →" hoặc `extra` bên phải; `className` cho biến thể (HTML thuần, dùng được từ Server Component) |
 | `src/shared/components/ui/AppTreeSelect.tsx` | Cây phân cấp có tìm kiếm, chọn node, nút ⋮ |
 | `src/shared/components/ui/AppFilePreview.tsx` | Xem trước PDF, tải file |
 | `src/shared/components/ui/AppTooltip.tsx` | Tooltip antd, trên cảm ứng bỏ đi (iOS nuốt lần chạm đầu). Dùng thay `Tooltip` |
@@ -107,6 +113,14 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 ### features: màn hình theo tính năng (không dùng chung)
 | File | Dùng để làm gì |
 |---|---|
+| `src/features/events/EventShell.tsx` | Khung trang quản lý sự kiện: dải tiêu đề (đường dẫn, h1, nút ‹ trên điện thoại, nút thao tác) + theme antd riêng (#1458a8, ô 40px) |
+| `src/features/events/EventList.tsx` | Danh sách: ô thống kê lọc, tìm kiếm, bảng (máy tính) / thẻ (điện thoại), xuất CSV |
+| `src/features/events/EventForm.tsx` | Form thêm/sửa: máy tính 1 trang 2 cột, điện thoại 3 bước; kiểm tra bắt buộc |
+| `src/features/events/EventDetail.tsx` | Chi tiết: thẻ đầu, thanh bước, tab thông tin; nút đổi theo trạng thái |
+| `src/features/events/AttendeesTab.tsx`, `SummaryTab.tsx` | Tab doanh nghiệp tham dự (bảng, biểu đồ check-in) và tab bài tổng hợp (xem trước, đăng bài) |
+| `src/features/events/SummaryForm.tsx` | Soạn bài tổng hợp sau sự kiện |
+| `src/features/events/EventDialog.tsx`, `EventActions.tsx` | Hộp thoại (modal máy tính / bottom sheet cảm ứng); gửi duyệt, đăng tải, xoá dùng chung |
+| `src/features/events/parts.tsx` | `EvTag`, `EventSteps`, `InfoGrid`, `HistoryList`, `CoverPlaceholder`, `UploadBox` |
 | `src/features/e-form/FormList.tsx` | Danh sách form, thao tác theo quyền |
 | `src/features/e-form/FormBuilder.tsx` | Builder: máy tính 3 cột kéo thả; điện thoại (≤ 860px) nút "+", menu ⋮, xem trước phủ kín; lưu form |
 | `src/features/e-form/AddFieldModal.tsx` | Bảng trượt từ đáy (bottom sheet) chọn loại trường + vị trí thêm (builder khổ điện thoại) |

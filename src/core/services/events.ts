@@ -1,0 +1,431 @@
+/**
+ * Dữ liệu mẫu + nhãn trạng thái cho màn quản lý sự kiện (features/events, route /quan-ly-su-kien).
+ * - getEvents / getEvent: hiện trả dữ liệu mẫu theo Figma; có API thì gọi qua `api` (core/services/api.ts)
+ *   với path khai báo trong API, giữ nguyên chữ ký hàm để màn hình không phải sửa.
+ * - STATUS_META...: nhãn + tông màu dùng chung cho thẻ trạng thái, ô thống kê, bộ lọc.
+ */
+
+import type {
+  EventAttendee,
+  EventFormat,
+  EventItem,
+  EventPhase,
+  EventStatus,
+  SummaryStatus,
+} from '@/core/types/event'
+
+/** Tông màu thẻ trạng thái (CSS .ev-tag--<tone>, màu lấy từ Figma). */
+export type EventTone = 'muted' | 'warning' | 'danger' | 'primary' | 'success' | 'dark' | 'purple'
+
+export const STATUS_META: Record<EventStatus, { label: string; tone: EventTone }> = {
+  draft: { label: 'Nháp', tone: 'muted' },
+  pending: { label: 'Chờ phê duyệt', tone: 'warning' },
+  rejected: { label: 'Từ chối', tone: 'danger' },
+  approved: { label: 'Đã phê duyệt · chờ đăng', tone: 'primary' },
+  published: { label: 'Đã đăng tải', tone: 'success' },
+  finished: { label: 'Đã diễn ra', tone: 'dark' },
+}
+
+export const SUMMARY_META: Record<SummaryStatus, { label: string; tone: EventTone }> = {
+  none: { label: 'Chưa tạo bài', tone: 'muted' },
+  draft: { label: 'Nháp', tone: 'muted' },
+  pending: { label: 'Chờ duyệt', tone: 'warning' },
+  approved: { label: 'Đã duyệt · chờ đăng', tone: 'primary' },
+  published: { label: 'Đã đăng', tone: 'success' },
+}
+
+export const PHASE_META: Record<EventPhase, { label: string; tone: EventTone }> = {
+  upcoming: { label: 'Sắp diễn ra', tone: 'primary' },
+  ongoing: { label: 'Đang diễn ra', tone: 'success' },
+}
+
+export const FORMAT_LABEL: Record<EventFormat, string> = {
+  offline: 'Trực tiếp',
+  online: 'Trực tuyến',
+  hybrid: 'Kết hợp',
+}
+
+/** Lựa chọn cho ô chọn trong form và bộ lọc (ponytail: danh mục cứng, thay bằng API danh mục khi có). */
+export const EVENT_OPTIONS = {
+  type: ['Hội thảo', 'Tập huấn', 'Diễn đàn', 'Toạ đàm', 'Hội nghị'],
+  field: ['Chuyển đổi số', 'Phát triển bền vững', 'Khởi nghiệp', 'Thương mại điện tử', 'Thuế, hải quan'],
+  organizer: ['Cục PTDN tư nhân và KTTT', 'Trung tâm Hỗ trợ DNNVV', 'Sở Tài chính địa phương'],
+  audience: ['DNNVV', 'Hộ kinh doanh', 'HTX', 'Doanh nghiệp khởi nghiệp sáng tạo'],
+}
+
+const ORG = 'Cục PTDN tư nhân và KTTT'
+
+const AGENDA_CDS = [
+  { time: '08:00 – 08:30', content: 'Đón tiếp đại biểu, check-in bằng mã QR', speaker: 'Ban tổ chức' },
+  { time: '08:30 – 08:45', content: 'Phát biểu khai mạc', speaker: 'Lãnh đạo Cục PTDN tư nhân và KTTT' },
+  { time: '08:45 – 09:45', content: 'Xu hướng chuyển đổi số và các gói hỗ trợ cho DNNVV', speaker: 'Chuyên gia tư vấn chuyển đổi số' },
+  { time: '10:00 – 11:00', content: 'Chia sẻ thực tiễn: số hoá bán hàng và kế toán', speaker: 'Đại diện doanh nghiệp tiêu biểu' },
+]
+
+const ATTENDEES: EventAttendee[] = [
+  {
+    id: 'an-phu',
+    company: 'Công ty CP Công nghệ An Phú',
+    taxCode: '01098xxxxx',
+    province: 'Hà Nội',
+    registeredAt: '01/12/2026 09:15 · Tự đăng ký',
+    reminderSentAt: '09/12/2026',
+    people: [
+      { name: 'Nguyễn Minh An', role: 'Giám đốc', checkinAt: '08:05', checkinNote: 'Điểm 1 · QR' },
+      { name: 'Lê Hoàng Phúc', role: 'Trưởng phòng KD', checkinAt: '08:07', checkinNote: 'Điểm 1 · QR' },
+    ],
+  },
+  {
+    id: 'hoa-binh',
+    company: 'Công ty TNHH May mặc Hoà Bình (minh hoạ)',
+    taxCode: '03127xxxxx',
+    province: 'TP. Hồ Chí Minh',
+    registeredAt: '02/12/2026 14:20 · Tự đăng ký',
+    reminderSentAt: '09/12/2026',
+    people: [{ name: 'Trần Thị Mai', role: 'Phó giám đốc', checkinAt: '08:11', checkinNote: 'Điểm 2 · QR' }],
+  },
+  {
+    id: 'linh-chi',
+    company: 'HKD Thời trang Linh Chi',
+    taxCode: '80234xxxxx',
+    province: 'Đồng Nai',
+    registeredAt: '03/12/2026 10:02 · Tự đăng ký',
+    people: [{ name: 'Phạm Linh Chi', role: 'Chủ hộ', checkinAt: '08:20', checkinNote: 'Trực tuyến' }],
+  },
+  {
+    id: 'nam-viet',
+    company: 'Công ty CP Phụ liệu Nam Việt (minh hoạ)',
+    taxCode: '03189xxxxx',
+    province: 'Bình Dương',
+    registeredAt: '03/12/2026 16:45 · BTV thêm',
+    reminderSentAt: '09/12/2026',
+    people: [
+      { name: 'Hồ Quốc Tuấn', role: 'Giám đốc', checkinAt: '08:24', checkinNote: 'BTV quét' },
+      { name: 'Vũ Thị Hằng', role: 'Kế toán trưởng', checkinAt: '08:26', checkinNote: 'BTV quét' },
+      { name: 'Đỗ Văn Khôi', role: 'Nhân viên' },
+    ],
+  },
+  {
+    id: 'tan-phat',
+    company: 'Công ty TNHH Giày da Tân Phát (minh hoạ)',
+    taxCode: '37005xxxxx',
+    province: 'Long An',
+    registeredAt: '04/12/2026 08:30 · Tự đăng ký',
+    reminderSentAt: '09/12/2026',
+    people: [{ name: 'Ngô Thị Hạnh', role: 'Giám đốc', checkinAt: '08:31', checkinNote: 'Điểm 3 · QR' }],
+  },
+  {
+    id: 'minh-long',
+    company: 'Công ty TNHH Bao bì Minh Long (minh hoạ)',
+    taxCode: '01077xxxxx',
+    province: 'Hà Nội',
+    registeredAt: '05/12/2026 11:10 · Tự đăng ký',
+    reminderSentAt: '09/12/2026',
+    people: [{ name: 'Lý Minh Long', role: 'Giám đốc' }],
+  },
+  {
+    id: 'thanh-dat',
+    company: 'HTX Dệt thổ cẩm Thành Đạt (minh hoạ)',
+    taxCode: '45012xxxxx',
+    province: 'Lâm Đồng',
+    registeredAt: '05/12/2026 15:40 · Tự đăng ký',
+    people: [{ name: 'K’ Thành', role: 'Chủ nhiệm HTX' }],
+    cancelled: true,
+  },
+]
+
+const EVENTS: EventItem[] = [
+  {
+    id: 'hoi-thao-chuyen-doi-so-2026',
+    title: 'Hội thảo Chuyển đổi số cho doanh nghiệp nhỏ và vừa năm 2026',
+    organizer: ORG,
+    timeText: '08:30 – 11:30 · Thứ Sáu, 18/12/2026',
+    startDate: '18/12/2026',
+    location: 'Hội trường tầng 3, Trung tâm Hỗ trợ DNNVV, Hà Nội',
+    format: 'offline',
+    status: 'published',
+    phase: 'upcoming',
+    summary: 'none',
+    type: 'Hội thảo',
+    field: 'Chuyển đổi số',
+    audience: 'DNNVV, hộ kinh doanh',
+    coordinator: 'Hiệp hội DNNVV',
+    capacity: 150,
+    perCompany: 3,
+    deadline: '17h ngày 16/12/2026',
+    checkinNote: 'Mở trước khi diễn ra 60 phút',
+    description:
+      'Hội thảo giúp DNNVV nắm bắt xu hướng chuyển đổi số, lựa chọn giải pháp phù hợp và tiếp cận các gói hỗ trợ tư vấn miễn phí; đăng ký tư vấn 1–1 với chuyên gia ngay tại hội thảo.',
+    agenda: [...AGENDA_CDS, { time: '11:00 – 11:30', content: 'Hỏi đáp, kết nối tư vấn 1–1', speaker: 'Ban tổ chức và chuyên gia' }],
+    documents: [
+      { name: 'Thu_moi_Hoi_thao_CDS_2026.pdf', size: '420 KB' },
+      { name: 'Chuong_trinh_chi_tiet.pdf', size: '180 KB' },
+    ],
+    registered: 52,
+    registeredPeople: 75,
+    views: 312,
+    updatedAt: '09/12/2026',
+    history: [
+      { action: 'Đăng tải sự kiện', at: '09/12/2026 08:00', by: 'Lê Thu Hà', tone: 'success' },
+      { action: 'Phê duyệt', at: '08/12/2026 16:10', by: 'Phạm Quốc Bảo', tone: 'success' },
+      { action: 'Gửi phê duyệt', at: '06/12/2026 09:30', by: 'Lê Thu Hà', tone: 'primary' },
+      { action: 'Tạo sự kiện', at: '05/12/2026 14:00', by: 'Lê Thu Hà', tone: 'muted' },
+    ],
+    attendees: ATTENDEES.slice(0, 5).map((a) => ({ ...a, people: a.people.map((p) => ({ ...p, checkinAt: undefined, checkinNote: undefined })) })),
+  },
+  {
+    id: 'toa-dam-ung-dung-ai',
+    title: 'Toạ đàm Ứng dụng AI trong quản trị doanh nghiệp nhỏ',
+    organizer: ORG,
+    timeText: '09:00 – 11:00 · 08/01/2027',
+    startDate: '08/01/2027',
+    location: 'Trực tuyến qua nền tảng họp của Cổng',
+    format: 'online',
+    status: 'approved',
+    summary: 'none',
+    type: 'Toạ đàm',
+    field: 'Chuyển đổi số',
+    audience: 'DNNVV',
+    coordinator: 'Câu lạc bộ doanh nhân trẻ',
+    capacity: 200,
+    deadline: '17h ngày 06/01/2027',
+    checkinNote: 'Mở trước khi diễn ra 15 phút',
+    description: 'Toạ đàm chia sẻ cách ứng dụng công cụ AI vào quản trị bán hàng, nhân sự và tài chính cho doanh nghiệp nhỏ.',
+    agenda: [
+      { time: '09:00 – 09:10', content: 'Khai mạc', speaker: 'Ban tổ chức' },
+      { time: '09:10 – 10:30', content: 'AI trong quản trị: từ ý tưởng đến triển khai', speaker: 'Chuyên gia công nghệ' },
+      { time: '10:30 – 11:00', content: 'Hỏi đáp', speaker: 'Diễn giả' },
+    ],
+    documents: [],
+    registered: 0,
+    updatedAt: '08/12/2026',
+    history: [
+      { action: 'Phê duyệt', at: '08/12/2026 10:20', by: 'Phạm Quốc Bảo', tone: 'success' },
+      { action: 'Gửi phê duyệt', at: '07/12/2026 15:00', by: 'Lê Thu Hà', tone: 'primary' },
+      { action: 'Tạo sự kiện (nháp)', at: '07/12/2026 09:12', by: 'Lê Thu Hà', tone: 'muted' },
+    ],
+  },
+  {
+    id: 'tap-huan-thuong-hieu-ho-kinh-doanh',
+    title: 'Tập huấn Xây dựng thương hiệu cho hộ kinh doanh',
+    organizer: ORG,
+    timeText: '14:00 – 16:30 · 12/01/2027',
+    startDate: '12/01/2027',
+    location: 'Trung tâm Hỗ trợ DNNVV phía Nam, TP. Hồ Chí Minh',
+    format: 'offline',
+    status: 'pending',
+    summary: 'none',
+    type: 'Tập huấn',
+    field: 'Khởi nghiệp',
+    audience: 'Hộ kinh doanh',
+    coordinator: 'Sở Tài chính TP. Hồ Chí Minh',
+    capacity: 80,
+    deadline: '17h ngày 10/01/2027',
+    checkinNote: 'Mở trước khi diễn ra 30 phút',
+    description: 'Tập huấn kỹ năng xây dựng nhận diện, câu chuyện thương hiệu và bán hàng trên mạng xã hội cho hộ kinh doanh.',
+    agenda: [],
+    documents: [],
+    registered: 0,
+    updatedAt: '10/12/2026',
+    history: [
+      { action: 'Gửi phê duyệt', at: '10/12/2026 08:40', by: 'Lê Thu Hà', tone: 'primary' },
+      { action: 'Tạo sự kiện (nháp)', at: '09/12/2026 16:00', by: 'Lê Thu Hà', tone: 'muted' },
+    ],
+  },
+  {
+    id: 'hoi-thao-kinh-te-tuan-hoan',
+    title: 'Hội thảo Kinh tế tuần hoàn trong chế biến nông sản',
+    organizer: ORG,
+    timeText: '08:30 – 11:30 · Thứ Sáu, 15/01/2027',
+    startDate: '15/01/2027',
+    location: 'Hội trường tầng 3, Trung tâm Hỗ trợ DNNVV, Hà Nội',
+    format: 'hybrid',
+    status: 'rejected',
+    summary: 'none',
+    type: 'Hội thảo',
+    field: 'Phát triển bền vững',
+    audience: 'DNNVV, hộ kinh doanh',
+    coordinator: 'Hiệp hội DNNVV',
+    capacity: 150,
+    deadline: '17h ngày 16/12/2026',
+    checkinNote: 'Mở trước khi diễn ra 60 phút',
+    description:
+      'Hội thảo giúp DNNVV nắm bắt xu hướng chuyển đổi số, lựa chọn giải pháp phù hợp và tiếp cận các gói hỗ trợ tư vấn miễn phí.',
+    agenda: AGENDA_CDS,
+    documents: [],
+    registered: 0,
+    updatedAt: '08/12/2026',
+    history: [
+      { action: 'Từ chối phê duyệt', at: '08/12/2026 15:20', by: 'Phạm Quốc Bảo', tone: 'danger' },
+      { action: 'Gửi phê duyệt', at: '07/12/2026 10:05', by: 'Lê Thu Hà', tone: 'primary' },
+      { action: 'Tạo sự kiện (nháp)', at: '06/12/2026 16:40', by: 'Lê Thu Hà', tone: 'muted' },
+    ],
+  },
+  {
+    id: 'dien-dan-khoi-nghiep-tay-nguyen',
+    title: 'Diễn đàn Khởi nghiệp sáng tạo vùng Tây Nguyên',
+    organizer: ORG,
+    format: 'offline',
+    status: 'draft',
+    summary: 'none',
+    type: 'Diễn đàn',
+    field: 'Khởi nghiệp',
+    audience: 'Doanh nghiệp khởi nghiệp sáng tạo',
+    coordinator: '',
+    capacity: 0,
+    deadline: '',
+    checkinNote: '',
+    description: '',
+    agenda: [],
+    documents: [],
+    registered: 0,
+    updatedAt: '06/12/2026',
+    history: [{ action: 'Tạo sự kiện (nháp)', at: '06/12/2026 11:00', by: 'Lê Thu Hà', tone: 'muted' }],
+  },
+  {
+    id: 'dien-dan-chuoi-cung-ung-det-may',
+    title: 'Diễn đàn Kết nối chuỗi cung ứng ngành dệt may – da giày',
+    organizer: ORG,
+    timeText: '08:00 10/12 – 17:00 11/12/2026',
+    startDate: '10/12/2026',
+    location: 'TP. Hồ Chí Minh và trực tuyến',
+    format: 'hybrid',
+    status: 'finished',
+    summary: 'none',
+    type: 'Diễn đàn',
+    field: 'Thương mại điện tử',
+    audience: 'DNNVV ngành dệt may, da giày',
+    coordinator: 'Hiệp hội Dệt may Việt Nam',
+    capacity: 250,
+    perCompany: 3,
+    deadline: '17h ngày 08/12/2026',
+    checkinNote: 'Mở trước khi diễn ra 60 phút',
+    description: 'Diễn đàn kết nối doanh nghiệp sản xuất với nhà cung cấp nguyên phụ liệu, logistics và nhà mua hàng.',
+    agenda: [],
+    documents: [],
+    registered: 186,
+    registeredPeople: 248,
+    checkedIn: 131,
+    checkedInPeople: 172,
+    views: 540,
+    updatedAt: '11/12/2026',
+    history: [
+      { action: 'Mở check-in', at: '10/12/2026 07:00', by: 'Hệ thống', tone: 'success' },
+      { action: 'Gửi email nhắc lịch', at: '09/12/2026 08:00', by: 'Tự động', tone: 'primary' },
+      { action: 'Đăng tải lên Cổng', at: '01/12/2026 10:00', by: 'Lê Thu Hà', tone: 'success' },
+      { action: 'Phê duyệt', at: '30/11/2026', by: 'Phạm Quốc Bảo', tone: 'muted' },
+    ],
+    attendees: ATTENDEES,
+    checkinSlots: [
+      { label: '07:00', count: 12 },
+      { label: '07:30', count: 38 },
+      { label: '08:00', count: 46 },
+      { label: '08:30', count: 21 },
+      { label: '09:00', count: 9 },
+      { label: '9:30+', count: 5 },
+    ],
+  },
+  {
+    id: 'tap-huan-tmdt-xuyen-bien-gioi',
+    title: 'Tập huấn Thương mại điện tử xuyên biên giới',
+    organizer: ORG,
+    timeText: '15/10/2026 · Đã kết thúc',
+    startDate: '15/10/2026',
+    location: 'Trực tuyến',
+    format: 'online',
+    status: 'finished',
+    summary: 'approved',
+    type: 'Tập huấn',
+    field: 'Thương mại điện tử',
+    audience: 'DNNVV',
+    coordinator: 'Hiệp hội Thương mại điện tử',
+    capacity: 120,
+    deadline: '17h ngày 13/10/2026',
+    checkinNote: 'Mở trước khi diễn ra 15 phút',
+    description: 'Tập huấn quy trình bán hàng qua sàn thương mại điện tử quốc tế, logistics và thanh toán xuyên biên giới.',
+    agenda: [],
+    documents: [],
+    registered: 120,
+    checkedIn: 96,
+    views: 410,
+    updatedAt: '20/10/2026',
+    history: [
+      { action: 'Phê duyệt bài tổng hợp', at: '20/10/2026 09:00', by: 'Phạm Quốc Bảo', tone: 'success' },
+      { action: 'Sự kiện kết thúc', at: '15/10/2026', by: 'Hệ thống', tone: 'muted' },
+    ],
+  },
+  {
+    id: 'hoi-nghi-doi-thoai-thue-hai-quan',
+    title: 'Hội nghị đối thoại tháo gỡ khó khăn về thuế, hải quan cho DNNVV',
+    organizer: ORG,
+    timeText: '08:30 – 11:30 · Thứ Tư, 25/11/2026',
+    startDate: '25/11/2026',
+    location: 'Hội trường tầng 3, Trung tâm Hỗ trợ DNNVV, Hà Nội',
+    format: 'offline',
+    status: 'finished',
+    summary: 'approved',
+    type: 'Hội nghị',
+    field: 'Thuế, hải quan',
+    audience: 'DNNVV',
+    coordinator: 'Tổng cục Thuế, Cục Hải quan',
+    capacity: 200,
+    deadline: '17h ngày 23/11/2026',
+    checkinNote: 'Mở trước khi diễn ra 60 phút',
+    description: 'Hội nghị đối thoại trực tiếp giữa cơ quan thuế, hải quan và DNNVV để tháo gỡ vướng mắc thủ tục.',
+    agenda: [],
+    documents: [],
+    registered: 168,
+    registeredPeople: 210,
+    checkedIn: 142,
+    checkedInPeople: 196,
+    views: 868,
+    updatedAt: '10/12/2026',
+    questions: 36,
+    petitions: 9,
+    history: [
+      { action: 'Phê duyệt bài tổng hợp', at: '01/12/2026 15:30', by: 'Phạm Quốc Bảo', tone: 'success' },
+      { action: 'Gửi duyệt bài', at: '30/11/2026 16:45', by: 'Lê Thu Hà', tone: 'primary' },
+      { action: 'Soạn bài tổng hợp', at: '28/11/2026 14:20', by: 'Lê Thu Hà', tone: 'primary' },
+      { action: 'Sự kiện kết thúc', at: '25/11/2026 11:40', by: 'Hệ thống', tone: 'muted' },
+    ],
+    summaryPost: {
+      title: 'Kết quả Hội nghị đối thoại tháo gỡ khó khăn về thuế, hải quan cho DNNVV',
+      lead: '142 doanh nghiệp tham dự, 36 câu hỏi được giải đáp trực tiếp; 9 kiến nghị đã chuyển cơ quan chức năng xử lý và sẽ công bố kết quả trên Cổng.',
+      author: 'Lê Thu Hà',
+      approvedAt: '01/12/2026 15:30',
+      approvedBy: 'Phạm Quốc Bảo (Kiểm duyệt nội dung)',
+      slug: 'ket-qua-hoi-nghi-doi-thoai-thue-hai-quan',
+      sections: [
+        {
+          heading: '1. Nội dung chính',
+          paragraphs: [
+            'Cơ quan thuế giải đáp vướng mắc về hoàn thuế giá trị gia tăng, hoá đơn điện tử và kê khai thuế cho hộ kinh doanh chuyển lên doanh nghiệp.',
+            'Cơ quan hải quan hướng dẫn thủ tục kiểm tra chuyên ngành, chia sẻ quy trình thông quan ưu tiên cho doanh nghiệp tuân thủ tốt.',
+          ],
+        },
+        {
+          heading: '2. Kết quả và cam kết',
+          bullets: [
+            'Rút ngắn thời gian giải quyết hồ sơ hoàn thuế cho DNNVV có rủi ro thấp.',
+            '9 kiến nghị chuyển đơn vị chức năng; kết quả xử lý sẽ đăng trên Cổng trong 30 ngày.',
+            'Mức độ hài lòng trung bình của doanh nghiệp: 4,5/5.',
+          ],
+        },
+      ],
+      documents: [
+        { name: 'Bao_cao_tong_hop_hoi_nghi.pdf', size: '1,2 MB' },
+        { name: 'Tong_hop_cau_hoi_va_tra_loi.xlsx', size: '86 KB' },
+      ],
+    },
+  },
+]
+
+/** Danh sách sự kiện mới nhất trước (bản sao, màn hình sửa state không làm hỏng dữ liệu mẫu). */
+export function getEvents(): EventItem[] {
+  return EVENTS.map((e) => ({ ...e }))
+}
+
+export function getEvent(id: string): EventItem | undefined {
+  const found = EVENTS.find((e) => e.id === id)
+  return found && { ...found }
+}

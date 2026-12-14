@@ -11,7 +11,7 @@ import { env } from '@/config/env'
  * Tên icon của mục menu con. Lưu tên (chuỗi) thay vì component icon để file này vẫn là dữ liệu thuần,
  * import được cả ở server (metadata) lẫn client; Nav map tên → icon antd.
  */
-export type NavIcon = 'profile' | 'market' | 'partner' | 'program' | 'account'
+export type NavIcon = 'profile' | 'market' | 'partner' | 'program' | 'account' | 'news' | 'event'
 
 export type NavLink = {
   href: string
@@ -23,6 +23,17 @@ export type NavLink = {
 
 /** Mục menu chính; có children thì hiện danh mục thả xuống (desktop) / bottom sheet (điện thoại). */
 export type NavItem = NavLink & { children?: NavLink[] }
+
+// Sự kiện nằm trong danh mục thả xuống của "Tin tức" (yêu cầu khách), không còn là mục menu riêng.
+const newsChildren: NavLink[] = [
+  { href: '/blog', label: 'Tin tức', description: 'Tin mới, thông báo', icon: 'news' },
+  {
+    href: '/quan-ly-su-kien',
+    label: 'Quản lý sự kiện',
+    description: 'Tạo, duyệt, đăng tải sự kiện và bài tổng hợp',
+    icon: 'event',
+  },
+]
 
 const supportChildren: NavLink[] = [
   {
@@ -69,8 +80,7 @@ export const siteConfig = {
   // ponytail: các route ngoài /about, /blog chưa có trang → tạm ra 404; thêm trang thì giữ nguyên href.
   nav: [
     { href: '/about', label: 'Giới thiệu' },
-    { href: '/blog', label: 'Tin tức' },
-    { href: '/su-kien', label: 'Sự kiện' },
+    { href: '/blog', label: 'Tin tức', children: newsChildren },
     { href: '/van-ban-phap-luat', label: 'Văn bản pháp luật' },
     { href: '/thu-tuc-hanh-chinh', label: 'Thủ tục hành chính' },
     { href: '/ho-tro-doanh-nghiep', label: 'Hỗ trợ doanh nghiệp', children: supportChildren },

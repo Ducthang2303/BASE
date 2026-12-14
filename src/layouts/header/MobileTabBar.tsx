@@ -3,7 +3,8 @@
 /**
  * Thanh tab đáy trên điện thoại (Figma "Mobile": Trang chủ / Tin tức / Thủ tục / Hỗ trợ DN / Thêm).
  * - Chỉ hiện ở màn ≤ 860px (CSS .mobile-tabbar); ở đó menu chính (Nav) bị ẩn nên thanh này là lối điều hướng.
- * - "Hỗ trợ DN" mở bottom sheet danh mục con của mục "Hỗ trợ doanh nghiệp" trong siteConfig.nav.
+ * - "Tin tức", "Hỗ trợ DN" mở bottom sheet danh mục con của mục tương ứng trong siteConfig.nav
+ *   (Tin tức có Quản lý sự kiện; trên máy tính đó là danh mục thả xuống).
  * - "Thêm" mở bottom sheet: Tài khoản + các mục menu chính chưa có tab riêng (để không mất lối vào trang nào).
  * - Đặt trong Header nhưng position: fixed nên luôn nằm đáy màn hình; body chừa padding-bottom tương ứng.
  */
@@ -23,52 +24,67 @@ import { LOGIN_PATH } from '@/core/utils/constants/auth'
 import { Drawer } from '@/shared/components/ui/antd'
 import { NavMenuList, isActivePath } from '@/layouts/header/Nav'
 
-const LINK_TABS = [
-  { href: '/', label: 'Trang chủ', icon: <HomeOutlined /> },
-  { href: '/blog', label: 'Tin tức', icon: <FileTextOutlined /> },
-  { href: '/thu-tuc-hanh-chinh', label: 'Thủ tục', icon: <ProfileOutlined /> },
+// Tìm theo href (không lấy "mục đầu tiên có children"): Tin tức giờ cũng có danh mục con.
+const newsItem = siteConfig.nav.find((item) => item.href === '/blog')
+const supportItem = siteConfig.nav.find((item) => item.href === '/ho-tro-doanh-nghiep')
+
+type Tab =
+  | { key: string; label: string; icon: React.ReactNode; href: string }
+  | { key: string; label: string; icon: React.ReactNode; links: NavLink[]; title: string }
+
+const baseTabs: Tab[] = [
+  { key: 'home', href: '/', label: 'Trang chủ', icon: <HomeOutlined /> },
+  newsItem?.children
+    ? { key: 'news', label: 'Tin tức', icon: <FileTextOutlined />, links: newsItem.children, title: newsItem.label }
+    : { key: 'news', href: '/blog', label: 'Tin tức', icon: <FileTextOutlined /> },
+  { key: 'procedure', href: '/thu-tuc-hanh-chinh', label: 'Thủ tục', icon: <ProfileOutlined /> },
+  {
+    key: 'support',
+    label: 'Hỗ trợ DN',
+    icon: <ShoppingOutlined />,
+    links: supportItem?.children ?? [],
+    title: supportItem?.label ?? 'Hỗ trợ DN',
+  },
 ]
 
-const supportItem = siteConfig.nav.find((item) => item.children)
-const supportLinks = supportItem?.children ?? []
+// Mục menu chính đã có tab riêng (link hoặc sheet) thì không lặp lại trong "Thêm".
+const coveredHrefs = new Set([
+  ...baseTabs.flatMap((t) => ('href' in t ? [t.href] : [])),
+  newsItem?.href,
+  supportItem?.href,
+])
 const moreLinks: NavLink[] = [
   { href: LOGIN_PATH, label: 'Tài khoản', description: 'Đăng nhập, hồ sơ tài khoản', icon: 'account' },
-  ...siteConfig.nav.filter((item) => !item.children && !LINK_TABS.some((tab) => tab.href === item.href)),
+  ...siteConfig.nav.filter((item) => !coveredHrefs.has(item.href)),
 ]
-
-type Sheet = 'support' | 'more' | null
+const TABS: Tab[] = [...baseTabs, { key: 'more', label: 'Thêm', icon: <MenuOutlined />, links: moreLinks, title: 'Thêm' }]
 
 export function MobileTabBar() {
   const pathname = usePathname()
-  const [sheet, setSheet] = useState<Sheet>(null)
+  const [sheet, setSheet] = useState<string | null>(null)
   const close = () => setSheet(null)
-
-  // Tab sheet sáng khi sheet đang mở hoặc đang ở một trang thuộc sheet đó.
-  const inGroup = (links: NavLink[]) => links.some((l) => isActivePath(pathname, l.href))
-  const sheetTabs = [
-    { key: 'support' as const, label: 'Hỗ trợ DN', icon: <ShoppingOutlined />, links: supportLinks },
-    { key: 'more' as const, label: 'Thêm', icon: <MenuOutlined />, links: moreLinks },
-  ]
+  const openTab = TABS.find((t) => t.key === sheet && 'links' in t)
 
   return (
     <>
       <nav className="mobile-tabbar" aria-label="Điều hướng trên điện thoại">
-        {LINK_TABS.map((tab) => {
-          const active = sheet === null && isActivePath(pathname, tab.href)
-          return (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              className={`mobile-tab${active ? ' is-active' : ''}`}
-              aria-current={active ? 'page' : undefined}
-            >
-              {tab.icon}
-              <span>{tab.label}</span>
-            </Link>
-          )
-        })}
-        {sheetTabs.map((tab) => {
-          const active = sheet === tab.key || (sheet === null && inGroup(tab.links))
+        {TABS.map((tab) => {
+          if ('href' in tab) {
+            const active = sheet === null && isActivePath(pathname, tab.href)
+            return (
+              <Link
+                key={tab.key}
+                href={tab.href}
+                className={`mobile-tab${active ? ' is-active' : ''}`}
+                aria-current={active ? 'page' : undefined}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+              </Link>
+            )
+          }
+          // Tab sheet sáng khi sheet đang mở hoặc đang ở một trang thuộc sheet đó.
+          const active = sheet === tab.key || (sheet === null && tab.links.some((l) => isActivePath(pathname, l.href)))
           return (
             <button
               key={tab.key}
@@ -84,20 +100,20 @@ export function MobileTabBar() {
           )
         })}
       </nav>
-      {/* Một Drawer cho cả 2 sheet; size="auto" + bo góc trên theo mẫu AddFieldModal (style inline,
+      {/* Một Drawer cho mọi sheet; size="auto" + bo góc trên theo mẫu AddFieldModal (style inline,
           không override class .ant-*). */}
       <Drawer
-        open={sheet !== null}
+        open={!!openTab}
         onClose={close}
         placement="bottom"
         size="auto"
-        title={sheet === 'support' ? supportItem?.label : 'Thêm'}
+        title={openTab && 'title' in openTab ? openTab.title : undefined}
         styles={{
           wrapper: { borderRadius: '16px 16px 0 0', overflow: 'hidden', maxHeight: '85vh' },
           body: { padding: 12, paddingBottom: 'calc(12px + env(safe-area-inset-bottom))' },
         }}
       >
-        <NavMenuList items={sheet === 'support' ? supportLinks : moreLinks} showDescription onNavigate={close} />
+        {openTab && 'links' in openTab && <NavMenuList items={openTab.links} showDescription onNavigate={close} />}
       </Drawer>
     </>
   )

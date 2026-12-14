@@ -13,8 +13,10 @@ import { usePathname } from 'next/navigation'
 import {
   BankOutlined,
   BarChartOutlined,
+  CalendarOutlined,
   GiftOutlined,
   LinkOutlined,
+  ReadOutlined,
   RightOutlined,
   UserOutlined,
 } from '@ant-design/icons'
@@ -26,6 +28,8 @@ const ICONS: Record<NavIcon, React.ReactNode> = {
   partner: <LinkOutlined />,
   program: <GiftOutlined />,
   account: <UserOutlined />,
+  news: <ReadOutlined />,
+  event: <CalendarOutlined />,
 }
 
 /** true nếu đang ở href hoặc trang con của nó (vd /blog/abc thuộc /blog). */
