@@ -6,17 +6,23 @@
 
 import type { MetadataRoute } from 'next'
 import { posts } from '@/core/services/posts'
+import { getEvents } from '@/core/services/events'
+import { getReports } from '@/core/services/event-reports'
 import { absoluteUrl } from '@/core/utils/helpers/seo-metadata'
 
 // Thêm route tĩnh mới vào đây. Sửa nội dung trang thì cập nhật lastModified (YYYY-MM-DD).
 const staticRoutes = [
-  { path: '/', lastModified: '2026-12-04' },
-  { path: '/about', lastModified: '2026-12-04' },
+  { path: '/', lastModified: '2026-12-14' },
+  { path: '/about', lastModified: '2026-12-14' },
+  { path: '/about/gioi-thieu-cuc', lastModified: '2026-12-14' },
+  { path: '/su-kien', lastModified: '2026-12-14' },
+  { path: '/su-kien/danh-sach', lastModified: '2026-12-14' },
 ]
 
 const postDate = (p: (typeof posts)[number]) => p.updatedAt ?? p.publishedAt
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [events, reports] = await Promise.all([getEvents(), getReports()])
   return [
     ...staticRoutes.map(({ path, lastModified }) => ({ url: absoluteUrl(path), lastModified })),
     // Trang danh sách blog đổi khi có bài mới/cập nhật -> lấy ngày mới nhất của các bài.
@@ -25,5 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(`/blog/${post.slug}`),
       lastModified: postDate(post),
     })),
+    // Chi tiết sự kiện; /su-kien/cua-toi là trang riêng của tài khoản nên không đưa vào.
+    // ponytail: chưa có ngày cập nhật trong dữ liệu sự kiện → không ghi lastModified.
+    ...events.map((e) => ({ url: absoluteUrl(`/su-kien/${e.slug}`) })),
+    ...reports.map((r) => ({ url: absoluteUrl(`/su-kien/tong-hop/${r.slug}`), lastModified: r.publishedAt.split('/').reverse().join('-') })),
   ]
 }

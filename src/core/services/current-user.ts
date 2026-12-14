@@ -1,0 +1,23 @@
+/**
+ * Người dùng doanh nghiệp đang dùng cổng (giả lập). Header hiện tên + menu tài khoản, Trang chủ trỏ "Xem tất cả"
+ * của khối Sự kiện sang danh sách sự kiện dành cho doanh nghiệp.
+ * ponytail: chưa có màn đăng nhập (/login chưa dựng) nên bật tài khoản mẫu như Figma (Nguyễn Minh An – Công ty
+ * CP Công nghệ An Phú). Khi có đăng nhập thật: đặt DEMO_DN_LOGIN = false và lấy user từ authService.
+ */
+
+import { CURRENT_COMPANY } from '@/core/services/event-registrations'
+
+export const DEMO_DN_LOGIN = true
+
+export const CURRENT_DN_USER = {
+  name: 'Nguyễn Minh An',
+  initials: 'NA',
+  role: 'Người dùng DNNVV',
+  company: CURRENT_COMPANY.name,
+}
+
+/** Lối vào màn sự kiện của doanh nghiệp: dùng cho menu tài khoản (header). */
+export const DN_ACCOUNT_LINKS = [
+  { href: '/su-kien/danh-sach', label: 'Danh sách sự kiện' },
+  { href: '/su-kien/cua-toi', label: 'Sự kiện của tôi' },
+]

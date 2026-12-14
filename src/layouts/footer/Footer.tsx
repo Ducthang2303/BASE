@@ -1,6 +1,7 @@
 /**
  * Footer mọi trang (Figma "Cổng TTDN / Web / Chân trang"): nền gradient xanh, 4 cột
  * (thông tin cơ quan, Thông tin, Hỗ trợ, Thông tin liên hệ). Dữ liệu ở siteConfig.footer. Server Component.
+ * Bản có mạng xã hội + thống kê truy cập (Figma 943:6794) đã bỏ: thiết kế chốt 14/12 chỉ có 4 cột.
  */
 
 import Link from 'next/link'
@@ -12,7 +13,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <section className="footer-col footer-about">
-          <h2 className="footer-title">{siteConfig.name}</h2>
+          <h2 className="footer-title">{footer.title}</h2>
           {footer.about.map((line) => (
             <p key={line}>{line}</p>
           ))}

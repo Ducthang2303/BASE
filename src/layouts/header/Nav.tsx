@@ -13,9 +13,12 @@ import { usePathname } from 'next/navigation'
 import {
   BankOutlined,
   BarChartOutlined,
+  CalendarOutlined,
   DownOutlined,
+  FileTextOutlined,
   GiftOutlined,
   LinkOutlined,
+  QrcodeOutlined,
   RightOutlined,
   UserOutlined,
 } from '@ant-design/icons'
@@ -27,6 +30,9 @@ const ICONS: Record<NavIcon, React.ReactNode> = {
   partner: <LinkOutlined />,
   program: <GiftOutlined />,
   account: <UserOutlined />,
+  news: <FileTextOutlined />,
+  event: <CalendarOutlined />,
+  ticket: <QrcodeOutlined />,
 }
 
 /** true nếu đang ở href hoặc trang con của nó (vd /blog/abc thuộc /blog). */
@@ -49,10 +55,14 @@ export function NavMenuList({
   onNavigate?: () => void
 }) {
   const pathname = usePathname()
+  // Chỉ tô mục khớp dài nhất: /su-kien/danh-sach khớp cả "/su-kien" lẫn "/su-kien/danh-sach" (menu Tin tức).
+  const best = items
+    .filter((i) => isActivePath(pathname, i.href))
+    .reduce<string | undefined>((a, i) => (!a || i.href.length > a.length ? i.href : a), undefined)
   return (
     <ul className="nav-menu">
       {items.map((item) => {
-        const active = isActivePath(pathname, item.href)
+        const active = item.href === best
         return (
           <li key={item.href}>
             <Link
@@ -82,8 +92,11 @@ export function Nav() {
       <ul className="container main-nav-list">
         {siteConfig.nav.map((item) => {
           // Mục cha sáng khi đang ở bất kỳ trang con nào của nó.
+          // Tin tức không có danh mục thả xuống nhưng vẫn sáng ở các trang Sự kiện (newsLinks), như Figma sự kiện.
           const active =
-            isActivePath(pathname, item.href) || !!item.children?.some((c) => isActivePath(pathname, c.href))
+            isActivePath(pathname, item.href) ||
+            !!item.children?.some((c) => isActivePath(pathname, c.href)) ||
+            (item.href === '/blog' && siteConfig.newsLinks.some((l) => isActivePath(pathname, l.href)))
           return (
             <li key={item.href} className={`main-nav-item${item.children ? ' has-children' : ''}`}>
               <Link

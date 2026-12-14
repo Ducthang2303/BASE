@@ -11,7 +11,7 @@ import { env } from '@/config/env'
  * Tên icon của mục menu con. Lưu tên (chuỗi) thay vì component icon để file này vẫn là dữ liệu thuần,
  * import được cả ở server (metadata) lẫn client; Nav map tên → icon antd.
  */
-export type NavIcon = 'profile' | 'market' | 'partner' | 'program' | 'account'
+export type NavIcon = 'profile' | 'market' | 'partner' | 'program' | 'account' | 'news' | 'event' | 'ticket'
 
 export type NavLink = {
   href: string
@@ -51,6 +51,15 @@ const supportChildren: NavLink[] = [
   },
 ]
 
+// Figma sự kiện (767:3246...) đặt Sự kiện dưới Tin tức (menu sáng "Tin tức", breadcrumb Tin tức › Sự kiện)
+// nên Sự kiện là mục con của Tin tức thay vì mục riêng trên menu chính.
+const newsChildren: NavLink[] = [
+  { href: '/blog', label: 'Tin tức, thông báo', description: 'Tin hoạt động, chính sách mới', icon: 'news' },
+  { href: '/su-kien', label: 'Sự kiện doanh nghiệp', description: 'Hội nghị, hội thảo, triển lãm', icon: 'event' },
+  { href: '/su-kien/danh-sach', label: 'Đăng ký tham dự sự kiện', description: 'Lọc sự kiện, đăng ký, nhận vé QR', icon: 'ticket' },
+  { href: '/su-kien/cua-toi', label: 'Sự kiện của tôi', description: 'Sự kiện đã đăng ký, mã QR check-in', icon: 'account' },
+]
+
 // Domain chỉ đọc qua siteConfig.url (env NEXT_PUBLIC_SITE_URL, xem config/env.ts).
 export const siteConfig = {
   name: 'Cổng thông tin doanh nghiệp nhỏ và vừa',
@@ -62,6 +71,8 @@ export const siteConfig = {
   /** Logo + tên cơ quan ở header (Figma: "Biểu trưng APED và tên cơ quan"). */
   agency: {
     logo: '/images/logo-aped.png',
+    /** Logo trắng nền trong, dùng trên header navy khổ điện thoại. */
+    logoLight: '/images/logo-aped-white.png',
     parent: 'Bộ Tài chính',
     // Tách 2 dòng đúng như Figma; để CSS tự xuống dòng thì vị trí ngắt đổi theo font.
     nameLines: ['Cục Phát triển doanh nghiệp tư nhân', 'và Kinh tế tập thể'],
@@ -69,20 +80,38 @@ export const siteConfig = {
   // ponytail: các route ngoài /about, /blog chưa có trang → tạm ra 404; thêm trang thì giữ nguyên href.
   nav: [
     { href: '/about', label: 'Giới thiệu' },
+    // Không có danh mục thả xuống (user chốt 14/12). Mục Sự kiện vẫn vào được qua sheet "Thêm" (newsLinks).
     { href: '/blog', label: 'Tin tức' },
-    { href: '/su-kien', label: 'Sự kiện' },
-    { href: '/van-ban-phap-luat', label: 'Văn bản pháp luật' },
+    // Menu 5 mục theo Figma Trang chủ / Giới thiệu (ảnh thiết kế user gửi 14/12): Văn bản pháp luật và
+    // Phản ánh kiến nghị không còn ở menu chính (vẫn vào được từ ô dịch vụ trang chủ, footer, khối Hỗ trợ DN).
     { href: '/thu-tuc-hanh-chinh', label: 'Thủ tục hành chính' },
-    { href: '/ho-tro-doanh-nghiep', label: 'Hỗ trợ doanh nghiệp', children: supportChildren },
-    { href: '/phan-anh-kien-nghi', label: 'Phản ánh kiến nghị' },
+    { href: '/ho-tro-doanh-nghiep', label: 'Hỗ trợ Doanh nghiệp', children: supportChildren },
+    { href: '/lien-he', label: 'Liên hệ' },
   ] satisfies NavItem[] as NavItem[],
+  /** Mục con của Tin tức (Sự kiện...): không hiện ở menu chính, MobileTabBar đưa vào sheet "Thêm". */
+  newsLinks: newsChildren,
   /** Liên kết nhanh cạnh nút Đăng nhập trên header. */
   quickLinks: [
     { href: '/huong-dan-su-dung', label: 'Hướng dẫn sử dụng' },
     { href: '/hoi-dap', label: 'Hỏi đáp' },
   ],
+  /** Khối "Hỗ trợ doanh nghiệp" (SupportBox) ở trang chủ và trang Giới thiệu. */
+  supportLinks: [
+    { href: '/huong-dan-su-dung', label: 'Hướng dẫn sử dụng' },
+    { href: '/hoi-dap', label: 'Câu hỏi thường gặp (FAQ)' },
+    { href: '/phan-anh-kien-nghi', label: 'Gửi phản ánh, kiến nghị' },
+    { href: '/lien-he', label: 'Liên hệ bộ phận hỗ trợ' },
+  ],
+  /** Cổng/hệ thống liên kết (Figma "Liên kết hệ thống", trang Giới thiệu). Link ngoài, mở tab mới. */
+  systemLinks: [
+    { href: 'https://dichvucong.gov.vn', label: 'Cổng Dịch vụ công quốc gia' },
+    { href: 'https://dangkykinhdoanh.gov.vn', label: 'Cổng thông tin quốc gia về đăng ký doanh nghiệp' },
+    { href: 'https://htx.gov.vn', label: 'Cổng thông tin quốc gia về hợp tác xã' },
+  ],
   /** Cột footer: cột đầu là thông tin cơ quan (chữ thường), các cột sau là danh sách link. */
   footer: {
+    /** Tiêu đề cột đầu (Figma ghi "Cổng thông tin doanh nghiệp", ngắn hơn siteConfig.name). */
+    title: 'Cổng thông tin doanh nghiệp',
     about: [
       'Kênh thông tin, chính sách và hỗ trợ DNNVV',
       'Cơ quan chủ quản: Bộ Tài chính',
@@ -108,7 +137,12 @@ export const siteConfig = {
         ],
       },
     ],
-    // ponytail: Figma ghi "(cấu hình CMS)"; chưa có CMS nên để chữ giữ chỗ, thay khi có nguồn dữ liệu.
-    contact: ['Địa chỉ: (cấu hình CMS)', 'Điện thoại: (cấu hình CMS)', 'Email: (cấu hình CMS)'],
+    // ponytail: số điện thoại/email theo ảnh thiết kế Trang chủ; Figma Giới thiệu ghi "(cấu hình CMS)",
+    // khi có CMS thì đọc từ đó.
+    contact: [
+      'Địa chỉ: Số 54 Nguyễn Chí Thanh, Đống Đa, Hà Nội',
+      'Điện thoại: 081.7798899 - Fax: 080.49924',
+      'Email: info@business.gov.vn',
+    ],
   },
 }

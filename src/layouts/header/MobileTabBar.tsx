@@ -8,7 +8,7 @@
  * - Đặt trong Header nhưng position: fixed nên luôn nằm đáy màn hình; body chừa padding-bottom tương ứng.
  */
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
@@ -22,17 +22,24 @@ import { siteConfig, type NavLink } from '@/core/constants/site'
 import { LOGIN_PATH } from '@/core/utils/constants/auth'
 import { Drawer } from '@/shared/components/ui/antd'
 import { NavMenuList, isActivePath } from '@/layouts/header/Nav'
+import { OPEN_MOBILE_MENU } from '@/layouts/header/MobileMenuButton'
 
-const LINK_TABS = [
+// also: trang con thuộc nhóm của tab dù khác href. Figma sự kiện DN đặt Sự kiện dưới Tin tức (breadcrumb Tin tức › Sự kiện)
+// nên ở /su-kien tab Tin tức sáng; các mục Sự kiện nằm trong sheet "Thêm" để có lối vào.
+const LINK_TABS: { href: string; label: string; icon: React.ReactNode; also?: string[] }[] = [
   { href: '/', label: 'Trang chủ', icon: <HomeOutlined /> },
-  { href: '/blog', label: 'Tin tức', icon: <FileTextOutlined /> },
+  { href: '/blog', label: 'Tin tức', icon: <FileTextOutlined />, also: ['/su-kien'] },
   { href: '/thu-tuc-hanh-chinh', label: 'Thủ tục', icon: <ProfileOutlined /> },
 ]
 
-const supportItem = siteConfig.nav.find((item) => item.children)
+// Tìm theo href: từ khi Tin tức cũng có mục con, "mục đầu tiên có children" không còn là Hỗ trợ doanh nghiệp.
+const supportItem = siteConfig.nav.find((item) => item.href === '/ho-tro-doanh-nghiep')
 const supportLinks = supportItem?.children ?? []
+// Mục con của Tin tức (Sự kiện...) không có tab riêng: đưa vào sheet "Thêm" để vẫn có lối vào trên điện thoại.
+const newsSubLinks = siteConfig.newsLinks.filter((l) => l.href !== '/blog')
 const moreLinks: NavLink[] = [
   { href: LOGIN_PATH, label: 'Tài khoản', description: 'Đăng nhập, hồ sơ tài khoản', icon: 'account' },
+  ...newsSubLinks,
   ...siteConfig.nav.filter((item) => !item.children && !LINK_TABS.some((tab) => tab.href === item.href)),
 ]
 
@@ -41,10 +48,20 @@ type Sheet = 'support' | 'more' | null
 export function MobileTabBar() {
   const pathname = usePathname()
   const [sheet, setSheet] = useState<Sheet>(null)
+  // Nút ☰ ở header (MobileMenuButton) mở cùng sheet "Thêm".
+  useEffect(() => {
+    const open = () => setSheet('more')
+    window.addEventListener(OPEN_MOBILE_MENU, open)
+    return () => window.removeEventListener(OPEN_MOBILE_MENU, open)
+  }, [])
   const close = () => setSheet(null)
 
   // Tab sheet sáng khi sheet đang mở hoặc đang ở một trang thuộc sheet đó.
-  const inGroup = (links: NavLink[]) => links.some((l) => isActivePath(pathname, l.href))
+  const tabActive = (tab: (typeof LINK_TABS)[number]) =>
+    [tab.href, ...(tab.also ?? [])].some((href) => isActivePath(pathname, href))
+  // Trang đã thuộc một tab link (kể cả qua also) thì tab sheet không sáng theo, tránh 2 tab cùng sáng.
+  const inGroup = (links: NavLink[]) =>
+    !LINK_TABS.some(tabActive) && links.some((l) => isActivePath(pathname, l.href))
   const sheetTabs = [
     { key: 'support' as const, label: 'Hỗ trợ DN', icon: <ShoppingOutlined />, links: supportLinks },
     { key: 'more' as const, label: 'Thêm', icon: <MenuOutlined />, links: moreLinks },
@@ -54,7 +71,7 @@ export function MobileTabBar() {
     <>
       <nav className="mobile-tabbar" aria-label="Điều hướng trên điện thoại">
         {LINK_TABS.map((tab) => {
-          const active = sheet === null && isActivePath(pathname, tab.href)
+          const active = sheet === null && tabActive(tab)
           return (
             <Link
               key={tab.href}

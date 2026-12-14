@@ -21,7 +21,13 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 |---|---|
 | `src/app/layout.tsx` | Root layout: metadataBase, font, AntdRegistry + AntdProvider, Header/Footer, GlobalLoader, JSON-LD Organization/WebSite |
 | `src/app/(marketing)/page.tsx` | Trang chủ `/` (mẫu trang tĩnh chuẩn SEO) |
-| `src/app/(marketing)/about/page.tsx` | `/about`, mẫu ngắn nhất để copy khi thêm trang tĩnh |
+| `src/app/(marketing)/about/page.tsx` | `/about`: Giới thiệu Cổng (PageHero + 2 cột, Figma 509:707) |
+| `src/app/(marketing)/about/gioi-thieu-cuc/page.tsx` | `/about/gioi-thieu-cuc`: Giới thiệu Cục (chức năng nhiệm vụ, tệp đính kèm; Figma 766:7432) |
+| `src/app/(marketing)/su-kien/page.tsx` | `/su-kien`: Sự kiện doanh nghiệp, trang chung (lọc, tab trạng thái, 3 khối thẻ; `?trang-thai=` mở tab; Figma 580:3100) |
+| `src/app/(marketing)/su-kien/danh-sach/page.tsx` | `/su-kien/danh-sach`: sự kiện cho Người dùng DNNVV (bộ lọc bên, đăng ký trên thẻ, in/xuất; Figma 767:3246) |
+| `src/app/(marketing)/su-kien/cua-toi/page.tsx` | `/su-kien/cua-toi`: Sự kiện của tôi (đã đăng ký, vé QR, check-in; noIndex; Figma 767:4154) |
+| `src/app/(marketing)/su-kien/[slug]/page.tsx` | `/su-kien/[slug]`: chi tiết sự kiện (JSON-LD Event, đăng ký, lịch, sự kiện liên quan; Figma 767:3627) |
+| `src/app/(marketing)/su-kien/tong-hop/[slug]/page.tsx` | `/su-kien/tong-hop/[slug]`: bài tổng hợp kết quả sự kiện (số liệu, nội dung, hình ảnh, tài liệu, chia sẻ/in; Figma 797:5240) |
 | `src/app/(marketing)/blog/page.tsx` | `/blog`, danh sách bài viết |
 | `src/app/(marketing)/blog/[slug]/page.tsx` | `/blog/[slug]`, mẫu trang chi tiết / route động (generateStaticParams, generateMetadata, Breadcrumb, JSON-LD) |
 | `src/app/not-found.tsx` | Trang 404 (noIndex) |
@@ -34,7 +40,9 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/proxy.ts` | Proxy Next 16 (middleware cũ): gọi `authGuard` cho route trong `config.matcher` |
 | `src/layouts/header/Header.tsx` | Header: logo APED + tên cơ quan, liên kết nhanh, nút Đăng nhập; gắn Nav + MobileTabBar |
 | `src/layouts/header/Nav.tsx` | Menu chính dải xanh từ `siteConfig.nav` (tô mục đang xem, danh mục thả xuống); `NavMenuList`, `isActivePath` dùng chung |
-| `src/layouts/header/MobileTabBar.tsx` | Tab đáy trên điện thoại (≤ 860px) + bottom sheet Hỗ trợ DN / Thêm |
+| `src/layouts/header/MobileTabBar.tsx` | Tab đáy trên điện thoại (≤ 860px) + bottom sheet Hỗ trợ DN / Thêm; `also` cho tab sáng ở trang con (Tin tức ⊃ /su-kien) |
+| `src/layouts/header/MobileMenuButton.tsx` | Nút ☰ header điện thoại: phát sự kiện `OPEN_MOBILE_MENU`, MobileTabBar mở sheet "Thêm" |
+| `src/layouts/header/HeaderAccount.tsx` | Ô tài khoản header khi đã đăng nhập (avatar, tên) + menu Danh sách sự kiện / Sự kiện của tôi |
 | `src/layouts/footer/Footer.tsx` | Footer gradient 4 cột từ `siteConfig.footer` |
 
 ### Cấu hình
@@ -53,7 +61,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | File | Dùng để làm gì |
 |---|---|
 | `src/core/constants/api-endpoints.ts` | `API`: MỌI path API, nhóm theo service backend |
-| `src/core/constants/site.ts` | `siteConfig`: tên, mô tả, domain, ảnh OG, cơ quan, menu (có menu con), liên kết nhanh, footer |
+| `src/core/constants/site.ts` | `siteConfig`: tên, mô tả, domain, ảnh OG, cơ quan, menu (có menu con; Tin tức chứa các mục Sự kiện), liên kết nhanh, footer |
 | `src/core/guard/auth-guard.ts` | Chặn route chưa đăng nhập → `/login?returnUrl=`; đã đăng nhập vào `/login` → `/` |
 | `src/core/services/http-client.ts` | `request()`: fetch + chuỗi interceptor, ném `HttpError` khi status ngoài 2xx |
 | `src/core/services/api.ts` | `api.getList / getDetail / saveOrUpdate / delete`: gọi API từ màn hình |
@@ -61,6 +69,12 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/services/loader.ts` | `loaderService`: state "đang tải" dùng chung (mẫu cho state chung khác) |
 | `src/core/services/posts.ts` | Dữ liệu blog mẫu + `getPost(slug)` |
 | `src/core/services/home.ts` | `getHomeData()`: tin nổi bật, tin mới, sự kiện cho trang chủ (dữ liệu mẫu) |
+| `src/core/services/about.ts` | `getPortalAbout()`, `getAgencyAbout()`: nội dung 2 trang Giới thiệu (dữ liệu mẫu theo Figma) |
+| `src/core/services/events.ts` | Sự kiện (dữ liệu mẫu theo Figma): `getEvents`, `getEventDetail`, `getRelatedEvents`, nhãn trạng thái/hình thức, `formatEventTime`, `canRegister`, `dateKey` |
+| `src/core/services/event-reports.ts` | `getReport`, `getReports`: bài tổng hợp sự kiện (dữ liệu mẫu); sự kiện trỏ tới bài qua `reportSlug` |
+| `src/core/services/event-registrations.ts` | Đăng ký tham dự của doanh nghiệp (localStorage + 3 đăng ký mẫu): `registerEvent`, `getRegistrations`, `CURRENT_COMPANY` |
+| `src/core/services/current-user.ts` | Tài khoản DN giả lập (`DEMO_DN_LOGIN`, `CURRENT_DN_USER`) tới khi có đăng nhập; tắt cờ để về nút Đăng nhập |
+| `src/core/utils/helpers/calendar.ts` | Tạo/tải tệp lịch `.ics` ("Thêm vào lịch"), `downloadText` (tải .csv...) |
 | `src/core/interceptors/auth.ts` | Gắn `Bearer token`; 401 → `logout()` |
 | `src/core/interceptors/loader.ts` | Bật/tắt overlay loading theo request (`skipLoader: true` để tắt) |
 | `src/core/interceptors/response-normalize.ts` | Điền `message` cho `BaseResponse` khi backend để trống |
@@ -74,7 +88,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/utils/constants/auth.ts` | `TOKEN_KEY`, `USER_KEY`, `REMEMBER_USERNAME_KEY`, `LOGIN_PATH` |
 | `src/core/utils/helpers/jwt.ts` | `decodeJwt`, `isTokenExpired` |
 | `src/core/utils/helpers/seo-metadata.ts` | `buildMetadata`, `absoluteUrl` |
-| `src/core/utils/helpers/seo-schema.ts` | Builder JSON-LD: Organization, WebSite, BreadcrumbList, Article |
+| `src/core/utils/helpers/seo-schema.ts` | Builder JSON-LD: Organization, WebSite, BreadcrumbList, Article, Event |
 | `src/core/utils/helpers/slugify.ts` | `normalizeText` (bỏ dấu, tìm không dấu), `slugify` (tạo URL) |
 | `src/core/utils/helpers/platform.ts` | `isNativeApp()`, `getPlatform()`: nơi DUY NHẤT phân biệt app/web (chỉ đúng phía client) |
 
@@ -93,7 +107,13 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/shared/components/ui/AppPagination.tsx` | Phân trang: tổng, số dòng/trang, đi đến trang |
 | `src/shared/components/ui/AppModal.tsx` | Modal form: Hủy bỏ / Lưu nháp / Xác nhận |
 | `src/shared/components/ui/ModalConfirm.tsx` | Hộp thoại xác nhận (xoá...) |
-| `src/shared/components/ui/SectionCard.tsx` | Khung khối nội dung: vạch đỏ + tiêu đề + "Xem tất cả →" (HTML thuần, dùng được từ Server Component) |
+| `src/shared/components/ui/SectionCard.tsx` | Khung khối nội dung: vạch đỏ + tiêu đề + "Xem tất cả →" (đổi chữ qua `moreLabel`; HTML thuần, dùng được từ Server Component) |
+| `src/shared/components/ui/SupportBox.tsx` | Khối "Hỗ trợ doanh nghiệp" (đầu xanh, 4 link từ `siteConfig.supportLinks`), dùng ở trang chủ + Giới thiệu |
+| `src/shared/components/ui/PageHero.tsx` | Dải đầu trang con: breadcrumb (JSON-LD) + `<h1>` (hoặc `<p>` qua `titleAs`) + mô tả + `actions` nút bên phải + `aside` trang trí góc phải; trang bọc trong `.page-full` để tràn viền |
+| `src/shared/components/ui/FileList.tsx` | Danh sách tệp tải về (icon PDF, tên, dung lượng, nút tải) |
+| `src/shared/components/ui/ShareButtons.tsx` | Nút chia sẻ Facebook / Zalo / Sao chép liên kết (client) |
+| `src/shared/components/ui/MobileAppBar.tsx` | Thanh "‹ Tiêu đề + Tìm kiếm + Chuông" cho trang con trên điện thoại; có nó thì CSS ẩn dải logo header và PageHero |
+| `src/shared/components/ui/CarouselDots.tsx` | Chấm vị trí cho danh sách cuộn ngang (client), vd sự kiện trang chủ trên điện thoại |
 | `src/shared/components/ui/AppTreeSelect.tsx` | Cây phân cấp có tìm kiếm, chọn node, nút ⋮ |
 | `src/shared/components/ui/AppFilePreview.tsx` | Xem trước PDF, tải file |
 | `src/shared/components/ui/AppTooltip.tsx` | Tooltip antd, trên cảm ứng bỏ đi (iOS nuốt lần chạm đầu). Dùng thay `Tooltip` |
@@ -107,6 +127,20 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 ### features: màn hình theo tính năng (không dùng chung)
 | File | Dùng để làm gì |
 |---|---|
+| `src/features/about/AboutParts.tsx` | Khối chung 2 trang Giới thiệu: `AboutIntro`, `AboutContact` (variant `actions` cho điện thoại), `AboutSidebar` |
+| `src/features/events/EventList.tsx` | Phần client trang /su-kien: thanh lọc, tab trạng thái, khối có sắp xếp + phân trang 4 thẻ, thẻ sự kiện |
+| `src/features/events/DnEventList.tsx` | Danh sách sự kiện DN: bộ lọc (gập trên điện thoại), sắp xếp, thẻ có nút đăng ký/QR/kết quả, phân trang |
+| `src/features/events/MyEventList.tsx` | Sự kiện của tôi: thống kê, lọc theo trạng thái đăng ký, thẻ có mã vé, nhắc check-in |
+| `src/features/events/EventParts.tsx` | Mảnh dùng chung: `DateBox`, `EventPill`, `EventTags`, `EventStats`, `STATUS_TONE` |
+| `src/features/events/EventRegisterButton.tsx` | Nút đăng ký tự đổi theo tình trạng (Đăng ký / Xem mã QR / lý do khoá), giữ popup riêng |
+| `src/features/events/RegisterModal.tsx` | Popup đăng ký tham dự (tối đa 3 người) + popup lỗi |
+| `src/features/events/TicketModal.tsx` | Popup vé QR (đăng ký thành công / xem mã QR): tải vé (in), thêm vào lịch |
+| `src/features/events/CheckInModal.tsx` | Popup check-in: quét/nhập mã QR → thành công (bảng thông tin) / lỗi (Quét lại); kiểm tra ở `checkInEvent` |
+| `src/features/events/MobileScreen.tsx` | Màn toàn màn hình trên điện thoại (`MobileScreen`, thanh tiêu đề riêng) + hook `useIsMobile`; dùng cho màn quét QR check-in và vé QR |
+| `src/features/events/EventActions.tsx` | Hàng nút chi tiết sự kiện: đăng ký, lịch, yêu thích, chia sẻ |
+| `src/features/events/EventTabs.tsx`, `EventExportButtons.tsx` | Tab Tất cả / Sự kiện của tôi; nút In danh sách, Kết xuất Excel (.csv) |
+| `src/features/events/ReportShare.tsx` | Hàng chia sẻ cuối bài tổng hợp: Facebook, Zalo, sao chép liên kết, In |
+| `src/features/events/useRegistrations.ts`, `TicketIcon.tsx` | Hook đọc đăng ký (useSyncExternalStore); icon vé SVG |
 | `src/features/e-form/FormList.tsx` | Danh sách form, thao tác theo quyền |
 | `src/features/e-form/FormBuilder.tsx` | Builder: máy tính 3 cột kéo thả; điện thoại (≤ 860px) nút "+", menu ⋮, xem trước phủ kín; lưu form |
 | `src/features/e-form/AddFieldModal.tsx` | Bảng trượt từ đáy (bottom sheet) chọn loại trường + vị trí thêm (builder khổ điện thoại) |

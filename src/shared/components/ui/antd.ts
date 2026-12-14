@@ -6,6 +6,7 @@
  * Chỉ dùng component cấp cao (Card, không phải Card.Meta) từ Server Component.
  */
 
+// Progress, QRCode: trang sự kiện (thanh số chỗ đã đăng ký, mã QR vé tham dự).
 // Phần sau 'Tag' do e-form (features/e-form) cần: Client Component cũng đi qua cổng này
 // để cả app chỉ có một nơi import antd.
 export {
@@ -24,6 +25,8 @@ export {
   Input,
   InputNumber,
   Popconfirm,
+  Progress,
+  QRCode,
   Radio,
   Result,
   Segmented,
