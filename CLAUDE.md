@@ -33,6 +33,10 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/app/(marketing)/quan-ly-su-kien/them-moi/page.tsx`, `[id]/sua/page.tsx` | Thêm mới / cập nhật sự kiện (dùng chung `EventForm`) |
 | `src/app/(marketing)/quan-ly-su-kien/[id]/page.tsx` | Chi tiết sự kiện; `?tab=attendees\|summary` mở thẳng tab |
 | `src/app/(marketing)/quan-ly-su-kien/[id]/tong-hop/page.tsx` | Soạn bài tổng hợp (chỉ sự kiện đã diễn ra) |
+| `src/app/(marketing)/thu-tuc-hanh-chinh/page.tsx` | `/thu-tuc-hanh-chinh`, danh sách thủ tục, tìm kiếm `?q=` |
+| `src/app/(marketing)/thu-tuc-hanh-chinh/[slug]/page.tsx` | Chi tiết thủ tục |
+| `src/app/(marketing)/thu-tuc-hanh-chinh/[slug]/nop-ho-so/page.tsx` | Nộp hồ sơ bước 1; bước 2–4 ở `thanh-phan-ho-so/`, `kiem-tra-ho-so/`, `ket-qua/` (noIndex) |
+| `src/app/(marketing)/ho-so-cua-toi/page.tsx` | `/ho-so-cua-toi`, tra cứu hồ sơ (dữ liệu mẫu, noIndex) |
 | `src/app/sitemap.ts` | `/sitemap.xml`, thêm route tĩnh vào `staticRoutes` |
 | `src/app/robots.ts` | `/robots.txt` |
 | `src/proxy.ts` | Proxy Next 16 (middleware cũ): gọi `authGuard` cho route trong `config.matcher` |
@@ -65,6 +69,8 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/services/loader.ts` | `loaderService`: state "đang tải" dùng chung (mẫu cho state chung khác) |
 | `src/core/services/posts.ts` | Dữ liệu blog mẫu + `getPost(slug)` |
 | `src/core/services/events.ts` | `getEvents()`, `getEvent(id)` (dữ liệu mẫu) + nhãn/tông trạng thái sự kiện, bài tổng hợp, hình thức, danh mục chọn |
+| `src/core/services/procedures.ts` | Thủ tục hành chính: danh sách, chi tiết, thành phần hồ sơ, kết quả gửi (dữ liệu mẫu) |
+| `src/core/services/dossiers.ts` | `getDossiers()` + nội dung chi tiết hồ sơ (dữ liệu mẫu) |
 | `src/core/services/home.ts` | `getHomeData()`: tin nổi bật, tin mới, sự kiện cho trang chủ (dữ liệu mẫu) |
 | `src/core/interceptors/auth.ts` | Gắn `Bearer token`; 401 → `logout()` |
 | `src/core/interceptors/loader.ts` | Bật/tắt overlay loading theo request (`skipLoader: true` để tắt) |
@@ -72,6 +78,8 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/types/api.ts` | `BaseResponse<T>`, `PagingDto<T>`, `PagingModel` |
 | `src/core/types/post.ts` | Kiểu `Post` |
 | `src/core/types/event.ts` | Kiểu sự kiện: `EventItem`, `EventStatus`, `SummaryStatus`, `EventAttendee`, `EventSummaryPost` |
+| `src/core/types/procedure.ts` | Kiểu thủ tục: `Procedure`, `ProcedureDetail`, `AttachmentGroup`, `SubmissionResult` |
+| `src/core/types/dossier.ts` | Kiểu hồ sơ: `Dossier`, `DossierStatus`, `DossierDetail` |
 | `src/core/types/e-form.ts` | Kiểu e-form: `FormSchema`, `FormStep`, `FormField`, `Condition`, `Submission`, `Role` |
 | `src/core/services/e-form.ts` | Lưu trữ e-form (form + bài nộp), hiện localStorage; chuyển server chỉ viết lại file này |
 | `src/core/utils/helpers/e-form-conditions.ts` | Điều kiện hiển thị: trường đang hiện, bỏ giá trị trường ẩn, phép so sánh theo loại trường |
@@ -121,6 +129,10 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/features/events/SummaryForm.tsx` | Soạn bài tổng hợp sau sự kiện |
 | `src/features/events/EventDialog.tsx`, `EventActions.tsx` | Hộp thoại (modal máy tính / bottom sheet cảm ứng); gửi duyệt, đăng tải, xoá dùng chung |
 | `src/features/events/parts.tsx` | `EvTag`, `EventSteps`, `InfoGrid`, `HistoryList`, `CoverPlaceholder`, `UploadBox` |
+| `src/features/procedures/ApplicationForm.tsx`, `AttachmentForm.tsx`, `ReviewForm.tsx` | Nộp hồ sơ: biểu mẫu (bước 1), đính kèm (bước 2), kiểm tra và xác nhận gửi (bước 3) |
+| `src/features/procedures/ApplicationProgress.tsx` | Thanh tiến độ 4 bước |
+| `src/features/procedures/draft.ts` | Lưu nháp trên trình duyệt; công tắc `REQUIRE_VALIDATION` (đang tắt) |
+| `src/features/dossiers/DossierList.tsx`, `DossierDetailModal.tsx`, `status.tsx` | Hồ sơ của tôi: bảng + lọc, hộp chi tiết, nhãn trạng thái |
 | `src/features/e-form/FormList.tsx` | Danh sách form, thao tác theo quyền |
 | `src/features/e-form/FormBuilder.tsx` | Builder: máy tính 3 cột kéo thả; điện thoại (≤ 860px) nút "+", menu ⋮, xem trước phủ kín; lưu form |
 | `src/features/e-form/AddFieldModal.tsx` | Bảng trượt từ đáy (bottom sheet) chọn loại trường + vị trí thêm (builder khổ điện thoại) |
