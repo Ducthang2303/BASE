@@ -33,6 +33,7 @@ export {
   Steps,
   Switch,
   Table,
+  Tabs,
   Tag,
   Tooltip,
   Typography,
