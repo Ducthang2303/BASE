@@ -1,0 +1,113 @@
+@use "../../../styles/variables" as *;
+
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: #0d2d55;
+  border-right: 1px solid #24476b;
+}
+
+// Nền sidebar giãn theo chiều cao trang; phần menu bám màn hình khi cuộn trang dài
+.sticky {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 80px; // bằng chiều cao header để 2 cạnh dưới thẳng hàng
+  padding: 0 24px;
+  background: linear-gradient(92deg, #1559a5 0%, #0d2d55 100%);
+  color: $white;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 23.2px;
+  white-space: nowrap;
+}
+
+.nav {
+  padding: 12px 12px 12px;
+}
+
+.group {
+  margin-bottom: 8px;
+}
+
+.parent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: #dce8f5;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20.3px;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &.active {
+    background: #1764b8;
+    color: $white;
+  }
+}
+
+.parentLabel {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.chevron {
+  transition: transform 0.2s;
+
+  .group:not([open]) & {
+    transform: rotate(-90deg);
+  }
+}
+
+.children {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    margin-top: 2px;
+  }
+}
+
+.child {
+  display: block;
+  padding: 10px 10px 10px 42px;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  color: #dce8f5;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18.2px;
+  white-space: nowrap;
+  text-decoration: none;
+
+  &:hover {
+    color: $white;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &.active {
+    background: #214e7d;
+    border-left-color: #86caff;
+    color: $white;
+  }
+}

@@ -1,49 +1,172 @@
 @use "../../../styles/variables" as *;
 
 .header {
-  background: $main-color;
+  background: #0f2f5e;
+  height: 80px;
+  line-height: normal;
   padding: 0 16px;
 }
 
 .inner {
   max-width: $container-width;
+  height: 100%;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  height: 100%;
 }
 
-.logo {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   color: $white;
-  font-size: 18px;
-  font-weight: 700;
-  white-space: nowrap;
 
   &:hover {
     color: $white;
   }
 }
 
-.menu {
-  display: flex;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.logo {
+  position: relative;
+  width: 112px;
+  height: 40px;
+  flex-shrink: 0;
+  overflow: hidden;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: normal;
 }
 
-.menuLink {
-  display: block;
-  padding: 0 12px;
-  color: rgba(255, 255, 255, 0.85);
-  font-weight: 500;
+.logoA1 {
+  position: absolute;
+  left: 0;
+  top: 11px;
+}
 
-  &:hover,
-  &.active {
+.logoA2 {
+  position: absolute;
+  left: 15px;
+  top: 3px;
+}
+
+.logoP,
+.logoEd {
+  position: absolute;
+  top: -4px;
+}
+
+.logoP {
+  left: 32px;
+  color: #d7263d;
+}
+
+.logoEd {
+  left: 57px;
+  color: #0f5275;
+}
+
+.brandName {
+  display: flex;
+  flex-direction: column;
+  padding-left: 12px;
+  border-left: 1px solid #6b86a8;
+  font-size: 11px;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  margin-right: 11px;
+  border: 0;
+  background: none;
+  color: $white;
+  font: inherit;
+  font-size: 12px;
+  line-height: 26px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
     color: $white;
-    text-decoration: underline;
-    text-underline-offset: 6px;
+    opacity: 0.85;
+  }
+}
+
+.notification {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot {
+  position: absolute;
+  left: 20px;
+  top: 4px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid $white;
+  border-radius: 50%;
+  background: #d7263d;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 53px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: $white;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #dcecff;
+  color: #0f2f5e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profileText {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+
+  strong {
+    font-size: 12px;
+    line-height: 26px;
+  }
+
+  span {
+    color: #e2ecfa;
+    font-size: 11px;
+    line-height: 15px;
   }
 }

@@ -1,7 +1,12 @@
 @use "../../styles/variables" as *;
 
 .layout {
+  display: flex;
   min-height: 100vh;
+}
+
+.main {
+  min-width: 0;
 }
 
 .content {

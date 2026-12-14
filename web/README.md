@@ -44,7 +44,7 @@ npm start                # node server.js — PORT mặc định 3000
 | `api/constants.ts`, `api/index.ts` | Cùng tên | `API_ENDPOINTS`, export tập trung |
 | — | `api/tin-tuc.api.ts` | Đang trả dữ liệu mẫu từ `shared/mock/tin-tuc.ts` |
 | `config/env.ts`, `config/theme.ts` | Cùng tên | Thêm `SITE_URL`, `SITE_NAME`. Theme giữ `#006391`, font Roboto |
-| `components/Layout/{Header,Footer,MasterLayout}` | Cùng tên | Dùng `<header>`/`<nav>`/`<main>`/`<footer>`, nav bằng `<NavLink>`. Không có Sidebar, không kiểm tra đăng nhập |
+| `components/Layout/{Header,Footer,MasterLayout}` | `components/Layout/{Header,Sidebar,MasterLayout}` | Dùng `<header>`/`<aside>`/`<nav>`/`<main>`, menu bằng `<NavLink>`. Không có Footer, không kiểm tra đăng nhập |
 | `components/common/ProtectedRoute`, `AppTable` | — | Không mang sang (ngoài phạm vi) |
 | — | `components/common/AppBreadcrumb/` | Breadcrumb antd, link bằng `<Link>` |
 | `shared/context/*`, `shared/hook/useLoading.ts` | Cùng tên | Giữ nguyên |
@@ -103,7 +103,7 @@ Có thể đổi sang stream nếu TTFB của trang nặng thành vấn đề.
 4. Trang tĩnh: thêm path vào `prerender` trong `react-router.config.ts`.
 5. Không tìm thấy dữ liệu: `throw data(null, { status: 404 })` trong loader.
 6. Cần JSON-LD riêng: truyền `schemas: [buildArticleSchema(...), buildBreadcrumbSchema(...)]` vào `buildMeta`.
-7. Nếu thêm vào menu: sửa `NAV_ITEMS` trong `shared/utils/constants.ts`.
+7. Nếu thêm vào menu: sửa `SIDEBAR_MENU` (hoặc `HEADER_LINKS`) trong `shared/utils/constants.ts`.
 
 ## Thay dữ liệu mẫu bằng API thật
 
