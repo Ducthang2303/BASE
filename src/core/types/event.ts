@@ -60,9 +60,81 @@ export interface EventSummaryPost {
   author: string
   sections: { heading: string; paragraphs?: string[]; bullets?: string[] }[]
   documents: EventDocument[]
-  approvedAt: string
-  approvedBy: string
+  /** Trống khi bài còn chờ duyệt. */
+  approvedAt?: string
+  approvedBy?: string
   slug: string
+  /** Số ảnh / tệp đính kèm bài (Figma "12 ảnh · 3 tệp" ở màn kiểm duyệt). */
+  photos?: number
+}
+
+/**
+ * Yêu cầu đang chờ Kiểm duyệt nội dung xử lý. Áp cho sự kiện khi status = pending,
+ * cho bài tổng hợp khi summary = pending (một sự kiện không chờ duyệt cả hai cùng lúc nên dùng chung một trường).
+ */
+export interface EventReviewRequest {
+  by: string
+  at: string
+  /** Hạn xử lý dd/mm/yyyy. */
+  due: string
+  /** Số ngày quá hạn; ponytail: để sẵn trong dữ liệu mẫu, có API thì tính từ due lúc render phía client. */
+  overdue?: number
+  /** Lần đầu gửi hay gửi lại sau khi bị từ chối. */
+  resubmit?: boolean
+}
+
+/** Phần chung của 3 danh mục (đơn vị tổ chức, hình thức, thẻ): đang gắn sự kiện thì không xoá được. */
+export interface EventCatalogBase {
+  id: string
+  name: string
+  status: 'active' | 'inactive'
+  /** Số sự kiện đang dùng danh mục này. */
+  events: number
+}
+
+export interface EventOrganizer extends EventCatalogBase {
+  code: string
+  type: string
+  contact?: string
+  phone?: string
+  email?: string
+  website?: string
+  address?: string
+  note?: string
+}
+
+export interface EventFormatItem extends EventCatalogBase {
+  code: string
+  description?: string
+  order?: string
+  /** Yêu cầu khi tạo sự kiện: 'location' | 'link' | 'qr'. */
+  requires: string[]
+}
+
+export interface EventTag extends EventCatalogBase {
+  slug: string
+  /** Khoá màu trong TAG_COLORS (core/services/event-catalog.ts). */
+  color: string
+  description?: string
+}
+
+/** Một lần doanh nghiệp đăng ký sự kiện (hộp thoại "Lịch sử tham dự sự kiện"). */
+export interface CompanyAttendance {
+  event: string
+  date: string
+  format: EventFormat
+  status: 'checkin' | 'attended' | 'absent' | 'registered'
+  checkinAt?: string
+}
+
+/** Doanh nghiệp tham dự, gộp qua mọi sự kiện (màn "Danh sách doanh nghiệp tham dự"). */
+export interface EventCompany {
+  id: string
+  name: string
+  taxCode: string
+  province: string
+  industry: string
+  history: CompanyAttendance[]
 }
 
 export interface EventItem {
@@ -104,4 +176,5 @@ export interface EventItem {
   /** Số liệu sau sự kiện cho bài tổng hợp. */
   questions?: number
   petitions?: number
+  review?: EventReviewRequest
 }

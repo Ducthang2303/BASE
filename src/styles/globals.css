@@ -5978,7 +5978,11 @@ button.eform-empty-step {
   padding: 0;
 }
 
-.ev-page {
+/* Hộp thoại render qua portal (ngoài .ev-page) nên khai báo biến màu cho cả .ev-dialog / .ev-sheet. */
+.ev-page,
+.ev-dialog,
+.ev-panel,
+.ev-sheet {
   --ev-ink: #082f64;
   --ev-text: #1f3a5a;
   --ev-body: #2b4a6b;
@@ -5988,6 +5992,9 @@ button.eform-empty-step {
   --ev-primary: #1458a8;
   --ev-success: #1d8a5b;
   --ev-danger: #c8102e;
+}
+
+.ev-page {
   background: #f5f9fc;
   color: var(--ev-text);
   padding-bottom: 40px;
@@ -6176,10 +6183,10 @@ button.eform-empty-step {
   color: var(--ev-muted);
 }
 
-/* Khối tìm kiếm: 6 ô bằng nhau + 2 nút trên một hàng (Figma). */
+/* Khối tìm kiếm: các ô bằng nhau + 2 nút trên một hàng (Figma). Số ô khác nhau theo màn: đặt --cols inline. */
 .ev-search {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)) auto;
   align-items: end;
   gap: 12px;
 }
@@ -7805,6 +7812,459 @@ button.eform-empty-step {
 
   .ev-sum-head {
     padding: 12px;
+  }
+}
+
+/* ----- Kiểm duyệt nội dung (/phe-duyet-su-kien) ----- */
+.ev-stats.is-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Ô "Đã phê duyệt / Đã từ chối" chỉ để xem, không bấm được. */
+.ev-stat.is-static {
+  cursor: default;
+}
+
+.ev-stat.is-static:hover {
+  border-color: var(--ev-border);
+}
+
+.ev-mcard-meta.is-danger {
+  color: var(--ev-danger);
+}
+
+.ev-alert.is-warning {
+  border-color: #f0d9a8;
+  background: #fff8ea;
+  color: #9a6200;
+}
+
+/* Hạn xử lý (chỉ bản điện thoại): khung vàng có vạch trái như Figma mobile. */
+.ev-due {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid #e0a100;
+  border-radius: 6px;
+  background: #fff4e0;
+  font-size: 13px;
+  color: #9a6200;
+}
+
+/* :last-child: icon antd cũng là <span>, không được ăn quy tắc dòng phụ. */
+.ev-due > span:last-child {
+  flex-basis: 100%;
+  padding-left: 20px;
+  font-size: 12px;
+  color: var(--ev-body);
+}
+
+.ev-due.is-danger {
+  border-left-color: var(--ev-danger);
+  background: #fdecee;
+  color: var(--ev-danger);
+}
+
+.ev-review-title {
+  margin: 6px 0 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ev-ink);
+}
+
+.ev-review-post-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ev-primary);
+}
+
+.ev-review-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--ev-body);
+}
+
+.ev-mini-stats.is-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.ev-mini-stats .is-primary strong { color: var(--ev-primary); }
+
+.ev-gallery + .ev-docs {
+  margin-top: 12px;
+}
+
+/* Nhóm trong cột "Kết quả xem xét" và hộp thoại từ chối: nhãn đậm 13px + nội dung. */
+.ev-review-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.ev-sheet .ev-review-group {
+  margin-top: 12px;
+}
+
+.ev-review-group legend,
+.ev-review-label,
+.ev-page .ev-aside .app-field-label {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ev-ink);
+}
+
+.ev-review-group legend + * {
+  margin-top: 0;
+}
+
+.ev-chips.is-wrap {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.ev-chips.is-wrap .ev-chip {
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.ev-chip.is-picked {
+  border-color: var(--ev-primary);
+  background: #e7f2fc;
+  color: var(--ev-primary);
+}
+
+@media (max-width: 860px) {
+  .ev-mini-stats.is-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ev-review-title {
+    font-size: 15px;
+  }
+
+  /* .ev-mobile-only đặt display:block; khung hạn xử lý cần flex. */
+  .ev-page .ev-due.ev-mobile-only {
+    display: flex;
+  }
+}
+
+/* ----- Menu con Quản lý sự kiện: DN tham dự, đơn vị, hình thức, thẻ ----- */
+/* Thanh menu con: khung trắng, mục đang xem nền xanh đậm (Figma); điện thoại thành hàng chip cuộn ngang. */
+.ev-subnav {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--ev-border);
+  border-radius: 8px;
+  background: #fff;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ev-subnav a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ev-ink);
+  white-space: nowrap;
+}
+
+.ev-subnav a:hover {
+  background: #eef5fc;
+}
+
+.ev-subnav a.is-active {
+  background: #0a2a5d;
+  color: #fff;
+}
+
+.ev-subnav-short {
+  display: none;
+}
+
+.ev-mini-stats .is-purple strong { color: #6a3fc0; }
+
+/* Hộp thoại biểu mẫu (EventPanel): tiêu đề có icon, nút dồn phải. */
+.ev-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ev-ink);
+}
+
+.ev-panel-title .anticon {
+  color: var(--ev-primary);
+}
+
+.ev-panel-title.is-danger .anticon {
+  color: var(--ev-danger);
+}
+
+.ev-panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ev-panel-actions:empty {
+  display: none;
+}
+
+.ev-sheet .ev-panel-actions > * {
+  flex: 1;
+}
+
+.ev-panel-text {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ev-text);
+}
+
+.ev-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ev-form-grid .is-wide {
+  grid-column: 1 / -1;
+}
+
+.ev-form-grid .app-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ev-ink);
+}
+
+.ev-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ev-muted);
+}
+
+.ev-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.ev-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ev-swatches button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Ô màu đang chọn: viền trắng + viền ngoài cùng màu chữ, nhìn rõ trên mọi màu. */
+.ev-swatches button.is-active {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ev-ink);
+}
+
+.ev-swatch {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.ev-swatch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Chip thẻ tô theo màu riêng của thẻ (--tag đặt inline). */
+.ev-tag--custom {
+  --tag-bg: color-mix(in srgb, var(--tag) 12%, #fff);
+}
+
+.ev-tag--custom .anticon {
+  font-size: 11px;
+}
+
+.ev-note {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #f0d9a8;
+  border-radius: 6px;
+  background: #fff8ea;
+  font-size: 13px;
+  color: #7a4f00;
+}
+
+.ev-note.is-danger {
+  border-color: #f5c2ca;
+  background: #fdecee;
+  color: var(--ev-danger);
+}
+
+.ev-note .anticon {
+  margin-top: 3px;
+}
+
+.ev-kv-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+
+.ev-kv.ev-kv-row div {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ev-kv-row dd {
+  text-align: left;
+}
+
+/* Thẻ mobile của danh mục: tiêu đề + nút ⋮, dòng khoá – giá trị, chân (số sự kiện + trạng thái). */
+.ev-mcard-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ev-mcard-head .ev-mcard-title {
+  flex: 1;
+}
+
+.ev-mcard-more {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: -4px -6px 0 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-size: 18px;
+  color: var(--ev-muted);
+  cursor: pointer;
+}
+
+.ev-mcard-kv,
+.ev-mcard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ev-body);
+}
+
+.ev-mcard-kv strong {
+  color: var(--ev-ink);
+  text-align: right;
+}
+
+.ev-mcard-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ev-text);
+}
+
+.ev-count {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ev-muted);
+}
+
+.ev-count-row {
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ev-muted);
+}
+
+.ev-count-row > span {
+  margin-right: auto;
+}
+
+@media (max-width: 860px) {
+  .ev-subnav {
+    margin: 0 -16px;
+    padding: 0 16px;
+    border: 0;
+    background: none;
+  }
+
+  .ev-subnav a {
+    padding: 8px 14px;
+    border: 1px solid var(--ev-border);
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .ev-subnav .anticon,
+  .ev-subnav-long {
+    display: none;
+  }
+
+  .ev-subnav-short {
+    display: inline;
+  }
+
+  .ev-page .ev-count-row.ev-mobile-only {
+    display: flex;
+  }
+
+  .ev-form-grid,
+  .ev-kv-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ev-checks {
+    flex-direction: column;
+  }
+
+  /* 8 ô × 36px + khe 6px vừa một hàng ở 375px (Figma mobile), vẫn đủ lớn để chạm. */
+  .ev-swatches {
+    gap: 6px;
+  }
+
+  .ev-swatches button {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Lịch sử tham dự trong bottom sheet: bỏ cột STT cho vừa 375px. */
+  .ev-history-table td:first-child {
+    display: none;
   }
 }
 

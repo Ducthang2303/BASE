@@ -5,15 +5,19 @@
  * và theme antd riêng của Figma "Sự kiện · Biên tập viên".
  * - Theme lồng (ConfigProvider) thay vì sửa styles/theme.ts: màn này dùng xanh #1458a8, ô nhập cao 40px,
  *   bo 6px theo Figma, khác phần còn lại của Cổng. Không override class .ant-*.
+ * - subnav: menu con (Danh sách sự kiện, DN tham dự, Đơn vị, Hình thức, Thẻ), tô mục theo URL; điện thoại là chip cuộn ngang.
  * - Điện thoại (≤ 860px): đường dẫn ẩn, hiện nút "‹" quay lại cạnh tiêu đề (Figma mobile "‹ Quản lý sự kiện").
  */
 
 import Link from 'next/link'
-import { LeftOutlined } from '@ant-design/icons'
+import { usePathname } from 'next/navigation'
+import { BankOutlined, BlockOutlined, CalendarOutlined, LeftOutlined, TagOutlined, TeamOutlined } from '@ant-design/icons'
 import { ConfigProvider } from '@/shared/components/ui/antd'
 import { Breadcrumb } from '@/shared/components/ui/Breadcrumb'
 
 export const EVENTS_PATH = '/quan-ly-su-kien'
+/** Màn Kiểm duyệt nội dung (phê duyệt sự kiện và bài tổng hợp), dùng chung khung này. */
+export const REVIEW_PATH = '/phe-duyet-su-kien'
 
 const EVENT_THEME = {
   token: {
@@ -45,8 +49,19 @@ const EVENT_THEME = {
   },
 }
 
+/** Menu con của Quản lý sự kiện (Figma "Menu con"); nhãn ngắn dùng cho hàng chip trên điện thoại. */
+const SUBNAV = [
+  { href: EVENTS_PATH, label: 'Danh sách sự kiện', short: 'Sự kiện', icon: <CalendarOutlined /> },
+  { href: `${EVENTS_PATH}/doanh-nghiep`, label: 'Danh sách doanh nghiệp tham dự', short: 'DN tham dự', icon: <TeamOutlined /> },
+  { href: `${EVENTS_PATH}/don-vi`, label: 'Đơn vị tổ chức', short: 'Đơn vị tổ chức', icon: <BankOutlined /> },
+  { href: `${EVENTS_PATH}/hinh-thuc`, label: 'Hình thức tổ chức', short: 'Hình thức', icon: <BlockOutlined /> },
+  { href: `${EVENTS_PATH}/the`, label: 'Thẻ sự kiện', short: 'Thẻ sự kiện', icon: <TagOutlined /> },
+]
+
 export type EventShellProps = {
   title: string
+  /** Hiện menu con (danh sách sự kiện và các danh mục); các trang chi tiết / form không cần. */
+  subnav?: boolean
   /** Mục đường dẫn sau "Trang chủ › Quản trị nội dung"; mục cuối không có href. */
   crumbs?: { name: string; href?: string }[]
   /** Nút "‹" trên điện thoại; mặc định về danh sách sự kiện. */
@@ -55,7 +70,8 @@ export type EventShellProps = {
   children: React.ReactNode
 }
 
-export function EventShell({ title, crumbs = [], backHref = EVENTS_PATH, actions, children }: EventShellProps) {
+export function EventShell({ title, subnav, crumbs = [], backHref = EVENTS_PATH, actions, children }: EventShellProps) {
+  const pathname = usePathname()
   return (
     <ConfigProvider theme={EVENT_THEME}>
       <div className="ev-page">
@@ -75,7 +91,20 @@ export function EventShell({ title, crumbs = [], backHref = EVENTS_PATH, actions
             {actions && <div className="ev-head-actions">{actions}</div>}
           </div>
         </div>
-        <div className="container-wide ev-body">{children}</div>
+        <div className="container-wide ev-body">
+          {subnav && (
+            <nav className="ev-subnav" aria-label="Quản lý sự kiện">
+              {SUBNAV.map((s) => (
+                <Link key={s.href} href={s.href} className={pathname === s.href ? 'is-active' : undefined} aria-current={pathname === s.href ? 'page' : undefined}>
+                  {s.icon}
+                  <span className="ev-subnav-long">{s.label}</span>
+                  <span className="ev-subnav-short">{s.short}</span>
+                </Link>
+              ))}
+            </nav>
+          )}
+          {children}
+        </div>
       </div>
     </ConfigProvider>
   )

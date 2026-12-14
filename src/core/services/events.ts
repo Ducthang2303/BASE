@@ -1,5 +1,6 @@
 /**
- * Dữ liệu mẫu + nhãn trạng thái cho màn quản lý sự kiện (features/events, route /quan-ly-su-kien).
+ * Dữ liệu mẫu + nhãn trạng thái cho màn quản lý sự kiện (features/events, route /quan-ly-su-kien)
+ * và màn Kiểm duyệt nội dung (/phe-duyet-su-kien: sự kiện có `review` đang chờ duyệt).
  * - getEvents / getEvent: hiện trả dữ liệu mẫu theo Figma; có API thì gọi qua `api` (core/services/api.ts)
  *   với path khai báo trong API, giữ nguyên chữ ký hàm để màn hình không phải sửa.
  * - STATUS_META...: nhãn + tông màu dùng chung cho thẻ trạng thái, ô thống kê, bộ lọc.
@@ -220,17 +221,83 @@ const EVENTS: EventItem[] = [
     audience: 'Hộ kinh doanh',
     coordinator: 'Sở Tài chính TP. Hồ Chí Minh',
     capacity: 80,
-    deadline: '17h ngày 10/01/2027',
-    checkinNote: 'Mở trước khi diễn ra 30 phút',
-    description: 'Tập huấn kỹ năng xây dựng nhận diện, câu chuyện thương hiệu và bán hàng trên mạng xã hội cho hộ kinh doanh.',
+    deadline: '17h ngày 08/01/2027',
+    checkinNote: 'Bật · mở trước 30 phút',
+    description:
+      'Khoá tập huấn hướng dẫn hộ kinh doanh xây dựng nhận diện thương hiệu, đăng ký nhãn hiệu, quảng bá trên sàn thương mại điện tử và mạng xã hội với chi phí thấp.',
+    agenda: [
+      { time: '14:00 – 14:15', content: 'Khai mạc, giới thiệu chương trình', speaker: 'Ban tổ chức' },
+      { time: '14:15 – 15:30', content: 'Xây dựng nhận diện và đăng ký nhãn hiệu', speaker: 'Chuyên gia sở hữu trí tuệ' },
+      { time: '15:30 – 16:30', content: 'Quảng bá trên sàn TMĐT, thực hành', speaker: 'Chuyên gia thương mại điện tử' },
+    ],
+    documents: [
+      { name: 'Ke_hoach_tap_huan.pdf', size: '310 KB' },
+      { name: 'Tai_lieu_hoc_vien.pdf', size: '2,2 MB' },
+    ],
+    registered: 0,
+    updatedAt: '09/12/2026',
+    history: [
+      { action: 'Gửi phê duyệt', at: '09/12/2026 10:15', by: 'Lê Thu Hà', tone: 'primary' },
+      { action: 'Tạo sự kiện', at: '08/12/2026 15:30', by: 'Lê Thu Hà', tone: 'muted' },
+    ],
+    review: { by: 'Lê Thu Hà', at: '09/12/2026 10:15', due: '11/12/2026' },
+  },
+  {
+    id: 'toa-dam-tai-chinh-xanh-ho-kinh-doanh',
+    title: 'Toạ đàm Tài chính xanh cho hộ kinh doanh và HTX',
+    organizer: ORG,
+    timeText: '08:30 – 11:30 · 15/01/2027',
+    startDate: '15/01/2027',
+    location: 'Trực tuyến qua nền tảng họp của Cổng',
+    format: 'online',
+    status: 'pending',
+    summary: 'none',
+    type: 'Toạ đàm',
+    field: 'Phát triển bền vững',
+    audience: 'Hộ kinh doanh, HTX',
+    coordinator: 'Ngân hàng Chính sách xã hội',
+    capacity: 300,
+    deadline: '17h ngày 13/01/2027',
+    checkinNote: 'Mở trước khi diễn ra 15 phút',
+    description: 'Giới thiệu các gói tín dụng xanh, điều kiện vay ưu đãi và kinh nghiệm lập hồ sơ cho hộ kinh doanh, HTX.',
     agenda: [],
     documents: [],
     registered: 0,
     updatedAt: '10/12/2026',
     history: [
-      { action: 'Gửi phê duyệt', at: '10/12/2026 08:40', by: 'Lê Thu Hà', tone: 'primary' },
-      { action: 'Tạo sự kiện (nháp)', at: '09/12/2026 16:00', by: 'Lê Thu Hà', tone: 'muted' },
+      { action: 'Gửi phê duyệt lại', at: '10/12/2026 09:02', by: 'Lê Thu Hà', tone: 'primary' },
+      { action: 'Từ chối phê duyệt', at: '08/12/2026 15:20', by: 'Phạm Quốc Bảo', tone: 'danger' },
+      { action: 'Tạo sự kiện (nháp)', at: '05/12/2026 10:00', by: 'Lê Thu Hà', tone: 'muted' },
     ],
+    review: { by: 'Lê Thu Hà', at: '10/12/2026 09:02', due: '12/12/2026', resubmit: true },
+  },
+  {
+    id: 'hoi-cho-hang-viet-mien-trung',
+    title: 'Hội chợ Hàng Việt khu vực miền Trung (minh hoạ)',
+    organizer: ORG,
+    timeText: '08:00 · 20/01/2027',
+    startDate: '20/01/2027',
+    location: 'Trung tâm Hội chợ triển lãm Đà Nẵng',
+    format: 'offline',
+    status: 'pending',
+    summary: 'none',
+    type: 'Hội nghị',
+    field: 'Thương mại điện tử',
+    audience: 'DNNVV, HTX',
+    coordinator: 'Sở Công Thương Đà Nẵng',
+    capacity: 500,
+    deadline: '17h ngày 15/01/2027',
+    checkinNote: 'Mở trước khi diễn ra 60 phút',
+    description: 'Hội chợ giới thiệu sản phẩm hàng Việt của DNNVV khu vực miền Trung, kết nối nhà phân phối và sàn TMĐT.',
+    agenda: [],
+    documents: [],
+    registered: 0,
+    updatedAt: '05/12/2026',
+    history: [
+      { action: 'Gửi phê duyệt', at: '05/12/2026 16:20', by: 'Hoàng Văn Nam', tone: 'primary' },
+      { action: 'Tạo sự kiện (nháp)', at: '05/12/2026 09:00', by: 'Hoàng Văn Nam', tone: 'muted' },
+    ],
+    review: { by: 'Hoàng Văn Nam', at: '05/12/2026 16:20', due: '08/12/2026', overdue: 3 },
   },
   {
     id: 'hoi-thao-kinh-te-tuan-hoan',
@@ -418,6 +485,110 @@ const EVENTS: EventItem[] = [
       ],
     },
   },
+  {
+    id: 'hoi-thao-tiep-can-tin-dung-xanh',
+    title: 'Hội thảo Tiếp cận tín dụng xanh',
+    organizer: ORG,
+    timeText: '08:30 – 11:30 · 02/09/2026 · Đã kết thúc',
+    startDate: '02/09/2026',
+    location: 'Hội trường tầng 3, Trung tâm Hỗ trợ DNNVV, Hà Nội',
+    format: 'hybrid',
+    status: 'finished',
+    summary: 'pending',
+    type: 'Hội thảo',
+    field: 'Phát triển bền vững',
+    audience: 'DNNVV',
+    coordinator: 'Hiệp hội Ngân hàng',
+    capacity: 150,
+    deadline: '17h ngày 31/08/2026',
+    checkinNote: 'Mở trước khi diễn ra 60 phút',
+    description: 'Hội thảo giới thiệu tiêu chí tín dụng xanh và thủ tục vay ưu đãi cho DNNVV.',
+    agenda: [],
+    documents: [],
+    registered: 124,
+    checkedIn: 98,
+    views: 450,
+    questions: 21,
+    petitions: 4,
+    updatedAt: '09/12/2026',
+    history: [
+      { action: 'Gửi duyệt bài tổng hợp', at: '09/12/2026 14:10', by: 'Lê Thu Hà', tone: 'primary' },
+      { action: 'Soạn bài tổng hợp', at: '08/12/2026 10:30', by: 'Lê Thu Hà', tone: 'primary' },
+      { action: 'Sự kiện kết thúc', at: '02/09/2026 11:30', by: 'Hệ thống', tone: 'muted' },
+    ],
+    review: { by: 'Lê Thu Hà', at: '09/12/2026 14:10', due: '11/12/2026' },
+    summaryPost: {
+      title: 'Tín dụng xanh: cơ hội và điều kiện tiếp cận cho DNNVV',
+      lead: '98 doanh nghiệp tham dự, 21 câu hỏi về tiêu chí dự án xanh và hồ sơ vay được giải đáp trực tiếp.',
+      author: 'Lê Thu Hà',
+      slug: 'tin-dung-xanh-co-hoi-va-dieu-kien-tiep-can-cho-dnnvv',
+      photos: 8,
+      sections: [
+        {
+          heading: 'Nội dung chính',
+          bullets: [
+            'Ngân hàng giới thiệu 4 gói tín dụng xanh lãi suất ưu đãi cho DNNVV.',
+            'Hướng dẫn tiêu chí đánh giá dự án xanh và hồ sơ chứng minh.',
+            '4 kiến nghị về đơn giản hoá thủ tục chuyển Ngân hàng Nhà nước xem xét.',
+          ],
+        },
+      ],
+      documents: [{ name: 'Bao_cao_hoi_thao_tin_dung_xanh.pdf', size: '960 KB' }],
+    },
+  },
+  {
+    id: 'hoi-nghi-ket-noi-dau-chuoi-det-may',
+    title: 'Hội nghị Kết nối doanh nghiệp đầu chuỗi dệt may – da giày',
+    organizer: ORG,
+    timeText: '08:00 – 17:00 · 11/12/2026 · Đã kết thúc',
+    startDate: '11/12/2026',
+    location: 'TP. Hồ Chí Minh',
+    format: 'offline',
+    status: 'finished',
+    summary: 'pending',
+    type: 'Hội nghị',
+    field: 'Thương mại điện tử',
+    audience: 'DNNVV ngành dệt may, da giày',
+    coordinator: 'Hiệp hội Da giày – Túi xách Việt Nam',
+    capacity: 400,
+    deadline: '17h ngày 09/12/2026',
+    checkinNote: 'Mở trước khi diễn ra 60 phút',
+    description: 'Hội nghị kết nối DNNVV với doanh nghiệp đầu chuỗi để tham gia mạng lưới cung ứng.',
+    agenda: [],
+    documents: [],
+    registered: 352,
+    checkedIn: 307,
+    views: 720,
+    questions: 28,
+    petitions: 6,
+    updatedAt: '12/12/2026',
+    history: [
+      { action: 'Gửi duyệt bài tổng hợp', at: '12/12/2026 16:20', by: 'Hoàng Văn Nam', tone: 'primary' },
+      { action: 'Sự kiện kết thúc', at: '11/12/2026 17:00', by: 'Hệ thống', tone: 'muted' },
+    ],
+    review: { by: 'Hoàng Văn Nam', at: '12/12/2026 16:20', due: '14/12/2026' },
+    summaryPost: {
+      title: 'Hơn 300 doanh nghiệp kết nối với doanh nghiệp đầu chuỗi dệt may – da giày',
+      lead: '307 doanh nghiệp tham dự, 46 cặp doanh nghiệp ký biên bản ghi nhớ hợp tác cung ứng.',
+      author: 'Hoàng Văn Nam',
+      slug: 'hon-300-doanh-nghiep-ket-noi-dau-chuoi-det-may-da-giay',
+      photos: 16,
+      sections: [
+        {
+          heading: 'Kết quả',
+          bullets: [
+            '46 biên bản ghi nhớ hợp tác giữa DNNVV và doanh nghiệp đầu chuỗi.',
+            '28 câu hỏi về tiêu chuẩn nhà cung cấp được giải đáp.',
+            '6 kiến nghị về hỗ trợ chứng nhận chất lượng chuyển cơ quan chức năng.',
+          ],
+        },
+      ],
+      documents: [
+        { name: 'Danh_sach_bien_ban_ghi_nho.xlsx', size: '64 KB' },
+        { name: 'Bao_cao_hoi_nghi.pdf', size: '1,4 MB' },
+      ],
+    },
+  },
 ]
 
 /** Danh sách sự kiện mới nhất trước (bản sao, màn hình sửa state không làm hỏng dữ liệu mẫu). */
@@ -429,3 +600,8 @@ export function getEvent(id: string): EventItem | undefined {
   const found = EVENTS.find((e) => e.id === id)
   return found && { ...found }
 }
+
+/** Sự kiện chờ phê duyệt (màn Kiểm duyệt nội dung, /phe-duyet-su-kien). */
+export const isEventReview = (e: EventItem) => e.status === 'pending' && !!e.review
+/** Bài tổng hợp chờ duyệt: phải có bài để xem. */
+export const isSummaryReview = (e: EventItem) => e.summary === 'pending' && !!e.review && !!e.summaryPost

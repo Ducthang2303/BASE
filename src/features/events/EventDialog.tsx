@@ -99,6 +99,72 @@ export function EventDialog({
   )
 }
 
+/**
+ * Hộp thoại dạng biểu mẫu / bảng (Figma "Thêm mới đơn vị tổ chức", "Lịch sử tham dự", "Xoá đơn vị"):
+ * tiêu đề căn trái có icon + nút ×, nút ở góc phải dưới. Cảm ứng: bottom sheet, nút giãn đều.
+ * Khác EventDialog (icon tròn, chữ căn giữa) nên tách riêng thay vì thêm cờ.
+ */
+export function EventPanel({
+  open,
+  onClose,
+  icon,
+  title,
+  danger,
+  width = 560,
+  footer,
+  children,
+}: {
+  open: boolean
+  onClose: () => void
+  icon?: React.ReactNode
+  title: string
+  /** Icon tiêu đề màu đỏ (hộp thoại xoá). */
+  danger?: boolean
+  width?: number
+  footer: React.ReactNode
+  children: React.ReactNode
+}) {
+  const touch = useIsTouch()
+  const actions = <div className="ev-panel-actions">{footer}</div>
+  if (touch) {
+    return (
+      <Drawer
+        open={open}
+        onClose={onClose}
+        placement="bottom"
+        size="auto"
+        title={title}
+        closable={{ placement: 'end' }}
+        className="ev-sheet"
+        styles={{
+          wrapper: { borderRadius: '16px 16px 0 0', overflow: 'hidden', maxHeight: '90vh' },
+          body: { padding: '4px 16px calc(16px + env(safe-area-inset-bottom))' },
+        }}
+      >
+        {children}
+        {actions}
+      </Drawer>
+    )
+  }
+  return (
+    <AppModal
+      open={open}
+      onCancel={onClose}
+      width={width}
+      className="ev-panel"
+      title={
+        <span className={`ev-panel-title${danger ? ' is-danger' : ''}`}>
+          {icon}
+          {title}
+        </span>
+      }
+      footer={actions}
+    >
+      {children}
+    </AppModal>
+  )
+}
+
 /** Khối nền xanh nhạt tóm tắt đối tượng của hộp thoại (tên sự kiện / bài + dòng phụ). */
 export function EventBrief({ title, meta }: { title: string; meta?: string }) {
   return (

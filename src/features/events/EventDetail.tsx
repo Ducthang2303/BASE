@@ -30,7 +30,7 @@ import { AppButton } from '@/shared/components/ui/AppButton'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
 import { App, Tabs } from '@/shared/components/ui/antd'
 import { EVENTS_PATH, EventShell } from '@/features/events/EventShell'
-import { CoverPlaceholder, EventSteps, EvTag, HistoryList, InfoGrid } from '@/features/events/parts'
+import { AgendaTable, CoverPlaceholder, EventSteps, EvTag, HistoryList, InfoGrid } from '@/features/events/parts'
 import { EventActionDialogs, type EventActionTarget } from '@/features/events/EventActions'
 import { AttendeesTab } from '@/features/events/AttendeesTab'
 import { DocList, SummaryTab } from '@/features/events/SummaryTab'
@@ -213,28 +213,7 @@ export function EventDetail({ event: initial, initialTab = 'info' }: { event: Ev
             </SectionCard>
             <SectionCard title="Mô tả và chương trình" className="ev-card">
               <p className="ev-desc">{event.description || 'Chưa có mô tả.'}</p>
-              {event.agenda.length > 0 && (
-                <table className="ev-agenda">
-                  <thead>
-                    <tr>
-                      <th>Thời gian</th>
-                      <th>Nội dung</th>
-                      <th>Người trình bày</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {event.agenda.map((a) => (
-                      <tr key={a.time}>
-                        <td>{a.time}</td>
-                        <td>
-                          <strong>{a.content}</strong>
-                        </td>
-                        <td>{a.speaker}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
+              <AgendaTable items={event.agenda} />
             </SectionCard>
             {event.documents.length > 0 && (
               <SectionCard title="Tài liệu sự kiện" className="ev-card">

@@ -12,6 +12,7 @@ import { useState } from 'react'
 import {
   CheckCircleFilled,
   CheckOutlined,
+  ClockCircleOutlined,
   DownloadOutlined,
   EditOutlined,
   EyeOutlined,
@@ -39,6 +40,8 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
   const [dialog, setDialog] = useState<'confirm' | 'done' | null>(null)
   const post = event.summaryPost
   const published = event.summary === 'published'
+  // Bài còn chờ Kiểm duyệt nội dung: chưa được đăng, ẩn khối "Đăng bài" (dữ liệu mẫu có bài ở trạng thái này).
+  const waiting = event.summary === 'pending' || event.summary === 'draft'
 
   if (!post) {
     return (
@@ -65,21 +68,31 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
   return (
     <div className="ev-layout">
       <div className="ev-main">
-        <div className={`ev-alert${published ? ' is-success' : ''}`}>
-          <CheckCircleFilled />
-          <div>
-            <strong>{published ? 'Bài tổng hợp đã đăng trên Cổng' : 'Bài tổng hợp đã được phê duyệt · chờ đăng'}</strong>
-            <span>
-              {post.approvedAt} · {post.approvedBy}: Nội dung đầy đủ, đã ẩn thông tin cá nhân. Đồng ý đăng.
-            </span>
+        {waiting ? (
+          <div className="ev-alert is-warning">
+            <ClockCircleOutlined />
+            <div>
+              <strong>Bài tổng hợp đang chờ Kiểm duyệt nội dung phê duyệt</strong>
+              <span>Gửi duyệt {event.review?.at} · {event.review?.by}</span>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className={`ev-alert${published ? ' is-success' : ''}`}>
+            <CheckCircleFilled />
+            <div>
+              <strong>{published ? 'Bài tổng hợp đã đăng trên Cổng' : 'Bài tổng hợp đã được phê duyệt · chờ đăng'}</strong>
+              <span>
+                {post.approvedAt} · {post.approvedBy}: Nội dung đầy đủ, đã ẩn thông tin cá nhân. Đồng ý đăng.
+              </span>
+            </div>
+          </div>
+        )}
         <div className="ev-process">
           <span className="ev-muted">Quy trình bài:</span>
           {['Soạn bài', 'Gửi duyệt', 'Phê duyệt'].map((s) => (
-            <EvTag key={s} tone="success" label={s} />
+            <EvTag key={s} tone={waiting && s === 'Phê duyệt' ? 'warning' : 'success'} label={s} />
           ))}
-          <EvTag tone={published ? 'success' : 'primary'} label="Đăng bài" />
+          <EvTag tone={published ? 'success' : waiting ? 'muted' : 'primary'} label="Đăng bài" />
         </div>
         <p className="ev-preview-note">
           <EyeOutlined /> Xem trước bài tổng hợp như hiển thị trên Cổng
@@ -126,7 +139,7 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
       </div>
 
       <aside className="ev-aside">
-        {!published && (
+        {!published && !waiting && (
           <SectionCard title="Đăng bài tổng hợp" className="ev-card">
             <PublishTime when={when} onWhen={setWhen} at={at} onAt={setAt} label="Thời điểm đăng" />
             <AppButton

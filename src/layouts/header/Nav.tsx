@@ -11,6 +11,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
+  AuditOutlined,
   BankOutlined,
   BarChartOutlined,
   CalendarOutlined,
@@ -32,6 +33,7 @@ const ICONS: Record<NavIcon, React.ReactNode> = {
   news: <FileTextOutlined />,
   event: <CalendarOutlined />,
   ticket: <QrcodeOutlined />,
+  approve: <AuditOutlined />,
 }
 
 /** true nếu đang ở href hoặc trang con của nó (vd /blog/abc thuộc /blog). */

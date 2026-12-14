@@ -48,7 +48,7 @@ import { SectionCard } from '@/shared/components/ui/SectionCard'
 import { App, Drawer, Table, type TableColumnsType } from '@/shared/components/ui/antd'
 import { useIsTouch } from '@/shared/hooks/useIsTouch'
 import { EVENTS_PATH, EventShell } from '@/features/events/EventShell'
-import { EvTag } from '@/features/events/parts'
+import { downloadCsv, EvTag } from '@/features/events/parts'
 import { EventActionDialogs, type EventActionTarget } from '@/features/events/EventActions'
 
 const PAGE_SIZE = 8
@@ -91,9 +91,8 @@ function applyFilters(list: EventItem[], f: Filters) {
 const toOptions = (rec: Record<string, { label: string } | string>) =>
   Object.entries(rec).map(([value, v]) => ({ value, label: typeof v === 'string' ? v : v.label }))
 
-/** Xuất CSV (Excel mở được, có BOM để giữ tiếng Việt). ponytail: CSV thay .xlsx, đổi khi có API kết xuất. */
 function exportCsv(list: EventItem[]) {
-  const rows = [
+  downloadCsv('danh-sach-su-kien.csv', [
     ['Sự kiện', 'Ban tổ chức', 'Thời gian diễn ra', 'Đăng ký', 'Trạng thái', 'Bài tổng hợp'],
     ...list.map((e) => [
       e.title,
@@ -103,12 +102,7 @@ function exportCsv(list: EventItem[]) {
       STATUS_META[e.status].label,
       e.status === 'finished' ? SUMMARY_META[e.summary].label : '',
     ]),
-  ]
-  const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n')
-  const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }))
-  const a = Object.assign(document.createElement('a'), { href: url, download: 'danh-sach-su-kien.csv' })
-  a.click()
-  URL.revokeObjectURL(url)
+  ])
 }
 
 export function EventList() {
@@ -243,6 +237,7 @@ export function EventList() {
   return (
     <EventShell
       title="Quản lý sự kiện"
+      subnav
       crumbs={[{ name: 'Quản lý sự kiện' }]}
       backHref="/"
       // Điện thoại chỉ giữ "Thêm mới" (Figma mobile: nút rộng dưới ô tìm); In / Excel không hợp với màn nhỏ.
