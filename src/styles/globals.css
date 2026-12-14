@@ -2945,3 +2945,153 @@ button.eform-empty-step {
     flex-direction: column-reverse;
   }
 }
+
+/* ----- Nộp hồ sơ, bước 2: bảng đính kèm (features/procedures/AttachmentForm) ----- */
+.application-progress li.is-done .application-step-number {
+  background: #08639d;
+  color: #fff;
+}
+
+.attach-note {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-left: 3px solid #8ac4e5;
+  background: #f0f8fd;
+  font-size: 12px;
+  color: #5d8095;
+}
+
+/* Dựa trên .data-table của trang chi tiết (kể cả bố cục thẻ trên điện thoại). */
+.attach-table th:nth-child(1) {
+  width: 6%;
+}
+
+.attach-table th:nth-child(3) {
+  width: 26%;
+}
+
+.attach-table th:nth-child(4) {
+  width: 14%;
+  text-align: center;
+}
+
+.attach-table tbody tr:nth-child(even) {
+  background: #f9fbfd;
+}
+
+.attach-table td:nth-child(1),
+.attach-table td:nth-child(4) {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.attach-table td:nth-child(2) strong {
+  display: block;
+  font-weight: 600;
+  color: #21374a;
+}
+
+.attach-table td:nth-child(2) small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #9a7c63;
+}
+
+.attach-table td:nth-child(3) > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.attach-name {
+  max-width: 100%;
+  color: #21374a;
+}
+
+.attach-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 35px;
+  padding: 0 14px;
+  border-radius: 4px;
+  background: #b80d1f;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+}
+
+.attach-button:focus-within {
+  outline: 2px solid #08639d;
+  outline-offset: 2px;
+}
+
+/* Ô chọn tệp gốc ẩn đi nhưng vẫn nhận bàn phím. */
+.attach-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.attach-badge {
+  padding: 3px 14px;
+  border-radius: 20px;
+  background: #dff3e8;
+  font-size: 11px;
+  font-weight: 700;
+  color: #238350;
+}
+
+.attach-badge.is-pending {
+  background: #fff3e0;
+  color: #a3621b;
+}
+
+.attach-link {
+  padding-left: 10px;
+  color: #09649c;
+}
+
+.attach-actions {
+  display: inline-flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.attach-actions > * {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.attach-actions .attach-view {
+  color: #1677c8;
+}
+
+.attach-actions .attach-delete {
+  color: #d9363e;
+}
+
+.attach-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 860px) {
+  .attach-table td:nth-child(1),
+  .attach-table td:nth-child(4) {
+    text-align: left;
+  }
+
+  .attach-link {
+    padding-left: 0;
+  }
+}
