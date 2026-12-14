@@ -51,9 +51,6 @@ const DOCUMENTS = [
   { href: '/ho-tro-doanh-nghiep/ket-noi-doi-tac', label: 'Kết nối nhà cung cấp, đối tác', icon: <GlobalOutlined /> },
 ]
 
-// Chiều cao cột biểu đồ trang trí ở banner, lấy từ Figma (px).
-const HERO_BARS = [54, 86, 66, 108, 74, 92, 115]
-
 const WEEKDAYS = ['CHỦ NHẬT', 'THỨ HAI', 'THỨ BA', 'THỨ TƯ', 'THỨ NĂM', 'THỨ SÁU', 'THỨ BẢY']
 
 /**
@@ -97,15 +94,10 @@ export default async function HomePage() {
   return (
     <div className="home">
       <section className="home-hero">
-        <div className="home-hero-art" aria-hidden>
-          <div className="home-hero-bars">
-            {HERO_BARS.map((h, i) => (
-              <span key={i} style={{ height: h }} />
-            ))}
-          </div>
-          <div className="home-hero-building" />
-        </div>
-        <div className="container home-hero-inner">
+        {/* Hình trang trí (Figma "Container + Shadow", ảnh 3x 1635×402); alt rỗng vì chỉ để trang trí. */}
+        <Image src="/images/hero-art.png" alt="" width={545} height={134} className="home-hero-art" priority />
+        {/* container-wide (lề 50px như header): chữ banner thẳng hàng với logo APED. */}
+        <div className="container-wide home-hero-inner">
           <h1 className="home-hero-title">
             Cổng thông tin doanh nghiệp <span>nhỏ và vừa</span>
           </h1>
@@ -135,7 +127,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div className="container home-grid">
+      <div className="container-wide home-grid">
         <div className="home-col">
           <SectionCard title="Tin tức" moreHref="/blog" className="home-sec-news">
             <article className="home-featured">
@@ -152,13 +144,18 @@ export default async function HomePage() {
                   Đọc tiếp →
                 </Link>
               </div>
+              {/* Mũi tên › chỉ hiện trên điện thoại, nơi tin hiển thị dạng hàng (Figma mobile). */}
               <RightOutlined className="home-row-arrow" aria-hidden />
             </article>
             <ul className="home-news-cards">
               {news.map((item, i) => (
                 <li key={i} className="home-news-card">
-                  {/* Chưa có ảnh: khối gradient giữ chỗ như Figma. */}
-                  <div className="home-thumb" />
+                  {/* Tin chưa có ảnh: khối gradient giữ chỗ như Figma. */}
+                  {item.image ? (
+                    <Image src={item.image} alt={item.title} width={108} height={75} className="home-thumb" />
+                  ) : (
+                    <div className="home-thumb" />
+                  )}
                   <h3>
                     <Link href={item.href}>{item.title}</Link>
                   </h3>
@@ -184,7 +181,7 @@ export default async function HomePage() {
             title="Thông tin, tư liệu doanh nghiệp"
             moreHref="/van-ban-phap-luat"
             className="home-sec-docs"
-            bodyClassName="home-tiles"
+            bodyClassName="home-tiles home-docs"
           >
             {DOCUMENTS.map((d) => (
               <Link key={d.href} href={d.href} className="home-doc">

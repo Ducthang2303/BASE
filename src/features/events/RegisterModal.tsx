@@ -15,7 +15,7 @@ import { AppModal } from '@/shared/components/ui/AppModal'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppInput } from '@/shared/components/ui/AppInput'
 import { AppTextarea } from '@/shared/components/ui/AppTextarea'
-import { EVENT_MODE_LABELS, formatEventTime, type EventItem } from '@/core/services/events'
+import { EVENT_MODE_LABELS, formatEventTime, type EventItem } from '@/core/services/public-events'
 import {
   CURRENT_COMPANY,
   MAX_ATTENDEES,

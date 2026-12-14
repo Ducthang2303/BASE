@@ -32,14 +32,14 @@ import {
   getEvents,
   getRelatedEvents,
   todayString,
-} from '@/core/services/events'
+} from '@/core/services/public-events'
 import { absoluteUrl, buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { eventSchema } from '@/core/utils/helpers/seo-schema'
 import { JsonLd } from '@/shared/components/seo/JsonLd'
 import { PageHero } from '@/shared/components/ui/PageHero'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
 import { DateBox, EventPill, EventStats, EventTags, STATUS_TONE } from '@/features/events/EventParts'
-import { EventActions } from '@/features/events/EventActions'
+import { EventActions } from '@/features/events/PublicEventActions'
 import { EventRegisterButton } from '@/features/events/EventRegisterButton'
 
 type Props = { params: Promise<{ slug: string }> }

@@ -5,7 +5,7 @@
  * dùng nội dung mẫu chung. Khi có API thay thân getReport/getReports, giữ nguyên kiểu EventReport.
  */
 
-import type { EventDocument } from '@/core/services/events'
+import type { EventDocument } from '@/core/services/public-events'
 
 /** Màu ảnh giữ chỗ (Figma: các ô gradient khác màu). */
 export type ThumbTone = 'blue' | 'green' | 'sky' | 'navy'

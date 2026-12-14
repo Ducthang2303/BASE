@@ -35,18 +35,32 @@ export async function getHomeData() {
     date: '18/01/2027',
     location: 'Hà Nội',
   }
-  // Ngày/địa điểm chỉ hiện ở khổ điện thoại (Figma mobile: danh sách tin có dòng ngày · nơi).
+  // Hai tin đầu lấy theo Figma mobile (có ảnh), tin cuối không ảnh để giữ mẫu ảnh giữ chỗ.
   const news: HomeNews[] = [
-    // Điện thoại chỉ hiện 2 tin đầu (Figma mobile: tin nổi bật + 2 tin).
-    { date: '09/11/2026', title: 'Tăng cường thanh tra việc chấp hành pháp luật và hoạt động của các hội quần chúng' },
-    { date: '06/11/2026', title: 'PV GAS tăng trưởng mạnh mẽ, tiếp tục khẳng định vai trò trụ cột ngành công nghiệp khí' },
-    { date: '02/11/2026', title: 'Hội nghị kết nối doanh nghiệp và đối tác phát triển' },
-  ].map((n) => ({
-    ...n,
-    summary: 'Tạo cơ hội hợp tác, mở rộng thị trường và thu hút nguồn lực cho DNNVV.',
-    href: '/blog',
-    location: 'Hà Nội',
-  }))
+    {
+      title: 'Tăng cường thanh tra việc chấp hành pháp luật và hoạt động của các hội quần chúng',
+      summary: 'Tăng cường công tác thanh tra, kiểm tra việc chấp hành pháp luật của các hội quần chúng.',
+      href: '/blog',
+      image: '/images/news-2.png',
+      date: '09/11/2026',
+      location: 'Hà Nội',
+    },
+    {
+      title: 'PV GAS tăng trưởng mạnh mẽ, tiếp tục khẳng định vai trò trụ cột ngành công nghiệp khí',
+      summary: 'Kết quả kinh doanh tích cực, tiếp tục giữ vai trò dẫn dắt ngành công nghiệp khí.',
+      href: '/blog',
+      image: '/images/news-3.png',
+      date: '06/11/2026',
+      location: 'Hà Nội',
+    },
+    {
+      title: 'Hội nghị kết nối doanh nghiệp và đối tác phát triển',
+      summary: 'Tạo cơ hội hợp tác, mở rộng thị trường và thu hút nguồn lực cho DNNVV.',
+      href: '/blog',
+      date: '02/11/2026',
+      location: 'Hà Nội',
+    },
+  ]
   // 5 sự kiện như ảnh thiết kế Trang chủ (cột phải máy tính; điện thoại cuộn ngang từng thẻ).
   const events: HomeEvent[] = [
     { title: 'Hội nghị kết nối doanh nghiệp và đối tác phát triển', date: '28/11/2026', time: '08:00 – 17:00' },

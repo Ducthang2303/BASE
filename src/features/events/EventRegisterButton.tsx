@@ -11,7 +11,7 @@
 import { useState } from 'react'
 import { QrcodeOutlined } from '@ant-design/icons'
 import { AppButton, type AppButtonProps } from '@/shared/components/ui/AppButton'
-import { canRegister, type EventItem } from '@/core/services/events'
+import { canRegister, type EventItem } from '@/core/services/public-events'
 import type { Registration } from '@/core/services/event-registrations'
 import { RegisterModal } from '@/features/events/RegisterModal'
 import { TicketModal } from '@/features/events/TicketModal'

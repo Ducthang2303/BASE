@@ -28,7 +28,7 @@ import {
 import { AppModal } from '@/shared/components/ui/AppModal'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppInput } from '@/shared/components/ui/AppInput'
-import { EVENT_MODE_LABELS, formatEventTime, type EventItem } from '@/core/services/events'
+import { EVENT_MODE_LABELS, formatEventTime, type EventItem } from '@/core/services/public-events'
 import { CURRENT_COMPANY, CheckInError, checkInEvent, type Registration } from '@/core/services/event-registrations'
 import { DateBox } from '@/features/events/EventParts'
 import { MobileScreen, useIsMobile } from '@/features/events/MobileScreen'

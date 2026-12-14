@@ -5,7 +5,7 @@
  */
 
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { getEvents, todayString } from '@/core/services/events'
+import { getEvents, todayString } from '@/core/services/public-events'
 import { PageHero } from '@/shared/components/ui/PageHero'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { EventExportButtons } from '@/features/events/EventExportButtons'

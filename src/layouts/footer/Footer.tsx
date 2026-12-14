@@ -11,7 +11,7 @@ export function Footer() {
   const { footer } = siteConfig
   return (
     <footer className="site-footer">
-      <div className="container footer-grid">
+      <div className="container-wide footer-grid">
         <section className="footer-col footer-about">
           <h2 className="footer-title">{footer.title}</h2>
           {footer.about.map((line) => (

@@ -10,7 +10,7 @@ import {
   EVENT_STATUS_LABELS,
   type EventItem,
   type EventStatus,
-} from '@/core/services/events'
+} from '@/core/services/public-events'
 
 export type PillTone = 'blue' | 'green' | 'gray' | 'orange' | 'red' | 'purple' | 'plain'
 

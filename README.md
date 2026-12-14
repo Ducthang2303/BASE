@@ -31,18 +31,21 @@ npm run lint
 ## Cấu trúc
 ```
 src/proxy.ts                  chạy core/guard/auth-guard cho route trong config.matcher
-src/app/(marketing)/          các trang: /, /about, /blog, /blog/[slug]
+src/app/(marketing)/          các trang: /, /about, /blog, /blog/[slug], /e-form, /e-form/[id]
+  thu-tuc-hanh-chinh/           page.tsx (danh sách) → [slug]/ (chi tiết) → [slug]/nop-ho-so/ (bước 1) → nop-ho-so/thanh-phan-ho-so/ (bước 2) → nop-ho-so/kiem-tra-ho-so/ (bước 3) → nop-ho-so/ket-qua/ (bước 4)
+  ho-so-cua-toi/                page.tsx (tra cứu hồ sơ, dữ liệu mẫu)
 src/app/layout.tsx            root layout: metadataBase, font, AntdRegistry, GlobalLoader, JSON-LD
 src/app/sitemap.ts | robots.ts | not-found.tsx
 src/config/env.ts             siteUrl, apiBaseUrl (đọc env)
 src/styles/                   globals.css, theme.ts (antd theme)
 src/core/constants/           api-endpoints.ts (mọi path API), site.ts (tên, mô tả, domain, OG, menu)
-src/core/types/               api.ts (BaseResponse, PagingDto), post.ts
-src/core/services/            http-client (fetch + interceptor), api, auth, loader, posts
+src/core/types/               api.ts (BaseResponse, PagingDto), post.ts, procedure.ts, e-form.ts
+src/core/services/            http-client (fetch + interceptor), api, auth, loader, home, posts, procedures, e-form
 src/core/interceptors/        auth (Bearer + 401 → logout), loader, response-normalize
 src/core/guard/               auth-guard.ts (redirect /login)
 src/core/utils/constants/     auth.ts (TOKEN_KEY, USER_KEY, LOGIN_PATH)
 src/core/utils/helpers/       jwt, slugify, seo-metadata (buildMetadata), seo-schema (JSON-LD)
+src/features/                 Client Component theo tính năng: e-form/, procedures/ (form các bước nộp hồ sơ, tiến độ, lưu nháp), dossiers/ (hồ sơ của tôi)
 src/layouts/                  header/ (Header, Nav), footer/
 src/shared/components/ui/     cổng duy nhất dùng antd ('use client'), GlobalLoader
 src/shared/components/seo/    JsonLd, Breadcrumb

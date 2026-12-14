@@ -26,9 +26,10 @@ import { OPEN_MOBILE_MENU } from '@/layouts/header/MobileMenuButton'
 
 // also: trang con thuộc nhóm của tab dù khác href. Figma sự kiện DN đặt Sự kiện dưới Tin tức (breadcrumb Tin tức › Sự kiện)
 // nên ở /su-kien tab Tin tức sáng; các mục Sự kiện nằm trong sheet "Thêm" để có lối vào.
+// /quan-ly-su-kien (Biên tập viên) cũng nằm dưới Tin tức (newsLinks) nên sáng cùng tab.
 const LINK_TABS: { href: string; label: string; icon: React.ReactNode; also?: string[] }[] = [
   { href: '/', label: 'Trang chủ', icon: <HomeOutlined /> },
-  { href: '/blog', label: 'Tin tức', icon: <FileTextOutlined />, also: ['/su-kien'] },
+  { href: '/blog', label: 'Tin tức', icon: <FileTextOutlined />, also: ['/su-kien', '/quan-ly-su-kien'] },
   { href: '/thu-tuc-hanh-chinh', label: 'Thủ tục', icon: <ProfileOutlined /> },
 ]
 

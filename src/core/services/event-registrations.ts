@@ -5,7 +5,7 @@
  * Chỉ dùng phía client (đọc localStorage); server luôn thấy SEED (getServerRegistrations) để HTML khớp lúc hydrate.
  */
 
-import { canRegister, todayString, type EventItem } from '@/core/services/events'
+import { canRegister, todayString, type EventItem } from '@/core/services/public-events'
 
 export type Attendee = { name: string; position: string; email: string; phone: string }
 

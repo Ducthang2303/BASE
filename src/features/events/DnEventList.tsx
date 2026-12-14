@@ -40,7 +40,7 @@ import {
   type EventItem,
   type EventMode,
   type EventStatus,
-} from '@/core/services/events'
+} from '@/core/services/public-events'
 import { DateBox, EventPill, EventStats, EventTags } from '@/features/events/EventParts'
 import { EventRegisterButton } from '@/features/events/EventRegisterButton'
 import { EventTabs } from '@/features/events/EventTabs'

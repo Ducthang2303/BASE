@@ -58,6 +58,13 @@ const newsChildren: NavLink[] = [
   { href: '/su-kien', label: 'Sự kiện doanh nghiệp', description: 'Hội nghị, hội thảo, triển lãm', icon: 'event' },
   { href: '/su-kien/danh-sach', label: 'Đăng ký tham dự sự kiện', description: 'Lọc sự kiện, đăng ký, nhận vé QR', icon: 'ticket' },
   { href: '/su-kien/cua-toi', label: 'Sự kiện của tôi', description: 'Sự kiện đã đăng ký, mã QR check-in', icon: 'account' },
+  // Màn của Biên tập viên (nhánh CongDNNVV-dev); gộp vào đây vì menu chính không còn danh mục thả xuống.
+  {
+    href: '/quan-ly-su-kien',
+    label: 'Quản lý sự kiện',
+    description: 'Tạo, duyệt, đăng tải sự kiện và bài tổng hợp',
+    icon: 'event',
+  },
 ]
 
 // Domain chỉ đọc qua siteConfig.url (env NEXT_PUBLIC_SITE_URL, xem config/env.ts).

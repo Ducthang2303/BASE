@@ -9,7 +9,7 @@
 
 import { FileExcelOutlined, PrinterOutlined } from '@ant-design/icons'
 import { AppButton } from '@/shared/components/ui/AppButton'
-import { EVENT_MODE_LABELS, EVENT_STATUS_LABELS, formatEventTime, type EventItem } from '@/core/services/events'
+import { EVENT_MODE_LABELS, EVENT_STATUS_LABELS, formatEventTime, type EventItem } from '@/core/services/public-events'
 import { downloadText } from '@/core/utils/helpers/calendar'
 import { useRegistrations } from '@/features/events/useRegistrations'
 

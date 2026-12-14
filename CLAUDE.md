@@ -35,12 +35,20 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/app/(marketing)/e-form/[id]/page.tsx` | `/e-form/[id]`, điền form |
 | `src/app/(marketing)/e-form/[id]/edit/page.tsx` | `/e-form/[id]/edit`, builder (chỉ Quản trị) |
 | `src/app/(marketing)/e-form/[id]/submissions/page.tsx` | `/e-form/[id]/submissions`, bài nộp (chỉ Quản trị) |
+| `src/app/(marketing)/quan-ly-su-kien/page.tsx` | `/quan-ly-su-kien`, quản lý sự kiện của Biên tập viên (noIndex, không vào sitemap); vào từ dropdown "Tin tức" |
+| `src/app/(marketing)/quan-ly-su-kien/them-moi/page.tsx`, `[id]/sua/page.tsx` | Thêm mới / cập nhật sự kiện (dùng chung `EventForm`) |
+| `src/app/(marketing)/quan-ly-su-kien/[id]/page.tsx` | Chi tiết sự kiện; `?tab=attendees\|summary` mở thẳng tab |
+| `src/app/(marketing)/quan-ly-su-kien/[id]/tong-hop/page.tsx` | Soạn bài tổng hợp (chỉ sự kiện đã diễn ra) |
+| `src/app/(marketing)/thu-tuc-hanh-chinh/page.tsx` | `/thu-tuc-hanh-chinh`, danh sách thủ tục, tìm kiếm `?q=` |
+| `src/app/(marketing)/thu-tuc-hanh-chinh/[slug]/page.tsx` | Chi tiết thủ tục |
+| `src/app/(marketing)/thu-tuc-hanh-chinh/[slug]/nop-ho-so/page.tsx` | Nộp hồ sơ bước 1; bước 2–4 ở `thanh-phan-ho-so/`, `kiem-tra-ho-so/`, `ket-qua/` (noIndex) |
+| `src/app/(marketing)/ho-so-cua-toi/page.tsx` | `/ho-so-cua-toi`, tra cứu hồ sơ (dữ liệu mẫu, noIndex) |
 | `src/app/sitemap.ts` | `/sitemap.xml`, thêm route tĩnh vào `staticRoutes` |
 | `src/app/robots.ts` | `/robots.txt` |
 | `src/proxy.ts` | Proxy Next 16 (middleware cũ): gọi `authGuard` cho route trong `config.matcher` |
 | `src/layouts/header/Header.tsx` | Header: logo APED + tên cơ quan, liên kết nhanh, nút Đăng nhập; gắn Nav + MobileTabBar |
 | `src/layouts/header/Nav.tsx` | Menu chính dải xanh từ `siteConfig.nav` (tô mục đang xem, danh mục thả xuống); `NavMenuList`, `isActivePath` dùng chung |
-| `src/layouts/header/MobileTabBar.tsx` | Tab đáy trên điện thoại (≤ 860px) + bottom sheet Hỗ trợ DN / Thêm; `also` cho tab sáng ở trang con (Tin tức ⊃ /su-kien) |
+| `src/layouts/header/MobileTabBar.tsx` | Tab đáy trên điện thoại (≤ 860px) + bottom sheet Hỗ trợ DN / Thêm; `also` cho tab sáng ở trang con (Tin tức ⊃ /su-kien, /quan-ly-su-kien) |
 | `src/layouts/header/MobileMenuButton.tsx` | Nút ☰ header điện thoại: phát sự kiện `OPEN_MOBILE_MENU`, MobileTabBar mở sheet "Thêm" |
 | `src/layouts/header/HeaderAccount.tsx` | Ô tài khoản header khi đã đăng nhập (avatar, tên) + menu Danh sách sự kiện / Sự kiện của tôi |
 | `src/layouts/footer/Footer.tsx` | Footer gradient 4 cột từ `siteConfig.footer` |
@@ -68,9 +76,12 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/services/auth.ts` | `authService`: token (cookie), user (localStorage), `logout()` |
 | `src/core/services/loader.ts` | `loaderService`: state "đang tải" dùng chung (mẫu cho state chung khác) |
 | `src/core/services/posts.ts` | Dữ liệu blog mẫu + `getPost(slug)` |
+| `src/core/services/events.ts` | Quản lý sự kiện /quan-ly-su-kien: `getEvents()`, `getEvent(id)` (dữ liệu mẫu) + nhãn/tông trạng thái sự kiện, bài tổng hợp, hình thức, danh mục chọn |
+| `src/core/services/procedures.ts` | Thủ tục hành chính: danh sách, chi tiết, thành phần hồ sơ, kết quả gửi (dữ liệu mẫu) |
+| `src/core/services/dossiers.ts` | `getDossiers()` + nội dung chi tiết hồ sơ (dữ liệu mẫu) |
 | `src/core/services/home.ts` | `getHomeData()`: tin nổi bật, tin mới, sự kiện cho trang chủ (dữ liệu mẫu) |
 | `src/core/services/about.ts` | `getPortalAbout()`, `getAgencyAbout()`: nội dung 2 trang Giới thiệu (dữ liệu mẫu theo Figma) |
-| `src/core/services/events.ts` | Sự kiện (dữ liệu mẫu theo Figma): `getEvents`, `getEventDetail`, `getRelatedEvents`, nhãn trạng thái/hình thức, `formatEventTime`, `canRegister`, `dateKey` |
+| `src/core/services/public-events.ts` | Sự kiện công khai /su-kien (dữ liệu mẫu theo Figma): `getEvents`, `getEventDetail`, `getRelatedEvents`, nhãn trạng thái/hình thức, `formatEventTime`, `canRegister`, `dateKey` |
 | `src/core/services/event-reports.ts` | `getReport`, `getReports`: bài tổng hợp sự kiện (dữ liệu mẫu); sự kiện trỏ tới bài qua `reportSlug` |
 | `src/core/services/event-registrations.ts` | Đăng ký tham dự của doanh nghiệp (localStorage + 3 đăng ký mẫu): `registerEvent`, `getRegistrations`, `CURRENT_COMPANY` |
 | `src/core/services/current-user.ts` | Tài khoản DN giả lập (`DEMO_DN_LOGIN`, `CURRENT_DN_USER`) tới khi có đăng nhập; tắt cờ để về nút Đăng nhập |
@@ -80,6 +91,9 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/interceptors/response-normalize.ts` | Điền `message` cho `BaseResponse` khi backend để trống |
 | `src/core/types/api.ts` | `BaseResponse<T>`, `PagingDto<T>`, `PagingModel` |
 | `src/core/types/post.ts` | Kiểu `Post` |
+| `src/core/types/event.ts` | Kiểu sự kiện: `EventItem`, `EventStatus`, `SummaryStatus`, `EventAttendee`, `EventSummaryPost` |
+| `src/core/types/procedure.ts` | Kiểu thủ tục: `Procedure`, `ProcedureDetail`, `AttachmentGroup`, `SubmissionResult` |
+| `src/core/types/dossier.ts` | Kiểu hồ sơ: `Dossier`, `DossierStatus`, `DossierDetail` |
 | `src/core/types/e-form.ts` | Kiểu e-form: `FormSchema`, `FormStep`, `FormField`, `Condition`, `Submission`, `Role` |
 | `src/core/services/e-form.ts` | Lưu trữ e-form (form + bài nộp), hiện localStorage; chuyển server chỉ viết lại file này |
 | `src/core/utils/helpers/e-form-conditions.ts` | Điều kiện hiển thị: trường đang hiện, bỏ giá trị trường ẩn, phép so sánh theo loại trường |
@@ -107,7 +121,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/shared/components/ui/AppPagination.tsx` | Phân trang: tổng, số dòng/trang, đi đến trang |
 | `src/shared/components/ui/AppModal.tsx` | Modal form: Hủy bỏ / Lưu nháp / Xác nhận |
 | `src/shared/components/ui/ModalConfirm.tsx` | Hộp thoại xác nhận (xoá...) |
-| `src/shared/components/ui/SectionCard.tsx` | Khung khối nội dung: vạch đỏ + tiêu đề + "Xem tất cả →" (đổi chữ qua `moreLabel`; HTML thuần, dùng được từ Server Component) |
+| `src/shared/components/ui/SectionCard.tsx` | Khung khối nội dung: vạch đỏ + tiêu đề + "Xem tất cả →" (đổi chữ qua `moreLabel`) hoặc `extra` bên phải; `className` cho biến thể ( HTML thuần, dùng được từ Server Component) |
 | `src/shared/components/ui/SupportBox.tsx` | Khối "Hỗ trợ doanh nghiệp" (đầu xanh, 4 link từ `siteConfig.supportLinks`), dùng ở trang chủ + Giới thiệu |
 | `src/shared/components/ui/PageHero.tsx` | Dải đầu trang con: breadcrumb (JSON-LD) + `<h1>` (hoặc `<p>` qua `titleAs`) + mô tả + `actions` nút bên phải + `aside` trang trí góc phải; trang bọc trong `.page-full` để tràn viền |
 | `src/shared/components/ui/FileList.tsx` | Danh sách tệp tải về (icon PDF, tên, dung lượng, nút tải) |
@@ -128,7 +142,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | File | Dùng để làm gì |
 |---|---|
 | `src/features/about/AboutParts.tsx` | Khối chung 2 trang Giới thiệu: `AboutIntro`, `AboutContact` (variant `actions` cho điện thoại), `AboutSidebar` |
-| `src/features/events/EventList.tsx` | Phần client trang /su-kien: thanh lọc, tab trạng thái, khối có sắp xếp + phân trang 4 thẻ, thẻ sự kiện |
+| `src/features/events/PublicEventList.tsx` | Phần client trang /su-kien: thanh lọc, tab trạng thái, khối có sắp xếp + phân trang 4 thẻ, thẻ sự kiện |
 | `src/features/events/DnEventList.tsx` | Danh sách sự kiện DN: bộ lọc (gập trên điện thoại), sắp xếp, thẻ có nút đăng ký/QR/kết quả, phân trang |
 | `src/features/events/MyEventList.tsx` | Sự kiện của tôi: thống kê, lọc theo trạng thái đăng ký, thẻ có mã vé, nhắc check-in |
 | `src/features/events/EventParts.tsx` | Mảnh dùng chung: `DateBox`, `EventPill`, `EventTags`, `EventStats`, `STATUS_TONE` |
@@ -137,10 +151,22 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/features/events/TicketModal.tsx` | Popup vé QR (đăng ký thành công / xem mã QR): tải vé (in), thêm vào lịch |
 | `src/features/events/CheckInModal.tsx` | Popup check-in: quét/nhập mã QR → thành công (bảng thông tin) / lỗi (Quét lại); kiểm tra ở `checkInEvent` |
 | `src/features/events/MobileScreen.tsx` | Màn toàn màn hình trên điện thoại (`MobileScreen`, thanh tiêu đề riêng) + hook `useIsMobile`; dùng cho màn quét QR check-in và vé QR |
-| `src/features/events/EventActions.tsx` | Hàng nút chi tiết sự kiện: đăng ký, lịch, yêu thích, chia sẻ |
+| `src/features/events/PublicEventActions.tsx` | Hàng nút chi tiết sự kiện (trang công khai /su-kien/[slug]): đăng ký, lịch, yêu thích, chia sẻ |
 | `src/features/events/EventTabs.tsx`, `EventExportButtons.tsx` | Tab Tất cả / Sự kiện của tôi; nút In danh sách, Kết xuất Excel (.csv) |
 | `src/features/events/ReportShare.tsx` | Hàng chia sẻ cuối bài tổng hợp: Facebook, Zalo, sao chép liên kết, In |
 | `src/features/events/useRegistrations.ts`, `TicketIcon.tsx` | Hook đọc đăng ký (useSyncExternalStore); icon vé SVG |
+| `src/features/events/EventShell.tsx` | Khung trang quản lý sự kiện: dải tiêu đề (đường dẫn, h1, nút ‹ trên điện thoại, nút thao tác) + theme antd riêng (#1458a8, ô 40px) |
+| `src/features/events/EventList.tsx` | Quản lý sự kiện (/quan-ly-su-kien) - danh sách: ô thống kê lọc, tìm kiếm, bảng (máy tính) / thẻ (điện thoại), xuất CSV |
+| `src/features/events/EventForm.tsx` | Form thêm/sửa: máy tính 1 trang 2 cột, điện thoại 3 bước; kiểm tra bắt buộc |
+| `src/features/events/EventDetail.tsx` | Chi tiết: thẻ đầu, thanh bước, tab thông tin; nút đổi theo trạng thái |
+| `src/features/events/AttendeesTab.tsx`, `SummaryTab.tsx` | Tab doanh nghiệp tham dự (bảng, biểu đồ check-in) và tab bài tổng hợp (xem trước, đăng bài) |
+| `src/features/events/SummaryForm.tsx` | Soạn bài tổng hợp sau sự kiện |
+| `src/features/events/EventDialog.tsx`, `EventActions.tsx` | Hộp thoại (modal máy tính / bottom sheet cảm ứng); gửi duyệt, đăng tải, xoá dùng chung |
+| `src/features/events/parts.tsx` | `EvTag`, `EventSteps`, `InfoGrid`, `HistoryList`, `CoverPlaceholder`, `UploadBox` |
+| `src/features/procedures/ApplicationForm.tsx`, `AttachmentForm.tsx`, `ReviewForm.tsx` | Nộp hồ sơ: biểu mẫu (bước 1), đính kèm (bước 2), kiểm tra và xác nhận gửi (bước 3) |
+| `src/features/procedures/ApplicationProgress.tsx` | Thanh tiến độ 4 bước |
+| `src/features/procedures/draft.ts` | Lưu nháp trên trình duyệt; công tắc `REQUIRE_VALIDATION` (đang tắt) |
+| `src/features/dossiers/DossierList.tsx`, `DossierDetailModal.tsx`, `status.tsx` | Hồ sơ của tôi: bảng + lọc, hộp chi tiết, nhãn trạng thái |
 | `src/features/e-form/FormList.tsx` | Danh sách form, thao tác theo quyền |
 | `src/features/e-form/FormBuilder.tsx` | Builder: máy tính 3 cột kéo thả; điện thoại (≤ 860px) nút "+", menu ⋮, xem trước phủ kín; lưu form |
 | `src/features/e-form/AddFieldModal.tsx` | Bảng trượt từ đáy (bottom sheet) chọn loại trường + vị trí thêm (builder khổ điện thoại) |

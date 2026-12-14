@@ -6,8 +6,9 @@
  * @param title    Tiêu đề khối (render <h2>; trang vẫn chỉ có 1 <h1>).
  * @param moreHref Có thì hiện link "Xem tất cả →".
  * @param moreLabel Chữ của link (mặc định "Xem tất cả"); Figma có biến thể "Xem đầy đủ", "Gửi liên hệ".
- * @param className Class thêm cho khung ngoài (vd đổi thứ tự khối trên điện thoại bằng CSS order).
+ * @param className Class thêm cho khung ngoài (vd CSS order trên điện thoại, biến thể khối trang quản lý sự kiện).
  * @param bodyClassName Class thêm cho phần thân (vd lưới ô dịch vụ).
+ * @param extra    Nội dung bên phải tiêu đề thay cho "Xem tất cả" (nút, số liệu tóm tắt).
  * @example
  *   <SectionCard title="Tin tức" moreHref="/blog">...</SectionCard>
  */
@@ -20,6 +21,7 @@ export type SectionCardProps = {
   moreLabel?: string
   className?: string
   bodyClassName?: string
+  extra?: React.ReactNode
   children: React.ReactNode
 }
 
@@ -29,6 +31,7 @@ export function SectionCard({
   moreLabel = 'Xem tất cả',
   className,
   bodyClassName,
+  extra,
   children,
 }: SectionCardProps) {
   return (
@@ -40,6 +43,7 @@ export function SectionCard({
             {moreLabel} →
           </Link>
         )}
+        {extra}
       </div>
       <div className={`section-card-body${bodyClassName ? ` ${bodyClassName}` : ''}`}>{children}</div>
     </section>

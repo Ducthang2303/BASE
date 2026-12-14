@@ -19,7 +19,7 @@ import {
   RightOutlined,
   UserOutlined,
 } from '@/shared/components/ui/icons'
-import { dateKey, getEvents, todayString } from '@/core/services/events'
+import { dateKey, getEvents, todayString } from '@/core/services/public-events'
 import { getReport, getReports } from '@/core/services/event-reports'
 import { absoluteUrl, buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { articleSchema } from '@/core/utils/helpers/seo-schema'

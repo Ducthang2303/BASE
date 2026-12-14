@@ -34,7 +34,7 @@ export function Header() {
   const { agency } = siteConfig
   return (
     <header className="site-header">
-      <div className="container header-top">
+      <div className="container-wide header-top">
         {/* Chỉ hiện trên điện thoại (CSS .header-icon). */}
         <MobileMenuButton />
         <Link href="/" className="brand" aria-label={`${siteConfig.name} - Trang chủ`}>
@@ -69,7 +69,8 @@ export function Header() {
             <HeaderAccount />
           ) : (
             <span className="header-login">
-              <AppButton href={LOGIN_PATH} label="Đăng nhập" />
+              {/* header-login-btn: kích thước nút theo Figma (CSS); span .header-login để ẩn cả ô trên điện thoại. */}
+              <AppButton href={LOGIN_PATH} label="Đăng nhập" className="header-login-btn" />
             </span>
           )}
           {/* Chỉ hiện trên điện thoại: nút chữ "Đăng nhập" không vừa dải header 64px cạnh tên cơ quan. */}

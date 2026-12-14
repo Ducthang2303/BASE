@@ -4,7 +4,7 @@
  * Chỉ gọi downloadIcs phía client (dùng document).
  */
 
-import type { EventItem } from '@/core/services/events'
+import type { EventItem } from '@/core/services/public-events'
 
 /** "18/12/2026" + "08:30" -> "20261218T083000" (giờ địa phương, kèm TZID Asia/Ho_Chi_Minh). */
 function icsDate(date: string, time: string) {

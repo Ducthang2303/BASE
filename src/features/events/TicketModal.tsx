@@ -15,7 +15,7 @@ import { CalendarOutlined, CheckOutlined, DownloadOutlined, UnorderedListOutline
 import { QRCode } from '@/shared/components/ui/antd'
 import { AppModal } from '@/shared/components/ui/AppModal'
 import { AppButton } from '@/shared/components/ui/AppButton'
-import { formatEventTime, type EventItem } from '@/core/services/events'
+import { formatEventTime, type EventItem } from '@/core/services/public-events'
 import { CURRENT_COMPANY, type Registration } from '@/core/services/event-registrations'
 import { downloadIcs } from '@/core/utils/helpers/calendar'
 import { MobileScreen, useIsMobile } from '@/features/events/MobileScreen'

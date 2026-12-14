@@ -7,10 +7,10 @@
  */
 
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { EVENT_STATUSES, getEvents } from '@/core/services/events'
+import { EVENT_STATUSES, getEvents } from '@/core/services/public-events'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { PageHero } from '@/shared/components/ui/PageHero'
-import { EventList, type EventTab } from '@/features/events/EventList'
+import { EventList, type EventTab } from '@/features/events/PublicEventList'
 
 const PATH = '/su-kien'
 
