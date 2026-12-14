@@ -2,79 +2,19 @@
 
 .header {
   background: #0f2f5e;
-  height: 80px;
-  line-height: normal;
-  padding: 0 16px;
-}
-
-.inner {
-  max-width: $container-width;
-  height: 100%;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: $white;
-
-  &:hover {
-    color: $white;
-  }
-}
-
-.logo {
-  position: relative;
-  width: 112px;
-  height: 40px;
+  height: 80px; // bằng ô logo ở đầu sidebar
   flex-shrink: 0;
-  overflow: hidden;
-  font-size: 38px;
-  font-weight: 700;
   line-height: normal;
+  padding: 0 24px;
 }
 
-.logoA1 {
-  position: absolute;
-  left: 0;
-  top: 11px;
-}
-
-.logoA2 {
-  position: absolute;
-  left: 15px;
-  top: 3px;
-}
-
-.logoP,
-.logoEd {
-  position: absolute;
-  top: -4px;
-}
-
-.logoP {
-  left: 32px;
-  color: #d7263d;
-}
-
-.logoEd {
-  left: 57px;
-  color: #0f5275;
-}
-
-.brandName {
+// Không giới hạn 1200px: cụm công cụ sát mép phải header
+.inner {
+  height: 100%;
   display: flex;
-  flex-direction: column;
-  padding-left: 12px;
-  border-left: 1px solid #6b86a8;
-  font-size: 11px;
-  line-height: 15px;
-  white-space: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
 }
 
 .tools {

@@ -20,13 +20,64 @@
   align-items: center;
   gap: 10px;
   height: 80px; // bằng chiều cao header để 2 cạnh dưới thẳng hàng
-  padding: 0 24px;
-  background: linear-gradient(92deg, #1559a5 0%, #0d2d55 100%);
+  padding: 0 16px;
+  background: #0f2f5e; // cùng màu header
   color: $white;
-  font-size: 16px;
+  text-decoration: none;
+
+  &:hover {
+    color: $white;
+  }
+}
+
+// Logo gốc 112x40 (Figma), thu nhỏ để vừa sidebar 280px
+.logo {
+  position: relative;
+  width: 112px;
+  height: 40px;
+  flex-shrink: 0;
+  overflow: hidden;
+  zoom: 0.75;
+  font-size: 38px;
   font-weight: 700;
-  line-height: 23.2px;
-  white-space: nowrap;
+  line-height: normal;
+}
+
+.logoA1 {
+  position: absolute;
+  left: 0;
+  top: 11px;
+}
+
+.logoA2 {
+  position: absolute;
+  left: 15px;
+  top: 3px;
+}
+
+.logoP,
+.logoEd {
+  position: absolute;
+  top: -4px;
+}
+
+.logoP {
+  left: 32px;
+  color: #d7263d;
+}
+
+.logoEd {
+  left: 57px;
+  color: #0f5275;
+}
+
+.brandName {
+  display: flex;
+  flex-direction: column;
+  padding-left: 10px;
+  border-left: 1px solid #6b86a8;
+  font-size: 10px;
+  line-height: 13px;
 }
 
 .nav {
