@@ -83,6 +83,60 @@ export interface EventReviewRequest {
   resubmit?: boolean
 }
 
+/** Phần chung của 3 danh mục (đơn vị tổ chức, hình thức, thẻ): đang gắn sự kiện thì không xoá được. */
+export interface EventCatalogBase {
+  id: string
+  name: string
+  status: 'active' | 'inactive'
+  /** Số sự kiện đang dùng danh mục này. */
+  events: number
+}
+
+export interface EventOrganizer extends EventCatalogBase {
+  code: string
+  type: string
+  contact?: string
+  phone?: string
+  email?: string
+  website?: string
+  address?: string
+  note?: string
+}
+
+export interface EventFormatItem extends EventCatalogBase {
+  code: string
+  description?: string
+  order?: string
+  /** Yêu cầu khi tạo sự kiện: 'location' | 'link' | 'qr'. */
+  requires: string[]
+}
+
+export interface EventTag extends EventCatalogBase {
+  slug: string
+  /** Khoá màu trong TAG_COLORS (core/services/event-catalog.ts). */
+  color: string
+  description?: string
+}
+
+/** Một lần doanh nghiệp đăng ký sự kiện (hộp thoại "Lịch sử tham dự sự kiện"). */
+export interface CompanyAttendance {
+  event: string
+  date: string
+  format: EventFormat
+  status: 'checkin' | 'attended' | 'absent' | 'registered'
+  checkinAt?: string
+}
+
+/** Doanh nghiệp tham dự, gộp qua mọi sự kiện (màn "Danh sách doanh nghiệp tham dự"). */
+export interface EventCompany {
+  id: string
+  name: string
+  taxCode: string
+  province: string
+  industry: string
+  history: CompanyAttendance[]
+}
+
 export interface EventItem {
   id: string
   title: string

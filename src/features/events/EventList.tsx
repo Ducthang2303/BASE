@@ -237,6 +237,7 @@ export function EventList() {
   return (
     <EventShell
       title="Quản lý sự kiện"
+      subnav
       crumbs={[{ name: 'Quản lý sự kiện' }]}
       backHref="/"
       // Điện thoại chỉ giữ "Thêm mới" (Figma mobile: nút rộng dưới ô tìm); In / Excel không hợp với màn nhỏ.

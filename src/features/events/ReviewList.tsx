@@ -200,7 +200,8 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
 
       <SectionCard title="Tìm kiếm" className="ev-card ev-search-card">
         <form
-          className={`ev-search is-4${showFilters ? ' is-open' : ''}`}
+          className={`ev-search${showFilters ? ' is-open' : ''}`}
+          style={{ '--cols': 4 } as React.CSSProperties}
           onSubmit={(e) => {
             e.preventDefault()
             setFilters(draft)
