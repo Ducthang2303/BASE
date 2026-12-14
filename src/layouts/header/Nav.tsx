@@ -1,19 +1,108 @@
+'use client'
+
 /**
- * Menu điều hướng chính, lấy danh sách link từ siteConfig.nav. Server Component.
+ * Menu chính dải xanh dưới header (Figma "Cổng TTDN / Web / Menu chính"), lấy mục từ siteConfig.nav.
+ * - Client Component vì cần usePathname để tô mục đang xem.
+ * - Mục có children: danh mục thả xuống mở bằng CSS :hover / :focus-within (không cần state,
+ *   bàn phím Tab vào cũng mở). Điện thoại (≤ 860px) ẩn menu này, dùng MobileTabBar.
+ * - NavMenuList dùng chung cho danh mục thả xuống và bottom sheet của MobileTabBar.
  */
 
 import Link from 'next/link'
-import { siteConfig } from '@/core/constants/site'
+import { usePathname } from 'next/navigation'
+import {
+  BankOutlined,
+  BarChartOutlined,
+  DownOutlined,
+  GiftOutlined,
+  LinkOutlined,
+  RightOutlined,
+  UserOutlined,
+} from '@ant-design/icons'
+import { siteConfig, type NavIcon, type NavLink } from '@/core/constants/site'
+
+const ICONS: Record<NavIcon, React.ReactNode> = {
+  profile: <BankOutlined />,
+  market: <BarChartOutlined />,
+  partner: <LinkOutlined />,
+  program: <GiftOutlined />,
+  account: <UserOutlined />,
+}
+
+/** true nếu đang ở href hoặc trang con của nó (vd /blog/abc thuộc /blog). */
+export function isActivePath(pathname: string, href: string) {
+  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
+}
+
+/**
+ * Danh sách mục con: ô icon + tên (+ mô tả) + mũi tên ›. Mục đang xem được tô nền và viền trái.
+ * @param showDescription hiện dòng mô tả (bottom sheet điện thoại có, dropdown desktop không, theo Figma).
+ * @param onNavigate gọi khi bấm một mục (MobileTabBar dùng để đóng sheet).
+ */
+export function NavMenuList({
+  items,
+  showDescription,
+  onNavigate,
+}: {
+  items: NavLink[]
+  showDescription?: boolean
+  onNavigate?: () => void
+}) {
+  const pathname = usePathname()
+  return (
+    <ul className="nav-menu">
+      {items.map((item) => {
+        const active = isActivePath(pathname, item.href)
+        return (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              className={`nav-menu-link${active ? ' is-active' : ''}`}
+              aria-current={active ? 'page' : undefined}
+              onClick={onNavigate}
+            >
+              {item.icon && <span className="nav-menu-icon">{ICONS[item.icon]}</span>}
+              <span className="nav-menu-text">
+                <strong>{item.label}</strong>
+                {showDescription && item.description && <small>{item.description}</small>}
+              </span>
+              <RightOutlined className="nav-menu-arrow" />
+            </Link>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
 
 export function Nav() {
+  const pathname = usePathname()
   return (
-    <nav aria-label="Điều hướng chính">
-      <ul className="nav-list">
-        {siteConfig.nav.map((item) => (
-          <li key={item.href}>
-            <Link href={item.href}>{item.label}</Link>
-          </li>
-        ))}
+    <nav className="main-nav" aria-label="Điều hướng chính">
+      <ul className="container main-nav-list">
+        {siteConfig.nav.map((item) => {
+          // Mục cha sáng khi đang ở bất kỳ trang con nào của nó.
+          const active =
+            isActivePath(pathname, item.href) || !!item.children?.some((c) => isActivePath(pathname, c.href))
+          return (
+            <li key={item.href} className={`main-nav-item${item.children ? ' has-children' : ''}`}>
+              <Link
+                href={item.href}
+                className={`main-nav-link${active ? ' is-active' : ''}`}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+                {item.children && <DownOutlined className="main-nav-caret" />}
+              </Link>
+              {item.children && (
+                <div className="main-nav-dropdown">
+                  <p className="nav-menu-title">{item.label}</p>
+                  <NavMenuList items={item.children} />
+                </div>
+              )}
+            </li>
+          )
+        })}
       </ul>
     </nav>
   )

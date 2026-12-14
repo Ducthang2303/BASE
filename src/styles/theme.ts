@@ -7,7 +7,8 @@ import type { ThemeConfig } from 'antd'
 
 export const theme: ThemeConfig = {
   token: {
-    colorPrimary: '#ff1616',
+    // Xanh navy của nút "Đăng nhập" trong Figma Cổng TTDNNVV; giữ trùng --brand-primary trong globals.css.
+    colorPrimary: '#0b3d7a',
     borderRadius: 8,
     fontFamily: 'var(--font-sans), system-ui, sans-serif',
   },

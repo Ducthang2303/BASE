@@ -32,15 +32,17 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/app/sitemap.ts` | `/sitemap.xml`, thêm route tĩnh vào `staticRoutes` |
 | `src/app/robots.ts` | `/robots.txt` |
 | `src/proxy.ts` | Proxy Next 16 (middleware cũ): gọi `authGuard` cho route trong `config.matcher` |
-| `src/layouts/header/Header.tsx`, `Nav.tsx` | Header (logo + menu từ `siteConfig.nav`) |
-| `src/layouts/footer/Footer.tsx` | Footer |
+| `src/layouts/header/Header.tsx` | Header: logo APED + tên cơ quan, liên kết nhanh, nút Đăng nhập; gắn Nav + MobileTabBar |
+| `src/layouts/header/Nav.tsx` | Menu chính dải xanh từ `siteConfig.nav` (tô mục đang xem, danh mục thả xuống); `NavMenuList`, `isActivePath` dùng chung |
+| `src/layouts/header/MobileTabBar.tsx` | Tab đáy trên điện thoại (≤ 860px) + bottom sheet Hỗ trợ DN / Thêm |
+| `src/layouts/footer/Footer.tsx` | Footer gradient 4 cột từ `siteConfig.footer` |
 
 ### Cấu hình
 | File | Dùng để làm gì |
 |---|---|
 | `src/config/env.ts` | Nơi DUY NHẤT đọc `process.env` (`siteUrl`, `apiBaseUrl`) |
 | `src/styles/theme.ts` | Theme antd (màu chủ đạo, bo góc, font) |
-| `src/styles/globals.css` | CSS toàn cục + class cho component App* |
+| `src/styles/globals.css` | CSS toàn cục: biến màu `--brand-*`, khung header/menu/footer, class component App*, SectionCard, trang chủ |
 | `src/shared/providers/AntdProvider.tsx` | ConfigProvider (theme, locale vi), dayjs locale vi, `<App>` cho `App.useApp()`; cảm ứng: chữ ô nhập 16px |
 | `capacitor.config.ts` | Cấu hình mobile app Capacitor: appId, `server.url` (env `CAP_SERVER_URL`), trang mất mạng |
 | `mobile/www/` | Trang tĩnh của app: `offline.html` (mất mạng), `index.html` (bắt buộc có) |
@@ -51,13 +53,14 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | File | Dùng để làm gì |
 |---|---|
 | `src/core/constants/api-endpoints.ts` | `API`: MỌI path API, nhóm theo service backend |
-| `src/core/constants/site.ts` | `siteConfig`: tên, mô tả, domain, ảnh OG, menu |
+| `src/core/constants/site.ts` | `siteConfig`: tên, mô tả, domain, ảnh OG, cơ quan, menu (có menu con), liên kết nhanh, footer |
 | `src/core/guard/auth-guard.ts` | Chặn route chưa đăng nhập → `/login?returnUrl=`; đã đăng nhập vào `/login` → `/` |
 | `src/core/services/http-client.ts` | `request()`: fetch + chuỗi interceptor, ném `HttpError` khi status ngoài 2xx |
 | `src/core/services/api.ts` | `api.getList / getDetail / saveOrUpdate / delete`: gọi API từ màn hình |
 | `src/core/services/auth.ts` | `authService`: token (cookie), user (localStorage), `logout()` |
 | `src/core/services/loader.ts` | `loaderService`: state "đang tải" dùng chung (mẫu cho state chung khác) |
 | `src/core/services/posts.ts` | Dữ liệu blog mẫu + `getPost(slug)` |
+| `src/core/services/home.ts` | `getHomeData()`: tin nổi bật, tin mới, sự kiện cho trang chủ (dữ liệu mẫu) |
 | `src/core/interceptors/auth.ts` | Gắn `Bearer token`; 401 → `logout()` |
 | `src/core/interceptors/loader.ts` | Bật/tắt overlay loading theo request (`skipLoader: true` để tắt) |
 | `src/core/interceptors/response-normalize.ts` | Điền `message` cho `BaseResponse` khi backend để trống |
@@ -79,6 +82,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | File | Dùng để làm gì |
 |---|---|
 | `src/shared/components/ui/antd.ts` | Re-export antd cho Server Component (`Button`, `Card`, `Tag`) |
+| `src/shared/components/ui/icons.ts` | Re-export icon `@ant-design/icons` cho Server Component (import thẳng sẽ lỗi build) |
 | `src/shared/components/ui/FormField.tsx` | Khung label + `*` bắt buộc + dòng lỗi cho các control |
 | `src/shared/components/ui/AppButton.tsx` | Nút: `variant` = `<màu>-<kiểu>` (6 màu × 6 kiểu, vd `primary-outline`, `danger-soft`) + tên tắt; size xs–xl; icon trái/phải |
 | `src/shared/components/ui/AppInput.tsx` | Ô nhập: text, password, link, money, phone, unit, action...; `clearable` |
@@ -89,6 +93,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/shared/components/ui/AppPagination.tsx` | Phân trang: tổng, số dòng/trang, đi đến trang |
 | `src/shared/components/ui/AppModal.tsx` | Modal form: Hủy bỏ / Lưu nháp / Xác nhận |
 | `src/shared/components/ui/ModalConfirm.tsx` | Hộp thoại xác nhận (xoá...) |
+| `src/shared/components/ui/SectionCard.tsx` | Khung khối nội dung: vạch đỏ + tiêu đề + "Xem tất cả →" (HTML thuần, dùng được từ Server Component) |
 | `src/shared/components/ui/AppTreeSelect.tsx` | Cây phân cấp có tìm kiếm, chọn node, nút ⋮ |
 | `src/shared/components/ui/AppFilePreview.tsx` | Xem trước PDF, tải file |
 | `src/shared/components/ui/AppTooltip.tsx` | Tooltip antd, trên cảm ứng bỏ đi (iOS nuốt lần chạm đầu). Dùng thay `Tooltip` |
@@ -112,7 +117,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/features/e-form/FileInput.tsx` | Control tải file trong form |
 | `src/features/e-form/FillForm.tsx` | Trang điền form + lưu bài nộp |
 | `src/features/e-form/SubmissionList.tsx` | Bảng bài nộp, xem chi tiết, tải file |
-| `src/features/e-form/useRole.ts`, `RoleSwitcher.tsx`, `RequireRole.tsx` | Phân quyền MÔ PHỎNG (công tắc vai trò trên header), bỏ khi có đăng nhập thật |
+| `src/features/e-form/useRole.ts`, `RoleSwitcher.tsx`, `RequireRole.tsx` | Phân quyền MÔ PHỎNG (mặc định Quản trị; `RoleSwitcher` đã gỡ khỏi header theo Figma, chưa gắn ở đâu), bỏ khi có đăng nhập thật |
 
 Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng lúc.
 

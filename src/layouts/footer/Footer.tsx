@@ -1,22 +1,40 @@
 /**
- * Footer cuối mọi trang: bản quyền + link menu. Server Component.
+ * Footer mọi trang (Figma "Cổng TTDN / Web / Chân trang"): nền gradient xanh, 4 cột
+ * (thông tin cơ quan, Thông tin, Hỗ trợ, Thông tin liên hệ). Dữ liệu ở siteConfig.footer. Server Component.
  */
 
 import Link from 'next/link'
 import { siteConfig } from '@/core/constants/site'
 
 export function Footer() {
+  const { footer } = siteConfig
   return (
     <footer className="site-footer">
-      <div className="container">
-        <p>© {siteConfig.name}</p>
-        <ul className="nav-list">
-          {siteConfig.nav.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href}>{item.label}</Link>
-            </li>
+      <div className="container footer-grid">
+        <section className="footer-col footer-about">
+          <h2 className="footer-title">{siteConfig.name}</h2>
+          {footer.about.map((line) => (
+            <p key={line}>{line}</p>
           ))}
-        </ul>
+        </section>
+        {footer.columns.map((col) => (
+          <nav key={col.title} className="footer-col" aria-label={col.title}>
+            <h2 className="footer-title">{col.title}</h2>
+            <ul>
+              {col.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+        <section className="footer-col">
+          <h2 className="footer-title">Thông tin liên hệ</h2>
+          {footer.contact.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </section>
       </div>
     </footer>
   )
