@@ -3282,3 +3282,103 @@ button.eform-empty-step {
   font-size: 21px;
   color: #00599b;
 }
+
+/* ----- Nộp hồ sơ, bước 4: kết quả gửi (nop-ho-so/ket-qua/page.tsx) ----- */
+/* Đường nối giữa các bước (Figma màn kết quả). */
+.application-result .application-progress li {
+  position: relative;
+}
+
+.application-result .application-progress li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 26px;
+  left: calc(50% + 34px);
+  width: calc(100% - 68px);
+  height: 3px;
+  background: #e0eaf1;
+}
+
+.result-card {
+  margin: -13px 0 22px;
+  padding: 26px 40px 16px;
+  border: 1px solid #d4e4ef;
+  border-radius: 7px;
+  text-align: center;
+}
+
+.result-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #e0f5ea;
+  font-size: 26px;
+  font-weight: 700;
+  color: #148356;
+}
+
+.result-card h2 {
+  margin: 20px 0 8px;
+  font-size: 24px;
+  color: #148356;
+}
+
+.result-card > p {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: #788797;
+}
+
+.result-card.is-failed .result-icon {
+  background: #fde7e9;
+  color: #c62333;
+}
+
+.result-card.is-failed h2 {
+  color: #c62333;
+}
+
+.result-card .summary-grid.review-grid {
+  font-size: 12px;
+  text-align: left;
+}
+
+.result-card .review-grid > div {
+  grid-template-columns: minmax(0, 206px) minmax(0, 1fr);
+}
+
+.application-actions.result-actions {
+  justify-content: center;
+  padding: 25px 20px;
+  border: 1px solid #d4e4ef;
+  border-radius: 7px;
+}
+
+@media (max-width: 860px) {
+  .application-result .application-progress li:not(:last-child)::after {
+    top: 17px;
+    left: calc(50% + 22px);
+    width: calc(100% - 44px);
+  }
+
+  .result-card {
+    margin-top: 0;
+    padding: 20px 12px 12px;
+    background: #fff;
+  }
+
+  .result-card h2 {
+    font-size: 19px;
+  }
+
+  .result-card .review-grid > div {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  .application-actions.result-actions {
+    padding: 0;
+    border: 0;
+  }
+}
