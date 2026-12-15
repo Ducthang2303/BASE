@@ -20,6 +20,7 @@ const staticRoutes = [
   { path: '/su-kien', lastModified: '2026-12-14' },
   { path: '/su-kien/danh-sach', lastModified: '2026-12-14' },
   { path: '/ho-tro-doanh-nghiep/ho-so-doanh-nghiep', lastModified: '2026-12-15' },
+  { path: '/ho-tro-doanh-nghiep/thong-tin-thi-truong', lastModified: '2026-12-15' },
   { path: '/ho-tro-doanh-nghiep/ket-noi-doi-tac', lastModified: '2026-12-15' },
   { path: '/ho-tro-doanh-nghiep/chuong-trinh-ho-tro', lastModified: '2026-12-15' },
   { path: '/thu-tuc-hanh-chinh', lastModified: '2026-12-14' },
