@@ -18,6 +18,7 @@ import {
   PrinterOutlined,
 } from '@ant-design/icons'
 import { Drawer, Popconfirm } from '@/shared/components/ui/antd'
+import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppModal } from '@/shared/components/ui/AppModal'
 import { AppPagination } from '@/shared/components/ui/AppPagination'
 import { AppSearch } from '@/shared/components/ui/AppSearch'
@@ -131,9 +132,13 @@ export function MyFeedbackList({
           <FilterOutlined />
         </button>
         <div className="fb-list-selects fb-web">{selects}</div>
-        <button type="button" className="fb-print fb-web" onClick={() => window.print()}>
-          <PrinterOutlined /> In
-        </button>
+        <AppButton
+          variant="primary-outline"
+          className="fb-print fb-web"
+          leadingIcon={<PrinterOutlined />}
+          label="In"
+          onClick={() => window.print()}
+        />
       </div>
       <div className="fb-chips">
         {CHIPS.map((c) => (
@@ -153,9 +158,7 @@ export function MyFeedbackList({
         title="Phản ánh, kiến nghị của tôi"
         className="fb-card fb-list-card"
         extra={
-          <button type="button" className="fb-new fb-web" onClick={onCreate}>
-            + Gửi phản ánh mới
-          </button>
+          <AppButton variant="danger" className="fb-new fb-web" label="+ Gửi phản ánh mới" onClick={onCreate} />
         }
       >
         {filter('is-web')}
@@ -202,18 +205,12 @@ export function MyFeedbackList({
                 </>
               )}
               <div className="fb-item-actions">
-                <button type="button" className="is-primary" onClick={() => setViewing(item)}>
-                  <EyeOutlined /> Xem chi tiết
-                </button>
+                <AppButton className="is-primary" leadingIcon={<EyeOutlined />} label="Xem chi tiết" onClick={() => setViewing(item)} />
                 {item.status === 'pending' && (
                   <>
-                    <button type="button" onClick={() => onEdit(item)}>
-                      <EditOutlined /> Sửa
-                    </button>
+                    <AppButton variant="primary-outline" leadingIcon={<EditOutlined />} label="Sửa" onClick={() => onEdit(item)} />
                     <Popconfirm title={`Xoá phản ánh ${item.code}?`} okText="Xoá" cancelText="Không" onConfirm={() => onDelete(item.code)}>
-                      <button type="button" className="is-danger">
-                        <DeleteOutlined /> Xoá
-                      </button>
+                      <AppButton variant="danger-text" className="is-danger" leadingIcon={<DeleteOutlined />} label="Xoá" />
                     </Popconfirm>
                   </>
                 )}

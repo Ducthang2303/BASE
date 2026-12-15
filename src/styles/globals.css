@@ -11046,7 +11046,14 @@ button.eform-empty-step {
 .fb-form .ant-input-lg,
 .fb-form .ant-input-affix-wrapper {
   height: 44px;
-  font-size: 14px;
+}
+
+/* 14px chỉ khi có chuột: trên cảm ứng giữ 16px (docs/mobile-app.md), nhỏ hơn thì iOS tự phóng to trang. */
+@media (pointer: fine) {
+  .fb-form .ant-input-lg,
+  .fb-form .ant-input-affix-wrapper {
+    font-size: 14px;
+  }
 }
 
 .fb-editor-box {
@@ -11236,7 +11243,7 @@ button.eform-empty-step {
   border-top: 1px solid #e3ecf4;
 }
 
-.fb-actions button {
+.fb-actions .ant-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -11252,17 +11259,17 @@ button.eform-empty-step {
   cursor: pointer;
 }
 
-.fb-actions .fb-reset {
+.fb-actions .ant-btn.fb-reset {
   color: #5d738f;
 }
 
-.fb-actions .fb-preview {
+.fb-actions .ant-btn.fb-preview {
   border-color: #1458a8;
   background: #fff;
   color: #1458a8;
 }
 
-.fb-actions .fb-send {
+.fb-actions .ant-btn.fb-send {
   background: #c8102e;
   color: #fff;
 }
@@ -11382,7 +11389,7 @@ button.eform-empty-step {
   .fb-side,
   .fb-toolbar,
   .fb-counter,
-  .fb-actions .fb-reset {
+  .fb-actions .ant-btn.fb-reset {
     display: none;
   }
 
@@ -11480,7 +11487,7 @@ button.eform-empty-step {
     background: #fff;
   }
 
-  .fb-actions button {
+  .fb-actions .ant-btn {
     flex: 1;
     height: 43px;
   }
@@ -11518,8 +11525,8 @@ button.eform-empty-step {
   height: 44px;
 }
 
-.fb-print,
-.fb-new {
+.ant-btn.fb-print,
+.ant-btn.fb-new {
   border-radius: 6px;
   font: inherit;
   font-size: 13px;
@@ -11527,7 +11534,7 @@ button.eform-empty-step {
   cursor: pointer;
 }
 
-.fb-print {
+.ant-btn.fb-print {
   height: 34px;
   align-self: center;
   padding: 0 12px;
@@ -11536,7 +11543,8 @@ button.eform-empty-step {
   color: #1458a8;
 }
 
-.fb-new {
+.ant-btn.fb-new {
+  height: auto;
   padding: 7px 14px;
   border: 0;
   background: #c8102e;
@@ -11721,7 +11729,7 @@ button.eform-empty-step {
   margin-top: 10px;
 }
 
-.fb-item-actions button {
+.fb-item-actions .ant-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -11737,13 +11745,13 @@ button.eform-empty-step {
   cursor: pointer;
 }
 
-.fb-item-actions .is-primary {
+.fb-item-actions .ant-btn.is-primary {
   border-color: #1458a8;
   background: #1458a8;
   color: #fff;
 }
 
-.fb-item-actions .is-danger {
+.fb-item-actions .ant-btn.is-danger {
   border-color: transparent;
   color: #c8102e;
 }
@@ -11839,7 +11847,11 @@ button.eform-empty-step {
 /* Nút của các màn này viết bằng AppButton: Figma không vẽ bóng mặc định của antd. */
 .ant-btn.application-button,
 .ant-btn.ent-search-button,
-.ent-sheet-actions .ant-btn {
+.ent-sheet-actions .ant-btn,
+.fb-actions .ant-btn,
+.fb-item-actions .ant-btn,
+.ant-btn.fb-print,
+.ant-btn.fb-new {
   /* !important: antd đặt bóng bằng selector mạnh hơn class. */
   box-shadow: none !important;
 }

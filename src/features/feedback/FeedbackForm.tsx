@@ -22,6 +22,7 @@ import {
   UploadOutlined,
 } from '@ant-design/icons'
 import { App, Checkbox } from '@/shared/components/ui/antd'
+import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppInput } from '@/shared/components/ui/AppInput'
 import { AppModal } from '@/shared/components/ui/AppModal'
 import { AppTextarea } from '@/shared/components/ui/AppTextarea'
@@ -320,15 +321,15 @@ export function FeedbackForm({
         <p className="fb-required">(*) Thông tin bắt buộc</p>
 
         <div className="fb-actions">
-          <button type="button" className="fb-reset" onClick={reset}>
-            Nhập lại
-          </button>
-          <button type="button" className="fb-preview" onClick={() => setPreview(true)}>
-            <EyeOutlined /> Xem trước
-          </button>
-          <button type="submit" className="fb-send">
-            Gửi phản ánh
-          </button>
+          <AppButton variant="secondary-text" className="fb-reset" label="Nhập lại" onClick={reset} />
+          <AppButton
+            variant="primary-outline"
+            className="fb-preview"
+            leadingIcon={<EyeOutlined />}
+            label="Xem trước"
+            onClick={() => setPreview(true)}
+          />
+          <AppButton type="submit" variant="danger" className="fb-send" label="Gửi phản ánh" />
         </div>
       </form>
 

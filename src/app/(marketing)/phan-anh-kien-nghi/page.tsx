@@ -2,6 +2,7 @@
  * Trang "/phan-anh-kien-nghi" (Figma "Phản ánh, kiến nghị"). Server Component; phần tương tác ở features/feedback.
  * Đã đăng nhập (tài khoản mẫu) thì biểu mẫu điền sẵn; `?mau=trong` để xem màn "biểu mẫu trống" khi còn dữ liệu mẫu.
  * `?tab=cua-toi` mở thẳng tab "Phản ánh của tôi"; canonical vẫn là đường dẫn không tham số.
+ * Hai tham số đọc ở client (FeedbackScreen) để trang vẫn là HTML tĩnh (docs/SEO.md mục 7).
  */
 
 import { DEMO_DN_LOGIN } from '@/core/services/current-user'
@@ -19,10 +20,8 @@ export const metadata = buildMetadata({
   path: PATH,
 })
 
-export default async function FeedbackPage({ searchParams }: { searchParams: Promise<{ mau?: string; tab?: string }> }) {
-  const { mau, tab } = await searchParams
-  const loggedIn = DEMO_DN_LOGIN && mau !== 'trong'
-  const items = loggedIn ? await getMyFeedback() : []
+export default async function FeedbackPage() {
+  const items = DEMO_DN_LOGIN ? await getMyFeedback() : []
   return (
     <div className="page-full fb-page">
       <MobileAppBar title="Phản ánh, kiến nghị" />
@@ -34,12 +33,7 @@ export default async function FeedbackPage({ searchParams }: { searchParams: Pro
           { name: 'Phản ánh, kiến nghị', path: PATH },
         ]}
       />
-      <FeedbackScreen
-        key={String(loggedIn)}
-        loggedIn={loggedIn}
-        initialTab={tab === 'cua-toi' ? 'mine' : 'form'}
-        initialItems={items}
-      />
+      <FeedbackScreen hasAccount={DEMO_DN_LOGIN} initialItems={items} />
     </div>
   )
 }
