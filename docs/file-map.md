@@ -115,7 +115,7 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/core/utils/helpers/e-form-conditions.ts` | Điều kiện hiển thị: trường đang hiện, bỏ giá trị trường ẩn, phép so sánh theo loại trường |
 | `src/core/utils/helpers/e-form-factory.ts` | Tạo trường/bước/form rỗng/form mẫu, `fieldTypeLabels` |
 | `src/core/utils/helpers/e-form-permissions.ts` | Bảng quyền e-form theo vai trò, `can(role, action)` |
-| `src/core/utils/constants/validation.ts` | `REQUIRE_VALIDATION`: công tắc kiểm tra bắt buộc / xác nhận của các biểu mẫu (đang tắt) |
+| `src/core/utils/constants/validation.ts` | `REQUIRE_VALIDATION`: công tắc kiểm tra bắt buộc / xác nhận của các biểu mẫu (đang bật) |
 | `src/core/utils/constants/auth.ts` | `TOKEN_KEY`, `USER_KEY`, `REMEMBER_USERNAME_KEY`, `LOGIN_PATH` |
 | `src/core/utils/helpers/jwt.ts` | `decodeJwt`, `isTokenExpired` |
 | `src/core/utils/helpers/seo-metadata.ts` | `buildMetadata`, `absoluteUrl` |

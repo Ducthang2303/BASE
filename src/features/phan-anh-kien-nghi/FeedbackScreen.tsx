@@ -66,7 +66,7 @@ export function FeedbackScreen({ hasAccount, initialItems }: { hasAccount: boole
     } else {
       const last = Math.max(0, ...items.map((i) => Number(i.code.slice(-5))))
       const code = `PA-2026-${String(last + 1).padStart(5, '0')}`
-      // Đang tắt bắt buộc nhập nên tiêu đề có thể rỗng: thẻ vẫn cần một dòng tên.
+      // Khi tắt REQUIRE_VALIDATION tiêu đề có thể rỗng: thẻ vẫn cần một dòng tên.
       setItems((list) => [{ code, title: title || '(Chưa có tiêu đề)', content, date: today(), status: 'pending' }, ...list])
     }
     changeTab('mine')

@@ -3,7 +3,7 @@
 /**
  * Màn "Chi tiết, xử lý phản ánh" của Quản trị hệ thống (Figma): trái là người gửi, nội dung, lịch sử;
  * phải là 1) tiếp nhận / từ chối, 2) trạng thái + trả lời, và các nút Lưu / chuyển xử lý / đóng.
- * Dữ liệu mẫu: thao tác chỉ đổi trên trang; bắt buộc nhập (lý do từ chối) theo REQUIRE_VALIDATION, đang tắt.
+ * Dữ liệu mẫu: thao tác chỉ đổi trên trang; bắt buộc nhập (lý do từ chối) theo REQUIRE_VALIDATION (đang bật).
  */
 
 import { useState } from 'react'
