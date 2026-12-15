@@ -12,6 +12,7 @@ import { useState } from 'react'
 import { CloseOutlined, FilterOutlined, RightOutlined, SearchOutlined, SortAscendingOutlined } from '@ant-design/icons'
 import { Drawer, Dropdown } from '@/shared/components/ui/antd'
 import { AppButton } from '@/shared/components/ui/AppButton'
+import { useSwipeDownClose } from '@/shared/hooks/useSwipeDownClose'
 import { AppPagination } from '@/shared/components/ui/AppPagination'
 import { AppSearch } from '@/shared/components/ui/AppSearch'
 import { AppSelect } from '@/shared/components/ui/AppSelect'
@@ -53,6 +54,7 @@ export function EnterpriseList({ enterprises }: { enterprises: Enterprise[] }) {
   const [page, setPage] = useState(1)
   // Bảng bộ lọc điện thoại giữ bản nháp riêng (kể cả cách sắp xếp); null là đang đóng.
   const [sheet, setSheet] = useState<(Filters & { sort: SortKey }) | null>(null)
+  useSwipeDownClose(sheet !== null, () => setSheet(null), 'ent-sheet')
 
   const matched = applyFilters(enterprises, filters)
   const sorted = [...matched].sort((a, b) =>

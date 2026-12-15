@@ -27,6 +27,7 @@ import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppInput } from '@/shared/components/ui/AppInput'
 import { AppInputDate } from '@/shared/components/ui/AppInputDate'
 import { AppPagination } from '@/shared/components/ui/AppPagination'
+import { useSwipeDownClose } from '@/shared/hooks/useSwipeDownClose'
 import { AppSelect } from '@/shared/components/ui/AppSelect'
 import { normalizeText } from '@/core/utils/helpers/slugify'
 import {
@@ -99,6 +100,7 @@ export function DnEventList({ events, today }: { events: EventItem[]; today: str
   const [page, setPage] = useState(1)
   // Sheet "Lọc sự kiện" trên điện thoại.
   const [sheetOpen, setSheetOpen] = useState(false)
+  useSwipeDownClose(sheetOpen, () => setSheetOpen(false), 'dn-sheet')
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: events.length }

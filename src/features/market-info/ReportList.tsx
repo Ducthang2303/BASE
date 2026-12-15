@@ -37,6 +37,7 @@ import { AppSearch } from '@/shared/components/ui/AppSearch'
 import { AppSelect } from '@/shared/components/ui/AppSelect'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
 import { MARKET_INFO_PATH } from '@/core/services/market-info'
+import { useSwipeDownClose } from '@/shared/hooks/useSwipeDownClose'
 import { normalizeText } from '@/core/utils/helpers/slugify'
 import type { ReportConfig, ReportItem, ReportList as Data } from '@/core/types/market-info'
 
@@ -163,6 +164,7 @@ export function ReportList({ config, data }: { config: ReportConfig; data: Data 
   const [sheet, setSheet] = useState<Filters | null>(null)
   const [sheetTab, setSheetTab] = useState<Tab>('quick')
   const [allFields, setAllFields] = useState(false)
+  useSwipeDownClose(sheet !== null, () => setSheet(null), 'br-sheet')
 
   // 'new' là thứ tự dữ liệu (đã newest-first, Figma không xếp theo ngày); 'old' là đảo ngược.
   const matched = applyFilters(data.reports, filters, config).sort((a, b) => {

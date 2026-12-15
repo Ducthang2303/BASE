@@ -151,6 +151,7 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/shared/components/ui/AppTooltip.tsx` | Tooltip antd, trên cảm ứng bỏ đi (iOS nuốt lần chạm đầu). Dùng thay `Tooltip` |
 | `src/shared/components/ui/WheelDatePicker.tsx` | Bảng từ đáy cuộn cột Ngày/Tháng/Năm; AppInputDate dùng trên cảm ứng |
 | `src/shared/hooks/useIsTouch.ts` | `useIsTouch()`: thiết bị cảm ứng (`pointer: coarse`), server luôn false |
+| `src/shared/hooks/useSwipeDownClose.ts` | `useSwipeDownClose(open, onClose, className)`: vuốt xuống để đóng bảng trượt từ đáy (bảng lọc điện thoại) như bấm ×; dùng ở 4 bảng lọc |
 | `src/shared/components/ui/GlobalLoader.tsx` | Overlay loading toàn màn hình (đã gắn ở layout) |
 | `src/shared/components/ui/Breadcrumb.tsx` | Wrapper client của Breadcrumb antd |
 | `src/shared/components/seo/Breadcrumb.tsx` | Breadcrumb trang chi tiết: UI + JSON-LD BreadcrumbList |

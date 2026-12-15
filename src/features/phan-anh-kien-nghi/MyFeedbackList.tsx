@@ -21,6 +21,7 @@ import { Drawer, Popconfirm } from '@/shared/components/ui/antd'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppModal } from '@/shared/components/ui/AppModal'
 import { AppPagination } from '@/shared/components/ui/AppPagination'
+import { useSwipeDownClose } from '@/shared/hooks/useSwipeDownClose'
 import { AppSearch } from '@/shared/components/ui/AppSearch'
 import { AppSelect } from '@/shared/components/ui/AppSelect'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
@@ -78,6 +79,7 @@ export function MyFeedbackList({
   const [viewing, setViewing] = useState<FeedbackItem | null>(null)
   const [rating, setRating] = useState<Record<string, 'up' | 'down'>>({})
   const [sheet, setSheet] = useState(false)
+  useSwipeDownClose(sheet, () => setSheet(false), 'fb-sheet')
 
   const needle = normalizeText(keyword.trim())
   const matched = items.filter(
