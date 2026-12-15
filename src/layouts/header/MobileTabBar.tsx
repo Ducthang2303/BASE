@@ -18,7 +18,7 @@ import {
   ProfileOutlined,
   ShoppingOutlined,
 } from '@ant-design/icons'
-import { siteConfig, type NavLink } from '@/core/constants/site'
+import { flattenLinks, siteConfig, type NavLink } from '@/core/constants/site'
 import { LOGIN_PATH } from '@/core/utils/constants/auth'
 import { Drawer } from '@/shared/components/ui/antd'
 import { NavMenuList, isActivePath } from '@/layouts/header/Nav'
@@ -64,10 +64,7 @@ export function MobileTabBar() {
     [tab.href, ...(tab.also ?? [])].some((href) => isActivePath(pathname, href))
   // Trang đã thuộc một tab link (kể cả qua also) thì tab sheet không sáng theo, tránh 2 tab cùng sáng.
   const inGroup = (links: NavLink[]) =>
-    !LINK_TABS.some(tabActive) &&
-    (links.some((l) => isActivePath(pathname, l.href)) ||
-      // /phan-anh-kien-nghi thuộc nhóm Hỗ trợ DN (Figma) dù không nằm trong danh mục con.
-      (links === supportLinks && isActivePath(pathname, '/phan-anh-kien-nghi')))
+    !LINK_TABS.some(tabActive) && flattenLinks(links).some((l) => isActivePath(pathname, l.href))
   const sheetTabs = [
     { key: 'support' as const, label: 'Hỗ trợ DN', icon: <ShoppingOutlined />, links: supportLinks },
     { key: 'more' as const, label: 'Thêm', icon: <MenuOutlined />, links: moreLinks },

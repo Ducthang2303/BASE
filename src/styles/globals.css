@@ -262,6 +262,13 @@ img {
   padding: 0;
 }
 
+/* Menu cấp con: thụt vào, có đường dọc nối với mục cha. */
+.nav-menu-sub {
+  margin: 4px 0 0 27px;
+  padding-left: 10px;
+  border-left: 1px solid #d5e2ef;
+}
+
 .nav-menu-link {
   display: flex;
   align-items: center;
