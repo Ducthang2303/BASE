@@ -12,6 +12,17 @@ export const theme: ThemeConfig = {
     borderRadius: 8,
     fontFamily: 'var(--font-sans), system-ui, sans-serif',
   },
+  components: {
+    // Figma: nút không có bóng đổ; antd mặc định thêm bóng 0 2px 0 dưới nút (primary / default / danger, và màu preset
+    // green / orange / cyan mà AppButton dùng cho success / warning / info).
+    // `<màu>ShadowColor` là token nội bộ antd (chưa có trong kiểu ComponentToken) nhưng vẫn được nhận lúc chạy.
+    Button: {
+      primaryShadow: 'none',
+      defaultShadow: 'none',
+      dangerShadow: 'none',
+      ...({ greenShadowColor: 'none', orangeShadowColor: 'none', cyanShadowColor: 'none' } as object),
+    },
+  },
 }
 
 /**
