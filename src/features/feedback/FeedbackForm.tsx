@@ -3,6 +3,7 @@
 /**
  * Biểu mẫu "Tiếp nhận phản ánh, kiến nghị" (Figma web + điện thoại): thông tin người gửi, tiêu đề, nội dung,
  * tệp đính kèm, mã xác nhận, cam kết; "Xem trước" mở hộp xem lại, "Gửi phản ánh" kiểm tra rồi báo thành công.
+ * Kiểm tra bắt buộc / mã xác nhận / cam kết đang tắt (REQUIRE_VALIDATION).
  * Chưa có API: không gửi đi đâu, tệp chỉ nằm trên trang. Mã xác nhận là mô phỏng phía client.
  * `fromAccount`: biến thể người dùng đã đăng nhập (dải thông báo, nhãn và chữ gợi ý theo Figma).
  * Điện thoại: hàng nút ghim trên thanh tab đáy, ẩn "Nhập lại" và thanh công cụ soạn thảo (đúng Figma).
@@ -21,6 +22,7 @@ import {
   UnorderedListOutlined,
   UploadOutlined,
 } from '@ant-design/icons'
+import { REQUIRE_VALIDATION } from '@/core/utils/constants/validation'
 import { App, Checkbox } from '@/shared/components/ui/antd'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppInput } from '@/shared/components/ui/AppInput'
@@ -147,7 +149,7 @@ export function FeedbackForm({
   }
 
   const submit = () => {
-    const found = validate(values, typed.trim().toUpperCase() === captcha, agree)
+    const found = REQUIRE_VALIDATION ? validate(values, typed.trim().toUpperCase() === captcha, agree) : {}
     setErrors(found)
     setPreview(false)
     if (Object.keys(found).length) {

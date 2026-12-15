@@ -109,6 +109,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/utils/helpers/e-form-conditions.ts` | Điều kiện hiển thị: trường đang hiện, bỏ giá trị trường ẩn, phép so sánh theo loại trường |
 | `src/core/utils/helpers/e-form-factory.ts` | Tạo trường/bước/form rỗng/form mẫu, `fieldTypeLabels` |
 | `src/core/utils/helpers/e-form-permissions.ts` | Bảng quyền e-form theo vai trò, `can(role, action)` |
+| `src/core/utils/constants/validation.ts` | `REQUIRE_VALIDATION`: công tắc kiểm tra bắt buộc / xác nhận của các biểu mẫu (đang tắt) |
 | `src/core/utils/constants/auth.ts` | `TOKEN_KEY`, `USER_KEY`, `REMEMBER_USERNAME_KEY`, `LOGIN_PATH` |
 | `src/core/utils/helpers/jwt.ts` | `decodeJwt`, `isTokenExpired` |
 | `src/core/utils/helpers/seo-metadata.ts` | `buildMetadata`, `absoluteUrl` |
@@ -180,7 +181,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/features/events/ReviewDetail.tsx` | Xem xét sự kiện hoặc bài tổng hợp: danh mục kiểm tra, ý kiến, hộp thoại Phê duyệt / Từ chối (lý do thường gặp) |
 | `src/features/procedures/ApplicationForm.tsx`, `AttachmentForm.tsx`, `ReviewForm.tsx` | Nộp hồ sơ: biểu mẫu (bước 1), đính kèm (bước 2), kiểm tra và xác nhận gửi (bước 3) |
 | `src/features/procedures/ApplicationProgress.tsx` | Thanh tiến độ 4 bước |
-| `src/features/procedures/draft.ts` | Lưu nháp trên trình duyệt; công tắc `REQUIRE_VALIDATION` (đang tắt) |
+| `src/features/procedures/draft.ts` | Lưu nháp trên trình duyệt; xuất lại `REQUIRE_VALIDATION` |
 | `src/features/dossiers/DossierList.tsx`, `DossierDetailModal.tsx`, `status.tsx` | Hồ sơ của tôi: bảng + lọc, hộp chi tiết, nhãn trạng thái |
 | `src/features/dossiers/DossierAccountAside.tsx`, `SupplementForm.tsx` | Cột tài khoản dùng chung; bảng chọn tệp và nút gửi của trang bổ sung tài liệu |
 | `src/features/enterprises/EnterpriseList.tsx` | Hồ sơ doanh nghiệp: bộ lọc, lưới/danh sách thẻ, bảng lọc trên điện thoại |

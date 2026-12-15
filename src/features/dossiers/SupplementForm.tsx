@@ -8,6 +8,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { REQUIRE_VALIDATION } from '@/core/utils/constants/validation'
 import { App } from '@/shared/components/ui/antd'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import type { DossierDetail } from '@/core/types/dossier'
@@ -39,7 +40,7 @@ export function SupplementForm({
 
   const submit = () => {
     // Tài liệu yêu cầu "theo trường hợp" nên không bắt đủ cả hai, nhưng không cho gửi rỗng.
-    if (!Object.values(files).some(Boolean)) {
+    if (REQUIRE_VALIDATION && !Object.values(files).some(Boolean)) {
       message.error('Vui lòng chọn ít nhất một tệp đính kèm')
       return
     }
