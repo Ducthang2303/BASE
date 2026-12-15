@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-  <ItemGroup>
-    <ProjectReference Include="..\DnnvvService.Application\DnnvvService.Application.csproj" />
-    <ProjectReference Include="..\..\..\shared\AED.Infrastructure\AED.Infrastructure.csproj" />
-  </ItemGroup>
-
-</Project>

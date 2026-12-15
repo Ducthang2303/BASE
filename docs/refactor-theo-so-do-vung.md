@@ -1,6 +1,6 @@
 # Hiệu chỉnh aed-platform theo sơ đồ vùng ngoài / vùng trong / HTX
 
-Lập ngày 11/12/2026; cập nhật cùng ngày theo các câu trả lời lần 1.
+Lập ngày 11/12/2026; cập nhật cùng ngày theo các câu trả lời lần 1 và kết quả refactor.
 
 Tài liệu ghi ba thứ:
 
@@ -8,7 +8,23 @@ Tài liệu ghi ba thứ:
 - những gì đã chốt, kéo theo hệ quả gì, còn gì mở;
 - kế hoạch sửa theo từng file, chia thành phần làm được ngay và phần còn chờ.
 
-Chưa sửa code.
+## Trạng thái triển khai
+
+Refactor cấu trúc đã được thực hiện. Cây source hiện tuân theo thứ tự **phân hệ → phần mềm → project**, không có cấp thư mục theo vùng; vùng của từng phần mềm ghi ở bảng mục 0:
+
+```text
+src/
+├─ dnvvn/
+│  ├─ cong-thong-tin-doanh-nghiep/        # P1: MVC, GW, tin tức Mono, kê khai Microservice, CMS tin tức
+│  ├─ ung-dung-di-dong/                   # P3: React Native
+│  └─ quan-ly-ho-tro-dnnvv/               # P2: React + API Mono
+├─ htx/
+│  ├─ cong-thong-tin-htx/                 # P4: React + API Mono
+│  └─ co-so-du-lieu-htx/                  # P5: React + API Mono
+└─ shared/                                # thư viện dùng chung .NET và React
+```
+
+Mọi API nghiệp vụ là **một project thực thi** tổ chức ba lớp theo mẫu `NKT.APIs/API.NghiepVu`: `Controllers → Interfaces/Services → netcore.Entities`, DTO nằm trong `Models`. Các API cùng tham chiếu `netcore.Commons`, `netcore.Entities`, `netcore.FileManager`; không triển khai `netcore.DongboHosoDvc`. Phân hệ kê khai vẫn là đơn vị triển khai độc lập nhưng không còn tách thành các project `Application/Infrastructure`. Các đường dẫn `src/services`, `src/web`, `src/frontend/apps` và `src/shared/AED.*` trong phần kế hoạch phía dưới mô tả **trạng thái nguồn trước refactor**, không phải vị trí đích. Cây đầy đủ và lệnh chạy nằm trong `README.md`.
 
 Nguồn đối chiếu:
 

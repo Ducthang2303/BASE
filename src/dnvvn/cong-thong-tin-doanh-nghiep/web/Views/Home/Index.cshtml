@@ -1,0 +1,9 @@
+@model CongDn.Web.Models.HomeViewModel
+@{ ViewData["Title"] = "Cổng thông tin doanh nghiệp"; }
+
+<div class="text-center">
+    <h1 class="display-4">Cổng thông tin doanh nghiệp</h1>
+    <p>Trang công khai và khu vực doanh nghiệp kê khai.</p>
+    <p>@Model.ApiStatus</p>
+    <a asp-controller="Home" asp-action="Account">Tài khoản của tôi</a>
+</div>

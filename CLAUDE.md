@@ -1,29 +1,56 @@
 # CLAUDE.md
 
-Đọc README.md trước: nó có bảng 5 phần mềm, cách chạy, quy ước và bảng đối chiếu YCKT. Yêu cầu gốc là `docs/PL01.1.YCKT PM_He Thong TTQG PTDN_2026-12-01.docx`. Các luật dưới đây là bắt buộc.
+Đọc `README.md` và `docs/refactor-theo-so-do-vung.md` trước khi sửa kiến trúc. Yêu cầu gốc là `docs/PL01.1.YCKT PM_He Thong TTQG PTDN_2026-12-01.docx`.
 
-## Lệnh
+## Lệnh kiểm tra
 
 ```bash
-dotnet build AED.sln && dotnet test AED.sln
-dotnet test src/services/congdn-service/CongDnService.Tests --filter "FullyQualifiedName~SystemEndpoints"
-cd src/frontend && npm run build && npm test        # build = tsc + vite build từng app
-cd src/mobile && npm run typecheck && npx expo-doctor
-docker compose up -d --build                         # cần .env (từ .env.example)
+dotnet build AED.sln
+dotnet test AED.sln
+
+cd src
+npm run build
+npm test
+
+cd dnvvn/ung-dung-di-dong
+npm run typecheck
+npx expo-doctor
 ```
 
-## Luật
+Full stack cần `.env` tạo từ `.env.example`: `docker compose up -d --build`.
 
-- **Một service là trọn một phần mềm.** Không tách service theo vai trò người dùng. P3 (mobile) không có service: thiếu API thì thêm vào service của P1, P2 hoặc P4.
-- **Phân quyền**: role là realm role Keycloak dạng `<svc>:<vai-trò>`, khai ở `<Svc>Module.Roles` **và** `deploy/keycloak/aed-realm.json`. Dùng `[Authorize(Roles = <Svc>Module.Roles.X)]`. Không dùng role không có tiền tố, vì quyền truy cập phần mềm dựa vào tiền tố đó.
-- **Service chỉ ghi vào schema của mình.** Dữ liệu của phần mềm khác lấy qua API của nó (qua gateway). Không tham chiếu project của service khác.
-- **Code dùng chung** đặt trong `src/shared/AED.*`. Không chép middleware, BaseDbContext hay auth vào từng service.
-- **Use case = handler**, đặt ở `Commands/<Tên>/` hoặc `Queries/<Tên>/`. Không dùng MediatR, không tạo interface cho handler. Controller chỉ gọi handler.
-- **Response** luôn là `ApiResponse<T>`. Mã lỗi theo `docs/error-codes.md`; mã mới phải ghi vào file đó.
-- **Route** bắt đầu bằng `<Svc>Module.RoutePrefix`. Endpoint công khai đặt dưới `public/` và có `[AllowAnonymous]`; nếu thiếu một trong hai thì gateway hoặc service sẽ chặn.
-- **Bảng có sẵn của hệ thống cũ**: map nguyên trạng bằng `ToTable(tên, schema cũ, t => t.ExcludeFromMigrations())` + `HasColumnName`. Không sửa cấu trúc bảng cũ qua migration. Ngoài Development, migration ra script cho DBA duyệt, không tự chạy (README, mục "Kế thừa schema Oracle có sẵn").
-- **Thời gian** lưu UTC; riêng cột của bảng cũ thì giữ theo cách hệ thống cũ đang lưu.
-- **Package**: version khai báo ở `src/Directory.Packages.props`; csproj ghi `<PackageReference Include="..." />` không kèm version. Dùng bản mới nhất còn được hỗ trợ (YCKT 3.7.4). .NET giữ ở 10 cho tới khi Oracle.EntityFrameworkCore hỗ trợ EF Core 11.
-- **FE web**: gọi API qua `api` của `@aed/shared`, không dùng fetch/axios trực tiếp. Không hard-code URL; URL nằm trong `public/config.json`. Không viết `<script>` hay `<style>` nội tuyến, không dùng `eval`, vì CSP của nginx sẽ chặn.
-- **Mobile** (`src/mobile`): theo `src/mobile/AGENTS.md`. Chỉ gọi API qua `src/api.ts`. Trên máy chỉ lưu refresh token trong SecureStore. Không thêm push, camera hay chế độ offline (ngoài phạm vi YCKT).
-- **Không commit bí mật**: mật khẩu, chuỗi kết nối thật, IP nội bộ. Giá trị dev nằm trong `.env` (gitignore) hoặc `appsettings.Development.json` (gitignore).
+## Cấu trúc bắt buộc
+
+- Project nghiệp vụ phải nằm theo thứ tự `src/<dnvvn|htx>/<phan-mem>/<project>`. Không thêm cấp thư mục theo vùng ngoài/vùng trong; vùng là thuộc tính triển khai, ghi trong tài liệu.
+- Không tạo lại project nghiệp vụ trong các thư mục tổng quát cũ như `src/services`, `src/web` hoặc `src/frontend/apps`.
+- Backend dùng chung đặt trong `src/netcore/netcore.*`; frontend dùng chung đặt trong `src/shared/AED.Web.Shared`. Không chép middleware, auth hoặc DbContext vào từng API.
+- Chỉ P1 Cổng thông tin doanh nghiệp có gateway. CMS, P2, P4 và P5 gọi thẳng API của mình. P3 gọi P1 qua gateway và gọi P4 trực tiếp.
+
+## Backend
+
+- Mọi API nghiệp vụ dùng mô hình ba lớp của `NKT.APIs/API.NghiepVu`: `Controllers` → `Interfaces/Services` → `netcore.Entities`; request/response/DTO nằm trong `Models`.
+- Mỗi API là một project chạy được, có `Constants`, `Controllers`, `Extensions`, `Filters`, `Interfaces`, `Models`, `Services`, `Utils`, `DependencyInjection.cs`, `Program.cs`. Không tạo lại project `Application` hoặc `Infrastructure` riêng.
+- Mỗi API phải tham chiếu `netcore.Commons`, `netcore.Entities`, `netcore.FileManager`. Không thêm `netcore.DongboHosoDvc`.
+- Controller chỉ điều phối HTTP và gọi interface service; logic nghiệp vụ nằm trong `Services`.
+- Response API dùng `ApiResponse<T>`. Mã lỗi theo `docs/error-codes.md`; mã mới phải bổ sung vào tài liệu này.
+- Role là realm role Keycloak dạng `<svc>:<vai-tro>`, khai trong module tương ứng và `deploy/keycloak/aed-realm.json`. Dùng `[Authorize(Roles = ...)]`.
+- Endpoint công khai nằm dưới `public/` và có `[AllowAnonymous]`.
+
+## Dữ liệu
+
+- Oracle 19c, DB-first, một schema chung `AED`. Ứng dụng không tạo/chạy migration và không có quyền DDL ở môi trường thật.
+- Entity được scaffold theo DDL do DBA cấp. Giữ nguyên tên bảng/cột hiện hữu bằng `ToTable`, `HasColumnName`; không sửa cấu trúc DB từ code.
+- Mỗi bảng có đúng một phân hệ được quyền ghi. Dữ liệu của phân hệ khác lấy qua API hoặc connector data diode theo thiết kế hạ tầng; không tham chiếu project backend của phân hệ khác.
+- Thời gian lưu UTC, trừ cột kế thừa mà DDL/hệ cũ quy định khác.
+
+## Frontend và mobile
+
+- Web gọi API qua package `@aed/shared`, không dùng `fetch`/axios trực tiếp. URL runtime nằm trong `public/config.json`; không hard-code.
+- Không viết script/style nội tuyến và không dùng `eval`, vì CSP của nginx sẽ chặn.
+- Mobile nằm ở `src/dnvvn/ung-dung-di-dong`; tuân theo `AGENTS.md` trong đó và chỉ gọi HTTP qua `src/api.ts`.
+- Mobile không có backend/CSDL riêng. Trên thiết bị chỉ lưu refresh token trong SecureStore; không tự thêm push, camera hoặc offline ngoài phạm vi YCKT.
+
+## Package và bảo mật
+
+- Version NuGet khai ở `src/Directory.Packages.props`; `PackageReference` trong csproj không ghi version.
+- Không commit mật khẩu, secret, chuỗi kết nối thật hoặc IP nội bộ. Giá trị dev nằm trong `.env` hay file development đã gitignore.

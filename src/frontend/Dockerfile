@@ -1,12 +1,11 @@
-# Build một app: docker build --build-arg APP=congdn-web src/frontend
+# Build từ repo root; APP_PATH là đường dẫn project tính từ src/.
 FROM node:26-alpine AS build
-ARG APP
-WORKDIR /src
-COPY . .
-RUN npm ci && npm run build -w apps/${APP}
+ARG APP_PATH
+WORKDIR /repo
+COPY src/ src/
+RUN cd src && npm ci && npm run build -w ${APP_PATH}
 
 FROM nginx:alpine
-ARG APP
-# Origin của gateway và Keycloak cho CSP; bắt buộc truyền khi chạy (xem docker-compose.yml).
-COPY nginx.conf.template /etc/nginx/templates/default.conf.template
-COPY --from=build /src/apps/${APP}/dist /usr/share/nginx/html
+ARG APP_PATH
+COPY src/frontend/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=build /repo/src/${APP_PATH}/dist /usr/share/nginx/html

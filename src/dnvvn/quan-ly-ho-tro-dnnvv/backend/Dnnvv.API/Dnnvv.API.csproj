@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\netcore\netcore.Commons\netcore.Commons.csproj" />
+    <ProjectReference Include="..\..\..\..\netcore\netcore.Entities\netcore.Entities.csproj" />
+    <ProjectReference Include="..\..\..\..\netcore\netcore.FileManager\netcore.FileManager.csproj" />
+  </ItemGroup>
+
+</Project>

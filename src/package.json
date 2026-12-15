@@ -1,0 +1,30 @@
+{
+  "name": "aed-frontend",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared/AED.Web.Shared",
+    "dnvvn/cong-thong-tin-doanh-nghiep/cms-tin-tuc/web",
+    "dnvvn/quan-ly-ho-tro-dnnvv/web",
+    "htx/cong-thong-tin-htx/web",
+    "htx/co-so-du-lieu-htx/web"
+  ],
+  "scripts": {
+    "dev:cms": "npm run dev -w cms-web",
+    "dev:dnnvv": "npm run dev -w dnnvv-web",
+    "dev:conghtx": "npm run dev -w conghtx-web",
+    "dev:csdlhtx": "npm run dev -w csdlhtx-web",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^4.1.12"
+  }
+}
