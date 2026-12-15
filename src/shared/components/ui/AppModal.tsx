@@ -6,7 +6,7 @@
  * footer={null} để ẩn footer, showHeader={false} để ẩn tiêu đề và nút x. Mặc định không đóng khi bấm ra ngoài.
  */
 
-import { Modal } from 'antd'
+import { Modal, type ModalProps } from 'antd'
 import { AppButton } from '@/shared/components/ui/AppButton'
 
 export type AppModalProps = {
@@ -31,6 +31,10 @@ export type AppModalProps = {
   /** false: ẩn cả tiêu đề lẫn nút x. */
   showHeader?: boolean
   className?: string
+  /** Style từng phần của Modal antd (container, header, close, footer...), cho màn có thiết kế riêng. */
+  styles?: ModalProps['styles']
+  /** Thay icon nút x. */
+  closeIcon?: React.ReactNode
   children?: React.ReactNode
 }
 
@@ -50,6 +54,8 @@ export function AppModal({
   footer,
   showHeader = true,
   className,
+  styles,
+  closeIcon,
   children,
 }: AppModalProps) {
   const defaultFooter = (
@@ -71,6 +77,8 @@ export function AppModal({
       mask={{ closable: maskClosable }}
       footer={footer === undefined ? defaultFooter : footer}
       className={className}
+      styles={styles}
+      closeIcon={closeIcon}
       destroyOnHidden
     >
       {children}

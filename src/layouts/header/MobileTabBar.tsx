@@ -12,16 +12,10 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import {
-  FileTextOutlined,
-  HomeOutlined,
-  MenuOutlined,
-  ProfileOutlined,
-  ShoppingOutlined,
-} from '@ant-design/icons'
 import { siteConfig, type NavLink } from '@/core/constants/site'
 import { LOGIN_PATH } from '@/core/utils/constants/auth'
 import { Drawer } from '@/shared/components/ui/antd'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
 import { NavMenuList, isActivePath } from '@/layouts/header/Nav'
 
 // Tìm theo href (không lấy "mục đầu tiên có children"): Tin tức giờ cũng có danh mục con.
@@ -32,16 +26,19 @@ type Tab =
   | { key: string; label: string; icon: React.ReactNode; href: string }
   | { key: string; label: string; icon: React.ReactNode; links: NavLink[]; title: string }
 
+// Icon nét 25px của Figma "Thanh điều hướng dưới" (public/icons/nav-*.svg), thay icon antd nét mảnh.
+const navIcon = (name: 'nav-home' | 'nav-news' | 'nav-file' | 'nav-briefcase' | 'nav-menu') => <SvgIcon name={name} size={25} />
+
 const baseTabs: Tab[] = [
-  { key: 'home', href: '/', label: 'Trang chủ', icon: <HomeOutlined /> },
+  { key: 'home', href: '/', label: 'Trang chủ', icon: navIcon('nav-home') },
   newsItem?.children
-    ? { key: 'news', label: 'Tin tức', icon: <FileTextOutlined />, links: newsItem.children, title: newsItem.label }
-    : { key: 'news', href: '/blog', label: 'Tin tức', icon: <FileTextOutlined /> },
-  { key: 'procedure', href: '/thu-tuc-hanh-chinh', label: 'Thủ tục', icon: <ProfileOutlined /> },
+    ? { key: 'news', label: 'Tin tức', icon: navIcon('nav-news'), links: newsItem.children, title: newsItem.label }
+    : { key: 'news', href: '/blog', label: 'Tin tức', icon: navIcon('nav-news') },
+  { key: 'procedure', href: '/thu-tuc-hanh-chinh', label: 'Thủ tục', icon: navIcon('nav-file') },
   {
     key: 'support',
     label: 'Hỗ trợ DN',
-    icon: <ShoppingOutlined />,
+    icon: navIcon('nav-briefcase'),
     links: supportItem?.children ?? [],
     title: supportItem?.label ?? 'Hỗ trợ DN',
   },
@@ -57,7 +54,7 @@ const moreLinks: NavLink[] = [
   { href: LOGIN_PATH, label: 'Tài khoản', description: 'Đăng nhập, hồ sơ tài khoản', icon: 'account' },
   ...siteConfig.nav.filter((item) => !coveredHrefs.has(item.href)),
 ]
-const TABS: Tab[] = [...baseTabs, { key: 'more', label: 'Thêm', icon: <MenuOutlined />, links: moreLinks, title: 'Thêm' }]
+const TABS: Tab[] = [...baseTabs, { key: 'more', label: 'Thêm', icon: navIcon('nav-menu'), links: moreLinks, title: 'Thêm' }]
 
 export function MobileTabBar() {
   const pathname = usePathname()

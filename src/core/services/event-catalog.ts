@@ -7,16 +7,19 @@
 
 import type { EventCompany, EventFormatItem, EventOrganizer, EventTag } from '@/core/types/event'
 
-/** Bảng màu thẻ (Figma "Màu hiển thị", đúng thứ tự ô chọn). */
-export const TAG_COLORS: Record<string, { hex: string; label: string }> = {
-  blue: { hex: '#1458a8', label: 'Xanh dương' },
-  green: { hex: '#1d8a5b', label: 'Xanh lá' },
-  orange: { hex: '#9a6200', label: 'Cam' },
-  gray: { hex: '#5d738f', label: 'Xám' },
-  red: { hex: '#c8102e', label: 'Đỏ' },
-  purple: { hex: '#6a3fc0', label: 'Tím' },
-  teal: { hex: '#0f7f7a', label: 'Xanh ngọc' },
-  pink: { hex: '#b8256b', label: 'Hồng' },
+/**
+ * Bảng màu thẻ (Figma "Màu hiển thị", đúng thứ tự ô chọn). bg = nền chip tên thẻ, lấy đúng mã Figma
+ * (không pha màu tự động: color-mix 12% ra sắc khác Figma).
+ */
+export const TAG_COLORS: Record<string, { hex: string; bg: string; label: string }> = {
+  blue: { hex: '#1458a8', bg: '#e7f2fc', label: 'Xanh dương' },
+  green: { hex: '#1d8a5b', bg: '#e7f6ee', label: 'Xanh lá' },
+  orange: { hex: '#9a6200', bg: '#fff4e0', label: 'Cam' },
+  gray: { hex: '#5d738f', bg: '#eef2f6', label: 'Xám' },
+  red: { hex: '#c8102e', bg: '#fdecee', label: 'Đỏ' },
+  purple: { hex: '#6b3fb5', bg: '#f1ecfb', label: 'Tím' },
+  teal: { hex: '#0e7c77', bg: '#e3f6f5', label: 'Xanh ngọc' },
+  pink: { hex: '#b42367', bg: '#fce9f2', label: 'Hồng' },
 }
 
 export const ORGANIZER_TYPES = [

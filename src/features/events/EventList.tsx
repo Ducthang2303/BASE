@@ -3,7 +3,8 @@
 /**
  * Màn "Quản lý sự kiện" (route /quan-ly-su-kien, Figma "SK – Quản lý sự kiện (danh sách) - [BTV]").
  * - Ô thống kê theo trạng thái (bấm để lọc), khối Tìm kiếm, bảng sự kiện + phân trang, hộp thoại thao tác.
- * - Điện thoại (≤ 860px, Figma mobile): ô thống kê thành hàng chip cuộn ngang, bảng thành thẻ; bảng và thẻ
+ * - Điện thoại (≤ 860px, Figma mobile): ô tìm lên đầu, ô thống kê thành hàng chip cuộn ngang, nút "Thêm mới"
+ *   rộng dưới chip (thay nút ở dải tiêu đề), bảng thành thẻ; bảng và thẻ
  *   render cùng dữ liệu, CSS chọn cái hiện (không rẽ nhánh lúc render, tránh lệch hydrate).
  * - Bộ lọc chỉ áp khi bấm "Tìm kiếm" (giống Figma có nút riêng); ô thống kê lọc ngay.
  * ponytail: dữ liệu mẫu trong state, thao tác chỉ đổi state; nối API thì thay getEvents + onDone.
@@ -11,25 +12,6 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import {
-  CalendarOutlined,
-  DeleteOutlined,
-  EditOutlined,
-  EyeOutlined,
-  FileExcelOutlined,
-  FilterOutlined,
-  GlobalOutlined,
-  MailOutlined,
-  MoreOutlined,
-  PlusOutlined,
-  PrinterOutlined,
-  QrcodeOutlined,
-  RightOutlined,
-  SearchOutlined,
-  SendOutlined,
-  TeamOutlined,
-  UndoOutlined,
-} from '@ant-design/icons'
 import {
   EVENT_OPTIONS,
   FORMAT_LABEL,
@@ -46,10 +28,12 @@ import { AppPagination } from '@/shared/components/ui/AppPagination'
 import { AppSelect } from '@/shared/components/ui/AppSelect'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
 import { App, Drawer, Table, type TableColumnsType } from '@/shared/components/ui/antd'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
 import { useIsTouch } from '@/shared/hooks/useIsTouch'
 import { EVENTS_PATH, EventShell } from '@/features/events/EventShell'
-import { downloadCsv, EvTag } from '@/features/events/parts'
+import { downloadCsv, evPagerItem, EvTag } from '@/features/events/parts'
 import { EventActionDialogs, type EventActionTarget } from '@/features/events/EventActions'
+import { SHEET } from '@/features/events/EventDialog'
 
 const PAGE_SIZE = 8
 
@@ -165,28 +149,29 @@ export function EventList() {
         onClick={onClick}
       />
     )
-    const view = icon('Xem chi tiết', <EyeOutlined />, undefined, detail(e))
+    const view = icon('Xem chi tiết', <SvgIcon name="eye" />, undefined, detail(e))
     switch (e.status) {
       case 'draft':
       case 'rejected':
         return [
           view,
-          icon('Sửa', <EditOutlined />, undefined, `${detail(e)}/sua`),
-          icon('Gửi duyệt', <SendOutlined />, () => setTarget({ kind: 'submit', event: e })),
-          icon('Xoá', <DeleteOutlined />, () => setTarget({ kind: 'delete', event: e }), undefined, 'is-danger'),
+          icon('Sửa', <SvgIcon name="edit" />, undefined, `${detail(e)}/sua`),
+          icon('Gửi duyệt', <SvgIcon name="send" />, () => setTarget({ kind: 'submit', event: e })),
+          icon('Xoá', <SvgIcon name="trash" />, () => setTarget({ kind: 'delete', event: e }), undefined, 'is-danger'),
         ]
       case 'approved':
-        return [view, icon('Đăng tải', <GlobalOutlined />, () => setTarget({ kind: 'publish', event: e }), undefined, 'is-success')]
+        return [view, icon('Đăng tải', <SvgIcon name="globe" />, () => setTarget({ kind: 'publish', event: e }), undefined, 'is-success')]
       case 'finished':
         if (e.summary === 'none')
           return [
-            icon('Doanh nghiệp tham dự', <TeamOutlined />, undefined, `${detail(e)}?tab=attendees`),
-            <AppButton key="new" size="sm" leadingIcon={<PlusOutlined />} label="Tạo bài tổng hợp" href={`${detail(e)}/tong-hop`} />,
+            // Figma hàng này dùng icon mắt (xem DN tham dự), không phải icon nhóm người.
+            icon('Doanh nghiệp tham dự', <SvgIcon name="eye" />, undefined, `${detail(e)}?tab=attendees`),
+            <AppButton key="new" size="sm" leadingIcon={<SvgIcon name="plus" />} label="Tạo bài tổng hợp" href={`${detail(e)}/tong-hop`} />,
           ]
         if (e.summary === 'approved')
           return [
             view,
-            <AppButton key="post" size="sm" variant="success" leadingIcon={<GlobalOutlined />} label="Đăng bài" href={`${detail(e)}?tab=summary`} />,
+            <AppButton key="post" size="sm" variant="success" leadingIcon={<SvgIcon name="globe" />} label="Đăng bài" href={`${detail(e)}?tab=summary`} />,
           ]
         return [view]
       default:
@@ -205,7 +190,8 @@ export function EventList() {
         </div>
       ),
     },
-    { title: 'Thời gian diễn ra', key: 'time', width: 170, render: (_, e) => e.timeText ?? '—' },
+    // Chưa có thời gian: "—" căn giữa ô như Figma.
+    { title: 'Thời gian diễn ra', key: 'time', width: 170, render: (_, e) => e.timeText ?? <span className="ev-muted ev-cell-empty">—</span> },
     {
       title: 'Đăng ký / tham dự',
       key: 'reg',
@@ -240,12 +226,13 @@ export function EventList() {
       subnav
       crumbs={[{ name: 'Quản lý sự kiện' }]}
       backHref="/"
-      // Điện thoại chỉ giữ "Thêm mới" (Figma mobile: nút rộng dưới ô tìm); In / Excel không hợp với màn nhỏ.
+      // In / Excel không hợp với màn nhỏ; "Thêm mới" trên điện thoại là nút rộng dưới hàng chip (Figma mobile).
       actions={
         <>
-          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<PrinterOutlined />} label="In danh sách" onClick={() => window.print()} />
-          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<FileExcelOutlined />} label="Kết xuất Excel" onClick={() => exportCsv(filtered)} />
-          <AppButton leadingIcon={<PlusOutlined />} label="Thêm mới sự kiện" href={`${EVENTS_PATH}/them-moi`} />
+          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<SvgIcon name="print" />} label="In danh sách" onClick={() => window.print()} />
+          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<SvgIcon name="xls" />} label="Kết xuất Excel" onClick={() => exportCsv(filtered)} />
+          {/* Điện thoại: nút này chuyển xuống dưới hàng chip (Figma mobile), xem .ev-list-add bên dưới. */}
+          <AppButton className="ev-desktop-only" leadingIcon={<SvgIcon name="plus" />} label="Thêm mới sự kiện" href={`${EVENTS_PATH}/them-moi`} />
         </>
       }
     >
@@ -267,6 +254,9 @@ export function EventList() {
           </button>
         ))}
       </div>
+      <div className="ev-mobile-only ev-list-add">
+        <AppButton block leadingIcon={<SvgIcon name="plus" />} label="Thêm mới sự kiện" href={`${EVENTS_PATH}/them-moi`} />
+      </div>
 
       <SectionCard title="Tìm kiếm" className="ev-card ev-search-card">
         <form
@@ -279,7 +269,7 @@ export function EventList() {
           <AppInput
             label="Từ khoá"
             type="search"
-            leadingIcon={<SearchOutlined />}
+            leadingIcon={<SvgIcon name="search" />}
             placeholder="Tên sự kiện, ban tổ chức…"
             value={draft.keyword}
             onChange={(v) => setField('keyword', v)}
@@ -289,7 +279,7 @@ export function EventList() {
             variant="primary-outline"
             aria-label="Bộ lọc"
             aria-expanded={showFilters}
-            leadingIcon={<FilterOutlined />}
+            leadingIcon={<SvgIcon name="filter" size={20} />}
             onClick={() => setShowFilters((v) => !v)}
           />
           <AppSelect
@@ -327,8 +317,8 @@ export function EventList() {
             onChange={(v) => setField('range', v)}
           />
           <div className="ev-search-buttons">
-            <AppButton variant="primary-outline" leadingIcon={<UndoOutlined />} label="Đặt lại" onClick={reset} />
-            <AppButton type="submit" leadingIcon={<SearchOutlined />} label="Tìm kiếm" />
+            <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="undo" />} label="Đặt lại" onClick={reset} />
+            <AppButton type="submit" leadingIcon={<SvgIcon name="search" />} label="Tìm kiếm" />
           </div>
         </form>
       </SectionCard>
@@ -343,67 +333,91 @@ export function EventList() {
             bordered={false}
             // Cảm ứng: tắt hiệu ứng rê chuột, iOS nuốt lần chạm đầu nếu hàng đổi khi "hover" (docs/mobile-app.md).
             rowHoverable={!touch}
-            rowClassName={(e) => (e.status === 'finished' && e.summary === 'none' ? 'is-highlight' : '')}
+            // Hàng "đã diễn ra, chưa có bài" tô vàng; các hàng chẵn còn lại nền #fafcfe (Figma).
+            rowClassName={(e, i) => (e.status === 'finished' && e.summary === 'none' ? 'is-highlight' : i % 2 ? 'is-alt' : '')}
             locale={{ emptyText: 'Không có sự kiện phù hợp' }}
           />
         </div>
 
         <ul className="ev-cards">
-          {pageItems.map((e) => (
-            <li key={e.id} className="ev-mcard">
-              <div className="ev-mcard-tags">
-                <EvTag {...STATUS_META[e.status]} />
-                {e.phase && e.status === 'published' && <EvTag {...PHASE_META[e.phase]} />}
-                <Link href={detail(e)} className="ev-mcard-go" aria-label="Xem chi tiết">
-                  <RightOutlined />
+          {pageItems.map((e) => {
+            const ongoing = e.status === 'published' && e.phase === 'ongoing'
+            const finished = e.status === 'finished'
+            return (
+              <li key={e.id} className="ev-mcard">
+                <div className="ev-mcard-tags">
+                  <EvTag {...STATUS_META[e.status]} />
+                  {/* Thẻ giai đoạn trên thẻ danh sách không có chấm (Figma mobile); sheet và chi tiết vẫn có. */}
+                  {e.phase && e.status === 'published' && <EvTag {...PHASE_META[e.phase]} dot={false} />}
+                  <Link href={detail(e)} className="ev-mcard-go" aria-label="Xem chi tiết">
+                    <SvgIcon name="chevron-right-18" size={18} />
+                  </Link>
+                </div>
+                <Link href={detail(e)} className="ev-mcard-title">
+                  {e.title}
                 </Link>
-              </div>
-              <Link href={detail(e)} className="ev-mcard-title">
-                {e.title}
-              </Link>
-              <p className="ev-mcard-meta">
-                <CalendarOutlined /> {e.timeText ?? `Cập nhật ${e.updatedAt}`}
-              </p>
-              {e.status === 'published' && (
-                <p className="ev-mcard-meta">
-                  <TeamOutlined /> Đăng ký {e.registeredPeople ?? e.registered}/{e.capacity}
-                </p>
-              )}
-              {e.status === 'finished' && e.checkedIn !== undefined && (
-                <p className="ev-mcard-meta">
-                  <TeamOutlined /> Đã tham gia {e.checkedIn}/{e.registered} DN
-                </p>
-              )}
-              <div className="ev-mcard-actions">
-                {e.status === 'published' && (
-                  <>
-                    <AppButton
-                      variant="primary-outline"
-                      leadingIcon={<MailOutlined />}
-                      label="Nhắc lịch"
-                      onClick={() => message.success('Đã gửi email nhắc lịch cho doanh nghiệp đăng ký')}
-                    />
-                    <AppButton variant="primary-outline" leadingIcon={<MoreOutlined />} label="Thao tác" onClick={() => setSheetEvent(e)} />
-                  </>
+                {/* Đã diễn ra: Figma bỏ dòng thời gian, thay bằng số tham dự + trạng thái bài tổng hợp. */}
+                {!finished && (
+                  <p className="ev-mcard-meta">
+                    <SvgIcon name="clock-14" size={14} /> {e.timeText ?? `Cập nhật ${e.updatedAt}`}
+                  </p>
                 )}
-                {e.status === 'finished' && e.summary === 'approved' && (
-                  <AppButton variant="success" block leadingIcon={<GlobalOutlined />} label="Đăng bài" href={`${detail(e)}?tab=summary`} />
+                {ongoing && e.checkedIn !== undefined ? (
+                  <p className="ev-mcard-meta is-success">
+                    <SvgIcon name="scan-14" size={14} /> Đã check-in {e.checkedIn}/{e.registered} DN
+                  </p>
+                ) : (
+                  e.status === 'published' && (
+                    <p className="ev-mcard-meta is-success">
+                      <SvgIcon name="users-14" size={14} /> Đăng ký {e.registeredPeople ?? e.registered}/{e.capacity}
+                    </p>
+                  )
                 )}
-                {e.status === 'finished' && e.summary === 'none' && (
-                  <AppButton variant="primary-outline" block leadingIcon={<TeamOutlined />} label="Xem người tham dự" href={`${detail(e)}?tab=attendees`} />
+                {finished && e.checkedIn !== undefined && (
+                  <p className="ev-mcard-meta is-success">
+                    <SvgIcon name="users-14" size={14} /> Đã tham gia {e.checkedIn}/{e.registered} DN
+                  </p>
                 )}
-                {(e.status === 'draft' || e.status === 'rejected') && (
-                  <>
-                    <AppButton variant="primary-outline" leadingIcon={<EditOutlined />} label="Sửa" href={`${detail(e)}/sua`} />
-                    <AppButton leadingIcon={<SendOutlined />} label="Gửi duyệt" onClick={() => setTarget({ kind: 'submit', event: e })} />
-                  </>
+                {finished && (
+                  <p className="ev-mcard-meta is-primary">
+                    <SvgIcon name="file-14" size={14} /> Bài tổng hợp: {SUMMARY_META[e.summary].label}
+                  </p>
                 )}
-                {e.status === 'approved' && (
-                  <AppButton variant="success" block leadingIcon={<GlobalOutlined />} label="Đăng tải" onClick={() => setTarget({ kind: 'publish', event: e })} />
-                )}
-              </div>
-            </li>
-          ))}
+                <div className="ev-mcard-actions">
+                  {/* Đang diễn ra: việc chính là theo dõi check-in, không còn nhắc lịch. */}
+                  {ongoing && (
+                    <AppButton variant="primary-outline" block leadingIcon={<SvgIcon name="users" />} label="Xem người tham dự" href={`${detail(e)}?tab=attendees`} />
+                  )}
+                  {e.status === 'published' && !ongoing && (
+                    <>
+                      <AppButton
+                        variant="primary-outline"
+                        leadingIcon={<SvgIcon name="mail" />}
+                        label="Nhắc lịch"
+                        onClick={() => message.success('Đã gửi email nhắc lịch cho doanh nghiệp đăng ký')}
+                      />
+                      <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="more-16" />} label="Thao tác" onClick={() => setSheetEvent(e)} />
+                    </>
+                  )}
+                  {finished && e.summary === 'approved' && (
+                    <AppButton variant="success" block leadingIcon={<SvgIcon name="globe" />} label="Đăng bài" href={`${detail(e)}?tab=summary`} />
+                  )}
+                  {finished && e.summary === 'none' && (
+                    <AppButton variant="primary-outline" block leadingIcon={<SvgIcon name="users" />} label="Xem người tham dự" href={`${detail(e)}?tab=attendees`} />
+                  )}
+                  {(e.status === 'draft' || e.status === 'rejected') && (
+                    <>
+                      <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="edit" />} label="Sửa" href={`${detail(e)}/sua`} />
+                      <AppButton leadingIcon={<SvgIcon name="send" />} label="Gửi duyệt" onClick={() => setTarget({ kind: 'submit', event: e })} />
+                    </>
+                  )}
+                  {e.status === 'approved' && (
+                    <AppButton variant="success" block leadingIcon={<SvgIcon name="globe" />} label="Đăng tải" onClick={() => setTarget({ kind: 'publish', event: e })} />
+                  )}
+                </div>
+              </li>
+            )
+          })}
           {!pageItems.length && <li className="ev-empty">Không có sự kiện phù hợp</li>}
         </ul>
 
@@ -418,6 +432,7 @@ export function EventList() {
             pageSize={PAGE_SIZE}
             showTotal={false}
             showJump={false}
+            itemRender={evPagerItem}
             onChange={(p) => setPage(p)}
           />
         </div>
@@ -425,18 +440,8 @@ export function EventList() {
 
       <EventActionDialogs target={target} onClose={() => setTarget(null)} onDone={onDone} />
 
-      {/* Bottom sheet "Thao tác" của thẻ sự kiện trên điện thoại (Figma mobile). */}
-      <Drawer
-        open={!!sheetEvent}
-        onClose={() => setSheetEvent(null)}
-        placement="bottom"
-        size="auto"
-        title="Thao tác"
-        styles={{
-          wrapper: { borderRadius: '16px 16px 0 0', overflow: 'hidden' },
-          body: { padding: '4px 16px calc(16px + env(safe-area-inset-bottom))' },
-        }}
-      >
+      {/* Bottom sheet "Thao tác" của thẻ sự kiện trên điện thoại (Figma mobile): dùng chung khung SHEET của EventDialog. */}
+      <Drawer {...SHEET} open={!!sheetEvent} onClose={() => setSheetEvent(null)} title="Thao tác">
         {sheetEvent && (
           <>
             <div className="ev-brief">
@@ -449,12 +454,13 @@ export function EventList() {
             <ul className="ev-sheet-menu">
               <li>
                 <button type="button" onClick={() => message.info('Mã QR điểm check-in sẽ tải về khi có API')}>
-                  <QrcodeOutlined /> Tải mã QR điểm check-in <RightOutlined />
+                  <SvgIcon name="qr-20" size={20} /> Tải mã QR điểm check-in <SvgIcon name="chevron-right-18" size={18} />
                 </button>
               </li>
               <li>
                 <Link href={`${detail(sheetEvent)}?tab=attendees`}>
-                  <TeamOutlined /> Doanh nghiệp đăng ký ({sheetEvent.registeredPeople ?? sheetEvent.registered}) <RightOutlined />
+                  <SvgIcon name="users-20" size={20} /> Doanh nghiệp đăng ký ({sheetEvent.registeredPeople ?? sheetEvent.registered}){' '}
+                  <SvgIcon name="chevron-right-18" size={18} />
                 </Link>
               </li>
             </ul>

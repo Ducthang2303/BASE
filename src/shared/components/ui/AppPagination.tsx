@@ -5,7 +5,7 @@
  * Hiện tổng số bản ghi, chọn số dòng/trang, ô "Đi đến". onChange(pageIndex, pageSize); đổi pageSize thì về trang 1.
  */
 
-import { Pagination } from 'antd'
+import { Pagination, type PaginationProps } from 'antd'
 
 export type AppPaginationProps = {
   total: number
@@ -17,6 +17,8 @@ export type AppPaginationProps = {
   pageSizeOptions?: number[]
   showTotal?: boolean
   showJump?: boolean
+  /** Vẽ lại từng ô (vd mũi tên ‹ › theo bộ icon riêng của màn); không truyền thì dùng mặc định antd. */
+  itemRender?: PaginationProps['itemRender']
 }
 
 export function AppPagination({
@@ -27,6 +29,7 @@ export function AppPagination({
   pageSizeOptions = [10, 20, 50, 100],
   showTotal = true,
   showJump = true,
+  itemRender,
 }: AppPaginationProps) {
   return (
     <Pagination
@@ -38,6 +41,7 @@ export function AppPagination({
       showSizeChanger={showTotal}
       showQuickJumper={showJump}
       showTotal={showTotal ? (t) => `Tổng ${t}` : undefined}
+      itemRender={itemRender}
       onChange={(page, size) => onChange(size !== pageSize ? 1 : page, size)}
     />
   )

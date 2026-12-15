@@ -9,17 +9,6 @@
  */
 
 import { useMemo, useState } from 'react'
-import {
-  EyeOutlined,
-  FileExcelOutlined,
-  FilterOutlined,
-  HistoryOutlined,
-  MailOutlined,
-  MoreOutlined,
-  PrinterOutlined,
-  SearchOutlined,
-  UndoOutlined,
-} from '@ant-design/icons'
 import { getCompanies, hasAttended } from '@/core/services/event-catalog'
 import { FORMAT_LABEL } from '@/core/services/events'
 import type { CompanyAttendance, EventCompany } from '@/core/types/event'
@@ -34,7 +23,8 @@ import { App, Table, type TableColumnsType } from '@/shared/components/ui/antd'
 import { useIsTouch } from '@/shared/hooks/useIsTouch'
 import { EVENTS_PATH, EventShell } from '@/features/events/EventShell'
 import { EventPanel } from '@/features/events/EventDialog'
-import { downloadCsv, EvTag } from '@/features/events/parts'
+import { downloadCsv, evPagerItem, EvTag } from '@/features/events/parts'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
 
 const PAGE_SIZE = 8
 
@@ -114,7 +104,8 @@ export function CompanyList() {
   const sendMail = () => message.info('Gửi email thông báo cho doanh nghiệp sẽ có khi có API')
 
   const columns: TableColumnsType<EventCompany> = [
-    { title: 'STT', key: 'no', width: 56, align: 'center', render: (_, __, i) => (page - 1) * PAGE_SIZE + i + 1 },
+    // Độ rộng cột theo Figma "Bảng · Doanh nghiệp tham dự" (STT 52, Ngành nghề 130, Tỷ lệ 80, Thao tác 120).
+    { title: 'STT', key: 'no', width: 52, align: 'center', render: (_, __, i) => (page - 1) * PAGE_SIZE + i + 1 },
     {
       title: 'Doanh nghiệp',
       key: 'name',
@@ -128,10 +119,10 @@ export function CompanyList() {
       ),
     },
     { title: 'Tỉnh/TP', dataIndex: 'province', key: 'province', width: 120 },
-    { title: 'Ngành nghề', dataIndex: 'industry', key: 'industry', width: 140 },
+    { title: 'Ngành nghề', dataIndex: 'industry', key: 'industry', width: 130 },
     { title: 'Đã đăng ký', key: 'reg', width: 90, align: 'center', render: (_, c) => statsOf(c).registered },
     { title: 'Đã tham dự', key: 'att', width: 90, align: 'center', render: (_, c) => statsOf(c).attended },
-    { title: 'Tỷ lệ', key: 'ratio', width: 90, align: 'center', render: (_, c) => ratioTag(statsOf(c).ratio) },
+    { title: 'Tỷ lệ', key: 'ratio', width: 80, align: 'center', render: (_, c) => ratioTag(statsOf(c).ratio) },
     {
       title: 'Tham dự gần nhất',
       key: 'last',
@@ -151,7 +142,7 @@ export function CompanyList() {
     {
       title: 'Thao tác',
       key: 'actions',
-      width: 80,
+      width: 120,
       align: 'center',
       render: (_, c) => (
         <AppButton
@@ -160,7 +151,7 @@ export function CompanyList() {
           className="ev-icon-btn"
           aria-label="Lịch sử tham dự"
           title="Lịch sử tham dự"
-          leadingIcon={<EyeOutlined />}
+          leadingIcon={<SvgIcon name="eye" />}
           onClick={() => setViewing(c)}
         />
       ),
@@ -176,9 +167,10 @@ export function CompanyList() {
       crumbs={[{ name: 'Quản lý sự kiện', href: EVENTS_PATH }, { name: 'Danh sách doanh nghiệp tham dự' }]}
       actions={
         <>
-          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<PrinterOutlined />} label="In danh sách" onClick={() => window.print()} />
-          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<FileExcelOutlined />} label="Kết xuất Excel" onClick={exportList} />
-          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<MailOutlined />} label="Gửi email thông báo" onClick={sendMail} />
+          {/* Icon SVG từ Figma (nét 2px) thay icon antd nét mảnh, xem SvgIcon. */}
+          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<SvgIcon name="print" />} label="In danh sách" onClick={() => window.print()} />
+          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<SvgIcon name="xls" />} label="Kết xuất Excel" onClick={exportList} />
+          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<SvgIcon name="mail" />} label="Gửi email thông báo" onClick={sendMail} />
         </>
       }
     >
@@ -223,8 +215,8 @@ export function CompanyList() {
           <AppInput
             label="Từ khoá"
             type="search"
-            leadingIcon={<SearchOutlined />}
-            placeholder="Tên doanh nghiệp, MST…"
+            leadingIcon={<SvgIcon name="search" />}
+            placeholder="Tên doanh nghiệp, MST, người đại diện…"
             value={draft.keyword}
             onChange={(val) => setField('keyword', val)}
           />
@@ -233,7 +225,7 @@ export function CompanyList() {
             variant="primary-outline"
             aria-label="Bộ lọc"
             aria-expanded={showFilters}
-            leadingIcon={<FilterOutlined />}
+            leadingIcon={<SvgIcon name="filter" size={20} />}
             onClick={() => setShowFilters((s) => !s)}
           />
           <AppSelect
@@ -262,17 +254,18 @@ export function CompanyList() {
             onChange={(val) => setField('province', val as string | null)}
           />
           <AppInputDate label="Thời gian" type="daterangepicker" value={draft.range} onChange={(val) => setField('range', val)} />
+          {/* Figma: "Tìm kiếm" đứng trước "Đặt lại". */}
           <div className="ev-search-buttons">
-            <AppButton variant="primary-outline" leadingIcon={<UndoOutlined />} label="Đặt lại" onClick={reset} />
-            <AppButton type="submit" leadingIcon={<SearchOutlined />} label="Tìm kiếm" />
+            <AppButton type="submit" leadingIcon={<SvgIcon name="search" />} label="Tìm kiếm" />
+            <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="undo" />} label="Đặt lại" onClick={reset} />
           </div>
         </form>
       </SectionCard>
 
       <div className="ev-count-row ev-mobile-only">
         <span>{filtered.length.toLocaleString('vi')} doanh nghiệp</span>
-        <AppButton variant="primary-outline" className="ev-icon-btn" aria-label="Kết xuất Excel" leadingIcon={<FileExcelOutlined />} onClick={exportList} />
-        <AppButton variant="primary-outline" className="ev-icon-btn" aria-label="Gửi email thông báo" leadingIcon={<MailOutlined />} onClick={sendMail} />
+        <AppButton variant="primary-outline" className="ev-icon-btn" aria-label="Kết xuất Excel" leadingIcon={<SvgIcon name="xls-20" size={20} />} onClick={exportList} />
+        <AppButton variant="primary-outline" className="ev-icon-btn" aria-label="Gửi email thông báo" leadingIcon={<SvgIcon name="mail-20" size={20} />} onClick={sendMail} />
       </div>
 
       <SectionCard title="Danh sách doanh nghiệp tham dự" className="ev-card ev-list-card">
@@ -282,6 +275,8 @@ export function CompanyList() {
             columns={columns}
             dataSource={pageItems}
             pagination={false}
+            // Hàng chẵn nền #fafcfe (Figma).
+            rowClassName={(_, i) => (i % 2 ? 'is-alt' : '')}
             // Cảm ứng: tắt hiệu ứng rê chuột, iOS nuốt lần chạm đầu nếu hàng đổi khi "hover" (docs/mobile-app.md).
             rowHoverable={!touch}
             locale={{ emptyText: 'Không có doanh nghiệp phù hợp' }}
@@ -296,7 +291,7 @@ export function CompanyList() {
                 <div className="ev-mcard-head">
                   <strong className="ev-mcard-title">{c.name}</strong>
                   <button type="button" className="ev-mcard-more" aria-label="Lịch sử tham dự" onClick={() => setViewing(c)}>
-                    <MoreOutlined />
+                    <SvgIcon name="more" size={20} />
                   </button>
                 </div>
                 <p className="ev-mcard-meta">
@@ -320,23 +315,23 @@ export function CompanyList() {
 
         <div className="ev-table-foot">
           <span>
-            Hiển thị {filtered.length ? (page - 1) * PAGE_SIZE + 1 : 0}–{Math.min(page * PAGE_SIZE, filtered.length)} / {filtered.length} doanh nghiệp
+            Hiển thị {filtered.length ? (page - 1) * PAGE_SIZE + 1 : 0}–{Math.min(page * PAGE_SIZE, filtered.length)} / {filtered.length.toLocaleString('vi')} doanh nghiệp
           </span>
-          <AppPagination total={filtered.length} pageIndex={page} pageSize={PAGE_SIZE} showTotal={false} showJump={false} onChange={(n) => setPage(n)} />
+          <AppPagination total={filtered.length} pageIndex={page} pageSize={PAGE_SIZE} showTotal={false} showJump={false} itemRender={evPagerItem} onChange={(n) => setPage(n)} />
         </div>
       </SectionCard>
 
       <EventPanel
         open={!!viewing}
         onClose={() => setViewing(null)}
-        icon={<HistoryOutlined />}
+        icon={<SvgIcon name="history-22" size={22} />}
         title="Lịch sử tham dự sự kiện"
-        width={760}
+        width={860}
         footer={
           <>
             <AppButton
               variant="primary-outline"
-              leadingIcon={<FileExcelOutlined />}
+              leadingIcon={<SvgIcon name="xls" />}
               label="Kết xuất Excel"
               onClick={() =>
                 viewing &&
@@ -350,7 +345,31 @@ export function CompanyList() {
           </>
         }
       >
-        {viewing && v && (
+        {/* Cảm ứng (Figma mobile): khối tóm tắt 2 dòng + danh sách thay cho 3 ô và bảng 5 cột. */}
+        {viewing && v && touch && (
+          <>
+            <div className="ev-hbrief">
+              <strong>{viewing.name}</strong>
+              <span>
+                MST {viewing.taxCode} · Đăng ký {v.registered} / tham dự {v.attended} sự kiện
+              </span>
+            </div>
+            <ul className="ev-hlist">
+              {viewing.history.map((h) => (
+                <li key={h.event}>
+                  <strong>{h.event}</strong>
+                  <div>
+                    <span>
+                      {h.date} · {FORMAT_LABEL[h.format]}
+                    </span>
+                    <EvTag tone={STATUS_LABEL[h.status].tone} label={STATUS_LABEL[h.status].label} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {viewing && v && !touch && (
           <>
             <dl className="ev-kv is-boxed ev-kv-row">
               <div>
@@ -380,7 +399,7 @@ export function CompanyList() {
               </thead>
               <tbody>
                 {viewing.history.map((h, i) => (
-                  <tr key={h.event}>
+                  <tr key={h.event} className={i % 2 ? 'is-alt' : undefined}>
                     <td>{i + 1}</td>
                     <td>
                       <strong>{h.event}</strong>

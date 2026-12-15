@@ -58,6 +58,8 @@ export type AppInputProps = FieldProps &
     unit?: string
     unitOptions?: string[]
     onUnitChange?: (unit: string) => void
+    /** type="unit" không có unitOptions: hiện đơn vị là chữ trong ô (suffix) thay vì ô xám bên cạnh (Figma màn sự kiện). */
+    unitInside?: boolean
     /** type="money" */
     currency?: string
     currencyOptions?: string[]
@@ -113,6 +115,7 @@ export function AppInput({
   unit = 'cm',
   unitOptions = [],
   onUnitChange,
+  unitInside,
   currency = 'VND',
   currencyOptions = [],
   onCurrencyChange,
@@ -175,6 +178,20 @@ export function AppInput({
         )
         break
       case 'unit':
+        // Đơn vị cố định nằm trong ô: không cần Space.Compact (chỉ áp khi không có danh sách đơn vị để chọn).
+        if (unitInside && !unitOptions.length) {
+          control = (
+            <Input
+              {...common}
+              type="text"
+              prefix={leadingIcon}
+              allowClear={clearable}
+              suffix={<span className="app-input-unit">{unit}</span>}
+            />
+          )
+          break
+        }
+      // falls through
       case 'money': {
         const isUnit = type === 'unit'
         const options = (isUnit ? unitOptions : currencyOptions).map((o) => ({ value: o, label: o }))

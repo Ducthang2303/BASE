@@ -11,19 +11,6 @@
  */
 
 import { useMemo, useState } from 'react'
-import {
-  DeleteOutlined,
-  EditOutlined,
-  ExclamationCircleOutlined,
-  FilterOutlined,
-  MergeCellsOutlined,
-  MoreOutlined,
-  PlusOutlined,
-  RightOutlined,
-  SaveOutlined,
-  SearchOutlined,
-  UndoOutlined,
-} from '@ant-design/icons'
 import type { EventCatalogBase } from '@/core/types/event'
 import { normalizeText } from '@/core/utils/helpers/slugify'
 import { AppButton } from '@/shared/components/ui/AppButton'
@@ -33,11 +20,12 @@ import { AppSelect } from '@/shared/components/ui/AppSelect'
 import { AppTextarea } from '@/shared/components/ui/AppTextarea'
 import { FormField } from '@/shared/components/ui/FormField'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
 import { App, Checkbox, Radio, Table, type TableColumnsType } from '@/shared/components/ui/antd'
 import { useIsTouch } from '@/shared/hooks/useIsTouch'
 import { EventShell } from '@/features/events/EventShell'
 import { EventPanel } from '@/features/events/EventDialog'
-import { EvTag } from '@/features/events/parts'
+import { evPagerItem, EvTag } from '@/features/events/parts'
 
 const PAGE_SIZE = 8
 
@@ -88,6 +76,8 @@ export type CatalogScreenProps<T extends EventCatalogBase> = {
   note?: React.ReactNode
   /** Hiện số lượng ở góc phải tiêu đề khối danh sách (Figma Hình thức / Thẻ). */
   countInHead?: boolean
+  /** Bề rộng hộp thoại thêm / sửa trên máy tính (Figma: 720, Thẻ sự kiện 600). */
+  formWidth?: number
 }
 
 const STATUS_OPTIONS: Option[] = [
@@ -186,10 +176,11 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
     <AppButton key={title} size="sm" variant="secondary-outline" className={`ev-icon-btn ${cls}`} aria-label={title} title={title} leadingIcon={node} onClick={onClick} />
   )
 
+  // Độ rộng cột theo Figma (STT 52, Số sự kiện 90).
   const columns: TableColumnsType<T> = [
-    { title: 'STT', key: 'no', width: 56, align: 'center', render: (_, __, i) => (page - 1) * PAGE_SIZE + i + 1 },
+    { title: 'STT', key: 'no', width: 52, align: 'center', render: (_, __, i) => (page - 1) * PAGE_SIZE + i + 1 },
     ...p.columns,
-    { title: 'Số sự kiện', dataIndex: 'events', key: 'events', width: 100, align: 'center' },
+    { title: 'Số sự kiện', dataIndex: 'events', key: 'events', width: 90, align: 'center' },
     { title: 'Trạng thái', key: 'status', width: 150, render: (_, t) => statusTag(t.status) },
     {
       title: 'Thao tác',
@@ -197,9 +188,9 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
       width: 100,
       align: 'center',
       render: (_, t) => (
-        <div className="ev-row-actions">
-          {iconBtn('Sửa', <EditOutlined />, () => openForm(t))}
-          {iconBtn('Xoá', <DeleteOutlined />, () => setToDelete(t), 'is-danger')}
+        <div className="ev-row-actions is-center">
+          {iconBtn('Sửa', <SvgIcon name="edit" />, () => openForm(t))}
+          {iconBtn('Xoá', <SvgIcon name="trash" />, () => setToDelete(t), 'is-danger')}
         </div>
       ),
     },
@@ -221,12 +212,12 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
             <AppButton
               className="ev-desktop-only"
               variant="primary-outline"
-              leadingIcon={<MergeCellsOutlined />}
+              leadingIcon={<SvgIcon name="merge" />}
               label={selected.length > 1 ? `Gộp thẻ (${selected.length})` : 'Gộp thẻ'}
               onClick={() => (selected.length > 1 ? setMerging(true) : message.info('Chọn ít nhất 2 thẻ để gộp'))}
             />
           )}
-          <AppButton className="ev-desktop-only" leadingIcon={<PlusOutlined />} label={addLabel} onClick={() => openForm()} />
+          <AppButton className="ev-desktop-only" leadingIcon={<SvgIcon name="plus" />} label={addLabel} onClick={() => openForm()} />
         </>
       }
     >
@@ -243,7 +234,7 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
           <AppInput
             label="Từ khoá"
             type="search"
-            leadingIcon={<SearchOutlined />}
+            leadingIcon={<SvgIcon name="search" />}
             placeholder={p.searchPlaceholder}
             value={draftF.keyword}
             onChange={(v) => setDraftF((d) => ({ ...d, keyword: v }))}
@@ -253,7 +244,7 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
             variant="primary-outline"
             aria-label="Bộ lọc"
             aria-expanded={showFilters}
-            leadingIcon={<FilterOutlined />}
+            leadingIcon={<SvgIcon name="filter" size={20} />}
             onClick={() => setShowFilters((v) => !v)}
           />
           {p.filters?.map((f) => (
@@ -281,9 +272,10 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
               onChange={(v) => setDraftF((d) => ({ ...d, sort: v as string | null }))}
             />
           )}
+          {/* Figma: "Tìm kiếm" đứng trước "Đặt lại". */}
           <div className="ev-search-buttons">
-            <AppButton variant="primary-outline" leadingIcon={<UndoOutlined />} label="Đặt lại" onClick={reset} />
-            <AppButton type="submit" leadingIcon={<SearchOutlined />} label="Tìm kiếm" />
+            <AppButton type="submit" leadingIcon={<SvgIcon name="search" />} label="Tìm kiếm" />
+            <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="undo" />} label="Đặt lại" onClick={reset} />
           </div>
         </form>
       </SectionCard>
@@ -295,7 +287,7 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
       <SectionCard
         title={`Danh sách ${p.entity}`}
         className="ev-card ev-list-card"
-        extra={p.countInHead ? <span className="ev-muted">{filtered.length} {p.unit}</span> : undefined}
+        extra={p.countInHead ? <span className="ev-card-extra">{filtered.length} {p.unit}</span> : undefined}
       >
         <div className="ev-table">
           <Table<T>
@@ -303,9 +295,14 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
             columns={columns}
             dataSource={pageItems}
             pagination={false}
+            // Hàng chẵn nền #fafcfe (Figma).
+            rowClassName={(_, i) => (i % 2 ? 'is-alt' : '')}
             // Cảm ứng: tắt hiệu ứng rê chuột, iOS nuốt lần chạm đầu nếu hàng đổi khi "hover" (docs/mobile-app.md).
             rowHoverable={!touch}
-            rowSelection={p.mergeable ? { selectedRowKeys: selected, onChange: (keys) => setSelected(keys as string[]) } : undefined}
+            // Figma không có ô "chọn tất cả" ở đầu cột: gộp thẻ là chọn có chủ đích từng thẻ.
+            rowSelection={
+              p.mergeable ? { selectedRowKeys: selected, hideSelectAll: true, onChange: (keys) => setSelected(keys as string[]) } : undefined
+            }
             locale={{ emptyText: `Không có ${p.entity} phù hợp` }}
           />
         </div>
@@ -316,7 +313,7 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
               <div className="ev-mcard-head">
                 <strong className="ev-mcard-title">{p.cardTitle(t)}</strong>
                 <button type="button" className="ev-mcard-more" aria-label="Thao tác" onClick={() => setMenuFor(t)}>
-                  <MoreOutlined />
+                  <SvgIcon name="more" size={20} />
                 </button>
               </div>
               {p.cardBody(t)}
@@ -328,19 +325,27 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
           ))}
           {!pageItems.length && <li className="ev-empty">Không có {p.entity} phù hợp</li>}
         </ul>
-        {p.note && <p className="ev-note">{p.note}</p>}
+        {p.note && (
+          <p className="ev-note">
+            <SvgIcon name="info" size={18} />
+            <span>{p.note}</span>
+          </p>
+        )}
 
-        <div className="ev-table-foot">
-          <span>
-            Hiển thị {filtered.length ? (page - 1) * PAGE_SIZE + 1 : 0}–{Math.min(page * PAGE_SIZE, filtered.length)} / {filtered.length} {p.unit}
-          </span>
-          <AppPagination total={filtered.length} pageIndex={page} pageSize={PAGE_SIZE} showTotal={false} showJump={false} onChange={(n) => setPage(n)} />
-        </div>
+        {/* Figma (Hình thức, 3 dòng): danh sách vừa một trang thì không có chân bảng. */}
+        {filtered.length > PAGE_SIZE && (
+          <div className="ev-table-foot">
+            <span>
+              Hiển thị {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} / {filtered.length} {p.unit}
+            </span>
+            <AppPagination total={filtered.length} pageIndex={page} pageSize={PAGE_SIZE} showTotal={false} showJump={false} itemRender={evPagerItem} onChange={(n) => setPage(n)} />
+          </div>
+        )}
       </SectionCard>
 
       {/* Điện thoại: nút thêm rộng dưới danh sách (Figma mobile), thay nút ở dải tiêu đề. */}
       <div className="ev-mobile-only">
-        <AppButton block size="lg" leadingIcon={<PlusOutlined />} label={addLabel} onClick={() => openForm()} />
+        <AppButton block size="lg" leadingIcon={<SvgIcon name="plus" />} label={addLabel} onClick={() => openForm()} />
       </div>
 
       <EventPanel
@@ -348,10 +353,11 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
         onClose={() => setForm(null)}
         icon={p.icon}
         title={`${form?.id ? 'Cập nhật' : 'Thêm mới'} ${p.entity}`}
+        width={p.formWidth}
         footer={
           <>
             <AppButton variant="primary-outline" label="Huỷ" onClick={() => setForm(null)} />
-            <AppButton leadingIcon={<SaveOutlined />} label="Lưu" onClick={save} />
+            <AppButton leadingIcon={<SvgIcon name="save" />} label="Lưu" onClick={save} />
           </>
         }
       >
@@ -373,35 +379,39 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
         open={!!toDelete}
         onClose={() => setToDelete(null)}
         danger
-        icon={<DeleteOutlined />}
+        icon={<SvgIcon name="trash-22" size={22} />}
         title={`Xoá ${p.entity}`}
-        width={440}
+        width={520}
         footer={
           <>
             <AppButton variant="primary-outline" label="Huỷ" onClick={() => setToDelete(null)} />
-            <AppButton variant="danger" leadingIcon={<DeleteOutlined />} label="Xoá" onClick={remove} />
+            <AppButton variant="danger" leadingIcon={<SvgIcon name="trash" />} label="Xoá" onClick={remove} />
           </>
         }
       >
         <p className="ev-panel-text">
           Bạn có chắc chắn muốn xoá {p.entity} &quot;{toDelete?.name}&quot; không?
         </p>
+        {/* Nội dung lưu ý theo Figma "Xoá đơn vị tổ chức". */}
         <p className="ev-note is-danger">
-          <ExclamationCircleOutlined /> Chỉ xoá được danh mục chưa gắn với sự kiện nào. Danh mục đã được sử dụng chỉ có thể chuyển sang
-          &quot;Ngừng sử dụng&quot;. Áp dụng chung cho Đơn vị tổ chức, Hình thức tổ chức và Thẻ sự kiện.
+          <SvgIcon name="info" size={18} />
+          <span>
+            Chỉ xoá được danh mục chưa gắn với sự kiện nào; danh mục đã dùng chỉ chuyển sang &quot;Ngừng sử dụng&quot;. Áp dụng chung cho Đơn vị
+            tổ chức, Hình thức tổ chức, Thẻ sự kiện.
+          </span>
         </p>
       </EventPanel>
 
       <EventPanel
         open={merging}
         onClose={() => setMerging(false)}
-        icon={<MergeCellsOutlined />}
+        icon={<SvgIcon name="merge" size={22} />}
         title={`Gộp ${selected.length} ${p.unit}`}
-        width={440}
+        width={520}
         footer={
           <>
             <AppButton variant="primary-outline" label="Huỷ" onClick={() => setMerging(false)} />
-            <AppButton leadingIcon={<MergeCellsOutlined />} label="Gộp" onClick={merge} />
+            <AppButton leadingIcon={<SvgIcon name="merge" />} label="Gộp" onClick={merge} />
           </>
         }
       >
@@ -414,7 +424,7 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
         <ul className="ev-sheet-menu">
           <li>
             <button type="button" onClick={() => menuFor && openForm(menuFor)}>
-              <EditOutlined /> Sửa <RightOutlined />
+              <SvgIcon name="edit" size={18} /> Sửa <SvgIcon name="chevron-right" />
             </button>
           </li>
           <li>
@@ -425,7 +435,7 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
                 setMenuFor(null)
               }}
             >
-              <DeleteOutlined /> Xoá <RightOutlined />
+              <SvgIcon name="trash" size={18} /> Xoá <SvgIcon name="chevron-right" />
             </button>
           </li>
         </ul>

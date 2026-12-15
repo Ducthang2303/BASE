@@ -12,21 +12,14 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import {
-  BankOutlined,
-  CheckOutlined,
-  ClockCircleOutlined,
-  CloseOutlined,
-  EnvironmentOutlined,
-  LeftOutlined,
-  UserOutlined,
-} from '@ant-design/icons'
 import { FORMAT_LABEL, STATUS_META } from '@/core/services/events'
 import type { EventItem } from '@/core/types/event'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppTextarea } from '@/shared/components/ui/AppTextarea'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
 import { App, Checkbox, Radio } from '@/shared/components/ui/antd'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
+import { useIsTouch } from '@/shared/hooks/useIsTouch'
 import { EventShell, REVIEW_PATH } from '@/features/events/EventShell'
 import { EventBrief, EventDialog } from '@/features/events/EventDialog'
 import { DocList } from '@/features/events/SummaryTab'
@@ -59,6 +52,7 @@ const CONFIG: Record<Kind, { checks: string[]; reasons: string[] }> = {
 export function ReviewDetail({ event, kind }: { event: EventItem; kind: Kind }) {
   const { message } = App.useApp()
   const router = useRouter()
+  const touch = useIsTouch()
   const { checks, reasons } = CONFIG[kind]
   const [checked, setChecked] = useState<string[]>(checks)
   const [decision, setDecision] = useState<'approve' | 'reject'>('approve')
@@ -103,8 +97,9 @@ export function ReviewDetail({ event, kind }: { event: EventItem; kind: Kind }) 
 
   const decide = (
     <>
-      <AppButton variant="danger-outline" block leadingIcon={<CloseOutlined />} label="Từ chối" onClick={openReject} />
-      <AppButton variant="success" block leadingIcon={<CheckOutlined />} label="Phê duyệt" onClick={openApprove} />
+      {/* x-16 / check: bản vẽ 16px nét 2 (x.svg trong public/icons là bản 20px, thu nhỏ sẽ mảnh nét). */}
+      <AppButton variant="danger-outline" block leadingIcon={<SvgIcon name="x-16" />} label="Từ chối" onClick={openReject} />
+      <AppButton variant="success" block leadingIcon={<SvgIcon name="check" />} label="Phê duyệt" onClick={openApprove} />
     </>
   )
 
@@ -116,45 +111,63 @@ export function ReviewDetail({ event, kind }: { event: EventItem; kind: Kind }) 
       title={isEvent ? 'Phê duyệt sự kiện' : 'Xem xét bài tổng hợp sự kiện'}
       crumbs={[{ name: 'Phê duyệt sự kiện', href: backHref }, ...(isEvent ? [] : [{ name: 'Xem xét bài tổng hợp' }])]}
       backHref={backHref}
-      actions={<AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<LeftOutlined />} label="Quay lại danh sách" href={backHref} />}
+      actions={<AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<SvgIcon name="chevron-left" />} label="Quay lại danh sách" href={backHref} />}
     >
-      <div className="ev-layout">
+      {/* is-review: cột bên 400 (Figma màn xem xét), ảnh bìa xanh lá; điện thoại đổi thứ tự khối, xem globals.css. */}
+      <div className="ev-layout is-review">
         <div className="ev-main">
           {/* Hạn xử lý chỉ có ở bản điện thoại của Figma; máy tính xem trong danh sách. */}
+          {/* Figma mobile: icon 18 bên trái, tiêu đề và dòng người gửi xếp cột cách 3px. */}
           <p className={`ev-due ev-mobile-only${req.overdue ? ' is-danger' : ''}`}>
-            <ClockCircleOutlined /> <strong>{req.overdue ? `Quá hạn ${req.overdue} ngày (hạn ${req.due})` : `Hạn xử lý ${req.due}`}</strong>
+            <SvgIcon name="clock-18" size={18} />
             <span>
-              Người gửi: {req.by} · {req.at}
+              <strong>{req.overdue ? `Quá hạn ${req.overdue} ngày (hạn ${req.due})` : `Hạn xử lý ${req.due}`}</strong>
+              <span>
+                Người gửi: {req.by} · {req.at}
+              </span>
             </span>
           </p>
 
           {isEvent ? (
             <>
-              <section className="ev-hero-card is-compact">
+              <section className="ev-hero-card is-compact is-review">
                 <div className="ev-hero-main">
                   <CoverPlaceholder label="Ảnh bìa" className="ev-hero-cover" />
                   <div className="ev-hero-text">
                     <div className="ev-hero-tags">
                       <EvTag {...STATUS_META[event.status]} />
-                      {requestTag(event, 'events')}
+                      {/* Figma mobile chỉ có trạng thái + hình thức. */}
+                      <span className="ev-desktop-only">{requestTag(event, 'events')}</span>
                       <EvTag tone="purple" label={FORMAT_LABEL[event.format]} dot={false} />
                     </div>
                     <h2 className="ev-hero-title">{event.title}</h2>
+                    {/* Điện thoại (Figma mobile): khung thông tin có sức chứa + check-in thay ban tổ chức / người gửi
+                        (người gửi đã nằm trong khung hạn xử lý). */}
                     <ul className="ev-hero-meta">
                       <li>
-                        <ClockCircleOutlined /> {event.timeText ?? 'Chưa xác định thời gian'}
+                        <SvgIcon name="clock-14" size={14} /> {event.timeText ?? 'Chưa xác định thời gian'}
                       </li>
                       {event.location && (
                         <li>
-                          <EnvironmentOutlined /> {event.location}
+                          <SvgIcon name="pin-14" size={14} /> {event.location}
                         </li>
                       )}
-                      <li>
-                        <BankOutlined /> Ban tổ chức: {event.organizer}
+                      <li className="ev-desktop-only">
+                        <SvgIcon name="building-14" size={14} /> Ban tổ chức: {event.organizer}
                       </li>
-                      <li>
-                        <UserOutlined /> Người gửi: {req.by} · {req.at}
+                      <li className="ev-desktop-only">
+                        <SvgIcon name="user-14" size={14} /> Người gửi: {req.by} · {req.at}
                       </li>
+                      {event.capacity > 0 && (
+                        <li className="ev-mobile-only">
+                          <SvgIcon name="users-14" size={14} /> Tối đa {event.capacity} người{event.deadline ? ` · Hạn đăng ký ${event.deadline}` : ''}
+                        </li>
+                      )}
+                      {event.checkinNote && (
+                        <li className="ev-mobile-only">
+                          <SvgIcon name="qr-14" size={14} /> Check-in QR: {event.checkinNote}
+                        </li>
+                      )}
                     </ul>
                   </div>
                 </div>
@@ -191,8 +204,8 @@ export function ReviewDetail({ event, kind }: { event: EventItem; kind: Kind }) 
                 <div>
                   <EvTag tone="warning" label="Bài tổng hợp · Chờ duyệt" />
                   <h2 className="ev-review-title">{event.title}</h2>
-                  <p className="ev-muted">
-                    <UserOutlined /> Người gửi: {req.by} · {req.at}
+                  <p className="ev-mcard-meta">
+                    <SvgIcon name="user-14" size={14} /> Người gửi: {req.by} · {req.at}
                   </p>
                 </div>
               </div>
@@ -263,6 +276,7 @@ export function ReviewDetail({ event, kind }: { event: EventItem; kind: Kind }) 
                 <Radio value="reject">Từ chối, trả lại biên tập viên</Radio>
               </Radio.Group>
             </fieldset>
+            {/* Chiều cao ô theo Figma (96 máy tính, 80 điện thoại) đặt ở CSS .ev-aside textarea. */}
             <AppTextarea label="Ý kiến xử lý" placeholder="Bắt buộc khi từ chối; hiển thị cho biên tập viên" rows={3} value={note} onChange={setNote} />
             <div className="ev-dialog-actions ev-desktop-only">{decide}</div>
           </SectionCard>
@@ -280,7 +294,7 @@ export function ReviewDetail({ event, kind }: { event: EventItem; kind: Kind }) 
         open={dialog === 'approve'}
         onClose={close}
         tone="success"
-        icon={<CheckOutlined />}
+        icon={<SvgIcon name="check-30" size={30} />}
         title={isEvent ? 'Xác nhận phê duyệt sự kiện?' : 'Phê duyệt bài tổng hợp'}
         description={
           isEvent
@@ -289,10 +303,11 @@ export function ReviewDetail({ event, kind }: { event: EventItem; kind: Kind }) 
         }
         cancelLabel="Quay lại"
         confirmLabel="Phê duyệt"
-        confirmIcon={<CheckOutlined />}
+        confirmIcon={<SvgIcon name="check" />}
         onConfirm={() => finish(true)}
       >
-        <EventBrief {...brief} />
+        {/* Sheet điện thoại (Figma mobile) không có khối tóm tắt: trang phía sau đã là đối tượng đang xem. */}
+        {!touch && <EventBrief {...brief} />}
         <AppTextarea label="Ý kiến (không bắt buộc)" placeholder="Nhập ý kiến gửi biên tập viên" rows={3} value={note} onChange={setNote} />
       </EventDialog>
 
@@ -300,7 +315,8 @@ export function ReviewDetail({ event, kind }: { event: EventItem; kind: Kind }) 
         open={dialog === 'reject'}
         onClose={close}
         tone="danger"
-        icon={<CloseOutlined />}
+        icon={<SvgIcon name="x-30" size={30} />}
+        width={560}
         title={isEvent ? 'Từ chối phê duyệt sự kiện?' : 'Từ chối bài tổng hợp'}
         description={
           isEvent
@@ -309,10 +325,10 @@ export function ReviewDetail({ event, kind }: { event: EventItem; kind: Kind }) 
         }
         cancelLabel="Quay lại"
         confirmLabel="Từ chối"
-        confirmIcon={<CloseOutlined />}
+        confirmIcon={<SvgIcon name="x-16" />}
         onConfirm={() => finish(false)}
       >
-        <EventBrief {...brief} />
+        {!touch && <EventBrief {...brief} />}
         <div className="ev-review-group">
           <span className="ev-review-label">Lý do thường gặp</span>
           <div className="ev-chips is-wrap">

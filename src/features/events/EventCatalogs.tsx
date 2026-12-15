@@ -8,11 +8,11 @@
  * Cột, trường form, nội dung thẻ mobile theo Figma "Sự kiện · Biên tập viên · Menu con".
  */
 
-import { BankOutlined, BlockOutlined, FileExcelOutlined, TagOutlined } from '@ant-design/icons'
 import { getFormats, getOrganizers, getTags, ORGANIZER_TYPES, TAG_COLORS } from '@/core/services/event-catalog'
 import type { EventFormatItem, EventOrganizer, EventTag } from '@/core/types/event'
 import { slugify } from '@/core/utils/helpers/slugify'
 import { AppButton } from '@/shared/components/ui/AppButton'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
 import { CatalogScreen } from '@/features/events/CatalogScreen'
 import { downloadCsv, EvTag } from '@/features/events/parts'
 
@@ -24,16 +24,17 @@ export function OrganizerList() {
       title="Đơn vị tổ chức"
       unit="đơn vị"
       entity="đơn vị tổ chức"
-      icon={<BankOutlined />}
+      icon={<SvgIcon name="building-22" size={22} />}
       initial={getOrganizers()}
       searchPlaceholder="Mã, tên đơn vị, đầu mối liên hệ…"
       searchText={(o) => `${o.code} ${o.name} ${o.contact ?? ''}`}
       filters={[{ key: 'type', label: 'Loại đơn vị', options: toOptions(ORGANIZER_TYPES) }]}
       columns={[
-        { title: 'Mã', dataIndex: 'code', key: 'code', width: 70 },
+        // Độ rộng cột theo Figma "Bảng · Đơn vị tổ chức".
+        { title: 'Mã', dataIndex: 'code', key: 'code', width: 80 },
         { title: 'Tên đơn vị tổ chức', key: 'name', render: (_, o) => <strong>{o.name}</strong> },
         { title: 'Loại đơn vị', dataIndex: 'type', key: 'type', width: 190 },
-        { title: 'Đầu mối liên hệ', key: 'contact', width: 220, render: (_, o) => [o.contact, o.phone].filter(Boolean).join(' · ') || '—' },
+        { title: 'Đầu mối liên hệ', key: 'contact', width: 240, render: (_, o) => [o.contact, o.phone].filter(Boolean).join(' · ') || '—' },
       ]}
       cardTitle={(o) => `${o.code} · ${o.name}`}
       cardBody={(o) => (
@@ -46,7 +47,7 @@ export function OrganizerList() {
         <AppButton
           className="ev-desktop-only"
           variant="primary-outline"
-          leadingIcon={<FileExcelOutlined />}
+          leadingIcon={<SvgIcon name="xls" />}
           label="Kết xuất Excel"
           onClick={() =>
             downloadCsv('don-vi-to-chuc.csv', [
@@ -74,7 +75,7 @@ export function OrganizerList() {
 const REQUIRES = [
   { value: 'location', label: 'Bắt buộc nhập địa điểm' },
   { value: 'link', label: 'Bắt buộc nhập đường dẫn trực tuyến' },
-  { value: 'qr', label: 'Cho phép check-in bằng QR' },
+  { value: 'qr', label: 'Check-in bằng QR' },
 ]
 const yesNo = (on: boolean) => <EvTag tone={on ? 'primary' : 'muted'} label={on ? 'Bắt buộc' : 'Không'} dot={false} />
 
@@ -84,16 +85,17 @@ export function FormatList() {
       title="Hình thức tổ chức"
       unit="hình thức"
       entity="hình thức tổ chức"
-      icon={<BlockOutlined />}
+      icon={<SvgIcon name="layers-22" size={22} />}
       initial={getFormats()}
       countInHead
       searchPlaceholder="Mã, tên hình thức…"
       searchText={(f) => `${f.code} ${f.name}`}
       columns={[
-        { title: 'Mã', dataIndex: 'code', key: 'code', width: 70 },
-        { title: 'Tên hình thức', key: 'name', width: 200, render: (_, f) => <strong>{f.name}</strong> },
+        // Độ rộng cột theo Figma "Bảng · Hình thức tổ chức".
+        { title: 'Mã', dataIndex: 'code', key: 'code', width: 80 },
+        { title: 'Tên hình thức', key: 'name', width: 240, render: (_, f) => <strong>{f.name}</strong> },
         { title: 'Mô tả', dataIndex: 'description', key: 'description' },
-        { title: 'Địa điểm', key: 'location', width: 100, align: 'center', render: (_, f) => yesNo(f.requires.includes('location')) },
+        { title: 'Địa điểm', key: 'location', width: 110, align: 'center', render: (_, f) => yesNo(f.requires.includes('location')) },
         { title: 'Đường dẫn trực tuyến', key: 'link', width: 110, align: 'center', render: (_, f) => yesNo(f.requires.includes('link')) },
         { title: 'Thứ tự', dataIndex: 'order', key: 'order', width: 70, align: 'center' },
       ]}
@@ -132,8 +134,11 @@ const SORTS: { value: string; label: string; compare: (a: EventTag, b: EventTag)
 /** Chip tên thẻ tô theo màu thẻ (Figma cột "Tên thẻ"). */
 function TagChip({ tag }: { tag: EventTag }) {
   return (
-    <span className="ev-tag ev-tag--plain ev-tag--custom" style={{ '--tag': TAG_COLORS[tag.color]?.hex } as React.CSSProperties}>
-      <TagOutlined /> {tag.name}
+    <span
+      className="ev-tag ev-tag--plain ev-tag--custom"
+      style={{ '--tag': TAG_COLORS[tag.color]?.hex, '--tag-bg': TAG_COLORS[tag.color]?.bg } as React.CSSProperties}
+    >
+      <SvgIcon name="tag-12" size={12} /> {tag.name}
     </span>
   )
 }
@@ -146,20 +151,21 @@ export function TagList() {
       title="Thẻ sự kiện"
       unit="thẻ"
       entity="thẻ sự kiện"
-      icon={<TagOutlined />}
+      icon={<SvgIcon name="tag-22" size={22} />}
       initial={getTags()}
       countInHead
       mergeable
+      formWidth={600}
       searchPlaceholder="Tên thẻ, đường dẫn…"
       searchText={(t) => `${t.name} ${t.slug}`}
       sorts={SORTS}
       columns={[
         { title: 'Tên thẻ', key: 'name', render: (_, t) => <TagChip tag={t} /> },
-        { title: 'Đường dẫn (slug)', dataIndex: 'slug', key: 'slug', width: 220 },
+        { title: 'Đường dẫn (slug)', dataIndex: 'slug', key: 'slug', width: 260 },
         {
           title: 'Màu hiển thị',
           key: 'color',
-          width: 140,
+          width: 150,
           render: (_, t) => (
             <span className="ev-swatch-label">
               {swatch(t.color)} {TAG_COLORS[t.color]?.label}

@@ -100,6 +100,8 @@ export const siteConfig = {
   ],
   /** Cột footer: cột đầu là thông tin cơ quan (chữ thường), các cột sau là danh sách link. */
   footer: {
+    /** Tiêu đề cột đầu (Figma ghi tên ngắn, khác siteConfig.name đầy đủ dùng cho SEO). */
+    title: 'Cổng thông tin doanh nghiệp',
     about: [
       'Kênh thông tin, chính sách và hỗ trợ DNNVV',
       'Cơ quan chủ quản: Bộ Tài chính',

@@ -17,6 +17,8 @@ export type AppSearchProps = {
   /** Enter hoặc bấm x xoá (gọi lại API). */
   onSearch?: (value: string) => void
   'aria-label'?: string
+  /** Icon đầu ô; mặc định SearchOutlined (màn theo Figma truyền icon riêng, vd SvgIcon "search"). */
+  icon?: React.ReactNode
 }
 
 export function AppSearch({
@@ -25,11 +27,12 @@ export function AppSearch({
   onChange,
   onSearch,
   'aria-label': ariaLabel = 'Tìm kiếm',
+  icon = <SearchOutlined />,
 }: AppSearchProps) {
   return (
     <Input
       type="search"
-      prefix={<SearchOutlined />}
+      prefix={icon}
       allowClear
       value={value}
       placeholder={placeholder}

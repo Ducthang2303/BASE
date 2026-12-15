@@ -13,16 +13,6 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import {
-  ClockCircleOutlined,
-  EyeOutlined,
-  FileExcelOutlined,
-  FilterOutlined,
-  PrinterOutlined,
-  SearchOutlined,
-  UndoOutlined,
-  UserOutlined,
-} from '@ant-design/icons'
 import { getEvents, isEventReview, isSummaryReview } from '@/core/services/events'
 import type { EventItem } from '@/core/types/event'
 import { normalizeText } from '@/core/utils/helpers/slugify'
@@ -33,9 +23,10 @@ import { AppPagination } from '@/shared/components/ui/AppPagination'
 import { AppSelect } from '@/shared/components/ui/AppSelect'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
 import { Segmented, Table, Tabs, type TableColumnsType } from '@/shared/components/ui/antd'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
 import { useIsTouch } from '@/shared/hooks/useIsTouch'
 import { EventShell, REVIEW_PATH } from '@/features/events/EventShell'
-import { downloadCsv, EvTag } from '@/features/events/parts'
+import { downloadCsv, evPagerItem, EvTag } from '@/features/events/parts'
 
 const PAGE_SIZE = 8
 
@@ -111,7 +102,8 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
   const unit = isEvents ? 'yêu cầu' : 'bài tổng hợp'
 
   const columns: TableColumnsType<EventItem> = [
-    { title: 'STT', key: 'no', width: 60, align: 'center', render: (_, __, i) => (page - 1) * PAGE_SIZE + i + 1 },
+    // Độ rộng cột theo Figma: STT 56, Người gửi 140, Ngày gửi 140.
+    { title: 'STT', key: 'no', width: 56, align: 'center', render: (_, __, i) => (page - 1) * PAGE_SIZE + i + 1 },
     {
       title: isEvents ? 'Sự kiện' : 'Bài tổng hợp',
       key: 'title',
@@ -122,14 +114,14 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
         </div>
       ),
     },
-    { title: 'Người gửi', key: 'by', width: 150, render: (_, e) => e.review!.by },
-    { title: 'Ngày gửi', key: 'at', width: 150, render: (_, e) => e.review!.at },
+    { title: 'Người gửi', key: 'by', width: 140, render: (_, e) => e.review!.by },
+    { title: 'Ngày gửi', key: 'at', width: 140, render: (_, e) => e.review!.at },
     {
       title: 'Thao tác',
       key: 'actions',
       width: 130,
       align: 'center',
-      render: (_, e) => <AppButton size="sm" leadingIcon={<EyeOutlined />} label="Xem xét" href={href(e)} />,
+      render: (_, e) => <AppButton size="sm" leadingIcon={<SvgIcon name="eye" />} label="Xem xét" href={href(e)} />,
     },
   ]
 
@@ -143,11 +135,11 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
       backHref="/"
       actions={
         <>
-          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<PrinterOutlined />} label="In danh sách" onClick={() => window.print()} />
+          <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<SvgIcon name="print" />} label="In danh sách" onClick={() => window.print()} />
           <AppButton
             className="ev-desktop-only"
             variant="primary-outline"
-            leadingIcon={<FileExcelOutlined />}
+            leadingIcon={<SvgIcon name="xls" />}
             label="Kết xuất Excel"
             onClick={() =>
               downloadCsv(isEvents ? 'su-kien-cho-phe-duyet.csv' : 'bai-tong-hop-cho-duyet.csv', [
@@ -165,7 +157,8 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
           <button
             key={t}
             type="button"
-            className={`ev-stat ev-stat--warning${tab === t ? ' is-active' : ''}`}
+            // Figma không tô ô đang chọn (tab bên dưới đã cho biết hàng chờ đang xem), chỉ giữ aria-pressed.
+            className="ev-stat ev-stat--warning"
             aria-pressed={tab === t}
             onClick={() => changeTab(t)}
           >
@@ -211,7 +204,7 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
           <AppInput
             label="Từ khoá"
             type="search"
-            leadingIcon={<SearchOutlined />}
+            leadingIcon={<SvgIcon name="search" />}
             placeholder={isEvents ? 'Tên sự kiện, người gửi…' : 'Tiêu đề bài, tên sự kiện, người gửi…'}
             value={draft.keyword}
             onChange={(v) => setField('keyword', v)}
@@ -221,7 +214,7 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
             variant="primary-outline"
             aria-label="Bộ lọc"
             aria-expanded={showFilters}
-            leadingIcon={<FilterOutlined />}
+            leadingIcon={<SvgIcon name="filter" size={20} />}
             onClick={() => setShowFilters((v) => !v)}
           />
           <AppSelect
@@ -243,8 +236,8 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
           />
           <AppInputDate label="Ngày gửi" type="daterangepicker" value={draft.range} onChange={(v) => setField('range', v)} />
           <div className="ev-search-buttons">
-            <AppButton variant="primary-outline" leadingIcon={<UndoOutlined />} label="Đặt lại" onClick={reset} />
-            <AppButton type="submit" leadingIcon={<SearchOutlined />} label="Tìm kiếm" />
+            <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="undo" />} label="Đặt lại" onClick={reset} />
+            <AppButton type="submit" leadingIcon={<SvgIcon name="search" />} label="Tìm kiếm" />
           </div>
         </form>
       </SectionCard>
@@ -258,6 +251,7 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
             pagination={false}
             // Cảm ứng: tắt hiệu ứng rê chuột, iOS nuốt lần chạm đầu nếu hàng đổi khi "hover" (docs/mobile-app.md).
             rowHoverable={!touch}
+            rowClassName={(_, i) => (i % 2 ? 'is-alt' : '')}
             locale={{ emptyText: `Không có ${unit} chờ xử lý` }}
           />
         </div>
@@ -272,15 +266,19 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
               <Link href={href(e)} className="ev-mcard-title">
                 {titleOf(e)}
               </Link>
-              {!isEvents && <p className="ev-mcard-meta">{subOf(e)}</p>}
+              {!isEvents && (
+                <p className="ev-mcard-meta">
+                  <SvgIcon name="user-14" size={14} /> {subOf(e)}
+                </p>
+              )}
               <p className="ev-mcard-meta">
-                <UserOutlined /> {e.review!.by} · {e.review!.at}
+                <SvgIcon name="user-14" size={14} /> {e.review!.by} · {e.review!.at}
               </p>
               <p className={`ev-mcard-meta${e.review!.overdue ? ' is-danger' : ''}`}>
-                <ClockCircleOutlined /> {e.review!.overdue ? `Quá hạn ${e.review!.overdue} ngày` : `Hạn ${e.review!.due}`}
+                <SvgIcon name="clock-14" size={14} /> {e.review!.overdue ? `Quá hạn ${e.review!.overdue} ngày` : `Hạn ${e.review!.due}`}
               </p>
               <div className="ev-mcard-actions">
-                <AppButton block leadingIcon={<EyeOutlined />} label="Xem xét" href={href(e)} />
+                <AppButton block leadingIcon={<SvgIcon name="eye" />} label="Xem xét" href={href(e)} />
               </div>
             </li>
           ))}
@@ -297,6 +295,7 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
             pageSize={PAGE_SIZE}
             showTotal={false}
             showJump={false}
+            itemRender={evPagerItem}
             onChange={(p) => setPage(p)}
           />
         </div>

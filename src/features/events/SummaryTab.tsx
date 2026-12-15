@@ -5,26 +5,18 @@
  * - Có bài: thông báo trạng thái duyệt, quy trình, bản xem bài như trên Cổng; cột bên chọn thời điểm đăng
  *   → hộp thoại "Đăng bài tổng hợp" → "Đăng bài thành công" (đường dẫn bài + sao chép).
  * - Chưa có bài: lời nhắc + nút soạn (sự kiện đã kết thúc).
+ * - Điện thoại: khối Thao tác và nút đăng ở cột bên chuyển xuống thanh dính đáy (Kết xuất báo cáo / Đăng bài).
  * ponytail: đăng bài chỉ đổi state ở màn hình; nối API trong publish().
  */
 
-import { useState } from 'react'
-import {
-  CheckCircleFilled,
-  CheckOutlined,
-  ClockCircleOutlined,
-  DownloadOutlined,
-  EditOutlined,
-  EyeOutlined,
-  FileExcelOutlined,
-  FileTextOutlined,
-  GlobalOutlined,
-  UnorderedListOutlined,
-} from '@ant-design/icons'
+import { Fragment, useState } from 'react'
+import { FileTextOutlined } from '@ant-design/icons'
 import type { EventItem } from '@/core/types/event'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
-import { App } from '@/shared/components/ui/antd'
+import { App, Checkbox } from '@/shared/components/ui/antd'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
+import { useIsTouch } from '@/shared/hooks/useIsTouch'
 import { EVENTS_PATH } from '@/features/events/EventShell'
 import { EventDialog } from '@/features/events/EventDialog'
 import { PublishTime } from '@/features/events/EventActions'
@@ -38,6 +30,10 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
   const [when, setWhen] = useState<'now' | 'schedule'>('now')
   const [at, setAt] = useState('')
   const [dialog, setDialog] = useState<'confirm' | 'done' | null>(null)
+  const touch = useIsTouch()
+  // Vị trí hiển thị chỉ chọn trong sheet điện thoại (Figma mobile); máy tính đăng mặc định 2 vị trí đầu.
+  // ponytail: chưa gửi đi đâu, nối API đăng bài thì truyền kèm.
+  const [places, setPlaces] = useState<string[]>(['event', 'news'])
   const post = event.summaryPost
   const published = event.summary === 'published'
   // Bài còn chờ Kiểm duyệt nội dung: chưa được đăng, ẩn khối "Đăng bài" (dữ liệu mẫu có bài ở trạng thái này).
@@ -46,6 +42,7 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
   if (!post) {
     return (
       <div className="ev-empty-box">
+        {/* Trạng thái rỗng không có trong Figma: giữ icon antd 32px (phóng icon 18px nét 2 lên 32 sẽ quá dày). */}
         <FileTextOutlined />
         <p>
           {event.status === 'finished'
@@ -53,13 +50,20 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
             : 'Bài tổng hợp được soạn sau khi sự kiện kết thúc.'}
         </p>
         {event.status === 'finished' && (
-          <AppButton leadingIcon={<EditOutlined />} label="Soạn bài tổng hợp" href={`${EVENTS_PATH}/${event.id}/tong-hop`} />
+          <AppButton leadingIcon={<SvgIcon name="edit" />} label="Soạn bài tổng hợp" href={`${EVENTS_PATH}/${event.id}/tong-hop`} />
         )}
       </div>
     )
   }
 
   const url = postPath(post.slug)
+  const canPublish = !published && !waiting
+  const openPublish = () => {
+    // Máy tính kiểm giờ hẹn trước khi mở hộp xác nhận; sheet điện thoại chọn giờ ngay trong sheet nên kiểm lúc xác nhận.
+    if (!touch && when === 'schedule' && !at) return message.warning('Chọn thời điểm hẹn giờ đăng')
+    setDialog('confirm')
+  }
+  const exportReport = () => message.info('Báo cáo sự kiện sẽ kết xuất khi có API')
   const copy = async () => {
     await navigator.clipboard.writeText(`${window.location.origin}${url}`)
     message.success('Đã sao chép đường dẫn')
@@ -70,7 +74,7 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
       <div className="ev-main">
         {waiting ? (
           <div className="ev-alert is-warning">
-            <ClockCircleOutlined />
+            <SvgIcon name="clock-18" size={18} />
             <div>
               <strong>Bài tổng hợp đang chờ Kiểm duyệt nội dung phê duyệt</strong>
               <span>Gửi duyệt {event.review?.at} · {event.review?.by}</span>
@@ -78,7 +82,7 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
           </div>
         ) : (
           <div className={`ev-alert${published ? ' is-success' : ''}`}>
-            <CheckCircleFilled />
+            <SvgIcon name="check-18" size={18} />
             <div>
               <strong>{published ? 'Bài tổng hợp đã đăng trên Cổng' : 'Bài tổng hợp đã được phê duyệt · chờ đăng'}</strong>
               <span>
@@ -89,13 +93,17 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
         )}
         <div className="ev-process">
           <span className="ev-muted">Quy trình bài:</span>
+          {/* Figma: mũi tên › 14px giữa các bước. */}
           {['Soạn bài', 'Gửi duyệt', 'Phê duyệt'].map((s) => (
-            <EvTag key={s} tone={waiting && s === 'Phê duyệt' ? 'warning' : 'success'} label={s} />
+            <Fragment key={s}>
+              <EvTag tone={waiting && s === 'Phê duyệt' ? 'warning' : 'success'} label={s} />
+              <SvgIcon name="chevron-right-14" size={14} />
+            </Fragment>
           ))}
           <EvTag tone={published ? 'success' : waiting ? 'muted' : 'primary'} label="Đăng bài" />
         </div>
         <p className="ev-preview-note">
-          <EyeOutlined /> Xem trước bài tổng hợp như hiển thị trên Cổng
+          <SvgIcon name="eye" /> Xem trước bài tổng hợp như hiển thị trên Cổng
         </p>
 
         <article className="ev-article">
@@ -104,9 +112,19 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
             <EvTag tone="muted" label={`${event.field}`} dot={false} />
           </div>
           <h2>{post.title}</h2>
+          {/* Figma: mỗi mục có icon 14px; mục lượt xem để "—" vì bài chưa đăng / chưa có số liệu. */}
           <p className="ev-article-meta">
-            <span>{published ? 'Đã đăng' : 'Chưa đăng'}</span>
-            <span>Biên tập: {post.author}</span>
+            <span>
+              <SvgIcon name="calendar-14" size={14} />
+              {published ? 'Đã đăng' : 'Chưa đăng'}
+            </span>
+            <span>
+              <SvgIcon name="user-14" size={14} />
+              Biên tập: {post.author}
+            </span>
+            <span>
+              <SvgIcon name="eye-14" size={14} />—
+            </span>
           </p>
           <p className="ev-article-lead">{post.lead}</p>
           <CoverPlaceholder label="Ảnh đại diện bài tổng hợp" className="ev-article-cover" />
@@ -139,49 +157,70 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
       </div>
 
       <aside className="ev-aside">
-        {!published && !waiting && (
+        {canPublish && (
           <SectionCard title="Đăng bài tổng hợp" className="ev-card">
             <PublishTime when={when} onWhen={setWhen} at={at} onAt={setAt} label="Thời điểm đăng" />
-            <AppButton
-              variant="success"
-              block
-              leadingIcon={<GlobalOutlined />}
-              label="Đăng bài"
-              onClick={() => {
-                if (when === 'schedule' && !at) return message.warning('Chọn thời điểm hẹn giờ đăng')
-                setDialog('confirm')
-              }}
-            />
+            {/* Điện thoại: nút Đăng bài nằm ở thanh đáy (Figma mobile), không lặp trong khối. */}
+            <div className="ev-desktop-only">
+              <AppButton variant="success" block leadingIcon={<SvgIcon name="globe" />} label="Đăng bài" onClick={openPublish} />
+            </div>
           </SectionCard>
         )}
-        <SectionCard title="Thao tác" className="ev-card">
-          <AppButton
-            variant="primary-outline"
-            block
-            leadingIcon={<FileExcelOutlined />}
-            label="Kết xuất báo cáo sự kiện"
-            onClick={() => message.info('Báo cáo sự kiện sẽ kết xuất khi có API')}
-          />
+        <SectionCard title="Thao tác" className="ev-card ev-desktop-only">
+          <AppButton variant="primary-outline" block leadingIcon={<SvgIcon name="xls" />} label="Kết xuất báo cáo sự kiện" onClick={exportReport} />
         </SectionCard>
         <SectionCard title="Lịch sử xử lý" className="ev-card">
           <HistoryList items={event.history} />
         </SectionCard>
       </aside>
 
+      {/* Điện thoại: thanh đáy thay tab đáy (Figma mobile) với Kết xuất báo cáo + Đăng bài, nút cao 48. */}
+      <div className="ev-bottom-bar ev-mobile-only">
+        <div className="ev-bottom-actions">
+          <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="xls" />} label="Kết xuất báo cáo" onClick={exportReport} />
+          {canPublish && <AppButton variant="success" leadingIcon={<SvgIcon name="globe" />} label="Đăng bài" onClick={openPublish} />}
+        </div>
+      </div>
+
       <EventDialog
         open={dialog === 'confirm'}
         onClose={() => setDialog(null)}
         tone="success"
-        icon={<GlobalOutlined />}
-        title="Đăng bài tổng hợp"
-        description="Bài đã được phê duyệt. Sau khi đăng, người dùng xem được bài tại trang sự kiện và tra cứu trong mục Tin tức › Tổng hợp sự kiện."
+        icon={<SvgIcon name="globe-30" size={30} />}
+        width={560}
+        // Sheet điện thoại (Figma mobile) khác hộp máy tính: tiêu đề đủ, không mô tả, chọn lại thời điểm + vị trí hiển thị.
+        title={touch ? 'Đăng bài tổng hợp sự kiện' : 'Đăng bài tổng hợp'}
+        description={
+          touch
+            ? undefined
+            : 'Bài đã được phê duyệt. Sau khi đăng, người dùng xem được bài tại trang sự kiện và tra cứu trong mục Tin tức › Tổng hợp sự kiện.'
+        }
         confirmLabel="Đăng bài"
-        confirmIcon={<GlobalOutlined />}
+        confirmIcon={<SvgIcon name="globe" />}
         onConfirm={() => {
+          if (when === 'schedule' && !at) return message.warning('Chọn thời điểm hẹn giờ đăng')
           onPublished()
           setDialog('done')
         }}
       >
+        {touch ? (
+          <>
+            <PublishTime when={when} onWhen={setWhen} at={at} onAt={setAt} label="Thời điểm đăng" />
+            <fieldset className="ev-publish-time">
+              <legend>Vị trí hiển thị</legend>
+              <Checkbox.Group
+                className="ev-radio-col"
+                value={places}
+                onChange={(v) => setPlaces(v as string[])}
+                options={[
+                  { value: 'event', label: 'Trang chi tiết sự kiện' },
+                  { value: 'news', label: 'Tin tức › Tổng hợp sự kiện' },
+                  { value: 'home', label: 'Khối nổi bật trang chủ' },
+                ]}
+              />
+            </fieldset>
+          </>
+        ) : (
         <dl className="ev-kv">
           <div>
             <dt>Thời điểm đăng</dt>
@@ -196,25 +235,27 @@ export function SummaryTab({ event, onPublished }: { event: EventItem; onPublish
             <dd>{event.checkedIn ?? 0} doanh nghiệp</dd>
           </div>
         </dl>
+        )}
       </EventDialog>
 
       <EventDialog
         open={dialog === 'done'}
         onClose={() => setDialog(null)}
         tone="success"
-        icon={<CheckOutlined />}
+        icon={<SvgIcon name="check-30" size={30} />}
+        width={560}
         title="Đăng bài thành công"
         description="Bài đăng tổng hợp sự kiện thành công."
         actions={
           <>
-            <AppButton variant="primary-outline" block leadingIcon={<UnorderedListOutlined />} label="Về danh sách" href={EVENTS_PATH} />
+            <AppButton variant="primary-outline" block leadingIcon={<SvgIcon name="list" />} label="Về danh sách" href={EVENTS_PATH} />
             {/* ponytail: trang bài trên Cổng chưa dựng, link sẽ ra 404 cho tới khi có mục Tổng hợp sự kiện. */}
-            <AppButton block leadingIcon={<EyeOutlined />} label="Xem bài đăng" href={url} />
+            <AppButton block leadingIcon={<SvgIcon name="eye" />} label="Xem bài đăng" href={url} />
           </>
         }
       >
         <div className="ev-url">
-          <GlobalOutlined />
+          <SvgIcon name="globe" />
           <span>{url}</span>
           <button type="button" onClick={copy}>
             Sao chép
@@ -232,7 +273,7 @@ export function DocList({ docs }: { docs: { name: string; size: string }[] }) {
     <ul className="ev-docs">
       {docs.map((d) => (
         <li key={d.name}>
-          <FileTextOutlined />
+          <SvgIcon name="file-18" size={18} />
           <span className="ev-doc-name">{d.name}</span>
           <span className="ev-muted">{d.size}</span>
           {/* ponytail: dữ liệu mẫu chưa có tệp thật; có API thì đổi thành link tải. */}
@@ -241,7 +282,13 @@ export function DocList({ docs }: { docs: { name: string; size: string }[] }) {
             variant="primary-outline"
             className="ev-icon-btn"
             aria-label={`Tải ${d.name}`}
-            leadingIcon={<DownloadOutlined />}
+            // Máy tính: download 16 trong nút viền; điện thoại CSS bỏ khung nút, hiện bản 18px (Figma mobile).
+            leadingIcon={
+              <>
+                <SvgIcon name="download" className="ev-desktop-icon" />
+                <SvgIcon name="download-18" size={18} className="ev-mobile-icon" />
+              </>
+            }
             onClick={() => message.info('Tệp mẫu, chưa có tệp để tải')}
           />
         </li>

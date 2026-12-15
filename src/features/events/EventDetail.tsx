@@ -6,29 +6,18 @@
  * - Nút ở dải tiêu đề đổi theo trạng thái: nháp/từ chối → Xoá, Cập nhật, Gửi phê duyệt; chờ đăng → Đăng tải;
  *   đã đăng → Xem trên Cổng, In, Kết xuất Excel.
  * - Tab: Thông tin sự kiện / Doanh nghiệp đăng ký – tham dự / Bài tổng hợp (2 tab sau chỉ có khi đã đăng).
- *   Tab đang chọn đọc từ ?tab= để link từ danh sách mở thẳng đúng tab.
+ *   Tab đang chọn đọc từ ?tab= để link từ danh sách mở thẳng đúng tab. Điện thoại: Segmented thay Tabs (Figma mobile),
+ *   cùng state, CSS chọn cái hiện.
  */
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import {
-  BankOutlined,
-  ClockCircleOutlined,
-  DeleteOutlined,
-  EditOutlined,
-  EnvironmentOutlined,
-  EyeOutlined,
-  FileExcelOutlined,
-  GlobalOutlined,
-  PrinterOutlined,
-  SendOutlined,
-  TeamOutlined,
-} from '@ant-design/icons'
 import { FORMAT_LABEL, PHASE_META, STATUS_META, SUMMARY_META } from '@/core/services/events'
 import type { EventItem, EventStatus } from '@/core/types/event'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
-import { App, Tabs } from '@/shared/components/ui/antd'
+import { App, Segmented, Tabs } from '@/shared/components/ui/antd'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
 import { EVENTS_PATH, EventShell } from '@/features/events/EventShell'
 import { AgendaTable, CoverPlaceholder, EventSteps, EvTag, HistoryList, InfoGrid } from '@/features/events/parts'
 import { EventActionDialogs, type EventActionTarget } from '@/features/events/EventActions'
@@ -72,51 +61,58 @@ export function EventDetail({ event: initial, initialTab = 'info' }: { event: Ev
   const actions =
     event.status === 'draft' || event.status === 'rejected' ? (
       <>
-        <AppButton variant="danger-outline" leadingIcon={<DeleteOutlined />} label="Xoá" onClick={() => setTarget({ kind: 'delete', event })} />
-        <AppButton variant="primary-outline" leadingIcon={<EditOutlined />} label="Cập nhật" href={`${EVENTS_PATH}/${event.id}/sua`} />
+        <AppButton variant="danger-outline" leadingIcon={<SvgIcon name="trash" />} label="Xoá" onClick={() => setTarget({ kind: 'delete', event })} />
+        <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="edit" />} label="Cập nhật" href={`${EVENTS_PATH}/${event.id}/sua`} />
         <AppButton
-          leadingIcon={<SendOutlined />}
+          leadingIcon={<SvgIcon name="send" />}
           label={event.status === 'rejected' ? 'Gửi phê duyệt lại' : 'Gửi phê duyệt'}
           onClick={() => setTarget({ kind: 'submit', event })}
         />
       </>
     ) : event.status === 'approved' ? (
-      <AppButton variant="success" leadingIcon={<GlobalOutlined />} label="Đăng tải" onClick={() => setTarget({ kind: 'publish', event })} />
+      <AppButton variant="success" leadingIcon={<SvgIcon name="globe" />} label="Đăng tải" onClick={() => setTarget({ kind: 'publish', event })} />
     ) : live ? (
       <>
         <AppButton
           variant="primary-outline"
-          leadingIcon={<EyeOutlined />}
+          leadingIcon={<SvgIcon name="eye" />}
           label="Xem trên Cổng"
           onClick={() => message.info('Trang sự kiện công khai chưa dựng')}
         />
-        <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<PrinterOutlined />} label="In" onClick={() => window.print()} />
+        <AppButton className="ev-desktop-only" variant="primary-outline" leadingIcon={<SvgIcon name="print" />} label="In" onClick={() => window.print()} />
         {/* In / Kết xuất Excel ẩn trên điện thoại (Figma mobile không có), giữ Xem trên Cổng. */}
         <AppButton
           className="ev-desktop-only"
           variant="primary-outline"
-          leadingIcon={<FileExcelOutlined />}
+          leadingIcon={<SvgIcon name="xls" />}
           label="Kết xuất Excel"
           onClick={() => message.info('Danh sách doanh nghiệp sẽ kết xuất khi có API')}
         />
       </>
     ) : null
 
-  const stats: [string, React.ReactNode][] = [
+  // Phần tử thứ 3 (tuỳ chọn) là class của giá trị: "Đã check-in" tô xanh lá như Figma.
+  const stats: [string, React.ReactNode, string?][] = [
     ['Đã đăng ký', event.status === 'finished' ? `${event.registered} DN` : `${event.registeredPeople ?? event.registered}/${event.capacity}`],
     event.status === 'finished'
-      ? ['Đã check-in', event.checkedIn !== undefined ? `${event.checkedIn} DN · ${((event.checkedIn / Math.max(event.registered, 1)) * 100).toFixed(1).replace('.', ',')}%` : '—']
+      ? ['Đã check-in', event.checkedIn !== undefined ? `${event.checkedIn} DN · ${((event.checkedIn / Math.max(event.registered, 1)) * 100).toFixed(1).replace('.', ',')}%` : '—', 'is-success']
       : ['Check-in', event.checkinNote],
     ['Lượt xem', event.views ?? 0],
     ['Bài tổng hợp', event.status === 'finished' ? SUMMARY_META[event.summary].label.replace('Chưa tạo bài', 'Chưa tạo') : 'Sau khi kết thúc'],
   ]
 
   const registeredLabel = event.status === 'finished' ? 'Doanh nghiệp tham dự' : 'Doanh nghiệp đăng ký'
+  const attendeeCount = event.status === 'finished' ? event.registered : (event.registeredPeople ?? event.registered)
+  const changeTab = (k: EventTab) => {
+    setTab(k)
+    // Giữ tab trên URL để tải lại / chia sẻ link vẫn đúng tab, không thêm lịch sử trình duyệt.
+    router.replace(`?tab=${k}`, { scroll: false })
+  }
   const tabs = [
     { key: 'info', label: 'Thông tin sự kiện' },
     ...(live
       ? [
-          { key: 'attendees', label: `${registeredLabel} (${event.status === 'finished' ? event.registered : (event.registeredPeople ?? event.registered)})` },
+          { key: 'attendees', label: `${registeredLabel} (${attendeeCount})` },
           {
             key: 'summary',
             label:
@@ -139,7 +135,7 @@ export function EventDetail({ event: initial, initialTab = 'info' }: { event: Ev
   return (
     <EventShell
       title="Chi tiết sự kiện"
-      crumbs={[{ name: 'Quản lý sự kiện', href: EVENTS_PATH }, { name: 'Chi tiết' }]}
+      crumbs={[{ name: 'Quản lý sự kiện', href: EVENTS_PATH }, { name: 'Chi tiết sự kiện' }]}
       actions={actions}
     >
       {/* Chưa đăng: thanh bước nằm trên thẻ sự kiện (Figma "Chi tiết – Từ chối"); đã đăng: nằm trong thẻ. */}
@@ -156,25 +152,25 @@ export function EventDetail({ event: initial, initialTab = 'info' }: { event: Ev
             <h2 className="ev-hero-title">{event.title}</h2>
             <ul className="ev-hero-meta">
               <li>
-                <ClockCircleOutlined /> {event.timeText ?? 'Chưa xác định thời gian'}
+                <SvgIcon name="clock-14" size={14} /> {event.timeText ?? 'Chưa xác định thời gian'}
               </li>
               {event.location && (
                 <li>
-                  <EnvironmentOutlined /> {event.location}
+                  <SvgIcon name="pin-14" size={14} /> {event.location}
                 </li>
               )}
               <li>
-                <BankOutlined /> {live ? event.organizer : `Ban tổ chức: ${event.organizer}`}
+                <SvgIcon name="building-14" size={14} /> {live ? event.organizer : `Ban tổ chức: ${event.organizer}`}
               </li>
             </ul>
           </div>
         </div>
         {live && (
           <dl className="ev-hero-stats">
-            {stats.map(([k, v]) => (
+            {stats.map(([k, v, cls]) => (
               <div key={k}>
                 <dt>{k}</dt>
-                <dd>{v}</dd>
+                <dd className={cls}>{v}</dd>
               </div>
             ))}
           </dl>
@@ -183,22 +179,30 @@ export function EventDetail({ event: initial, initialTab = 'info' }: { event: Ev
       </section>
 
       {live && (
-        <Tabs
-          className="ev-tabs"
-          activeKey={tab}
-          onChange={(k) => {
-            setTab(k as EventTab)
-            // Giữ tab trên URL để tải lại / chia sẻ link vẫn đúng tab, không thêm lịch sử trình duyệt.
-            router.replace(`?tab=${k}`, { scroll: false })
-          }}
-          items={tabs}
-        />
+        <>
+          <Tabs className="ev-tabs ev-desktop-only" activeKey={tab} onChange={(k) => changeTab(k as EventTab)} items={tabs} />
+          {/* Điện thoại: tab là Segmented nhãn ngắn (Figma mobile), cùng state nên chỉ CSS chọn bản hiện. */}
+          <div className="ev-seg ev-mobile-only">
+            <Segmented
+              block
+              value={tab}
+              onChange={(k) => changeTab(k as EventTab)}
+              options={[
+                { value: 'info', label: 'Thông tin' },
+                { value: 'attendees', label: `${event.status === 'finished' ? 'Tham dự' : 'Đăng ký'} (${attendeeCount})` },
+                { value: 'summary', label: 'Bài tổng hợp', disabled: event.status !== 'finished' },
+              ]}
+            />
+          </div>
+        </>
       )}
 
       {tab === 'info' && (
-        <div className="ev-layout">
+        // Chưa đăng (Figma "Chi tiết – Từ chối"): cột bên 380 như form; đã đăng: 340 (mặc định .ev-layout).
+        <div className={`ev-layout${live ? '' : ' is-aside-380'}`}>
           <div className="ev-main">
-            <SectionCard title="Thông tin sự kiện" className="ev-card">
+            {/* is-tight: Figma mobile đệm trên thân khối 8px cho khối thông tin / mô tả / tình hình đăng ký. */}
+            <SectionCard title="Thông tin sự kiện" className="ev-card is-tight">
               <InfoGrid
                 items={[
                   ['Loại sự kiện', event.type],
@@ -211,7 +215,7 @@ export function EventDetail({ event: initial, initialTab = 'info' }: { event: Ev
                 ]}
               />
             </SectionCard>
-            <SectionCard title="Mô tả và chương trình" className="ev-card">
+            <SectionCard title="Mô tả và chương trình" className="ev-card is-tight">
               <p className="ev-desc">{event.description || 'Chưa có mô tả.'}</p>
               <AgendaTable items={event.agenda} />
             </SectionCard>
@@ -223,7 +227,7 @@ export function EventDetail({ event: initial, initialTab = 'info' }: { event: Ev
           </div>
           <aside className="ev-aside">
             {live && event.capacity > 0 && (
-              <SectionCard title="Tình hình đăng ký" className="ev-card">
+              <SectionCard title="Tình hình đăng ký" className="ev-card is-tight">
                 <div className="ev-progress-head">
                   <span>
                     {filled}/{event.capacity} chỗ · {event.registered} doanh nghiệp
@@ -246,9 +250,9 @@ export function EventDetail({ event: initial, initialTab = 'info' }: { event: Ev
                 <AppButton
                   variant="primary-outline"
                   block
-                  leadingIcon={<TeamOutlined />}
+                  leadingIcon={<SvgIcon name="users" />}
                   label={`Xem ${registeredLabel.toLowerCase()}`}
-                  onClick={() => setTab('attendees')}
+                  onClick={() => changeTab('attendees')}
                 />
               </SectionCard>
             )}

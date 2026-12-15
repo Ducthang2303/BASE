@@ -14,20 +14,6 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import {
-  DeleteOutlined,
-  EditOutlined,
-  EnvironmentOutlined,
-  ExclamationCircleOutlined,
-  EyeOutlined,
-  GlobalOutlined,
-  InfoCircleOutlined,
-  LeftOutlined,
-  PlusOutlined,
-  RightOutlined,
-  SaveOutlined,
-  SendOutlined,
-} from '@ant-design/icons'
 import { EVENT_OPTIONS, FORMAT_LABEL } from '@/core/services/events'
 import type { EventAgendaItem, EventFormat, EventItem } from '@/core/types/event'
 import { AppButton } from '@/shared/components/ui/AppButton'
@@ -38,6 +24,7 @@ import { AppTextarea } from '@/shared/components/ui/AppTextarea'
 import { FormField } from '@/shared/components/ui/FormField'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
 import { App, Radio, Switch } from '@/shared/components/ui/antd'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
 import { EVENTS_PATH, EventShell } from '@/features/events/EventShell'
 import { EventBrief, EventDialog } from '@/features/events/EventDialog'
 import { EventSteps, UploadBox } from '@/features/events/parts'
@@ -161,6 +148,7 @@ export function EventForm({ event }: { event?: EventItem }) {
           <EventSteps
             steps={['Thông tin chung', 'Thời gian, địa điểm, đăng ký', 'Nội dung và gửi']}
             current={step - 1}
+            legend
           />
         </div>
       </div>
@@ -176,7 +164,8 @@ export function EventForm({ event }: { event?: EventItem }) {
               <AppInput label="Đơn vị phối hợp" placeholder="Nhập đơn vị phối hợp (nếu có)" value={v.coordinator} onChange={(x) => set('coordinator', x)} />
             </div>
             <AppSelect label="Đối tượng tham dự" multiple placeholder="Chọn đối tượng: DNNVV, hộ kinh doanh, HTX…" options={opts(EVENT_OPTIONS.audience)} value={v.audience} onChange={(x) => set('audience', (x as string[] | null) ?? [])} />
-            <AppTextarea label="Mô tả ngắn" required rows={3} maxLength={300} showCount placeholder="Tối đa 300 ký tự, hiển thị trên danh sách sự kiện" value={v.summary} onChange={(x) => set('summary', x)} errorMessage={errors.summary} />
+            {/* Figma không có bộ đếm ký tự; maxLength vẫn chặn quá 300. */}
+            <AppTextarea label="Mô tả ngắn" required rows={3} maxLength={300} placeholder="Tối đa 300 ký tự, hiển thị trên danh sách sự kiện" value={v.summary} onChange={(x) => set('summary', x)} errorMessage={errors.summary} />
           </SectionCard>
 
           <SectionCard title="Thời gian và địa điểm" className={`ev-card ev-o-2${hidden(2)}`} bodyClassName="ev-fields">
@@ -187,10 +176,10 @@ export function EventForm({ event }: { event?: EventItem }) {
             <FormField id="ev-format" label="Hình thức" required errorMessage={errors.format}>
               <Radio.Group id="ev-format" value={v.format} onChange={(e) => set('format', e.target.value)} options={Object.entries(FORMAT_LABEL).map(([value, label]) => ({ value, label }))} />
             </FormField>
-            <AppInput label="Địa điểm tổ chức" leadingIcon={<EnvironmentOutlined />} placeholder="Nhập địa chỉ (bắt buộc với hình thức trực tiếp, kết hợp)" value={v.location} onChange={(x) => set('location', x)} />
+            <AppInput label="Địa điểm tổ chức" leadingIcon={<SvgIcon name="pin" />} placeholder="Nhập địa chỉ (bắt buộc với hình thức trực tiếp, kết hợp)" value={v.location} onChange={(x) => set('location', x)} />
             {/* Đường dẫn họp chỉ có ý nghĩa với trực tuyến / kết hợp: trực tiếp thì ẩn cho gọn form. */}
             {v.format !== 'offline' && (
-              <AppInput label="Đường dẫn họp trực tuyến" leadingIcon={<GlobalOutlined />} placeholder="Nhập đường dẫn (bắt buộc với hình thức trực tuyến, kết hợp)" value={v.link} onChange={(x) => set('link', x)} />
+              <AppInput label="Đường dẫn họp trực tuyến" leadingIcon={<SvgIcon name="globe" />} placeholder="Nhập đường dẫn (bắt buộc với hình thức trực tuyến)" value={v.link} onChange={(x) => set('link', x)} />
             )}
           </SectionCard>
 
@@ -201,31 +190,35 @@ export function EventForm({ event }: { event?: EventItem }) {
 
           <SectionCard title="Chương trình sự kiện" className={`ev-card ev-o-6${hidden(3)}`}>
             <div className="ev-agenda-edit">
-              <div className="ev-agenda-head" aria-hidden="true">
-                <span>Thời gian</span>
-                <span>Nội dung</span>
-                <span>Người trình bày</span>
-                <span />
-              </div>
-              {v.agenda.map((row, i) => (
-                <div key={i} className="ev-agenda-row">
-                  <AppInput aria-label="Thời gian" placeholder="hh:mm – hh:mm" value={row.time} onChange={(x) => setAgenda(i, { time: x })} />
-                  <AppInput aria-label="Nội dung" placeholder="Nhập nội dung" value={row.content} onChange={(x) => setAgenda(i, { content: x })} />
-                  <AppInput aria-label="Người trình bày" placeholder="Nhập tên" value={row.speaker} onChange={(x) => setAgenda(i, { speaker: x })} />
-                  <AppButton
-                    size="sm"
-                    variant="danger-outline"
-                    className="ev-icon-btn"
-                    aria-label="Xoá dòng"
-                    leadingIcon={<DeleteOutlined />}
-                    onClick={() => set('agenda', v.agenda.filter((_, j) => j !== i))}
-                  />
+              {/* Khung viền bo 6px bao đầu cột + các dòng như bảng của Figma desktop. */}
+              <div className="ev-agenda-box">
+                <div className="ev-agenda-head" aria-hidden="true">
+                  <span>Thời gian</span>
+                  <span>Nội dung</span>
+                  <span>Người trình bày</span>
+                  <span />
                 </div>
-              ))}
+                {v.agenda.map((row, i) => (
+                  <div key={i} className="ev-agenda-row">
+                    <AppInput aria-label="Thời gian" placeholder="hh:mm – hh:mm" value={row.time} onChange={(x) => setAgenda(i, { time: x })} />
+                    <AppInput aria-label="Nội dung" placeholder="Nhập nội dung" value={row.content} onChange={(x) => setAgenda(i, { content: x })} />
+                    <AppInput aria-label="Người trình bày" placeholder="Nhập tên" value={row.speaker} onChange={(x) => setAgenda(i, { speaker: x })} />
+                    {/* Figma: viền hồng #f3b6bf + icon đỏ (ev-icon-btn is-danger), không phải danger-outline viền đỏ đậm. */}
+                    <AppButton
+                      size="sm"
+                      variant="secondary-outline"
+                      className="ev-icon-btn is-danger"
+                      aria-label="Xoá dòng"
+                      leadingIcon={<SvgIcon name="trash" />}
+                      onClick={() => set('agenda', v.agenda.filter((_, j) => j !== i))}
+                    />
+                  </div>
+                ))}
+              </div>
               <AppButton
-                variant="primary-dashed"
+                variant="primary-outline"
                 block
-                leadingIcon={<PlusOutlined />}
+                leadingIcon={<SvgIcon name="plus" />}
                 label="Thêm dòng chương trình"
                 onClick={() => set('agenda', [...v.agenda, { time: '', content: '', speaker: '' }])}
               />
@@ -239,7 +232,7 @@ export function EventForm({ event }: { event?: EventItem }) {
 
         <aside className="ev-aside">
           <SectionCard title="Ảnh bìa" className={`ev-card ev-o-4${hidden(3)}`}>
-            <UploadBox title="Tải ảnh bìa" hint="Tỷ lệ 16:9, tối thiểu 1200×675 px, JPG/PNG" accept="image/png,image/jpeg" />
+            <UploadBox title="Tải ảnh bìa" hint="Tỷ lệ 16:9, tối thiểu 1200×675 px, JPG/PNG" accept="image/png,image/jpeg" height={180} cover />
           </SectionCard>
 
           <SectionCard title="Cấu hình đăng ký tham dự" className={`ev-card ev-o-3${hidden(2)}`} bodyClassName="ev-fields">
@@ -268,24 +261,24 @@ export function EventForm({ event }: { event?: EventItem }) {
 
       <div className="ev-bottom-bar">
         <p className={`ev-bottom-note${step === 3 ? '' : ' ev-step-hidden'}`}>
-          <InfoCircleOutlined /> Sự kiện chỉ hiển thị trên Cổng sau khi được Kiểm duyệt nội dung phê duyệt và Biên tập viên đăng tải.
+          <SvgIcon name="info" size={18} /> Sự kiện chỉ hiển thị trên Cổng sau khi được Kiểm duyệt nội dung phê duyệt và Biên tập viên đăng tải.
         </p>
         <div className="ev-bottom-actions ev-desktop-only">
           <AppButton variant="primary-outline" label="Huỷ" href={EVENTS_PATH} />
-          <AppButton variant="primary-outline" leadingIcon={<SaveOutlined />} label="Lưu nháp" onClick={saveDraft} />
-          <AppButton variant="primary-outline" leadingIcon={<EyeOutlined />} label="Xem trước" onClick={() => message.info('Lưu nháp để xem trước trang sự kiện')} />
-          <AppButton leadingIcon={<SendOutlined />} label="Gửi phê duyệt" onClick={submit} />
+          <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="save" />} label="Lưu nháp" onClick={saveDraft} />
+          <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="eye" />} label="Xem trước" onClick={() => message.info('Lưu nháp để xem trước trang sự kiện')} />
+          <AppButton leadingIcon={<SvgIcon name="send" />} label="Gửi phê duyệt" onClick={submit} />
         </div>
         <div className="ev-bottom-actions ev-mobile-only">
           {step === 2 ? (
-            <AppButton variant="primary-outline" leadingIcon={<LeftOutlined />} label="Quay lại" onClick={() => setStep(1)} />
+            <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="chevron-left" />} label="Quay lại" onClick={() => setStep(1)} />
           ) : (
-            <AppButton variant="primary-outline" leadingIcon={<SaveOutlined />} label="Lưu nháp" onClick={saveDraft} />
+            <AppButton variant="primary-outline" leadingIcon={<SvgIcon name="save" />} label="Lưu nháp" onClick={saveDraft} />
           )}
           {step < 3 ? (
-            <AppButton leadingIcon={<RightOutlined />} label="Tiếp tục" onClick={next} />
+            <AppButton leadingIcon={<SvgIcon name="chevron-right" />} label="Tiếp tục" onClick={next} />
           ) : (
-            <AppButton leadingIcon={<SendOutlined />} label="Gửi phê duyệt" onClick={submit} />
+            <AppButton leadingIcon={<SvgIcon name="send" />} label="Gửi phê duyệt" onClick={submit} />
           )}
         </div>
       </div>
@@ -294,7 +287,7 @@ export function EventForm({ event }: { event?: EventItem }) {
         open={dialog === 'invalid'}
         onClose={() => setDialog(null)}
         tone="danger"
-        icon={<ExclamationCircleOutlined />}
+        icon={<SvgIcon name="alert-30" size={30} />}
         title="Dữ liệu chưa hợp lệ"
         description="Thông tin sự kiện chưa hợp lệ. Bạn vui lòng kiểm tra lại thông tin."
         actions={
@@ -302,7 +295,7 @@ export function EventForm({ event }: { event?: EventItem }) {
             <AppButton variant="primary-outline" block label="Đóng" onClick={() => setDialog(null)} />
             <AppButton
               block
-              leadingIcon={<EditOutlined />}
+              leadingIcon={<SvgIcon name="edit" />}
               label="Chỉnh sửa"
               onClick={() => {
                 // Điện thoại: nhảy về bước đầu tiên có trường lỗi (máy tính thấy hết nên không đổi gì).
@@ -318,11 +311,11 @@ export function EventForm({ event }: { event?: EventItem }) {
       <EventDialog
         open={dialog === 'submit'}
         onClose={() => setDialog(null)}
-        icon={<SendOutlined />}
+        icon={<SvgIcon name="send-30" size={30} />}
         title="Gửi duyệt sự kiện?"
         description="Sự kiện sẽ được xem xét. Trong thời gian chờ phê duyệt, bạn không thể chỉnh sửa sự kiện."
         confirmLabel="Gửi phê duyệt"
-        confirmIcon={<SendOutlined />}
+        confirmIcon={<SvgIcon name="send" />}
         onConfirm={() => {
           message.success('Đã gửi phê duyệt sự kiện')
           router.push(EVENTS_PATH)

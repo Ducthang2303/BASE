@@ -10,12 +10,12 @@
  */
 
 import { useState } from 'react'
-import { DeleteOutlined, GlobalOutlined, SendOutlined } from '@ant-design/icons'
 import { FORMAT_LABEL, STATUS_META } from '@/core/services/events'
 import type { EventItem } from '@/core/types/event'
 import { AppInputDate } from '@/shared/components/ui/AppInputDate'
 import { AppTextarea } from '@/shared/components/ui/AppTextarea'
 import { Radio } from '@/shared/components/ui/antd'
+import { SvgIcon } from '@/shared/components/ui/SvgIcon'
 import { EventBrief, EventDialog } from '@/features/events/EventDialog'
 
 export type EventActionKind = 'submit' | 'publish' | 'delete'
@@ -56,11 +56,12 @@ export function EventActionDialogs({
       <EventDialog
         open={target?.kind === 'submit'}
         onClose={close}
-        icon={<SendOutlined />}
+        // Icon tròn 30px là bản vẽ riêng của Figma (phóng bản 16px sẽ dày nét); rộng hộp theo từng Figma.
+        icon={<SvgIcon name="send-30" size={30} />}
         title="Gửi duyệt sự kiện?"
         description="Sự kiện sẽ được xem xét. Trong thời gian chờ phê duyệt, bạn không thể chỉnh sửa sự kiện."
         confirmLabel="Gửi phê duyệt"
-        confirmIcon={<SendOutlined />}
+        confirmIcon={<SvgIcon name="send" />}
         onConfirm={done}
       >
         {ev && <EventBrief title={ev.title} meta={eventBriefMeta(ev)} />}
@@ -77,11 +78,12 @@ export function EventActionDialogs({
         open={target?.kind === 'publish'}
         onClose={close}
         tone="success"
-        icon={<GlobalOutlined />}
+        icon={<SvgIcon name="globe-30" size={30} />}
+        width={560}
         title="Đăng tải sự kiện lên Cổng?"
         description={`Sự kiện đã được phê duyệt${ev ? ` ngày ${ev.updatedAt}` : ''}. Sau khi đăng tải, doanh nghiệp có thể tra cứu và đăng ký tham dự.`}
         confirmLabel="Đăng tải"
-        confirmIcon={<GlobalOutlined />}
+        confirmIcon={<SvgIcon name="globe" />}
         onConfirm={done}
       >
         {ev && <EventBrief title={ev.title} meta={eventBriefMeta(ev)} />}
@@ -92,11 +94,12 @@ export function EventActionDialogs({
         open={target?.kind === 'delete'}
         onClose={close}
         tone="danger"
-        icon={<DeleteOutlined />}
+        icon={<SvgIcon name="trash-30" size={30} />}
+        width={480}
         title="Xoá sự kiện?"
         description="Thông tin sự kiện sẽ bị xóa và không thể khôi phục. Bạn chắc chắn muốn xóa sự kiện không?"
         confirmLabel="Xoá sự kiện"
-        confirmIcon={<DeleteOutlined />}
+        confirmIcon={<SvgIcon name="trash" />}
         onConfirm={done}
       >
         {ev && <EventBrief title={ev.title} meta={`${STATUS_META[ev.status].label} · cập nhật ${ev.updatedAt}`} />}
@@ -105,7 +108,10 @@ export function EventActionDialogs({
   )
 }
 
-/** Chọn "Đăng ngay" / "Hẹn giờ đăng" + ô ngày giờ; dùng cho đăng sự kiện và đăng bài tổng hợp. */
+/**
+ * Chọn "Đăng ngay" / "Hẹn giờ đăng" + ô ngày giờ; dùng cho đăng sự kiện và đăng bài tổng hợp.
+ * Figma: ô ngày nằm cùng hàng với radio "Hẹn giờ đăng" (rộng 200, xuống dòng khi cột hẹp như cột bên 340px).
+ */
 export function PublishTime({
   when,
   onWhen,
@@ -124,10 +130,12 @@ export function PublishTime({
       <legend>{label}</legend>
       <Radio.Group value={when} onChange={(e) => onWhen(e.target.value)} className="ev-radio-col">
         <Radio value="now">Đăng ngay</Radio>
-        <Radio value="schedule">Hẹn giờ đăng</Radio>
+        <div className="ev-publish-at">
+          <Radio value="schedule">Hẹn giờ đăng</Radio>
+          {/* Ô giờ hẹn chỉ bật khi chọn hẹn giờ: tránh nhập giờ rồi vẫn đăng ngay. */}
+          <AppInputDate showTime placeholder="dd/mm/yyyy hh:mm" value={at} onChange={onAt} disabled={when !== 'schedule'} />
+        </div>
       </Radio.Group>
-      {/* Ô giờ hẹn chỉ bật khi chọn hẹn giờ: tránh nhập giờ rồi vẫn đăng ngay. */}
-      <AppInputDate showTime placeholder="dd/mm/yyyy hh:mm" value={at} onChange={onAt} disabled={when !== 'schedule'} />
     </fieldset>
   )
 }
