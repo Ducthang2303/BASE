@@ -1,6 +1,6 @@
 /**
  * Tin tức cho Bạn đọc (/tin-tuc, /tin-tuc/[slug]): dữ liệu mẫu theo ảnh thiết kế "Danh sách tin" / "Chi tiết tin"
- * (web 1440, mobile 390). Dùng ở app/(marketing)/tin-tuc, features/news, sitemap.
+ * (web 1440, mobile 390). Dùng ở app/(marketing)/tin-tuc, features/tin-tuc, sitemap.
  * - NEWS: các tin viết tay theo ảnh + tin sinh thêm cho đủ số lượng từng chuyên mục (ảnh ghi 184, 256...).
  * - Các khối biên tập (Tin nổi bật, Tin xem nhiều, cột phải trang chi tiết) chọn theo slug như CMS ghim bài.
  * - "x tháng trước" tính lúc render phía server (trang revalidate theo giờ), không tính ở client để tránh lệch hydrate.

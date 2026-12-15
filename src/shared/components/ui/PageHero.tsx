@@ -12,7 +12,7 @@
  * @param hideBreadcrumb Ẩn breadcrumb khỏi mắt nhìn (Figma trang Sự kiện không có) nhưng vẫn giữ cho trình đọc màn hình + JSON-LD.
  * @param aside       Hình trang trí góc phải (aria-hidden), vd biểu đồ cột của trang Sự kiện; ẩn trên khổ hẹp nếu chật.
  * @example
- *   <PageHero title="Giới thiệu" breadcrumb={[{ name: 'Trang chủ', path: '/' }, { name: 'Giới thiệu', path: '/about' }]} />
+ *   <PageHero title="Giới thiệu" breadcrumb={[{ name: 'Trang chủ', path: '/' }, { name: 'Giới thiệu', path: '/gioi-thieu' }]} />
  */
 
 import { Breadcrumb } from '@/shared/components/seo/Breadcrumb'

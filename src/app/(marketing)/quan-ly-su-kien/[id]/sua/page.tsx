@@ -5,7 +5,7 @@
 import { notFound } from 'next/navigation'
 import { getEvent } from '@/core/services/events'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { EventForm } from '@/features/events/EventForm'
+import { EventForm } from '@/features/su-kien/EventForm'
 
 type Props = { params: Promise<{ id: string }> }
 

@@ -6,7 +6,7 @@
 import { notFound } from 'next/navigation'
 import { getEvent } from '@/core/services/events'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { EventDetail, type EventTab } from '@/features/events/EventDetail'
+import { EventDetail, type EventTab } from '@/features/su-kien/EventDetail'
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ tab?: string }> }
 

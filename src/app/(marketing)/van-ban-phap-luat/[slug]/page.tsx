@@ -20,7 +20,7 @@ import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { PageHero } from '@/shared/components/ui/PageHero'
 import { FileList } from '@/shared/components/ui/FileList'
-import { HeroBars } from '@/features/legal-docs/HeroBars'
+import { HeroBars } from '@/features/van-ban-phap-luat/HeroBars'
 
 type Props = { params: Promise<{ slug: string }> }
 

@@ -11,7 +11,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getProcedureDetail, getSubmissionResult } from '@/core/services/procedures'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { ApplicationProgress } from '@/features/procedures/ApplicationProgress'
+import { ApplicationProgress } from '@/features/thu-tuc-hanh-chinh/ApplicationProgress'
 import { Breadcrumb } from '@/shared/components/seo/Breadcrumb'
 
 const LIST_PATH = '/thu-tuc-hanh-chinh'

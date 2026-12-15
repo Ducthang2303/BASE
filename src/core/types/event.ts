@@ -1,6 +1,6 @@
 /**
  * Kiểu dữ liệu quản lý sự kiện (Figma "Sự kiện · Biên tập viên"): sự kiện, chương trình, doanh nghiệp tham dự,
- * bài tổng hợp. Dùng ở core/services/events.ts và features/events/*.
+ * bài tổng hợp. Dùng ở core/services/events.ts và features/su-kien/*.
  * Chuỗi ngày giờ để sẵn dạng hiển thị (dd/mm/yyyy) vì dữ liệu đang là mẫu; có API thì đổi sang ISO + format lúc render.
  */
 

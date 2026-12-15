@@ -119,9 +119,9 @@ export const siteConfig = {
     // Tách 2 dòng đúng như Figma; để CSS tự xuống dòng thì vị trí ngắt đổi theo font.
     nameLines: ['Cục Phát triển doanh nghiệp tư nhân', 'và Kinh tế tập thể'],
   },
-  // ponytail: các route ngoài /about, /tin-tuc và các trang đã dựng chưa có trang → tạm ra 404; thêm trang thì giữ nguyên href.
+  // ponytail: các route ngoài /gioi-thieu, /tin-tuc và các trang đã dựng chưa có trang → tạm ra 404; thêm trang thì giữ nguyên href.
   nav: [
-    { href: '/about', label: 'Giới thiệu' },
+    { href: '/gioi-thieu', label: 'Giới thiệu' },
     // Không có danh mục thả xuống (user chốt 14/12). Mục Sự kiện vẫn vào được qua sheet "Thêm" (newsLinks).
     { href: '/tin-tuc', label: 'Tin tức' },
     // Menu 5 mục theo Figma Trang chủ / Giới thiệu (ảnh thiết kế user gửi 14/12): Văn bản pháp luật và
@@ -164,7 +164,7 @@ export const siteConfig = {
       {
         title: 'Thông tin',
         links: [
-          { href: '/about', label: 'Giới thiệu' },
+          { href: '/gioi-thieu', label: 'Giới thiệu' },
           { href: '/tin-tuc', label: 'Tin tức' },
           { href: '/van-ban-phap-luat', label: 'Văn bản pháp luật' },
           { href: '/nghien-cuu-thi-truong', label: 'Nghiên cứu thị trường' },

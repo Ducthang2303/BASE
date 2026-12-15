@@ -6,7 +6,7 @@
 import { notFound } from 'next/navigation'
 import { getEvent } from '@/core/services/events'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { SummaryForm } from '@/features/events/SummaryForm'
+import { SummaryForm } from '@/features/su-kien/SummaryForm'
 
 type Props = { params: Promise<{ id: string }> }
 

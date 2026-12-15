@@ -9,8 +9,8 @@ import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { getLegalDocs, LEGAL_DOCS_PATH } from '@/core/services/legal-docs'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { PageHero } from '@/shared/components/ui/PageHero'
-import { LegalDocList } from '@/features/legal-docs/LegalDocList'
-import { HeroBars } from '@/features/legal-docs/HeroBars'
+import { LegalDocList } from '@/features/van-ban-phap-luat/LegalDocList'
+import { HeroBars } from '@/features/van-ban-phap-luat/HeroBars'
 
 const DESCRIPTION =
   'Tra cứu, tìm kiếm các văn bản quy phạm pháp luật, văn bản hướng dẫn, văn bản chỉ đạo điều hành liên quan đến phát triển doanh nghiệp.'

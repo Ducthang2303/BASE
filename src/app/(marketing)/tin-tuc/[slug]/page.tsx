@@ -28,7 +28,7 @@ import { FileList } from '@/shared/components/ui/FileList'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { ShareButtons } from '@/shared/components/ui/ShareButtons'
 import { SvgIcon } from '@/shared/components/ui/SvgIcon'
-import { CategoryBox, KeywordList, NewsMiniCard, NewsTag, NewsThumb, SideNewsBox } from '@/features/news/NewsParts'
+import { CategoryBox, KeywordList, NewsMiniCard, NewsTag, NewsThumb, SideNewsBox } from '@/features/tin-tuc/NewsParts'
 
 type Props = { params: Promise<{ slug: string }> }
 

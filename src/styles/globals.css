@@ -640,7 +640,7 @@ img {
   color: #595959;
 }
 
-/* ===== features/e-form ===== */
+/* ===== features/bieu-mau ===== */
 /* Có màu dự phòng: class này cũng dùng ngoài builder, nơi không có biến --eform-*. */
 .eform-muted {
   color: var(--eform-text-tertiary, #8c8c8c);
@@ -2156,7 +2156,7 @@ button.eform-empty-step {
   filter: brightness(0.95);
 }
 
-/* ===== Trang Giới thiệu (features/about, app/(marketing)/about) ===== */
+/* ===== Trang Giới thiệu (features/gioi-thieu, app/(marketing)/gioi-thieu) ===== */
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 372px;
@@ -3011,7 +3011,7 @@ button.eform-empty-step {
   }
 }
 
-/* ===== Trang Sự kiện doanh nghiệp (app/(marketing)/su-kien, features/events/EventList) ===== */
+/* ===== Trang Sự kiện doanh nghiệp (app/(marketing)/su-kien, features/su-kien/EventList) ===== */
 /* PageHero có aside: biểu đồ cột trang trí đặt sát đáy góc phải dải đầu trang (Figma 580:3100). */
 .page-hero:has(> .page-hero-aside) {
   position: relative;
@@ -3354,7 +3354,7 @@ button.eform-empty-step {
   }
 }
 
-/* ===== Sự kiện cho Người dùng DNNVV (su-kien/danh-sach, su-kien/cua-toi, su-kien/[slug]; features/events) ===== */
+/* ===== Sự kiện cho Người dùng DNNVV (su-kien/danh-sach, su-kien/cua-toi, su-kien/[slug]; features/su-kien) ===== */
 /* PageHero có nút bên phải (actions). */
 .page-hero-row {
   display: flex;
@@ -5999,7 +5999,7 @@ button.eform-empty-step {
   }
 }
 
-/* ===== Quản lý sự kiện (features/events, route /quan-ly-su-kien) =====
+/* ===== Quản lý sự kiện (features/su-kien, route /quan-ly-su-kien) =====
    Màu, cỡ chữ lấy từ Figma "Sự kiện · Biên tập viên". Theme antd riêng (xanh #1458a8, ô cao 40px) đặt ở
    EventShell bằng ConfigProvider; ở đây chỉ style class ev-* của mình, không override .ant-*. */
 .site-main:has(> .ev-page) {
@@ -10311,7 +10311,7 @@ button.eform-empty-step {
   }
 }
 
-/* ===== Nộp hồ sơ (thu-tuc-hanh-chinh/[slug]/nop-ho-so + features/procedures/ApplicationForm) =====
+/* ===== Nộp hồ sơ (thu-tuc-hanh-chinh/[slug]/nop-ho-so + features/thu-tuc-hanh-chinh/ApplicationForm) =====
    Số đo theo Figma khung 1440px. Ô nhập/nút chỉnh bằng class riêng, không override .ant-*. */
 .site-main:has(> .application) {
   max-width: 1440px;
@@ -10582,7 +10582,7 @@ button.eform-empty-step {
   }
 }
 
-/* ----- Nộp hồ sơ, bước 2: bảng đính kèm (features/procedures/AttachmentForm) ----- */
+/* ----- Nộp hồ sơ, bước 2: bảng đính kèm (features/thu-tuc-hanh-chinh/AttachmentForm) ----- */
 .application-progress li.is-done .application-step-number {
   background: #08639d;
   color: #fff;
@@ -10732,7 +10732,7 @@ button.eform-empty-step {
   }
 }
 
-/* ----- Nộp hồ sơ, bước 3: kiểm tra (features/procedures/ReviewForm) ----- */
+/* ----- Nộp hồ sơ, bước 3: kiểm tra (features/thu-tuc-hanh-chinh/ReviewForm) ----- */
 .summary-grid.review-grid {
   margin: 0;
   font-size: 13px;
@@ -11020,7 +11020,7 @@ button.eform-empty-step {
   }
 }
 
-/* ===== Hồ sơ của tôi (app/(marketing)/ho-so-cua-toi + features/dossiers) ===== */
+/* ===== Hồ sơ của tôi (app/(marketing)/ho-so-cua-toi + features/ho-so) ===== */
 .site-main:has(> .dossiers) {
   max-width: none;
   padding: 0;
@@ -11804,7 +11804,7 @@ button.eform-empty-step {
   }
 }
 
-/* ===== Hồ sơ doanh nghiệp (features/enterprises/EnterpriseList), số đo theo Figma ===== */
+/* ===== Hồ sơ doanh nghiệp (features/ho-so-doanh-nghiep/EnterpriseList), số đo theo Figma ===== */
 .ent-body {
   display: flex;
   flex-direction: column;
@@ -12208,7 +12208,7 @@ button.eform-empty-step {
   color: #fff;
 }
 
-/* ===== Phản ánh, kiến nghị (features/feedback), số đo theo Figma ===== */
+/* ===== Phản ánh, kiến nghị (features/phan-anh-kien-nghi), số đo theo Figma ===== */
 /* .fb-web / .fb-mobile: chữ hoặc khối khác nhau giữa hai khổ, đổi bằng CSS để không lệch hydrate. */
 .fb-page .fb-mobile,
 .fb-mobile {
@@ -12750,7 +12750,7 @@ button.eform-empty-step {
   }
 }
 
-/* ----- Tab "Phản ánh của tôi" (features/feedback/MyFeedbackList) ----- */
+/* ----- Tab "Phản ánh của tôi" (features/phan-anh-kien-nghi/MyFeedbackList) ----- */
 .fb-list-filter {
   display: flex;
   flex-direction: column;
@@ -13113,7 +13113,7 @@ button.eform-empty-step {
   box-shadow: none !important;
 }
 
-/* ===== Quản trị: tiếp nhận, xử lý phản ánh (features/feedback/AdminFeedback*), số đo theo Figma ===== */
+/* ===== Quản trị: tiếp nhận, xử lý phản ánh (features/phan-anh-kien-nghi/AdminFeedback*), số đo theo Figma ===== */
 .fbq-body,
 .fbd-body {
   padding-top: 24px;
@@ -13604,7 +13604,7 @@ button.eform-empty-step {
   }
 }
 
-/* ===== Văn bản pháp luật (app/(marketing)/van-ban-phap-luat, features/legal-docs) — tiền tố .vb-* ===== */
+/* ===== Văn bản pháp luật (app/(marketing)/van-ban-phap-luat, features/van-ban-phap-luat) — tiền tố .vb-* ===== */
 /* Ảnh thiết kế "APED_VanBanPhapLuat" (web DS), "Văn bản pháp luật - mobile", "Chi tiết văn bản pháp luật - Web". */
 .vb-hero-bars {
   gap: 14px;
@@ -14308,7 +14308,7 @@ button.eform-empty-step {
   }
 }
 
-/* ===== Chương trình hỗ trợ DNNVV (ho-tro-doanh-nghiep/chuong-trinh-ho-tro, features/support-programs) — tiền tố .ct-* ===== */
+/* ===== Chương trình hỗ trợ DNNVV (ho-tro-doanh-nghiep/chuong-trinh-ho-tro, features/chuong-trinh-ho-tro) — tiền tố .ct-* ===== */
 /* Ảnh thiết kế "Chương trình hỗ trợ DNNVV" (web) và "Chương trình hỗ trợ - Mobile". */
 .ct-page .page-hero {
   padding: 56px 0 50px;
@@ -14623,7 +14623,7 @@ button.eform-empty-step {
   }
 }
 
-/* ===== Kết nối nhà cung cấp, đối tác (ho-tro-doanh-nghiep/ket-noi-doi-tac, features/partner-connect) — tiền tố .kn-* ===== */
+/* ===== Kết nối nhà cung cấp, đối tác (ho-tro-doanh-nghiep/ket-noi-doi-tac, features/ket-noi-doi-tac) — tiền tố .kn-* ===== */
 /* Ảnh thiết kế "Kết nối nhà cung cấp, đối tác" (web) và "Mobile - Kết nối nhà cung cấp, đối tác 2". */
 .kn-page .page-hero {
   padding: 24px 0 30px;
@@ -15276,7 +15276,7 @@ button.eform-empty-step {
   }
 }
 
-/* ===== Tin tức cho Bạn đọc (app/(marketing)/tin-tuc, features/news) — tiền tố .tt-* ===== */
+/* ===== Tin tức cho Bạn đọc (app/(marketing)/tin-tuc, features/tin-tuc) — tiền tố .tt-* ===== */
 /* Ảnh thiết kế "01 – Danh sách tin – Desktop 1440", "02 – Chi tiết tin – Desktop 1440", "03/04 – … – Mobile 390". */
 .tt-page {
   --tt-ink: #0f2b4f;

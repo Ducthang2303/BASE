@@ -1,5 +1,5 @@
 /**
- * Dữ liệu mẫu + nhãn trạng thái cho màn quản lý sự kiện (features/events, route /quan-ly-su-kien)
+ * Dữ liệu mẫu + nhãn trạng thái cho màn quản lý sự kiện (features/su-kien, route /quan-ly-su-kien)
  * và màn Kiểm duyệt nội dung (/phe-duyet-su-kien: sự kiện có `review` đang chờ duyệt).
  * - getEvents / getEvent: hiện trả dữ liệu mẫu theo Figma; có API thì gọi qua `api` (core/services/api.ts)
  *   với path khai báo trong API, giữ nguyên chữ ký hàm để màn hình không phải sửa.

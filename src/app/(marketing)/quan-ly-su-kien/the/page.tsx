@@ -3,7 +3,7 @@
  */
 
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { TagList } from '@/features/events/EventCatalogs'
+import { TagList } from '@/features/su-kien/EventCatalogs'
 
 export const metadata = buildMetadata({ title: 'Thẻ sự kiện', path: '/quan-ly-su-kien/the', noIndex: true })
 

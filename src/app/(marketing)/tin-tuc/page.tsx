@@ -17,10 +17,10 @@ import {
 } from '@/core/services/news'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { PageHero } from '@/shared/components/ui/PageHero'
-import { HeroBars } from '@/features/legal-docs/HeroBars'
-import { NewsBoard } from '@/features/news/NewsBoard'
-import { CategoryBox, KeywordBox, MostViewedBox } from '@/features/news/NewsParts'
-import { NewsletterBox } from '@/features/news/NewsletterBox'
+import { HeroBars } from '@/features/van-ban-phap-luat/HeroBars'
+import { NewsBoard } from '@/features/tin-tuc/NewsBoard'
+import { CategoryBox, KeywordBox, MostViewedBox } from '@/features/tin-tuc/NewsParts'
+import { NewsletterBox } from '@/features/tin-tuc/NewsletterBox'
 
 const DESCRIPTION =
   'Cập nhật thông tin về hoạt động, chính sách, chương trình và cơ hội hỗ trợ doanh nghiệp nhỏ và vừa.'

@@ -27,9 +27,9 @@ import { JsonLd } from '@/shared/components/seo/JsonLd'
 import { PageHero } from '@/shared/components/ui/PageHero'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
-import { DateBox, EventPill } from '@/features/events/EventParts'
-import { EventRegisterButton } from '@/features/events/EventRegisterButton'
-import { ReportShare, ShareLink } from '@/features/events/ReportShare'
+import { DateBox, EventPill } from '@/features/su-kien/EventParts'
+import { EventRegisterButton } from '@/features/su-kien/EventRegisterButton'
+import { ReportShare, ShareLink } from '@/features/su-kien/ReportShare'
 
 type Props = { params: Promise<{ slug: string }> }
 

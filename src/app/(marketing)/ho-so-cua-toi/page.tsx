@@ -7,7 +7,7 @@
 import { ProfileOutlined } from '@/shared/components/ui/icons'
 import { dossierDetail, getDossiers } from '@/core/services/dossiers'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { DossierList } from '@/features/dossiers/DossierList'
+import { DossierList } from '@/features/ho-so/DossierList'
 
 export const metadata = buildMetadata({
   title: 'Hồ sơ của tôi',

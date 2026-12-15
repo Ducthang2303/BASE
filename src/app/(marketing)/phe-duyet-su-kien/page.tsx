@@ -5,7 +5,7 @@
  */
 
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { ReviewList } from '@/features/events/ReviewList'
+import { ReviewList } from '@/features/su-kien/ReviewList'
 
 export const metadata = buildMetadata({ title: 'Phê duyệt sự kiện', path: '/phe-duyet-su-kien', noIndex: true })
 

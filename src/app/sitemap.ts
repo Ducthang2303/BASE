@@ -15,8 +15,8 @@ import { absoluteUrl } from '@/core/utils/helpers/seo-metadata'
 // Thêm route tĩnh mới vào đây. Sửa nội dung trang thì cập nhật lastModified (YYYY-MM-DD).
 const staticRoutes = [
   { path: '/', lastModified: '2026-12-14' },
-  { path: '/about', lastModified: '2026-12-14' },
-  { path: '/about/gioi-thieu-cuc', lastModified: '2026-12-14' },
+  { path: '/gioi-thieu', lastModified: '2026-12-14' },
+  { path: '/gioi-thieu/gioi-thieu-cuc', lastModified: '2026-12-14' },
   { path: '/su-kien', lastModified: '2026-12-14' },
   { path: '/su-kien/danh-sach', lastModified: '2026-12-14' },
   { path: '/ho-tro-doanh-nghiep/ho-so-doanh-nghiep', lastModified: '2026-12-15' },

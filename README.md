@@ -31,7 +31,7 @@ npm run lint
 ## Cấu trúc
 ```
 src/proxy.ts                  chạy core/guard/auth-guard cho route trong config.matcher
-src/app/(marketing)/          các trang: /, /about, /blog, /blog/[slug], /e-form, /e-form/[id]
+src/app/(marketing)/          các trang: /, /gioi-thieu, /tin-tuc, /tin-tuc/[slug], /bieu-mau, /bieu-mau/[id] (tên thư mục route và features: tiếng Việt không dấu, gạch ngang)
   thu-tuc-hanh-chinh/           page.tsx (danh sách) → [slug]/ (chi tiết) → [slug]/nop-ho-so/ (bước 1) → nop-ho-so/thanh-phan-ho-so/ (bước 2) → nop-ho-so/kiem-tra-ho-so/ (bước 3) → nop-ho-so/ket-qua/ (bước 4)
   ho-so-cua-toi/                page.tsx (tra cứu hồ sơ, dữ liệu mẫu)
 src/app/layout.tsx            root layout: metadataBase, font, AntdRegistry, GlobalLoader, JSON-LD
@@ -45,7 +45,7 @@ src/core/interceptors/        auth (Bearer + 401 → logout), loader, response-n
 src/core/guard/               auth-guard.ts (redirect /login)
 src/core/utils/constants/     auth.ts (TOKEN_KEY, USER_KEY, LOGIN_PATH)
 src/core/utils/helpers/       jwt, slugify, seo-metadata (buildMetadata), seo-schema (JSON-LD)
-src/features/                 Client Component theo tính năng: e-form/, procedures/ (form các bước nộp hồ sơ, tiến độ, lưu nháp), dossiers/ (hồ sơ của tôi)
+src/features/                 Client Component theo tính năng, tên thư mục trùng route: bieu-mau/, thu-tuc-hanh-chinh/ (form các bước nộp hồ sơ, tiến độ, lưu nháp), ho-so/ (hồ sơ của tôi), su-kien/, tin-tuc/...
 src/layouts/                  header/ (Header, Nav), footer/
 src/shared/components/ui/     cổng duy nhất dùng antd ('use client'), GlobalLoader
 src/shared/components/seo/    JsonLd, Breadcrumb
@@ -91,8 +91,8 @@ Token lưu ở cookie `APP_TOKEN_KEY` để `proxy.ts` đọc được.
 
 ## Thêm một trang chuẩn SEO
 
-1. Copy `src/app/(marketing)/about/gioi-thieu-cuc/page.tsx` (trang con có PageHero + breadcrumb) thành `src/app/(marketing)/lien-he/page.tsx`, bỏ các khối không cần.
-1. Copy `src/app/(marketing)/about/page.tsx` thành `src/app/(marketing)/lien-he/page.tsx`.
+1. Copy `src/app/(marketing)/gioi-thieu/gioi-thieu-cuc/page.tsx` (trang con có PageHero + breadcrumb) thành `src/app/(marketing)/lien-he/page.tsx`, bỏ các khối không cần.
+1. Copy `src/app/(marketing)/gioi-thieu/page.tsx` thành `src/app/(marketing)/lien-he/page.tsx`.
 2. Sửa metadata, luôn đi qua helper:
    ```ts
    export const metadata = buildMetadata({
@@ -106,7 +106,7 @@ Token lưu ở cookie `APP_TOKEN_KEY` để `proxy.ts` đọc được.
 5. (Tuỳ chọn) Thêm vào menu trong `siteConfig.nav` (`src/core/constants/site.ts`).
 
 ### Trang chi tiết / route động
-Copy `src/app/(marketing)/blog/[slug]/page.tsx`, trong đó đã có:
+Copy `src/app/(marketing)/tin-tuc/[slug]/page.tsx`, trong đó đã có:
 - `generateStaticParams`: prerender các slug.
 - `generateMetadata`: gọi `buildMetadata({ title, description, path })`, gọi `notFound()` nếu không có dữ liệu.
 - `<Breadcrumb items={[...]}>` từ `@/shared/components/seo/Breadcrumb`: vừa render UI vừa xuất JSON-LD BreadcrumbList.

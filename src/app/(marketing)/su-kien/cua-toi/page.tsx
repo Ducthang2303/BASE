@@ -1,6 +1,6 @@
 /**
  * Trang "/su-kien/cua-toi": Sự kiện của tôi (Figma 767:4154): sự kiện doanh nghiệp đã đăng ký, mã vé QR, check-in.
- * noIndex và không vào sitemap: nội dung riêng của tài khoản. Server Component; danh sách ở features/events/MyEventList.
+ * noIndex và không vào sitemap: nội dung riêng của tài khoản. Server Component; danh sách ở features/su-kien/MyEventList.
  * ponytail: chưa có đăng nhập thật → chưa chặn bằng authGuard; khi có thì thêm route vào matcher của proxy.
  */
 
@@ -8,8 +8,8 @@ import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { getEvents, todayString } from '@/core/services/public-events'
 import { PageHero } from '@/shared/components/ui/PageHero'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
-import { EventExportButtons } from '@/features/events/EventExportButtons'
-import { MyEventList } from '@/features/events/MyEventList'
+import { EventExportButtons } from '@/features/su-kien/EventExportButtons'
+import { MyEventList } from '@/features/su-kien/MyEventList'
 
 const PATH = '/su-kien/cua-toi'
 

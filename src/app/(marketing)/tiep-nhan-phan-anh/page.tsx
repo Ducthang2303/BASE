@@ -5,7 +5,7 @@
 
 import { getAdminFeedbacks } from '@/core/services/feedback-admin'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { AdminFeedbackList } from '@/features/feedback/AdminFeedbackList'
+import { AdminFeedbackList } from '@/features/phan-anh-kien-nghi/AdminFeedbackList'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { PageHero } from '@/shared/components/ui/PageHero'
 

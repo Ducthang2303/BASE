@@ -6,7 +6,7 @@
 import { notFound } from 'next/navigation'
 import { getEvent, isEventReview } from '@/core/services/events'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { ReviewDetail } from '@/features/events/ReviewDetail'
+import { ReviewDetail } from '@/features/su-kien/ReviewDetail'
 
 type Props = { params: Promise<{ id: string }> }
 

@@ -7,7 +7,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getAdminFeedback, getAdminFeedbacks } from '@/core/services/feedback-admin'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { AdminFeedbackDetail } from '@/features/feedback/AdminFeedbackDetail'
+import { AdminFeedbackDetail } from '@/features/phan-anh-kien-nghi/AdminFeedbackDetail'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { PageHero } from '@/shared/components/ui/PageHero'
 

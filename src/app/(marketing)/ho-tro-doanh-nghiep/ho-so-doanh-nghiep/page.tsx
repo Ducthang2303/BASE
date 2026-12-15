@@ -1,11 +1,11 @@
 /**
  * Trang "/ho-tro-doanh-nghiep/ho-so-doanh-nghiep": danh sách doanh nghiệp nhỏ và vừa cho bạn đọc
- * (Figma "MH - Hồ sơ doanh nghiệp"). Server Component; lọc/sắp xếp/phân trang ở features/enterprises.
+ * (Figma "MH - Hồ sơ doanh nghiệp"). Server Component; lọc/sắp xếp/phân trang ở features/ho-so-doanh-nghiep.
  */
 
 import { getEnterprises } from '@/core/services/enterprises'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { EnterpriseList } from '@/features/enterprises/EnterpriseList'
+import { EnterpriseList } from '@/features/ho-so-doanh-nghiep/EnterpriseList'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { PageHero } from '@/shared/components/ui/PageHero'
 

@@ -17,6 +17,12 @@ BẮT BUỘC đọc [docs/file-map.md](docs/file-map.md) trước khi sửa hay 
 (route, cấu hình, core, shared, features), để dùng lại thứ đã có, không viết trùng.
 Thêm, xoá hay đổi vai trò một file thì cập nhật `docs/file-map.md` cùng lúc.
 
+## Đặt tên thư mục
+- Thư mục route (`src/app/(marketing)/...`) và thư mục tính năng (`src/features/...`): tiếng Việt không dấu,
+  chữ thường, gạch ngang. Thư mục features trùng tên route chính của nó (`/tin-tuc` → `features/tin-tuc`).
+- `core`, `shared`, `layouts`, `config`, `styles` và tên file component (PascalCase) giữ tiếng Anh.
+- Đổi tên route đã public: thêm chuyển hướng 308 trong `redirects()` của `next.config.ts`, không giữ page rỗng.
+
 ## Gọi API
 - Path API khai báo trong `API` (`core/constants/api-endpoints.ts`), không viết URL trong component/service.
 - Luôn qua `api` (`core/services/api.ts`) hoặc `request()` (`core/services/http-client.ts`), không gọi `fetch` thẳng.

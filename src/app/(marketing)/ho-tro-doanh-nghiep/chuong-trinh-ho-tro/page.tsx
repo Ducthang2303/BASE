@@ -10,8 +10,8 @@ import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { getSupportPrograms, SUPPORT_PROGRAMS_PATH } from '@/core/services/support-programs'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { PageHero } from '@/shared/components/ui/PageHero'
-import { HeroBars } from '@/features/legal-docs/HeroBars'
-import { ProgramBoard } from '@/features/support-programs/ProgramBoard'
+import { HeroBars } from '@/features/van-ban-phap-luat/HeroBars'
+import { ProgramBoard } from '@/features/chuong-trinh-ho-tro/ProgramBoard'
 
 const DESCRIPTION = 'Tổng hợp các chương trình hỗ trợ doanh nghiệp nhỏ và vừa ở cấp trung ương và cấp địa phương.'
 

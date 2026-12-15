@@ -3,7 +3,7 @@
  */
 
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { FormatList } from '@/features/events/EventCatalogs'
+import { FormatList } from '@/features/su-kien/EventCatalogs'
 
 export const metadata = buildMetadata({ title: 'Hình thức tổ chức', path: '/quan-ly-su-kien/hinh-thuc', noIndex: true })
 

@@ -13,7 +13,7 @@ khác biệt web/app còn phải xử lý. Sửa code liên quan đến app thì
     Chỉ nộp lại khi đổi phần native (`android/`, `ios/`, plugin, icon, quyền).
   - Cần web chạy trên một domain thật (https) thì app mới có chỗ để mở.
 - **Không đóng gói web vào app (static export):** project dùng `proxy.ts` và route render trên
-  server (`/e-form/[id]`...), không chạy được với `output: 'export'`. Muốn đổi phải sửa route và
+  server (`/bieu-mau/[id]`...), không chạy được với `output: 'export'`. Muốn đổi phải sửa route và
   chuyển kiểm tra đăng nhập xuống client, ảnh hưởng SEO của web.
 - **Rủi ro cần biết:**
   - Tài liệu Capacitor ghi `server.url` chủ yếu cho lúc phát triển. Dùng chính thức thì mình tự

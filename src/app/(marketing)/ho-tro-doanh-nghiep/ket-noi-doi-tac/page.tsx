@@ -10,7 +10,7 @@ import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { getPartnerConnect, PARTNER_CONNECT_PATH } from '@/core/services/partner-connect'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
 import { PageHero } from '@/shared/components/ui/PageHero'
-import { PartnerConnect } from '@/features/partner-connect/PartnerConnect'
+import { PartnerConnect } from '@/features/ket-noi-doi-tac/PartnerConnect'
 
 const DESCRIPTION =
   'Tìm kiếm, kết nối và hợp tác với các nhà cung cấp, đối tác uy tín để mở rộng chuỗi giá trị, phát triển sản xuất kinh doanh.'

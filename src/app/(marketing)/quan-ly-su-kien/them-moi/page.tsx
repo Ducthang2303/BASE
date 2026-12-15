@@ -3,7 +3,7 @@
  */
 
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { EventForm } from '@/features/events/EventForm'
+import { EventForm } from '@/features/su-kien/EventForm'
 
 export const metadata = buildMetadata({ title: 'Thêm mới sự kiện', path: '/quan-ly-su-kien/them-moi', noIndex: true })
 

@@ -3,7 +3,7 @@
  * Bố cục: PageHero ("Chi tiết sự kiện" là chữ thường, <h1> là tên sự kiện trong khối đầu) → link quay lại →
  * khối đầu (ảnh bìa, nhãn, thông tin, số chỗ, EventActions) → 2 cột: trái Giới thiệu, Đối tượng, Chương trình,
  * Tài liệu, Liên hệ; phải Đăng ký tham dự + Sự kiện liên quan. Điện thoại: 1 cột.
- * Server Component; phần bấm được (đăng ký, lịch, thích, chia sẻ) là client island ở features/events.
+ * Server Component; phần bấm được (đăng ký, lịch, thích, chia sẻ) là client island ở features/su-kien.
  * revalidate 1 giờ: "hôm nay" (khoá/mở nút đăng ký theo hạn) tính lúc dựng trang, không đóng băng từ lúc build.
  */
 
@@ -38,9 +38,9 @@ import { eventSchema } from '@/core/utils/helpers/seo-schema'
 import { JsonLd } from '@/shared/components/seo/JsonLd'
 import { PageHero } from '@/shared/components/ui/PageHero'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
-import { DateBox, EventPill, EventStats, EventTags, STATUS_TONE } from '@/features/events/EventParts'
-import { EventActions } from '@/features/events/PublicEventActions'
-import { EventRegisterButton } from '@/features/events/EventRegisterButton'
+import { DateBox, EventPill, EventStats, EventTags, STATUS_TONE } from '@/features/su-kien/EventParts'
+import { EventActions } from '@/features/su-kien/PublicEventActions'
+import { EventRegisterButton } from '@/features/su-kien/EventRegisterButton'
 
 type Props = { params: Promise<{ slug: string }> }
 

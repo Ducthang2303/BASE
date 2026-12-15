@@ -4,7 +4,7 @@
  */
 
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { EventList } from '@/features/events/EventList'
+import { EventList } from '@/features/su-kien/EventList'
 
 export const metadata = buildMetadata({ title: 'Quản lý sự kiện', path: '/quan-ly-su-kien', noIndex: true })
 

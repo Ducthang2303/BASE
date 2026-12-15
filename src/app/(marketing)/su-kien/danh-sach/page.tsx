@@ -1,15 +1,15 @@
 /**
  * Trang "/su-kien/danh-sach": danh sách sự kiện cho Người dùng DNNVV (Figma 767:3246): bộ lọc bên trái,
  * tab Tất cả / Sự kiện của tôi, đăng ký tham dự ngay trên thẻ. Khác /su-kien (trang chung cho bạn đọc, 580:3100).
- * Server Component; phần tương tác ở features/events/DnEventList. revalidate 1 giờ để "hôm nay" (hạn đăng ký) không đóng băng.
+ * Server Component; phần tương tác ở features/su-kien/DnEventList. revalidate 1 giờ để "hôm nay" (hạn đăng ký) không đóng băng.
  */
 
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { getEvents, todayString } from '@/core/services/public-events'
 import { PageHero } from '@/shared/components/ui/PageHero'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
-import { DnEventList } from '@/features/events/DnEventList'
-import { EventExportButtons } from '@/features/events/EventExportButtons'
+import { DnEventList } from '@/features/su-kien/DnEventList'
+import { EventExportButtons } from '@/features/su-kien/EventExportButtons'
 
 const PATH = '/su-kien/danh-sach'
 

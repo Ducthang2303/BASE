@@ -1,5 +1,5 @@
 /**
- * Nội dung trang Giới thiệu Cổng (/about) và Giới thiệu Cục (/about/gioi-thieu-cuc).
+ * Nội dung trang Giới thiệu Cổng (/gioi-thieu) và Giới thiệu Cục (/gioi-thieu/gioi-thieu-cuc).
  * Văn bản lấy theo Figma (509:707, 766:7432); Figma ghi các phần này "cấu hình trên CMS".
  * Khi có API/CMS: thay thân các hàm get* bằng api.getDetail(...) (path khai báo trong API), giữ kiểu trả về
  * để trang không phải sửa.

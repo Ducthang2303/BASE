@@ -1,7 +1,7 @@
 /**
  * Dữ liệu mẫu cho các menu con của "Quản lý sự kiện" (Figma "Sự kiện · Biên tập viên · Menu con"):
  * doanh nghiệp tham dự, đơn vị tổ chức, hình thức tổ chức, thẻ sự kiện.
- * Dùng ở features/events/CompanyList.tsx và EventCatalogs.tsx.
+ * Dùng ở features/su-kien/CompanyList.tsx và EventCatalogs.tsx.
  * ponytail: dữ liệu cứng trả bản sao; có API thì gọi qua `api` (core/services/api.ts), giữ chữ ký hàm.
  */
 

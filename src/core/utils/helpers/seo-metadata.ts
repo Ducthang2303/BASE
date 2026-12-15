@@ -16,7 +16,7 @@ type BuildMetadataInput = {
   /** Bỏ trống ở trang chủ: title = tên site. Trang khác: "<title> | <tên site>". */
   title?: string
   description?: string
-  /** Đường dẫn tương đối, vd "/blog/abc". Bỏ trống thì không xuất canonical. */
+  /** Đường dẫn tương đối, vd "/tin-tuc/abc". Bỏ trống thì không xuất canonical. */
   path?: string
   image?: string
   noIndex?: boolean
