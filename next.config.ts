@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 // cacheComponents (mặc định của create-next-app 16.5) đã tắt: nó chặn Math.random()
 // trong createCache() của @ant-design/nextjs-registry khi prerender.
 const nextConfig: NextConfig = {
+  // Ẩn nút "N" (chỉ có khi chạy dev) ở góc trái dưới: che nội dung khi chụp ảnh đối chiếu thiết kế. Lỗi biên dịch/chạy vẫn hiện.
+  devIndicators: false,
   // Thư mục route đã đổi sang tên tiếng Việt không dấu (quy ước URL trong CLAUDE.md). Gom chuyển hướng URL cũ
   // về một chỗ, 308 (permanent) để link đã chia sẻ và kết quả Google chuyển sang URL mới, không ra 404.
   // Chạy trước khi tìm route nên không cần giữ thư mục page rỗng chỉ để gọi permanentRedirect.
