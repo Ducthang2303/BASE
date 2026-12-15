@@ -11862,3 +11862,494 @@ button.eform-empty-step {
   /* !important: antd đặt bóng bằng selector mạnh hơn class. */
   box-shadow: none !important;
 }
+
+/* ===== Quản trị: tiếp nhận, xử lý phản ánh (features/feedback/AdminFeedback*), số đo theo Figma ===== */
+.fbq-body,
+.fbd-body {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.fbq-heading {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: #10365f;
+}
+
+.fbq-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.fbq-stats > div {
+  padding: 8px 14px;
+  border: 1px solid #d5e2ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #5d738f;
+}
+
+.fbq-stats dd {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.fbq-stats dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5d738f;
+}
+
+.fbq-stats .is-pending dd {
+  color: #925800;
+}
+
+.fbq-stats .is-received dd {
+  color: #1458a8;
+}
+
+.fbq-stats .is-processing dd {
+  color: #5b34a8;
+}
+
+.fbq-stats .is-done dd {
+  color: #2e7d4f;
+}
+
+.fbq-stats .is-rejected dd {
+  color: #b42332;
+}
+
+.fb-pill.is-received {
+  background: #e4f0fc;
+  color: #1458a6;
+}
+
+.fbq-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px 180px 250px auto auto;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #d5e2ef;
+  border-radius: 10px;
+}
+
+.fbq-search > .ant-input-affix-wrapper,
+.fbq-search > .ant-select,
+.fbq-search > .ant-picker,
+.fbq-search > .ant-btn {
+  width: 100%;
+  height: 44px;
+}
+
+.fbq-export {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.fbq-card .section-card-body {
+  padding: 0;
+}
+
+.fbq-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #fff8e6;
+  color: #7a4d00;
+}
+
+.fbq-code {
+  font-weight: 700;
+  white-space: nowrap;
+  color: #1458a8;
+}
+
+.fbq-title strong,
+.fbq-title span {
+  display: block;
+}
+
+.fbq-title strong {
+  color: #10365f;
+}
+
+.fbq-title span {
+  font-size: 12px;
+  color: #6b8299;
+}
+
+.fbq-overdue {
+  font-weight: 700;
+  color: #b42332;
+}
+
+.fbq-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+/* Dòng đang chọn nền xanh rất nhạt như Figma (antd mặc định lấy màu chủ đạo đậm hơn). */
+.fbq-table .ant-table-tbody > tr.ant-table-row-selected > td {
+  /* !important: selector của antd (css-in-js) mạnh hơn. */
+  background: #f3f8fe !important;
+}
+
+/* Xanh lá của Figma, đậm hơn màu "green" preset của antd. */
+.fbq-body .ant-btn.ant-btn-color-green {
+  border-color: #b7dcc5;
+  color: #2e7d4f;
+}
+
+.fbq-cards {
+  display: none;
+}
+
+.fbq-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #6b8299;
+}
+
+.fbd-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.fbd-head h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  color: #10365f;
+}
+
+.fbd-head-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.fbd-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 20px;
+}
+
+.fbd-main,
+.fbd-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fbd-main .section-card-body {
+  padding: 16px 20px;
+}
+
+.fbd-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 0;
+}
+
+.fbd-info dt,
+.fbd-label {
+  font-size: 12px;
+  color: #6b8299;
+}
+
+.fbd-info dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  color: #10365f;
+}
+
+.fbd-label {
+  margin: 14px 0 2px;
+}
+
+.fbd-subject {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #10365f;
+}
+
+.fbd-content {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #f5f8fc;
+}
+
+.fbd-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d5e2ef;
+  border-radius: 6px;
+}
+
+.fbd-file > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #fdecee;
+  color: #c8102e;
+}
+
+.fbd-file > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fbd-file strong,
+.fbd-file small {
+  display: block;
+  font-size: 13px;
+}
+
+.fbd-file small,
+.fbd-history small {
+  font-size: 12px;
+  color: #6b8299;
+}
+
+.fbd-history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fbd-history li {
+  position: relative;
+  padding-left: 24px;
+}
+
+.fbd-history li::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #9fb8d6;
+}
+
+.fbd-history li:last-child::before {
+  background: #1458a8;
+}
+
+.fbd-history strong,
+.fbd-history small {
+  display: block;
+}
+
+.fbd-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #d5e2ef;
+  border-radius: 10px;
+}
+
+.fbd-box h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #10365f;
+}
+
+.fbd-box h2 span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1458a8;
+  font-size: 12px;
+  color: #fff;
+}
+
+.fbd-box h2.is-waiting {
+  color: #6b8299;
+}
+
+.fbd-box h2.is-waiting span {
+  background: #c9d3de;
+}
+
+.fbd-box .app-field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: #10365f;
+}
+
+.fbd-box .app-field .ant-select {
+  width: 100%;
+  height: 44px;
+}
+
+.fbd-upload {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px dashed #a9c2da;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  color: #1458a8;
+  cursor: pointer;
+}
+
+.fbd-upload input {
+  display: none;
+}
+
+.fbd-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fbd-buttons .ant-btn {
+  height: 40px;
+}
+
+.fbd-buttons .ant-btn:last-child {
+  grid-column: 1 / -1;
+}
+
+.fbd-note {
+  margin: 0;
+  font-size: 12px;
+  color: #6b8299;
+}
+
+/* Figma không vẽ bóng nút. !important: antd đặt bóng bằng selector mạnh hơn class. */
+.fbq-body .ant-btn,
+.fbd-body .ant-btn {
+  font-weight: 700;
+  box-shadow: none !important;
+}
+
+@media (max-width: 1100px) {
+  .fbq-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fbq-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fbq-search > .ant-input-affix-wrapper {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .fbq-body,
+  .fbd-body {
+    padding: 16px;
+  }
+
+  .fbq-table {
+    display: none;
+  }
+
+  .fbq-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 12px;
+    list-style: none;
+  }
+
+  .fbq-cards li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid #d5e2ef;
+    border-radius: 8px;
+  }
+
+  .fbq-cards p {
+    margin: 0;
+    font-size: 12px;
+    color: #526b80;
+  }
+
+  .fbq-card-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .fbq-card-head label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fbd-layout,
+  .fbd-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fbd-head h2 {
+    font-size: 17px;
+  }
+
+  .fbq-card .section-card-title,
+  .fbd-main .section-card-title {
+    text-transform: uppercase;
+  }
+}
+
+@media print {
+  .fbq-search,
+  .fbq-export,
+  .fbq-bulk,
+  .fbq-actions,
+  .fbd-side,
+  .fbd-head-actions {
+    display: none !important;
+  }
+}

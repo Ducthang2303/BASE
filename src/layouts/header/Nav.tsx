@@ -102,6 +102,7 @@ export function Nav() {
           const active =
             isActivePath(pathname, item.href) ||
             flattenLinks(item.children ?? []).some((c) => isActivePath(pathname, c.href)) ||
+            (item.href === '/ho-tro-doanh-nghiep' && isActivePath(pathname, '/tiep-nhan-phan-anh')) ||
             (item.href === '/blog' && siteConfig.newsLinks.some((l) => isActivePath(pathname, l.href)))
           return (
             <li key={item.href} className={`main-nav-item${item.children ? ' has-children' : ''}`}>

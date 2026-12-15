@@ -30,3 +30,25 @@ export type FeedbackItem = {
   isNew?: boolean
   reply?: { by: string; date: string; text: string }
 }
+
+/** Trạng thái phía quản trị có thêm bước "Đã tiếp nhận". */
+export type AdminFeedbackStatus = FeedbackStatus | 'received'
+
+export type AdminFeedback = {
+  code: string
+  title: string
+  content: string
+  sender: string
+  company: string
+  email: string
+  phone: string
+  address: string
+  field: string
+  agency: string
+  /** `DD/MM/YYYY` */
+  sentDate: string
+  sentTime: string
+  deadline: string
+  status: AdminFeedbackStatus
+  attachment: { name: string; size: string }
+}
