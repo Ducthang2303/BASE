@@ -425,8 +425,7 @@ export function ReportList({ config, data }: { config: ReportConfig; data: Data 
         title={sheetTab === 'quick' ? config.quickSheetTitle : 'Tìm kiếm nâng cao'}
         closable={{ placement: 'end' }}
         className="br-sheet"
-        // Giống bảng lọc Hồ sơ doanh nghiệp: thanh tab đáy vẫn thấy được dưới bảng.
-        rootStyle={{ bottom: 'calc(var(--tabbar-height) + env(safe-area-inset-bottom))' }}
+        // Figma Báo cáo ngành / thị trường: bảng lọc phủ cả thanh tab đáy (khác bảng lọc Hồ sơ doanh nghiệp để thanh tab hiện dưới bảng).
         styles={{ wrapper: { borderRadius: '20px 20px 0 0', overflow: 'hidden', maxHeight: '100%' } }}
       >
         {sheet && (
