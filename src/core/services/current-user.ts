@@ -16,6 +16,9 @@ export const CURRENT_DN_USER = {
   company: CURRENT_COMPANY.name,
 }
 
+/** Số thông báo chưa đọc trên chuông header (ảnh thiết kế: badge đỏ "3"). ponytail: chưa có API thông báo. */
+export const DEMO_NOTIFICATION_COUNT = 3
+
 /** Thông tin liên hệ điền sẵn vào biểu mẫu phản ánh (dữ liệu mẫu theo Figma). */
 export const CURRENT_DN_CONTACT = {
   email: 'an.nguyen@anphu.example.vn',

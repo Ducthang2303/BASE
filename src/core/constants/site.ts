@@ -25,8 +25,11 @@ export type NavLink = {
   children?: NavLink[]
 }
 
-/** Mục menu chính; có children thì hiện danh mục thả xuống (desktop) / bottom sheet (điện thoại). */
-export type NavItem = NavLink
+/**
+ * Mục menu chính; có children thì hiện danh mục thả xuống (desktop) / bottom sheet (điện thoại).
+ * also: đường dẫn khác cũng làm sáng mục này (trang không nằm trong danh mục con, vd Văn bản pháp luật).
+ */
+export type NavItem = NavLink & { also?: string[] }
 
 /** Trải phẳng mọi cấp, để biết đường dẫn đang xem có thuộc một nhóm menu không. */
 export const flattenLinks = (links: NavLink[]): NavLink[] =>
@@ -124,7 +127,8 @@ export const siteConfig = {
     // Menu 5 mục theo Figma Trang chủ / Giới thiệu (ảnh thiết kế user gửi 14/12): Văn bản pháp luật và
     // Phản ánh kiến nghị không còn ở menu chính (vẫn vào được từ ô dịch vụ trang chủ, footer, khối Hỗ trợ DN).
     { href: '/thu-tuc-hanh-chinh', label: 'Thủ tục hành chính' },
-    { href: '/ho-tro-doanh-nghiep', label: 'Hỗ trợ Doanh nghiệp', children: supportChildren },
+    // Văn bản pháp luật không có ở danh mục con nhưng ảnh thiết kế (web chi tiết, mobile) sáng mục Hỗ trợ DN.
+    { href: '/ho-tro-doanh-nghiep', label: 'Hỗ trợ Doanh nghiệp', children: supportChildren, also: ['/van-ban-phap-luat'] },
     { href: '/lien-he', label: 'Liên hệ' },
   ] satisfies NavItem[] as NavItem[],
   /** Mục con của Tin tức (Sự kiện...): không hiện ở menu chính, MobileTabBar đưa vào sheet "Thêm". */

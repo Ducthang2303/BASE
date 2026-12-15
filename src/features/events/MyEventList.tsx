@@ -77,6 +77,7 @@ export function MyEventList({ events, today }: { events: EventItem[]; today: str
         <section className="dn-panel dn-filter is-static">
           <h2 className="dn-panel-title">Lọc</h2>
           <AppInput
+            clearable
             label="Từ khoá"
             leadingIcon={<SearchOutlined />}
             placeholder="Tên sự kiện, mã vé..."
