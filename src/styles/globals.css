@@ -18749,6 +18749,16 @@ html body .br-types .ant-checkbox.ant-checkbox-checked {
   background: #1362a7;
 }
 
+/* Dấu tick căn giữa ô 20px: antd đặt sẵn vị trí cho ô 16px nên khi đổi cỡ dấu bị lệch xuống trái. */
+html body .br-types .ant-checkbox.ant-checkbox-checked::after {
+  top: 46%;
+  inset-inline-start: 50%;
+  width: 6px;
+  height: 11px;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -55%) rotate(45deg);
+}
+
 html body .br-types .ant-checkbox-label {
   padding-inline: 8px 0;
 }
