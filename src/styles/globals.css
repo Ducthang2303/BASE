@@ -10333,3 +10333,211 @@ button.eform-empty-step {
     justify-content: flex-start;
   }
 }
+
+/* ===== Bổ sung tài liệu (app/(marketing)/ho-so-cua-toi/[code]/bo-sung-tai-lieu), số đo theo Figma ===== */
+.dossiers.supplement {
+  padding-top: 24px;
+}
+
+.supplement > .breadcrumb {
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.supplement .application-section {
+  margin: 0;
+  border-color: #d7e5ef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.supplement .application-section summary {
+  min-height: 44px;
+  background: #e7f1f8;
+  color: #245372;
+}
+
+.supplement .application-section summary h2 {
+  margin: 0;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.supplement .application-section-body {
+  padding: 16px;
+}
+
+.supplement-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 12px;
+  margin: 0;
+}
+
+.supplement-info > div {
+  padding: 11px 12px;
+  border-radius: 6px;
+  background: #f5f9fc;
+}
+
+.supplement-info dt {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #526b80;
+}
+
+.supplement-info dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.supplement-info .dossier-pill {
+  font-size: 13px;
+}
+
+.supplement-note {
+  padding: 16px;
+  border: 1px solid #f4d3b8;
+  border-radius: 8px;
+  background: #fff4e9;
+}
+
+.supplement-note strong {
+  font-size: 15px;
+  color: #814013;
+}
+
+.supplement-note p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #824f2e;
+}
+
+.supplement-table-box {
+  overflow: hidden;
+  border: 1px solid #d7e5ef;
+  border-radius: 12px;
+}
+
+.data-table.supplement-table {
+  font-size: 13px;
+}
+
+.data-table.supplement-table th,
+.data-table.supplement-table td {
+  padding: 10px;
+  border-width: 0 0 1px;
+  border-color: #d7e5ef;
+}
+
+.data-table.supplement-table td {
+  padding-block: 16px;
+  color: #17364b;
+}
+
+.supplement-table th {
+  background: #e7f1f8;
+  color: #244d69;
+}
+
+.supplement-table th:nth-child(1) {
+  width: 58px;
+}
+
+.supplement-table th:nth-child(3) {
+  width: 31%;
+}
+
+.supplement-table tbody tr:nth-child(even) {
+  background: #f6f9fc;
+}
+
+.data-table.supplement-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.supplement-table strong {
+  display: block;
+  font-size: 14px;
+}
+
+.supplement-table small {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #526b80;
+}
+
+.supplement-table .attach-name {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.attach-button.supplement-pick {
+  display: inline-flex;
+  align-items: center;
+  min-height: 39px;
+  padding: 0 18px;
+  border: 1px solid #a6c5db;
+  border-radius: 6px;
+  background: #e01a33;
+  font-weight: 700;
+  color: #fff;
+  white-space: pre;
+}
+
+.supplement-remove {
+  margin-left: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #d22132;
+  cursor: pointer;
+}
+
+.supplement .application-actions a.application-button {
+  min-height: 41px;
+}
+
+@media (max-width: 860px) {
+  .supplement-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Điện thoại: mỗi tài liệu một khối, nút chọn tệp nằm dưới tên. */
+  .supplement-table thead {
+    display: none;
+  }
+
+  .supplement-table,
+  .supplement-table tbody,
+  .supplement-table tr,
+  .supplement-table td {
+    display: block;
+  }
+
+  .data-table.supplement-table td {
+    padding: 6px 12px;
+    border: 0;
+  }
+
+  .supplement-table td:first-child {
+    display: none;
+  }
+
+  /* Bỏ kiểu "mỗi dòng một thẻ" của .data-table chung: khung ngoài đã có viền, không lồng thêm. */
+  .supplement-table tr {
+    margin: 0;
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 1px solid #d7e5ef;
+    border-radius: 0;
+  }
+
+  .supplement-table tr:last-child {
+    border-bottom: 0;
+  }
+}

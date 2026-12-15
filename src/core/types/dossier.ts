@@ -31,4 +31,9 @@ export type DossierDetail = {
   applicant: { label: string; value: string }[]
   business: { label: string; value: string }[]
   documents: { name: string; hint?: string; file: string }[]
+  /** Yêu cầu của cán bộ, dùng cho trang bổ sung tài liệu. */
+  supplement: {
+    note: string
+    documents: { id: string; name: string; hint: string }[]
+  }
 }

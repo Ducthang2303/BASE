@@ -10,7 +10,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { App, Popconfirm, Tabs } from '@/shared/components/ui/antd'
 import { AppModal } from '@/shared/components/ui/AppModal'
-import { STATUS_LABELS, StatusPill } from '@/features/dossiers/status'
+import { STATUS_LABELS, StatusPill, supplementHref } from '@/features/dossiers/status'
 import type { Dossier, DossierDetail } from '@/core/types/dossier'
 
 const RESULT_NOTES: Record<Dossier['status'], string> = {
@@ -171,10 +171,10 @@ export function DossierDetailModal({
               <button type="button" className="application-button" onClick={onClose}>
                 Đóng
               </button>
-              {/* Chỉ hồ sơ cần bổ sung mới có việc để làm: vào thẳng bước đính kèm. */}
+              {/* Chỉ hồ sơ cần bổ sung mới có việc để làm: sang trang bổ sung tài liệu. */}
               {dossier.status === 'supplement' && (
                 <Link
-                  href={`/thu-tuc-hanh-chinh/${dossier.procedureSlug}/nop-ho-so/thanh-phan-ho-so`}
+                  href={supplementHref(dossier.code)}
                   className="application-button is-primary"
                 >
                   Bổ sung tài liệu

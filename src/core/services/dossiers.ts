@@ -75,4 +75,19 @@ export const dossierDetail: DossierDetail = {
       file: 'Chung_tu_thue.pdf',
     },
   ],
+  supplement: {
+    note: 'Đề nghị bổ sung tài liệu chứng minh nội dung hỗ trợ đã chọn theo yêu cầu của cán bộ. Không yêu cầu kê khai lại thông tin đã hợp lệ.',
+    documents: [
+      {
+        id: 'giai-thuong',
+        name: 'Giấy chứng nhận giải thưởng cấp quốc gia hoặc quốc tế về khởi nghiệp sáng tạo, sản phẩm hoặc dự án đổi mới sáng tạo',
+        hint: 'Theo trường hợp; thời gian không quá 5 năm',
+      },
+      {
+        id: 'hop-dong',
+        name: 'Hợp đồng mua, bán sản phẩm, dịch vụ hoặc hợp đồng hợp tác, liên kết với doanh nghiệp đầu chuỗi',
+        hint: 'Trường hợp đã có hợp đồng; ít nhất một hợp đồng',
+      },
+    ],
+  },
 }
