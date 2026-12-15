@@ -77,6 +77,7 @@ Giao diện dùng lại được, nhưng nhiều thao tác trong app chạy khá
 | Bàn phím | Không che nội dung | Che ô đang nhập; iOS đẩy cả trang làm dải thanh trạng thái trôi | Plugin Keyboard `resize: 'native'` + NativeAppBridge cuộn ô đang nhập lên giữa khi bàn phím mở | Đã làm (iOS) |
 | Tự phóng to khi nhập | Không | iOS phóng to cả trang khi chạm ô có chữ < 16px, trang lệch phải kéo ngang | Chữ trong ô nhập 16px trên cảm ứng (token antd trong AntdProvider, `touchInputFontSize` ở styles/theme.ts) | Đã làm |
 | Chọn ngày | Lịch nổi antd | Lịch nổi bật bàn phím che lịch; ô ngày gốc iOS chỉ là lịch nổi | AppInputDate trên cảm ứng mở WheelDatePicker (bảng từ đáy, cuộn cột). Kiểu khoảng ngày vẫn lịch antd, không bật bàn phím | Đã làm |
+| Footer | Hiện cuối trang (máy tính); ẩn ở khổ ≤ 860px | Không cần: điều hướng bằng tab đáy | `.is-native-app .site-footer { display: none }` trong globals.css, ẩn ở mọi khổ màn hình | Đã làm |
 | Hiệu ứng rê chuột | Có | iOS coi lần chạm đầu là rê chuột; nếu trang đổi (tooltip, hàng bảng đổi màu) thì cú bấm bị nuốt | AppTooltip bỏ tooltip trên cảm ứng; bảng `rowHoverable={!touch}` | Đã làm cho e-form |
 | Đăng nhập | Cookie trình duyệt | Cookie riêng trong WebView; có thể dùng vân tay / Face ID | Kiểm tra token còn giữ sau khi tắt app | Chưa làm (chưa có đăng nhập thật) |
 | Kéo xuống để tải lại | Trình duyệt có sẵn | Không có | Thêm nếu cần cho trang tin | Chưa làm |

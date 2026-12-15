@@ -36,6 +36,13 @@ body::before {
   z-index: 1000;
 }
 
+/* App (Capacitor): bỏ footer ở mọi khổ (user 15/12), kể cả máy tính bảng rộng hơn 860px.
+   Lớp .is-native-app do NativeAppBridge gắn lên <html> sau khi chạy, nên web không bị ảnh hưởng.
+   Đặt đầu file: cuối file đang có khối CSS hở ngoặc (sau lần gộp canh/dev), rule đặt sau đó bị lồng sai, không chạy. */
+.is-native-app .site-footer {
+  display: none;
+}
+
 a {
   color: #1677ff;
   text-decoration: none;
@@ -18561,7 +18568,7 @@ body .ant-select .ant-select-suffix svg,
 /* ===== Trang chủ điện thoại theo ảnh "Trang chủ - mobile" user gửi 15/12 + bỏ footer trên điện thoại/app =====
    Đặt cuối file (và tiền tố .home) để thắng các rule trang chủ cũ phía trên, kể cả bản trùng sau lần gộp nhánh. */
 @media (max-width: 860px) {
-  /* App (Capacitor) mở chính khổ này: điều hướng bằng tab đáy, footer web dài không cần. Máy tính giữ footer. */
+  /* Điện thoại: điều hướng bằng tab đáy, footer web dài không cần. Máy tính trên web giữ footer. */
   .site-footer {
     display: none;
   }
