@@ -43,6 +43,14 @@ body::before {
   display: none;
 }
 
+/* Điện thoại: điều hướng bằng tab đáy, footer web dài không cần. Máy tính trên web giữ footer.
+   Cũng đặt đầu file vì cùng lý do trên (bản cũ ở cuối file bị lồng sai nên footer vẫn hiện). */
+@media (max-width: 860px) {
+  .site-footer {
+    display: none;
+  }
+}
+
 a {
   color: #1677ff;
   text-decoration: none;
@@ -18568,10 +18576,6 @@ body .ant-select .ant-select-suffix svg,
 /* ===== Trang chủ điện thoại theo ảnh "Trang chủ - mobile" user gửi 15/12 + bỏ footer trên điện thoại/app =====
    Đặt cuối file (và tiền tố .home) để thắng các rule trang chủ cũ phía trên, kể cả bản trùng sau lần gộp nhánh. */
 @media (max-width: 860px) {
-  /* Điện thoại: điều hướng bằng tab đáy, footer web dài không cần. Máy tính trên web giữ footer. */
-  .site-footer {
-    display: none;
-  }
 
   /* Header: ảnh có icon Tìm kiếm + Chuông bên phải. Một rule cũ phía trên ẩn cả .header-actions trên điện thoại,
      ở đây hiện lại khối đó nhưng chỉ giữ .header-icon (liên kết nhanh, nút Đăng nhập, ô tài khoản vẫn ẩn). */
