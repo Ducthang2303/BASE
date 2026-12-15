@@ -18727,6 +18727,39 @@ body .fbd-box .ant-radio::after {
   font-weight: 400;
 }
 
+/* Hai ô tick sát nhau hơn và vuông góc như Figma (antd bo 4-6px); chữ trong ô chọn / ô nhập là chữ thường: nhãn .br-form label
+   in đậm nên các ô nằm trong nhãn phải đặt lại font-weight. */
+.br-types {
+  gap: 8px 14px;
+}
+
+/* antd 6: chính span.ant-checkbox là ô vuông (không còn .ant-checkbox-inner), 20px bo 3px như Figma; nhãn có padding 8px hai bên nên chỉ giữ bên trái. */
+html body .br-types .ant-checkbox {
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 1.5px solid #9fbbd8;
+  border-radius: 3px;
+  background: #fff;
+}
+
+/* Đã chọn: nền xanh #1362a7, dấu tick trắng (Figma); chưa chọn: viền xanh nhạt như trên. */
+html body .br-types .ant-checkbox.ant-checkbox-checked {
+  border-color: #1362a7;
+  background: #1362a7;
+}
+
+html body .br-types .ant-checkbox-label {
+  padding-inline: 8px 0;
+}
+
+html body .br-form label .ant-select,
+html body .br-form label .ant-input-affix-wrapper,
+html body .br-sheet .br-field .ant-select,
+html body .br-sheet .br-field .ant-input-affix-wrapper {
+  font-weight: 400;
+}
+
 /* Figma: nút chính xanh #1362a7 (màu chủ đạo của theme đậm hơn). */
 .br-form-actions .ant-btn-variant-solid,
 .br-sheet-actions .ant-btn-variant-solid {
