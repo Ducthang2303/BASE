@@ -3,7 +3,16 @@
  * 2, 3 của carousel) là giả định để chấm vị trí có nội dung. Khi có API: thay thân getMarketInfo().
  */
 
-import type { IndustryReport, IndustryReports, MarketInfo, PublicationDetail, PublicationRef, SupplierDetail } from '@/core/types/market-info'
+import type {
+  MarketInfo,
+  PublicationDetail,
+  PublicationRef,
+  ReportConfig,
+  ReportItem,
+  ReportKind,
+  ReportList,
+  SupplierDetail,
+} from '@/core/types/market-info'
 import { slugify } from '@/core/utils/helpers/slugify'
 
 const APED = 'Cục Phát triển doanh nghiệp tư nhân và Kinh tế tập thể'
@@ -47,6 +56,7 @@ const SUPPLIERS: Supplier[] = [
 /** Trang chính và đường dẫn chi tiết nhà cung cấp (dùng cho breadcrumb, sitemap, liên kết). */
 export const MARKET_INFO_PATH = '/ho-tro-doanh-nghiep/thong-tin-thi-truong'
 export const INDUSTRY_REPORTS_PATH = `${MARKET_INFO_PATH}/bao-cao-nganh`
+export const MARKET_REPORTS_PATH = `${MARKET_INFO_PATH}/bao-cao-thi-truong`
 export const supplierPath = (slug: string) => `${MARKET_INFO_PATH}/nha-cung-cap/${slug}`
 export const publicationPath = (supplierSlug: string, slug: string) => `${supplierPath(supplierSlug)}/an-pham/${slug}`
 
@@ -167,6 +177,7 @@ export async function getPublication(supplierSlug: string, slug: string): Promis
             'Nội dung đầy đủ có trong tệp PDF đính kèm, có thể tải về hoặc xem trực tuyến.',
           ],
     coverLabel: i === 0 ? 'TRIỂN VỌNG THỊ TRƯỜNG 2026' : coverLabelOf(pub.title),
+    tone: pub.tone,
     sameSupplier: supplier.publications.filter((_, k) => k !== i).slice(0, 4).map(toRef(supplier)),
     sameField: neighbor ? neighbor.publications.slice(0, 4).map(toRef(neighbor)) : [],
   }
@@ -192,16 +203,18 @@ const FIELDS = [
   'Vận tải và kho bãi',
 ]
 
-type Tone = IndustryReport['tone']
+type Tone = ReportItem['tone']
 type Row = [title: string, org: string, date: string, field: string, free: boolean, views: number, downloads: number, tone: Tone]
-const [CN, DT, LD, LT, NN, TC, TT, TH, VT, CT] = [
-  FIELDS[0], FIELDS[1], FIELDS[3], FIELDS[4], FIELDS[8], FIELDS[10], FIELDS[11], FIELDS[12], FIELDS[15], FIELDS[13],
+const [CN, DT, KH, LD, LT, NN, TC, TT, TH, VT, CT] = [
+  FIELDS[0], FIELDS[1], FIELDS[2], FIELDS[3], FIELDS[4], FIELDS[8], FIELDS[10], FIELDS[11], FIELDS[12], FIELDS[15], FIELDS[13],
 ]
+const AN_PHAT = 'Công ty CP Chứng khoán An Phát'
+const DONG_A = 'Công ty TNHH Tư vấn Đông Á'
 
 /**
  * Dữ liệu MẪU báo cáo ngành. 6 dòng đầu là 6 thẻ đầu trang trong Figma (số lượt xem/tải cũng đúng Figma). 8 dòng
- * "Lưu trú..." là kết quả lọc miễn phí trong Figma (8 kết quả); ngày của chúng cố ý cũ hơn 6 dòng đầu để mặc định
- * "Mới nhất" vẫn hiện đúng 6 thẻ đầu như Figma thay vì xen kẽ. 6 dòng cuối là giả định cho đủ 20.
+ * "Lưu trú..." là kết quả lọc miễn phí trong Figma (8 kết quả). Thứ tự mảng là thứ tự "Mới nhất" (Figma không xếp
+ * theo ngày). Dòng cuối là báo cáo trong ảnh chi tiết; các dòng còn lại là giả định cho đủ 20.
  */
 const INDUSTRY_ROWS: Row[] = [
   ['Sổ tay hướng dẫn phương pháp triển khai dự án hạ tầng', APED, '15/07/2025', CN, true, 611, 328, 'blue'],
@@ -221,27 +234,145 @@ const INDUSTRY_ROWS: Row[] = [
   ['Dòng vốn đầu tư vào doanh nghiệp nhỏ và vừa năm 2021', SAO_VIET, '20/12/2021', DT, false, 205, 64, 'red'],
   ['Tín dụng cho doanh nghiệp nhỏ và vừa: rào cản và giải pháp', HONG_HA, '15/10/2021', TC, false, 150, 52, 'orange'],
   ['Chính sách thuế mới và tác động tới doanh nghiệp nhỏ', BINH_MINH, '30/08/2021', CT, true, 340, 180, 'indigo'],
-  ['Thị trường lao động ngành chế biến năm 2021', TOAN_NANG, '12/06/2021', LD, true, 122, 61, 'teal'],
+  ['Thị trường lao động ngành chế biến năm 2021', DONG_A, '12/06/2021', LD, true, 122, 61, 'teal'],
   ['Chi phí logistics và chuỗi vận tải nội địa', SAO_VIET, '05/04/2021', VT, true, 188, 73, 'blue'],
-  ['Chuyển đổi số trong doanh nghiệp nhỏ và vừa 2020', APED, '10/12/2020', TH, true, 410, 205, 'green'],
+  ['Báo cáo lựa chọn ngành cho dự án xây dựng hệ sinh thái năng suất hướng tới việc làm bền vững tại Việt Nam', TOAN_NANG, '25/11/2022', LD, true, 286, 97, 'indigo'],
 ]
 
-/** Dữ liệu mẫu trang "Báo cáo ngành"; lọc, sắp xếp làm phía client. Khi có API: thay thân hàm này. */
-export async function getIndustryReports(): Promise<IndustryReports> {
+/**
+ * Dữ liệu MẪU báo cáo thị trường. 6 dòng đầu là 6 thẻ đầu trong Figma (đúng số lượt xem/tải, ngày không xếp giảm
+ * dần như Figma); các dòng còn lại là giả định cho đủ 20.
+ */
+const MARKET_ROWS: Row[] = [
+  ['Sổ tay hướng dẫn phương pháp triển khai và lập báo cáo ESG – Dành cho doanh nghiệp trong ngành sản xuất', APED, '15/07/2025', CN, true, 611, 328, 'blue'],
+  ['Báo cáo thường niên chuyển đổi kép 2025 – Trí tuệ nhân tạo và tác động đến doanh nghiệp', BINH_MINH, '18/11/2025', TH, true, 402, 175, 'green'],
+  ['Triển vọng thị trường đầu tư năm 2026', AN_PHAT, '28/08/2025', DT, true, 532, 214, 'red'],
+  ['Thị trường lao động Việt Nam quý III/2025', DONG_A, '20/10/2025', LD, true, 230, 88, 'orange'],
+  ['Thị trường xuất khẩu nông sản sang khu vực Đông Nam Á', SAO_VIET, '05/09/2025', NN, true, 198, 76, 'indigo'],
+  ['Báo cáo thị trường thương mại điện tử năm 2025', HONG_HA, '12/08/2025', TH, true, 175, 70, 'teal'],
+  ['Báo cáo chuyển đổi kép thường niên năm 2025 (bản tiếng Anh)', APED, '28/11/2025', TH, true, 140, 61, 'blue'],
+  ['Sổ tay chung về triển khai và lập báo cáo ESG', APED, '15/07/2025', CN, true, 260, 112, 'green'],
+  ['Thị trường tín dụng doanh nghiệp nhỏ và vừa quý II/2025', AN_PHAT, '30/06/2025', TC, false, 190, 66, 'red'],
+  ['Cập nhật chính sách thuế năm 2025 cho doanh nghiệp nhỏ', BINH_MINH, '20/05/2025', CT, true, 320, 140, 'orange'],
+  ['Thị trường khoa học công nghệ và đổi mới sáng tạo 2025', TOAN_NANG, '10/04/2025', KH, true, 154, 58, 'indigo'],
+  ['Triển vọng thị trường vận tải và kho bãi năm 2025', SAO_VIET, '02/03/2025', VT, true, 120, 47, 'teal'],
+  ['Thị trường lưu trú và du lịch mùa cao điểm 2025', HONG_HA, '15/02/2025', LT, true, 210, 90, 'blue'],
+  ['Báo cáo thị trường lao động quý IV/2024', DONG_A, '20/01/2025', LD, true, 168, 71, 'green'],
+  ['Dòng vốn đầu tư vào khởi nghiệp năm 2024', AN_PHAT, '10/12/2024', DT, false, 205, 83, 'red'],
+  ['Thị trường công nghệ số trong doanh nghiệp nhỏ 2024', APED, '25/10/2024', TH, true, 288, 126, 'orange'],
+  ['Khảo sát thị trường nông sản chế biến 2024', BINH_MINH, '12/09/2024', NN, true, 110, 42, 'indigo'],
+  ['Thị trường vốn và khả năng tiếp cận tín dụng 2024', HONG_HA, '30/07/2024', TC, true, 142, 55, 'teal'],
+  ['Triển vọng ngành chế biến chế tạo giai đoạn 2024 – 2026', TOAN_NANG, '15/05/2024', CN, true, 177, 69, 'blue'],
+  ['Tổng quan thị trường thuế và hải quan 2024', SAO_VIET, '01/03/2024', CT, true, 99, 34, 'green'],
+]
+
+/** Mô tả chi tiết đúng Figma cho 2 báo cáo có ảnh chi tiết; báo cáo khác dùng mô tả chung ở `toItems`. */
+const REPORT_DETAILS: Record<string, { description: string[]; coverLabel: string; tone?: Tone }> = {
+  [MARKET_ROWS[0][0]]: {
+    description: [
+      'Tài liệu hướng dẫn phương pháp triển khai ESG và lập báo cáo ESG dành cho doanh nghiệp trong ngành sản xuất, cung cấp thông tin và tài liệu tham chiếu hỗ trợ doanh nghiệp trong hành trình chuyển đổi ESG.',
+      'Nội dung giúp doanh nghiệp ứng phó với các rủi ro liên quan đến phát triển bền vững và thực hiện công bố thông tin về ESG, phù hợp với quy định của Việt Nam và thông lệ quốc tế.',
+      'Doanh nghiệp có thể tham khảo thêm “Sổ tay chung” về triển khai và lập báo cáo ESG được phát hành cùng thời điểm.',
+    ],
+    coverLabel: 'HƯỚNG DẪN PHƯƠNG PHÁP TRIỂN KHAI VÀ LẬP BÁO CÁO ESG',
+    // Figma: bìa trang chi tiết màu xanh lá, khác thẻ xanh dương ở danh sách.
+    tone: 'green',
+  },
+  [INDUSTRY_ROWS[19][0]]: {
+    description: [
+      'Các nền kinh tế đang phát triển thường phải đối mặt với những thách thức về tốc độ tăng năng suất và tạo việc làm bền vững. Chương trình xây dựng hệ sinh thái năng suất hướng tới việc làm bền vững được khởi xướng nhằm giải quyết những thách thức này.',
+      'Báo cáo trình bày phương pháp, tiêu chí và kết quả lựa chọn các ngành ưu tiên tại Việt Nam để triển khai thí điểm chương trình.',
+    ],
+    coverLabel: 'BÁO CÁO LỰA CHỌN NGÀNH',
+  },
+}
+
+/** Dựng danh sách báo cáo: thêm slug, dung lượng, nhãn bìa, mô tả (đúng Figma nếu có trong REPORT_DETAILS). */
+const toItems = (rows: Row[], idPrefix: string): ReportItem[] =>
+  rows.map(([title, org, date, field, free, views, downloads, tone], i) => ({
+    id: `${idPrefix}-${i}`,
+    slug: slugify(title),
+    title,
+    org,
+    date,
+    field,
+    free,
+    views,
+    downloads,
+    tone,
+    // Figma: cả hai báo cáo có ảnh chi tiết đều 4,2 MB.
+    size: REPORT_DETAILS[title] ? '4,2 MB' : `${SIZES[i % SIZES.length]} MB`,
+    coverLabel: REPORT_DETAILS[title]?.coverLabel ?? coverLabelOf(title),
+    description: REPORT_DETAILS[title]?.description ?? [
+      `${title} do ${org} phát hành, tổng hợp số liệu và nhận định phục vụ doanh nghiệp nhỏ và vừa.`,
+      'Nội dung đầy đủ có trong tệp PDF đính kèm, có thể tải về hoặc xem trực tuyến.',
+    ],
+  }))
+
+const REPORTS: Record<ReportKind, ReportItem[]> = {
+  nganh: toItems(INDUSTRY_ROWS, 'bc'),
+  'thi-truong': toItems(MARKET_ROWS, 'tt'),
+}
+
+/** Cấu hình hai trang danh sách báo cáo; "Thị trường" / "Tất cả nhà cung cấp" chọn sẵn theo Figma Báo cáo thị trường. */
+export const REPORT_CONFIG: Record<ReportKind, ReportConfig> = {
+  nganh: {
+    path: INDUSTRY_REPORTS_PATH,
+    title: 'Báo cáo ngành',
+    resultTitle: 'Kết quả báo cáo ngành',
+    searchHint: 'Tìm báo cáo ngành...',
+    quickSheetTitle: 'Bộ lọc',
+    allField: null,
+    allSupplier: null,
+    popularFields: null,
+  },
+  'thi-truong': {
+    path: MARKET_REPORTS_PATH,
+    title: 'Báo cáo thị trường',
+    resultTitle: 'Kết quả báo cáo thị trường',
+    searchHint: 'Tìm báo cáo thị trường...',
+    quickSheetTitle: 'Tìm kiếm báo cáo thị trường',
+    allField: 'Thị trường',
+    allSupplier: 'Tất cả nhà cung cấp',
+    popularFields: ['Thị trường', 'Thuế', 'Đầu tư', 'Lao động', 'Công nghệ', 'Khoa học công nghệ'],
+  },
+}
+
+export const reportPath = (kind: ReportKind, slug: string) => `${REPORT_CONFIG[kind].path}/${slug}`
+
+/** Dữ liệu mẫu trang danh sách báo cáo; lọc, sắp xếp làm phía client. Khi có API: thay thân hàm này. */
+export async function getReportList(kind: ReportKind): Promise<ReportList> {
+  const { allSupplier } = REPORT_CONFIG[kind]
   return {
     fields: FIELDS,
-    suppliers: [APED, ...SUPPLIERS.map(([name]) => name)],
-    reports: INDUSTRY_ROWS.map(([title, org, date, field, free, views, downloads, tone], i) => ({
-      id: `bc-${i}`,
-      title,
-      org,
-      date,
-      field,
-      free,
-      views,
-      downloads,
-      tone,
-    })),
+    suppliers: [...(allSupplier ? [allSupplier] : []), APED, ...SUPPLIERS.map(([name]) => name)],
+    reports: REPORTS[kind],
+  }
+}
+
+/**
+ * Chi tiết một báo cáo (dùng lại giao diện chi tiết ấn phẩm); null nếu không có (trang báo 404).
+ * "Cùng nhà cung cấp" / "Cùng lĩnh vực": các báo cáo khác cùng đơn vị / cùng lĩnh vực trong danh sách.
+ */
+export async function getReport(kind: ReportKind, slug: string): Promise<PublicationDetail | null> {
+  const r = REPORTS[kind].find((x) => x.slug === slug)
+  if (!r) return null
+  const ref = (x: ReportItem): PublicationRef => ({ title: x.title, date: x.date, org: x.org, href: reportPath(kind, x.slug) })
+  const others = REPORTS[kind].filter((x) => x.id !== r.id)
+  return {
+    // Chỉ đơn vị có trang nhà cung cấp mới có slug (Cục APED không phải nhà cung cấp trong danh sách).
+    supplier: { slug: SUPPLIERS.some(([name]) => name === r.org) ? slugify(r.org) : '', name: r.org },
+    title: r.title,
+    date: r.date,
+    category: r.field,
+    views: r.views,
+    downloads: r.downloads,
+    size: r.size,
+    description: r.description,
+    coverLabel: r.coverLabel,
+    tone: REPORT_DETAILS[r.title]?.tone ?? r.tone,
+    sameSupplier: others.filter((x) => x.org === r.org).slice(0, 3).map(ref),
+    sameField: others.filter((x) => x.field === r.field).slice(0, 3).map(ref),
   }
 }
 

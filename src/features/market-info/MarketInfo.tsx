@@ -6,13 +6,14 @@
  * - Carousel: máy tính mỗi trang 3 báo cáo / 5 nhà cung cấp; điện thoại cuộn từng thẻ (cùng render, CSS chọn bản).
  * - Tìm kiếm lọc theo tên (không dấu), áp dụng khi bấm "Tìm kiếm" / Enter.
  * Thẻ nhà cung cấp dẫn sang chi tiết (features/market-info/SupplierDetail).
- * Ô Báo cáo ngành, "Xem tất cả" của khối đó và "Tìm nâng cao" dẫn sang trang Báo cáo ngành (features/market-info/IndustryReports).
- * ponytail: chưa có trang chi tiết báo cáo và các khối khác nên "Xem tất cả" của chúng chưa dẫn đi đâu.
+ * Ô Báo cáo ngành / Báo cáo thị trường, "Xem tất cả" của hai khối đó và "Tìm nâng cao" dẫn sang trang danh sách báo cáo
+ * (features/market-info/ReportList).
+ * ponytail: chưa có trang chi tiết báo cáo nổi bật / mới công bố và "Xem tất cả" của các khối còn lại chưa dẫn đi đâu.
  */
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { INDUSTRY_REPORTS_PATH, supplierPath } from '@/core/services/market-info'
+import { INDUSTRY_REPORTS_PATH, MARKET_REPORTS_PATH, supplierPath } from '@/core/services/market-info'
 import {
   ClockCircleOutlined,
   DownloadOutlined,
@@ -43,9 +44,9 @@ const allLink = (
   </span>
 )
 
-/** "Xem tất cả" của khối Báo cáo ngành dẫn sang trang Báo cáo ngành. */
-const industryLink = (
-  <Link href={INDUSTRY_REPORTS_PATH} className="section-card-more">
+/** "Xem tất cả" của khối Báo cáo ngành / Báo cáo thị trường dẫn sang trang danh sách tương ứng. */
+const listLink = (href: string) => (
+  <Link href={href} className="section-card-more">
     <span className="mk-web">Xem tất cả</span>
     <span className="mk-mobile">Tất cả</span> →
   </Link>
@@ -193,7 +194,7 @@ export function MarketInfo({ data }: { data: Data }) {
         </div>
       </SectionCard>
 
-      <SectionCard title="Báo cáo ngành" className="mk-card" extra={industryLink}>
+      <SectionCard title="Báo cáo ngành" className="mk-card" extra={listLink(INDUSTRY_REPORTS_PATH)}>
         {industries.length ? (
           <Tiles tiles={industries} className="is-5" hrefOf={(label) => `${INDUSTRY_REPORTS_PATH}?linh-vuc=${encodeURIComponent(label)}`} />
         ) : (
@@ -201,8 +202,12 @@ export function MarketInfo({ data }: { data: Data }) {
         )}
       </SectionCard>
 
-      <SectionCard title="Báo cáo thị trường" className="mk-card" extra={allLink}>
-        {markets.length ? <Tiles tiles={markets} className="is-6" /> : empty}
+      <SectionCard title="Báo cáo thị trường" className="mk-card" extra={listLink(MARKET_REPORTS_PATH)}>
+        {markets.length ? (
+          <Tiles tiles={markets} className="is-6" hrefOf={(label) => `${MARKET_REPORTS_PATH}?linh-vuc=${encodeURIComponent(label)}`} />
+        ) : (
+          empty
+        )}
       </SectionCard>
 
       <SectionCard title="Báo cáo mới công bố" className="mk-card" extra={allLink}>

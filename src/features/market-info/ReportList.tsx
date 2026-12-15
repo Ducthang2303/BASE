@@ -1,14 +1,16 @@
 'use client'
 
 /**
- * Nội dung trang "Báo cáo ngành" (Figma web + điện thoại: tìm nhanh, tìm nâng cao, bảng bộ lọc trượt).
+ * Nội dung hai trang danh sách báo cáo dùng chung giao diện: "Báo cáo ngành" và "Báo cáo thị trường" (Figma web +
+ * điện thoại: tìm nhanh, tìm nâng cao, bảng bộ lọc trượt). Khác nhau giữa hai trang nằm ở `config` (chữ, lĩnh vực /
+ * nhà cung cấp chọn sẵn, nhóm nút lĩnh vực phổ biến), xem REPORT_CONFIG ở services/market-info.
  * - Web: cột "Tìm nhanh" bên trái (lĩnh vực / nhà cung cấp, bấm là lọc ngay), khối Tìm nhanh | Tìm nâng cao
  *   (lọc khi bấm "Tìm kiếm"), kết quả dạng lưới 3 cột, 6 thẻ/trang.
  * - Điện thoại (≤ 860px, CSS chọn bản): ô tìm, nút "Bộ lọc (n)" + thẻ điều kiện, danh sách hàng tự tải thêm khi cuộn,
  *   bảng lọc trượt từ đáy có 2 tab (áp dụng khi bấm nút cuối bảng).
  * - URL: `?linh-vuc=<tên>` chọn sẵn lĩnh vực, `?tab=nang-cao` mở tab Tìm nâng cao. Đọc ở client để trang vẫn là
  *   HTML tĩnh (cùng cách với features/feedback/FeedbackScreen).
- * ponytail: chưa có trang chi tiết báo cáo nên thẻ báo cáo chưa bấm được.
+ * Thẻ báo cáo dẫn sang trang chi tiết `<config.path>/<slug>`.
  */
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
@@ -36,7 +38,7 @@ import { AppSelect } from '@/shared/components/ui/AppSelect'
 import { SectionCard } from '@/shared/components/ui/SectionCard'
 import { MARKET_INFO_PATH } from '@/core/services/market-info'
 import { normalizeText } from '@/core/utils/helpers/slugify'
-import type { IndustryReport, IndustryReports as Data } from '@/core/types/market-info'
+import type { ReportConfig, ReportItem, ReportList as Data } from '@/core/types/market-info'
 
 /** Web: 6 thẻ/trang (Figma "Hiển thị 1 đến 6"). Điện thoại: tải thêm từng 5 báo cáo khi cuộn. */
 const PAGE_SIZE = 6
@@ -45,7 +47,8 @@ const MOBILE_STEP = 5
 const SHEET_FIELDS = 7
 
 type Filters = { field: string | null; supplier: string | null; free: boolean; paid: boolean; keyword: string }
-const EMPTY: Filters = { field: null, supplier: null, free: false, paid: false, keyword: '' }
+/** Điều kiện ban đầu / sau "Thiết lập lại": lĩnh vực và nhà cung cấp chọn sẵn của từng loại báo cáo. */
+const emptyOf = (config: ReportConfig): Filters => ({ field: config.allField, supplier: config.allSupplier, free: false, paid: false, keyword: '' })
 
 type Tab = 'quick' | 'advanced'
 type SortKey = 'new' | 'old' | 'views' | 'downloads'
@@ -56,22 +59,17 @@ const SORTS: { value: SortKey; label: string }[] = [
   { value: 'downloads', label: 'Tải nhiều nhất' },
 ]
 
-/** DD/MM/YYYY → số để so sánh ngày (chuỗi không sắp xếp đúng được). */
-const dateValue = (date: string) => {
-  const [d, m, y] = date.split('/').map(Number)
-  return y * 10000 + m * 100 + d
-}
-
 /** Chọn cả hai ô loại báo cáo hoặc không chọn ô nào đều là không lọc theo loại. */
 const typeOf = (f: Filters): 'free' | 'paid' | null => (f.free === f.paid ? null : f.free ? 'free' : 'paid')
 
-function applyFilters(reports: IndustryReport[], f: Filters) {
+function applyFilters(reports: ReportItem[], f: Filters, config: ReportConfig) {
   const words = normalizeText(f.keyword.trim()).split(/\s+/).filter(Boolean)
   const type = typeOf(f)
   return reports.filter(
     (r) =>
-      (!f.field || r.field === f.field) &&
-      (!f.supplier || r.org === f.supplier) &&
+      // Lĩnh vực / nhà cung cấp "tất cả" (vd "Thị trường") không lọc.
+      (!f.field || f.field === config.allField || r.field === f.field) &&
+      (!f.supplier || f.supplier === config.allSupplier || r.org === f.supplier) &&
       (!type || r.free === (type === 'free')) &&
       // Nhiều từ: báo cáo phải chứa tất cả các từ (Figma "một hoặc nhiều từ mô tả").
       words.every((w) => normalizeText(`${r.title} ${r.org} ${r.field}`).includes(w)),
@@ -92,14 +90,16 @@ const noSubscribe = () => () => {}
 /** Query string đọc ở client: server trả rỗng nên HTML tĩnh là trang chưa lọc, hydrate xong mới áp `?linh-vuc=`. */
 const useQuery = () => new URLSearchParams(useSyncExternalStore(noSubscribe, () => window.location.search, () => ''))
 
-function ReportCard({ report, stats }: { report: IndustryReport; stats?: boolean }) {
+function ReportCard({ report, href, stats }: { report: ReportItem; href: string; stats?: boolean }) {
   return (
     <li className="br-card">
       <span className={`br-cover is-${report.tone}`} aria-hidden>
         <FileOutlined />
       </span>
       <div>
-        <h3 title={report.title}>{report.title}</h3>
+        <h3 title={report.title}>
+          <Link href={href}>{report.title}</Link>
+        </h3>
         <p>
           <span>
             <ClockCircleOutlined aria-hidden /> {report.date}
@@ -138,11 +138,16 @@ function Tabs({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
   )
 }
 
-export function IndustryReports({ data }: { data: Data }) {
+/**
+ * @param config Chữ và mặc định của trang (REPORT_CONFIG[kind]).
+ * @param data   Lĩnh vực, nhà cung cấp, báo cáo.
+ */
+export function ReportList({ config, data }: { config: ReportConfig; data: Data }) {
+  const empty = emptyOf(config)
   const query = useQuery()
   const urlField = query.get('linh-vuc')
   // Giá trị lấy từ URL chỉ nhận khi đúng tên một lĩnh vực; người dùng đổi thì state riêng thắng URL.
-  const fromUrl: Filters = { ...EMPTY, field: urlField && data.fields.includes(urlField) ? urlField : null }
+  const fromUrl: Filters = { ...empty, field: urlField && data.fields.includes(urlField) ? urlField : empty.field }
   const [appliedState, setApplied] = useState<Filters | null>(null)
   const [draftState, setDraft] = useState<Filters | null>(null)
   const [tabState, setTab] = useState<Tab | null>(null)
@@ -159,12 +164,13 @@ export function IndustryReports({ data }: { data: Data }) {
   const [sheetTab, setSheetTab] = useState<Tab>('quick')
   const [allFields, setAllFields] = useState(false)
 
-  const matched = applyFilters(data.reports, filters).sort((a, b) => {
+  // 'new' là thứ tự dữ liệu (đã newest-first, Figma không xếp theo ngày); 'old' là đảo ngược.
+  const matched = applyFilters(data.reports, filters, config).sort((a, b) => {
     if (sort === 'views') return b.views - a.views
     if (sort === 'downloads') return b.downloads - a.downloads
-    // Cùng ngày giữ nguyên thứ tự dữ liệu (sort ổn định).
-    return sort === 'old' ? dateValue(a.date) - dateValue(b.date) : dateValue(b.date) - dateValue(a.date)
+    return 0
   })
+  if (sort === 'old') matched.reverse()
   const pages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE))
   // Kẹp trang hiện tại phòng khi đổi điều kiện làm số trang giảm.
   const current = Math.min(page, pages)
@@ -258,8 +264,8 @@ export function IndustryReports({ data }: { data: Data }) {
     <>
       <div className="br-mobile br-top">
         <AppSearch
-          aria-label="Tìm báo cáo ngành"
-          placeholder="Tìm báo cáo ngành..."
+          aria-label={config.searchHint.replace('...', '')}
+          placeholder={config.searchHint}
           value={filters.keyword}
           onChange={(keyword) => apply({ ...filters, keyword })}
         />
@@ -309,7 +315,7 @@ export function IndustryReports({ data }: { data: Data }) {
             <LeftOutlined aria-hidden /> Quay lại
           </Link>
 
-          <section className="br-web br-search" aria-label="Tìm kiếm báo cáo ngành">
+          <section className="br-web br-search" aria-label={`Tìm kiếm ${config.title.toLowerCase()}`}>
             <Tabs tab={tab} onChange={setTab} />
             <form
               className="br-form"
@@ -352,12 +358,12 @@ export function IndustryReports({ data }: { data: Data }) {
               )}
               <div className="br-form-actions">
                 <AppButton type="submit" leadingIcon={<SearchOutlined />} label="Tìm kiếm" />
-                <AppButton variant="primary-outline" leadingIcon={<ReloadOutlined />} label="Thiết lập lại" onClick={() => apply(EMPTY)} />
+                <AppButton variant="primary-outline" leadingIcon={<ReloadOutlined />} label="Thiết lập lại" onClick={() => apply(empty)} />
               </div>
             </form>
           </section>
 
-          <SectionCard title="Kết quả báo cáo ngành" className="br-card-box br-results">
+          <SectionCard title={config.resultTitle} className="br-card-box br-results">
             <div className="br-toolbar">
               <p className="br-web br-count">{summary}</p>
               <p className="br-mobile br-count">{matched.length} kết quả</p>
@@ -384,12 +390,12 @@ export function IndustryReports({ data }: { data: Data }) {
 
             <ul className="br-web br-grid">
               {rows.map((r) => (
-                <ReportCard key={r.id} report={r} />
+                <ReportCard key={r.id} report={r} href={`${config.path}/${r.slug}`} />
               ))}
             </ul>
             <ul className="br-mobile br-list">
               {matched.slice(0, shown).map((r) => (
-                <ReportCard key={r.id} report={r} stats />
+                <ReportCard key={r.id} report={r} href={`${config.path}/${r.slug}`} stats />
               ))}
             </ul>
             {!matched.length && <p className="br-empty">Không tìm thấy báo cáo phù hợp.</p>}
@@ -416,7 +422,7 @@ export function IndustryReports({ data }: { data: Data }) {
         onClose={() => setSheet(null)}
         placement="bottom"
         size="auto"
-        title={sheetTab === 'quick' ? 'Bộ lọc' : 'Tìm kiếm nâng cao'}
+        title={sheetTab === 'quick' ? config.quickSheetTitle : 'Tìm kiếm nâng cao'}
         closable={{ placement: 'end' }}
         className="br-sheet"
         // Giống bảng lọc Hồ sơ doanh nghiệp: thanh tab đáy vẫn thấy được dưới bảng.
@@ -434,30 +440,53 @@ export function IndustryReports({ data }: { data: Data }) {
             <Tabs tab={sheetTab} onChange={setSheetTab} />
             <div className="br-sheet-body">
               {sheetTab === 'quick' ? (
-                <>
-                  <div className="br-field">
-                    <span>Lĩnh vực nghiên cứu</span>
-                    <ul className="br-radios">
-                      {(allFields ? data.fields : data.fields.slice(0, SHEET_FIELDS)).map((f) => (
-                        <li key={f}>
-                          <label className={sheet.field === f ? 'is-active' : undefined}>
-                            <input type="radio" name="br-field" checked={sheet.field === f} onChange={() => setSheet({ ...sheet, field: f })} />
-                            <span>{f}</span>
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
-                    {data.fields.length > SHEET_FIELDS && (
-                      <button type="button" className="br-expand" onClick={() => setAllFields((v) => !v)}>
-                        {allFields ? 'Thu gọn' : `Xem thêm ${data.fields.length - SHEET_FIELDS} lĩnh vực`} <DownOutlined className={allFields ? 'is-open' : undefined} aria-hidden />
-                      </button>
-                    )}
-                  </div>
-                  <div className="br-field">
-                    <span>Thông tin nhà cung cấp</span>
-                    {pick(sheet, setSheet, 'supplier', 'Chọn nhà cung cấp', 'Thông tin nhà cung cấp')}
-                  </div>
-                </>
+                config.popularFields ? (
+                  <>
+                    <div className="br-field">
+                      <span>Lĩnh vực nghiên cứu</span>
+                      {pick(sheet, setSheet, 'field', 'Chọn lĩnh vực nghiên cứu', 'Lĩnh vực nghiên cứu')}
+                    </div>
+                    <div className="br-field">
+                      <span>Thông tin nhà cung cấp</span>
+                      {pick(sheet, setSheet, 'supplier', 'Chọn nhà cung cấp', 'Thông tin nhà cung cấp')}
+                    </div>
+                    <div className="br-field">
+                      <span className="br-popular-title">Lĩnh vực thị trường phổ biến</span>
+                      <div className="br-popular">
+                        {config.popularFields.map((f) => (
+                          <button key={f} type="button" aria-pressed={sheet.field === f} onClick={() => setSheet({ ...sheet, field: f })}>
+                            {f}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="br-field">
+                      <span>Lĩnh vực nghiên cứu</span>
+                      <ul className="br-radios">
+                        {(allFields ? data.fields : data.fields.slice(0, SHEET_FIELDS)).map((f) => (
+                          <li key={f}>
+                            <label className={sheet.field === f ? 'is-active' : undefined}>
+                              <input type="radio" name="br-field" checked={sheet.field === f} onChange={() => setSheet({ ...sheet, field: f })} />
+                              <span>{f}</span>
+                            </label>
+                          </li>
+                        ))}
+                      </ul>
+                      {data.fields.length > SHEET_FIELDS && (
+                        <button type="button" className="br-expand" onClick={() => setAllFields((v) => !v)}>
+                          {allFields ? 'Thu gọn' : `Xem thêm ${data.fields.length - SHEET_FIELDS} lĩnh vực`} <DownOutlined className={allFields ? 'is-open' : undefined} aria-hidden />
+                        </button>
+                      )}
+                    </div>
+                    <div className="br-field">
+                      <span>Thông tin nhà cung cấp</span>
+                      {pick(sheet, setSheet, 'supplier', 'Chọn nhà cung cấp', 'Thông tin nhà cung cấp')}
+                    </div>
+                  </>
+                )
               ) : (
                 <>
                   <div className="br-field">
@@ -480,8 +509,8 @@ export function IndustryReports({ data }: { data: Data }) {
               )}
             </div>
             <div className="br-sheet-actions">
-              <AppButton variant="primary-outline" leadingIcon={<ReloadOutlined />} label="Thiết lập lại" onClick={() => setSheet({ ...EMPTY })} />
-              <AppButton type="submit" label={`${sheetTab === 'quick' ? 'Áp dụng' : 'Tìm kiếm'} (${applyFilters(data.reports, sheet).length})`} />
+              <AppButton variant="primary-outline" leadingIcon={<ReloadOutlined />} label="Thiết lập lại" onClick={() => setSheet({ ...empty })} />
+              <AppButton type="submit" label={`${sheetTab === 'quick' ? 'Áp dụng' : 'Tìm kiếm'} (${applyFilters(data.reports, sheet, config).length})`} />
             </div>
           </form>
         )}

@@ -10620,13 +10620,13 @@ button.eform-empty-step {
   height: 44px;
 }
 
-/* Mũi tên dropdown dùng chung theo mẫu Figma: nhỏ (10px) và đậm. Mặc định antd vẽ mũi tên to, mảnh, nhạt.
+/* Mũi tên dropdown dùng chung theo mẫu Figma: nhỏ (10px), nét dày ~2px, đầu tròn. Mặc định antd vẽ mũi tên to, mảnh.
    Gồm .ant-select-arrow (antd cũ) lẫn .ant-select-suffix (antd 6); "body" nâng độ ưu tiên hơn CSS-in-JS của antd.
-   stroke cùng màu làm nét chữ V dày lên. Mũi tên mở/đóng (header, "Xem thêm", cột Tìm nhanh) cùng kiểu. */
+   stroke cùng màu làm nét chữ V dày lên. Màu theo Figma: ô chọn #5d738f, header #12375e, khung xanh nhạt #1362a7. */
 body .ant-select .ant-select-arrow,
 body .ant-select .ant-select-suffix {
   font-size: 10px;
-  color: #1f2a44;
+  color: #5d738f;
 }
 
 body .ant-select .ant-select-arrow svg,
@@ -10638,15 +10638,20 @@ body .ant-select .ant-select-suffix svg,
   width: 10px;
   height: 10px;
   stroke: currentColor;
-  stroke-width: 40;
+  stroke-width: 80;
+  stroke-linejoin: round;
 }
 
-/* Mũi tên trong khung xanh nhạt (cột Tìm nhanh, "Xem thêm") của Figma là xanh #1458a8. */
+.header-link-caret {
+  color: #12375e;
+}
+
+/* Mũi tên trong khung xanh nhạt (cột Tìm nhanh, "Xem thêm") của Figma là xanh #1362a7. */
 .br-acc > .anticon:last-child,
 .br-expand .anticon,
 .sd-more .anticon {
   font-size: 10px;
-  color: #1458a8;
+  color: #1362a7;
 }
 
 .ant-btn.ent-search-button {
@@ -14085,7 +14090,7 @@ body .ant-select .ant-select-suffix svg,
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 8px 12px;
   padding: 20px 24px;
-  border: 1px solid #d5e2ef;
+  border: 1px solid #cbddec;
   border-radius: 10px;
   background: #fff;
 }
@@ -14094,7 +14099,7 @@ body .ant-select .ant-select-suffix svg,
   grid-column: 1 / -1;
   margin: 0;
   font-size: 17px;
-  color: #10365f;
+  color: #12375e;
 }
 
 .mk-page .mk-search .ant-input-affix-wrapper {
@@ -14196,13 +14201,13 @@ body .ant-select .ant-select-suffix svg,
 .mk-featured p {
   margin: 0;
   font-size: 12px;
-  color: #d5e2ef;
+  color: #cbddec;
 }
 
 .mk-supplier {
   display: block;
   padding: 14px 10px;
-  border: 1px solid #d5e2ef;
+  border: 1px solid #cbddec;
   border-radius: 8px;
   text-align: center;
 }
@@ -14221,7 +14226,7 @@ body .ant-select .ant-select-suffix svg,
 .mk-supplier h3 {
   margin: 0;
   font-size: 12.5px;
-  color: #10365f;
+  color: #12375e;
 }
 
 .mk-tiles {
@@ -14271,7 +14276,7 @@ body .ant-select .ant-select-suffix svg,
 .mk-tiles h3 {
   margin: 0;
   font-size: 13px;
-  color: #10365f;
+  color: #12375e;
 }
 
 .mk-latest {
@@ -14285,7 +14290,7 @@ body .ant-select .ant-select-suffix svg,
 
 .mk-latest li {
   overflow: hidden;
-  border: 1px solid #d5e2ef;
+  border: 1px solid #cbddec;
   border-radius: 8px;
 }
 
@@ -14324,7 +14329,7 @@ body .ant-select .ant-select-suffix svg,
   font-size: 15px;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #10365f;
+  color: #12375e;
 }
 
 .mk-latest p {
@@ -14525,7 +14530,7 @@ body .ant-select .ant-select-suffix svg,
   align-items: center;
   gap: 12px;
   padding: 32px 16px 20px;
-  border: 1px solid #d5e2ef;
+  border: 1px solid #cbddec;
   border-radius: 10px;
   background: #f5f9fe;
   font-size: 13px;
@@ -14546,17 +14551,17 @@ body .ant-select .ant-select-suffix svg,
   margin: 0 0 8px;
   font-size: 27px;
   line-height: 1.25;
-  color: #10365f;
+  color: #12375e;
 }
 
 .sd-kind {
   display: inline-block;
   padding: 2px 12px;
   border-radius: 14px;
-  background: #e3f0fb;
+  background: #e2f0fe;
   font-size: 13px;
   font-weight: 600;
-  color: #1458a8;
+  color: #1362a7;
 }
 
 .sd-contacts {
@@ -14578,7 +14583,7 @@ body .ant-select .ant-select-suffix svg,
   flex: none;
   margin-top: 2px;
   font-size: 16px;
-  color: #1458a8;
+  color: #1362a7;
 }
 
 .sd-contacts p {
@@ -14589,7 +14594,7 @@ body .ant-select .ant-select-suffix svg,
 }
 
 .sd-contacts b {
-  color: #10365f;
+  color: #12375e;
 }
 
 .sd-intro {
@@ -14601,7 +14606,7 @@ body .ant-select .ant-select-suffix svg,
 .sd-intro h3 {
   margin: 0 0 6px;
   font-size: 15px;
-  color: #10365f;
+  color: #12375e;
 }
 
 .sd-intro p,
@@ -14609,7 +14614,7 @@ body .ant-select .ant-select-suffix svg,
   margin: 0 0 8px;
   font-size: 14.5px;
   line-height: 1.65;
-  color: #33475f;
+  color: #2b4a6b;
 }
 
 .sd-intro p:last-child {
@@ -14656,7 +14661,7 @@ body .ant-select .ant-select-suffix svg,
 
 .sd-table {
   width: 100%;
-  border: 1px solid #d5e2ef;
+  border: 1px solid #cbddec;
   border-collapse: separate;
   border-spacing: 0;
   border-radius: 10px;
@@ -14666,11 +14671,11 @@ body .ant-select .ant-select-suffix svg,
 .sd-table th {
   height: 48px;
   padding: 0 14px;
-  background: #e3f0fb;
+  background: #e2f0fe;
   font-size: 14.5px;
   font-weight: 600;
   text-align: left;
-  color: #10365f;
+  color: #12375e;
 }
 
 .sd-table th button {
@@ -14692,7 +14697,7 @@ body .ant-select .ant-select-suffix svg,
   padding: 14px;
   border-top: 1px solid #e6eef6;
   font-size: 15px;
-  color: #33475f;
+  color: #2b4a6b;
 }
 
 .sd-table td:first-child,
@@ -14748,13 +14753,13 @@ body .ant-select .ant-select-suffix svg,
 
 .sd-pub-title {
   font-weight: 600;
-  color: #1458a8;
+  color: #1362a7;
 }
 
 .sd-page .ant-btn.sd-pdf {
   font-weight: 700;
   color: #c8102e;
-  border-color: #d5e2ef;
+  border-color: #cbddec;
   box-shadow: none !important;
 }
 
@@ -14873,7 +14878,7 @@ body .ant-select .ant-select-suffix svg,
     background: none;
     font: inherit;
     font-weight: 600;
-    color: #1458a8;
+    color: #1362a7;
     cursor: pointer;
   }
 
@@ -14911,7 +14916,7 @@ body .ant-select .ant-select-suffix svg,
     display: flex;
     gap: 12px;
     padding: 10px;
-    border: 1px solid #d5e2ef;
+    border: 1px solid #cbddec;
     border-radius: 8px;
   }
 
@@ -14931,7 +14936,7 @@ body .ant-select .ant-select-suffix svg,
     margin: 0 0 6px;
     font-size: 15px;
     line-height: 1.35;
-    color: #1458a8;
+    color: #1362a7;
   }
 
   .sd-list p {
@@ -14980,7 +14985,7 @@ body .ant-select .ant-select-suffix svg,
   margin: 0 0 12px;
   font-size: 23px;
   line-height: 1.3;
-  color: #10365f;
+  color: #12375e;
 }
 
 .pd-title .anticon {
@@ -15012,8 +15017,8 @@ body .ant-select .ant-select-suffix svg,
 }
 
 .pd-page .pd-actions .ant-btn-variant-solid {
-  /* Figma: nút Tải về xanh #1458a8 (màu chủ đạo của theme đậm hơn). */
-  background: #1458a8;
+  /* Figma: nút Tải về xanh #1362a7 (màu chủ đạo của theme đậm hơn). */
+  background: #1362a7;
 }
 
 .pd-page .pd-actions .ant-btn {
@@ -15031,7 +15036,7 @@ body .ant-select .ant-select-suffix svg,
   padding-bottom: 6px;
   border-bottom: 3px solid #c8102e;
   font-size: 17px;
-  color: #10365f;
+  color: #12375e;
 }
 
 .pd-desc {
@@ -15045,7 +15050,7 @@ body .ant-select .ant-select-suffix svg,
   margin: 0 0 12px;
   font-size: 15.5px;
   line-height: 1.6;
-  color: #33475f;
+  color: #2b4a6b;
 }
 
 .pd-cover {
@@ -15060,6 +15065,26 @@ body .ant-select .ant-select-suffix svg,
   background: linear-gradient(180deg, #0a6cbe, #0b2a5e);
   text-align: center;
   color: #fff;
+}
+
+.pd-cover.is-green {
+  background: linear-gradient(180deg, #1c8a5a, #0e4d33);
+}
+
+.pd-cover.is-red {
+  background: linear-gradient(180deg, #c0392b, #6f1c14);
+}
+
+.pd-cover.is-orange {
+  background: linear-gradient(180deg, #e08a1e, #8a4b06);
+}
+
+.pd-cover.is-indigo {
+  background: linear-gradient(180deg, #4a57c2, #1f2a6b);
+}
+
+.pd-cover.is-teal {
+  background: linear-gradient(180deg, #139aa6, #0b4f5c);
 }
 
 .pd-cover .anticon {
@@ -15102,21 +15127,26 @@ body .ant-select .ant-select-suffix svg,
   font-weight: 700;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #10365f;
+  color: #12375e;
   text-decoration: none;
 }
 
+/* Ngày và đơn vị cùng dòng, đơn vị dài thì xuống dòng (Figma báo cáo có đơn vị "Cục Phát triển doanh nghiệp..."). */
 .pd-related p {
-  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
   margin: 4px 0 0;
   font-size: 12.5px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
   color: #5d738f;
 }
 
-.pd-related p .anticon:not(:first-child) {
-  margin-left: 10px;
+.pd-related p .anticon {
+  margin-right: 4px;
+}
+
+.pd-related p span {
+  min-width: 0;
 }
 
 @media (max-width: 1100px) {
@@ -15208,7 +15238,7 @@ body .ant-select .ant-select-suffix svg,
   }
 }
 
-/* ===== Báo cáo ngành (features/market-info/IndustryReports) — tiền tố .br-, số đo theo Figma ===== */
+/* ===== Báo cáo ngành / thị trường (features/market-info/ReportList) — tiền tố .br-, số đo theo Figma ===== */
 .br-page .br-mobile {
   display: none;
 }
@@ -15236,10 +15266,10 @@ body .ant-select .ant-select-suffix svg,
   padding: 0 12px;
   border: 0;
   border-radius: 6px;
-  background: #e3f0fb;
+  background: #e2f0fe;
   font: inherit;
   font-weight: 700;
-  color: #10365f;
+  color: #12375e;
   cursor: pointer;
 }
 
@@ -15266,14 +15296,25 @@ body .ant-select .ant-select-suffix svg,
   font: inherit;
   font-size: 14px;
   text-align: left;
-  color: #33475f;
+  color: #2b4a6b;
   cursor: pointer;
 }
 
+/* Chevron nét 2px như Figma (xám #8a9bb0, mục đang chọn xanh #1362a7). */
 .br-side-list button::before {
-  content: '›';
+  content: '';
   flex: none;
-  color: #5d738f;
+  width: 6px;
+  height: 6px;
+  margin: 7px 4px 0 2px;
+  border-top: 2px solid #8a9bb0;
+  border-right: 2px solid #8a9bb0;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.br-side-list button.is-active::before {
+  border-color: #1362a7;
 }
 
 .br-side-list button:hover {
@@ -15281,10 +15322,10 @@ body .ant-select .ant-select-suffix svg,
 }
 
 .br-side-list button.is-active {
-  border-left-color: #1458a8;
-  background: #eaf2fc;
+  border-left-color: #1362a7;
+  background: #f0f7ff;
   font-weight: 700;
-  color: #1458a8;
+  color: #1362a7;
 }
 
 .br-main {
@@ -15297,19 +15338,19 @@ body .ant-select .ant-select-suffix svg,
 .br-back {
   align-self: flex-start;
   font-weight: 600;
-  color: #1458a8;
+  color: #1362a7;
 }
 
 .br-search {
   padding: 0 20px 20px;
-  border: 1px solid #d5e2ef;
+  border: 1px solid #cbddec;
   border-radius: 10px;
   background: #fff;
 }
 
 .br-tabs {
   display: flex;
-  border-bottom: 1px solid #d5e2ef;
+  border-bottom: 1px solid #cbddec;
 }
 
 .br-tabs button {
@@ -15324,9 +15365,9 @@ body .ant-select .ant-select-suffix svg,
 }
 
 .br-tabs button[aria-selected='true'] {
-  border-bottom-color: #1458a8;
+  border-bottom-color: #1362a7;
   font-weight: 700;
-  color: #1458a8;
+  color: #1362a7;
 }
 
 .br-form {
@@ -15344,7 +15385,7 @@ body .ant-select .ant-select-suffix svg,
   min-width: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #10365f;
+  color: #12375e;
 }
 
 .br-types {
@@ -15394,7 +15435,7 @@ body .ant-select .ant-select-suffix svg,
   margin: 0;
   font-size: 15.5px;
   font-weight: 600;
-  color: #10365f;
+  color: #12375e;
 }
 
 .br-sort {
@@ -15414,7 +15455,7 @@ body .ant-select .ant-select-suffix svg,
 
 .br-card {
   overflow: hidden;
-  border: 1px solid #d5e2ef;
+  border: 1px solid #cbddec;
   border-radius: 8px;
   background: #fff;
 }
@@ -15462,7 +15503,7 @@ body .ant-select .ant-select-suffix svg,
   font-size: 15.5px;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #10365f;
+  color: #12375e;
 }
 
 .br-card p {
@@ -15543,18 +15584,18 @@ body .ant-select .ant-select-suffix svg,
     flex: none;
     height: 36px;
     padding: 0 14px;
-    border: 1px solid #1458a8;
+    border: 1px solid #1362a7;
     border-radius: 18px;
     background: #fff;
     font: inherit;
     font-size: 13.5px;
     font-weight: 600;
     white-space: nowrap;
-    color: #1458a8;
+    color: #1362a7;
   }
 
   .br-chips .br-chip {
-    background: #1458a8;
+    background: #1362a7;
     color: #fff;
   }
 
@@ -15590,7 +15631,7 @@ body .ant-select .ant-select-suffix svg,
     background: none;
     font: inherit;
     font-weight: 600;
-    color: #1458a8;
+    color: #1362a7;
   }
 
   .br-page .br-list {
@@ -15681,7 +15722,7 @@ body .ant-select .ant-select-suffix svg,
   margin: 0;
   padding: 0;
   overflow: hidden;
-  border: 1px solid #d5e2ef;
+  border: 1px solid #cbddec;
   border-radius: 8px;
   list-style: none;
 }
@@ -15697,14 +15738,14 @@ body .ant-select .ant-select-suffix svg,
   min-height: 44px;
   padding: 0 12px;
   font-weight: 400;
-  color: #33475f;
+  color: #2b4a6b;
   cursor: pointer;
 }
 
 .br-radios label.is-active {
-  background: #eef5fd;
+  background: #f0f7ff;
   font-weight: 700;
-  color: #1458a8;
+  color: #1362a7;
 }
 
 .br-radios input {
@@ -15718,7 +15759,7 @@ body .ant-select .ant-select-suffix svg,
 }
 
 .br-radios input:checked {
-  border: 6px solid #1458a8;
+  border: 6px solid #1362a7;
 }
 
 .br-expand {
@@ -15728,7 +15769,7 @@ body .ant-select .ant-select-suffix svg,
   background: none;
   font: inherit;
   font-weight: 600;
-  color: #1458a8;
+  color: #1362a7;
   cursor: pointer;
 }
 
@@ -15765,8 +15806,44 @@ body .ant-select .ant-select-suffix svg,
   font-weight: 400;
 }
 
-/* Figma: nút chính xanh #1458a8 (màu chủ đạo của theme đậm hơn). */
+/* Figma: nút chính xanh #1362a7 (màu chủ đạo của theme đậm hơn). */
 .br-form-actions .ant-btn-variant-solid,
 .br-sheet-actions .ant-btn-variant-solid {
-  background: #1458a8;
+  background: #1362a7;
+}
+
+/* Tiêu đề thẻ báo cáo là liên kết: giữ màu và gạch chân như chữ thường. */
+.br-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Bảng lọc Báo cáo thị trường: nhóm nút chọn nhanh lĩnh vực phổ biến. */
+.br-sheet .br-popular-title {
+  font-weight: 400;
+  color: #5d738f;
+}
+
+.br-popular {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.br-popular button {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #c9d9ea;
+  border-radius: 18px;
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  color: #12375e;
+  cursor: pointer;
+}
+
+.br-popular button[aria-pressed='true'] {
+  border-color: #1362a7;
+  background: #1362a7;
+  color: #fff;
 }

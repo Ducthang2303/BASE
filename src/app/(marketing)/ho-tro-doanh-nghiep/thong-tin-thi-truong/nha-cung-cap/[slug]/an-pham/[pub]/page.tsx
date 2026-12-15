@@ -46,7 +46,7 @@ export default async function PublicationPage({ params }: Props) {
           { name: data.supplier.name, path: supplierPath(slug) },
         ]}
       />
-      <PublicationDetail data={data} />
+      <PublicationDetail data={data} supplierHref={supplierPath(slug)} fieldHref={MARKET_INFO_PATH} />
     </div>
   )
 }

@@ -45,7 +45,8 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/app/(marketing)/phan-anh-kien-nghi/page.tsx` | `/phan-anh-kien-nghi`, gửi phản ánh, kiến nghị (dữ liệu mẫu) |
 | `src/app/(marketing)/tiep-nhan-phan-anh/page.tsx`, `[code]/page.tsx` | Quản trị hệ thống: tiếp nhận và xử lý phản ánh (dữ liệu mẫu, noIndex) |
 | `src/app/(marketing)/ho-tro-doanh-nghiep/thong-tin-thi-truong/page.tsx` | Thông tin thị trường, ngành hàng (dữ liệu mẫu) |
-| `src/app/(marketing)/ho-tro-doanh-nghiep/thong-tin-thi-truong/bao-cao-nganh/page.tsx` | Báo cáo ngành: tìm nhanh / tìm nâng cao, kết quả lưới (dữ liệu mẫu; `?linh-vuc=`, `?tab=nang-cao`) |
+| `src/app/(marketing)/ho-tro-doanh-nghiep/thong-tin-thi-truong/bao-cao-nganh/page.tsx`, `bao-cao-thi-truong/page.tsx` | Danh sách Báo cáo ngành / Báo cáo thị trường: tìm nhanh / tìm nâng cao, kết quả lưới (dữ liệu mẫu; `?linh-vuc=`, `?tab=nang-cao`) |
+| `src/app/(marketing)/ho-tro-doanh-nghiep/thong-tin-thi-truong/bao-cao-nganh/[slug]/page.tsx`, `bao-cao-thi-truong/[slug]/page.tsx` | Chi tiết một báo cáo ngành / thị trường (dùng lại `PublicationDetail`; slug lạ thì 404) |
 | `src/app/(marketing)/ho-tro-doanh-nghiep/thong-tin-thi-truong/nha-cung-cap/[slug]/page.tsx` | Chi tiết nhà cung cấp thị trường (thông tin liên hệ, giới thiệu, ấn phẩm; dữ liệu mẫu, slug lạ thì 404) |
 | `src/app/(marketing)/ho-tro-doanh-nghiep/thong-tin-thi-truong/nha-cung-cap/[slug]/an-pham/[pub]/page.tsx` | Chi tiết ấn phẩm của nhà cung cấp (tải về, mô tả, cùng nhà cung cấp / lĩnh vực; dữ liệu mẫu, slug lạ thì 404) |
 | `src/app/sitemap.ts` | `/sitemap.xml`, thêm route tĩnh vào `staticRoutes` |
@@ -86,7 +87,7 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/core/services/enterprises.ts`, `core/types/enterprise.ts` | `getEnterprises()` + kiểu `Enterprise` (dữ liệu mẫu) |
 | `src/core/services/feedback.ts`, `core/types/feedback.ts` | Dữ liệu mẫu phản ánh, kiến nghị: thống kê, quy trình, link hỗ trợ |
 | `src/core/services/feedback-admin.ts` | Phản ánh mẫu phía quản trị, nhãn trạng thái, số thống kê |
-| `src/core/services/market-info.ts`, `core/types/market-info.ts` | Dữ liệu mẫu trang thị trường: báo cáo, nhà cung cấp (kèm `getSupplier(slug)` chi tiết + ấn phẩm, `getPublication(slug, pub)`), ngành, thị trường; `getIndustryReports()` (20 báo cáo ngành, 16 lĩnh vực); `MARKET_INFO_PATH`, `INDUSTRY_REPORTS_PATH`, `supplierPath`, `publicationPath` |
+| `src/core/services/market-info.ts`, `core/types/market-info.ts` | Dữ liệu mẫu trang thị trường: báo cáo, nhà cung cấp (kèm `getSupplier(slug)` chi tiết + ấn phẩm, `getPublication(slug, pub)`), ngành, thị trường; `getReportList(kind)` / `getReport(kind, slug)` (20 báo cáo ngành, 20 báo cáo thị trường, 16 lĩnh vực), `REPORT_CONFIG`; `MARKET_INFO_PATH`, `INDUSTRY_REPORTS_PATH`, `MARKET_REPORTS_PATH`, `reportPath`, `supplierPath`, `publicationPath` |
 | `src/core/services/procedures.ts` | Thủ tục hành chính: danh sách, chi tiết, thành phần hồ sơ, kết quả gửi (dữ liệu mẫu) |
 | `src/core/services/dossiers.ts` | `getDossiers()` + nội dung chi tiết hồ sơ (dữ liệu mẫu) |
 | `src/core/services/home.ts` | `getHomeData()`: tin nổi bật, tin mới, sự kiện cho trang chủ (dữ liệu mẫu) |
@@ -195,9 +196,9 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/features/feedback/FeedbackScreen.tsx`, `FeedbackForm.tsx`, `MyFeedbackList.tsx`, `FeedbackSidebar.tsx` | Trang phản ánh: tab, biểu mẫu gửi (tệp, mã xác nhận, xem trước), danh sách của tôi, cột phải |
 | `src/features/feedback/AdminFeedbackList.tsx`, `AdminFeedbackDetail.tsx` | Màn quản trị: danh sách chờ tiếp nhận; chi tiết và xử lý phản ánh |
 | `src/features/market-info/MarketInfo.tsx`, `MarketIcons.tsx` | Trang thị trường: tìm kiếm, carousel, ô ngành/thị trường, báo cáo mới; icon lấy từ SVG Figma |
-| `src/features/market-info/IndustryReports.tsx` | Báo cáo ngành: cột Tìm nhanh, tab Tìm nhanh / Tìm nâng cao, lưới 6 thẻ/trang (web); ô tìm, thẻ điều kiện, danh sách tự tải thêm, bảng lọc trượt 2 tab (điện thoại) |
+| `src/features/market-info/ReportList.tsx` | Báo cáo ngành / thị trường (cùng giao diện, khác `config`): cột Tìm nhanh, tab Tìm nhanh / Tìm nâng cao, lưới 6 thẻ/trang (web); ô tìm, thẻ điều kiện, danh sách tự tải thêm, bảng lọc trượt 2 tab (điện thoại) |
 | `src/features/market-info/SupplierDetail.tsx` | Chi tiết nhà cung cấp: thẻ thông tin + giới thiệu, ấn phẩm (tìm, sắp xếp theo ngày, bảng + phân trang trên web; thẻ + "Tải thêm" trên điện thoại) |
-| `src/features/market-info/PublicationDetail.tsx`, `PublicationActions.tsx` | Chi tiết ấn phẩm: thẻ chính (thông tin, mô tả, bìa) + 2 khối liên quan (server); nút Tải về / Xem trực tuyến (client) |
+| `src/features/market-info/PublicationDetail.tsx`, `PublicationActions.tsx` | Chi tiết ấn phẩm / báo cáo: thẻ chính (thông tin, mô tả, bìa) + 2 khối liên quan (server); nút Tải về / Xem trực tuyến (client) |
 | `src/features/e-form/FormList.tsx` | Danh sách form, thao tác theo quyền |
 | `src/features/e-form/FormBuilder.tsx` | Builder: máy tính 3 cột kéo thả; điện thoại (≤ 860px) nút "+", menu ⋮, xem trước phủ kín; lưu form |
 | `src/features/e-form/AddFieldModal.tsx` | Bảng trượt từ đáy (bottom sheet) chọn loại trường + vị trí thêm (builder khổ điện thoại) |
