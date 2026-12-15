@@ -11480,3 +11480,353 @@ button.eform-empty-step {
     height: 43px;
   }
 }
+
+/* ----- Tab "Phản ánh của tôi" (features/feedback/MyFeedbackList) ----- */
+.fb-list-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.fb-list-filter.is-mobile {
+  display: none;
+}
+
+.fb-list-search {
+  display: flex;
+  gap: 10px;
+}
+
+.fb-list-search > .ant-input-affix-wrapper {
+  flex: 1;
+  height: 44px;
+}
+
+.fb-list-selects {
+  display: flex;
+  gap: 10px;
+}
+
+.fb-page .fb-list-selects .ant-select {
+  width: 180px;
+  height: 44px;
+}
+
+.fb-print,
+.fb-new {
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fb-print {
+  height: 34px;
+  align-self: center;
+  padding: 0 12px;
+  border: 1px solid #d5e2ef;
+  background: #fff;
+  color: #1458a8;
+}
+
+.fb-new {
+  padding: 7px 14px;
+  border: 0;
+  background: #c8102e;
+  color: #fff;
+}
+
+.fb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fb-chips button {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid #d5e2ef;
+  border-radius: 16px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #10365f;
+  cursor: pointer;
+}
+
+.fb-chips button[aria-pressed='true'] {
+  border-color: #1458a8;
+  background: #1458a8;
+  color: #fff;
+}
+
+.fb-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fb-items li {
+  padding: 16px 18px;
+  border: 1px solid #d5e2ef;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.fb-items p {
+  margin: 8px 0 0;
+}
+
+.fb-new-badge {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: #c8102e;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.fb-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.fb-item-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #10365f;
+}
+
+.fb-items .fb-item-meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #6b8299;
+}
+
+.fb-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fb-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.fb-pill.is-pending {
+  background: #fff3de;
+  color: #925800;
+}
+
+.fb-pill.is-processing {
+  background: #efe8fb;
+  color: #5b34a8;
+}
+
+.fb-pill.is-done {
+  background: #e4f5ea;
+  color: #2e7d4f;
+}
+
+.fb-pill.is-rejected {
+  background: #fdecee;
+  color: #b42332;
+}
+
+.fb-reply {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid #2e7d4f;
+  border-radius: 4px;
+  background: #eef8f2;
+  font-size: 13px;
+}
+
+.fb-reply strong {
+  font-size: 12px;
+  color: #2e7d4f;
+}
+
+.fb-reply p {
+  margin-top: 4px;
+}
+
+.fb-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #10365f;
+}
+
+.fb-rating button {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid;
+  border-radius: 17px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.fb-rating .is-up {
+  color: #2e7d4f;
+}
+
+.fb-rating .is-down {
+  color: #b42332;
+}
+
+.fb-rating .is-up[aria-pressed='true'] {
+  background: #e4f5ea;
+}
+
+.fb-rating .is-down[aria-pressed='true'] {
+  background: #fdecee;
+}
+
+.fb-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.fb-item-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #d5e2ef;
+  border-radius: 5px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1458a8;
+  cursor: pointer;
+}
+
+.fb-item-actions .is-primary {
+  border-color: #1458a8;
+  background: #1458a8;
+  color: #fff;
+}
+
+.fb-item-actions .is-danger {
+  border-color: transparent;
+  color: #c8102e;
+}
+
+.fb-list-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #6b8299;
+}
+
+.fb-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fb-sheet-body .ant-select {
+  width: 100%;
+  height: 44px;
+}
+
+@media (max-width: 860px) {
+  .fb-list-filter.is-web {
+    display: none;
+  }
+
+  .fb-list-filter.is-mobile {
+    display: flex;
+    margin: -16px -16px 16px;
+    padding: 0 16px 12px;
+    background: #fff;
+  }
+
+  /* Nhãn một dòng, hai nút đánh giá chung hàng bên dưới. */
+  .fb-rating > span {
+    flex-basis: 100%;
+  }
+
+  .fb-filter-button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: #e6f1fc;
+    font-size: 18px;
+    color: #1458a8;
+  }
+
+  /* Chip cuộn ngang như Figma điện thoại. */
+  .fb-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .fb-new-badge {
+    display: none;
+  }
+
+  .fb-items li {
+    padding: 14px;
+  }
+
+  /* Điện thoại: nhãn trạng thái nằm trên tiêu đề. */
+  .fb-item-head {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .fb-list-footer {
+    justify-content: center;
+  }
+}
+
+@media print {
+  .site-header,
+  .mobile-tabbar,
+  .page-hero,
+  .fb-tabs,
+  .fb-side,
+  .fb-list-filter,
+  .fb-item-actions {
+    display: none !important;
+  }
+}

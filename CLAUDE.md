@@ -184,7 +184,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/features/dossiers/DossierList.tsx`, `DossierDetailModal.tsx`, `status.tsx` | Hồ sơ của tôi: bảng + lọc, hộp chi tiết, nhãn trạng thái |
 | `src/features/dossiers/DossierAccountAside.tsx`, `SupplementForm.tsx` | Cột tài khoản dùng chung; bảng chọn tệp và nút gửi của trang bổ sung tài liệu |
 | `src/features/enterprises/EnterpriseList.tsx` | Hồ sơ doanh nghiệp: bộ lọc, lưới/danh sách thẻ, bảng lọc trên điện thoại |
-| `src/features/feedback/FeedbackScreen.tsx`, `FeedbackForm.tsx`, `FeedbackSidebar.tsx` | Trang phản ánh: tab, biểu mẫu gửi (tệp, mã xác nhận, xem trước), cột phải |
+| `src/features/feedback/FeedbackScreen.tsx`, `FeedbackForm.tsx`, `MyFeedbackList.tsx`, `FeedbackSidebar.tsx` | Trang phản ánh: tab, biểu mẫu gửi (tệp, mã xác nhận, xem trước), danh sách của tôi, cột phải |
 | `src/features/e-form/FormList.tsx` | Danh sách form, thao tác theo quyền |
 | `src/features/e-form/FormBuilder.tsx` | Builder: máy tính 3 cột kéo thả; điện thoại (≤ 860px) nút "+", menu ⋮, xem trước phủ kín; lưu form |
 | `src/features/e-form/AddFieldModal.tsx` | Bảng trượt từ đáy (bottom sheet) chọn loại trường + vị trí thêm (builder khổ điện thoại) |
