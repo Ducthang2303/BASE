@@ -14,6 +14,28 @@ export type SupplierPublication = {
   tone: 'blue' | 'green' | 'red' | 'orange' | 'indigo'
 }
 
+/** Liên kết ngắn tới một ấn phẩm khác (khối "Cùng nhà cung cấp", "Cùng lĩnh vực"). */
+export type PublicationRef = { title: string; date: string; org: string; href: string }
+
+/** Trang chi tiết ấn phẩm (services/market-info `getPublication`). */
+export type PublicationDetail = {
+  supplier: { slug: string; name: string }
+  /** Tiêu đề đầy đủ ở trang chi tiết (có thể dài hơn tiêu đề trong danh sách, vd thêm "– Quyển 2"). */
+  title: string
+  date: string
+  category: string
+  views: number
+  downloads: number
+  /** Dung lượng tệp PDF, vd "4,2 MB". */
+  size: string
+  /** Mỗi phần tử là một đoạn mô tả. */
+  description: string[]
+  /** Chữ in trên ảnh bìa. */
+  coverLabel: string
+  sameSupplier: PublicationRef[]
+  sameField: PublicationRef[]
+}
+
 /** Trang chi tiết nhà cung cấp (services/market-info `getSupplier`). */
 export type SupplierDetail = {
   slug: string

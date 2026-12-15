@@ -7,10 +7,13 @@
  * - Web và điện thoại khác bố cục nên cùng render, CSS (`.sd-web` / `.sd-mobile`) chọn bản; xem pages ở
  *   app/(marketing)/ho-tro-doanh-nghiep/thong-tin-thi-truong/nha-cung-cap/[slug].
  * - Web: bảng 5 dòng/trang + phân trang. Điện thoại: thẻ, hiện 4 ấn phẩm rồi nút "Tải thêm ấn phẩm".
- * ponytail: chưa có tệp PDF và trang chi tiết ấn phẩm thật, nút PDF và tiêu đề chưa dẫn đi đâu.
+ * Tiêu đề ấn phẩm dẫn sang PublicationDetail.
+ * ponytail: chưa có tệp PDF thật, nút PDF chỉ hiện thông báo.
  */
 
 import { useState } from 'react'
+import Link from 'next/link'
+import { publicationPath } from '@/core/services/market-info'
 import {
   EnvironmentOutlined,
   FileOutlined,
@@ -195,7 +198,9 @@ export function SupplierDetail({ supplier }: { supplier: Supplier }) {
                 </td>
                 <td>{p.date}</td>
                 <td>
-                  <span className="sd-pub-title">{p.title}</span>
+                  <Link href={publicationPath(supplier.slug, p.slug)} className="sd-pub-title">
+                    {p.title}
+                  </Link>
                 </td>
                 <td>
                   <AppButton variant="danger-outline" className="sd-pdf" leadingIcon={<FilePdfOutlined />} label="PDF" onClick={download} />
@@ -213,7 +218,9 @@ export function SupplierDetail({ supplier }: { supplier: Supplier }) {
                 <FileOutlined />
               </span>
               <div>
-                <h3>{p.title}</h3>
+                <h3>
+                  <Link href={publicationPath(supplier.slug, p.slug)}>{p.title}</Link>
+                </h3>
                 <p>Ban hành {p.date}</p>
                 <AppButton variant="danger-outline" size="sm" className="sd-pdf" leadingIcon={<FilePdfOutlined />} label="Tải PDF" onClick={download} />
               </div>

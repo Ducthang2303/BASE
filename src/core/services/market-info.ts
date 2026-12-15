@@ -3,7 +3,7 @@
  * 2, 3 của carousel) là giả định để chấm vị trí có nội dung. Khi có API: thay thân getMarketInfo().
  */
 
-import type { MarketInfo, SupplierDetail } from '@/core/types/market-info'
+import type { MarketInfo, PublicationDetail, PublicationRef, SupplierDetail } from '@/core/types/market-info'
 import { slugify } from '@/core/utils/helpers/slugify'
 
 const APED = 'Cục Phát triển doanh nghiệp tư nhân và Kinh tế tập thể'
@@ -47,6 +47,7 @@ const SUPPLIERS: Supplier[] = [
 /** Trang chính và đường dẫn chi tiết nhà cung cấp (dùng cho breadcrumb, sitemap, liên kết). */
 export const MARKET_INFO_PATH = '/ho-tro-doanh-nghiep/thong-tin-thi-truong'
 export const supplierPath = (slug: string) => `${MARKET_INFO_PATH}/nha-cung-cap/${slug}`
+export const publicationPath = (supplierSlug: string, slug: string) => `${supplierPath(supplierSlug)}/an-pham/${slug}`
 
 /** Địa chỉ mẫu, xoay vòng theo thứ tự nhà cung cấp (nhà cung cấp đầu lấy đúng địa chỉ trong Figma). */
 const ADDRESSES = [
@@ -116,6 +117,57 @@ export async function getSupplier(slug: string): Promise<SupplierDetail | null> 
       date,
       tone: TONES[i % TONES.length],
     })),
+  }
+}
+
+/** Dung lượng PDF mẫu, xoay vòng (ấn phẩm đầu đúng Figma: 4,2 MB). */
+const SIZES = ['4,2', '3,8', '5,1', '2,9', '4,6']
+
+const FIRST_DESCRIPTION = [
+  'Báo cáo đánh giá bối cảnh kinh tế vĩ mô trong nước và quốc tế, dự báo các động lực tăng trưởng chính của thị trường trong năm 2026 cùng những rủi ro cần lưu ý.',
+  'Quyển 2 tập trung phân tích triển vọng của 12 nhóm ngành, đề xuất chiến lược phân bổ tài sản và danh mục theo dõi dành cho nhà đầu tư và doanh nghiệp.',
+]
+
+/** Nhãn in trên bìa: phần giữa "– " và ":" của tiêu đề, viết hoa (ấn phẩm đầu lấy đúng nhãn Figma). */
+const coverLabelOf = (title: string) => (title.split('– ')[1] ?? title).split(':')[0].toUpperCase()
+
+/**
+ * Dữ liệu mẫu chi tiết một ấn phẩm; null nếu nhà cung cấp hoặc ấn phẩm không có (trang báo 404).
+ * "Cùng nhà cung cấp": các ấn phẩm khác của nhà cung cấp. "Cùng lĩnh vực": ấn phẩm của nhà cung cấp kế tiếp trong
+ * danh sách (chưa có phân loại lĩnh vực thật nên lấy tạm).
+ */
+export async function getPublication(supplierSlug: string, slug: string): Promise<PublicationDetail | null> {
+  const supplier = await getSupplier(supplierSlug)
+  const i = supplier?.publications.findIndex((p) => p.slug === slug) ?? -1
+  if (!supplier || i < 0) return null
+  const pub = supplier.publications[i]
+  const toRef = (s: SupplierDetail) => (p: SupplierDetail['publications'][number]): PublicationRef => ({
+    title: p.title,
+    date: p.date,
+    org: s.name,
+    href: publicationPath(s.slug, p.slug),
+  })
+  const here = SUPPLIERS.findIndex(([name]) => slugify(name) === supplierSlug)
+  const neighbor = await getSupplier(slugify(SUPPLIERS[(here + 1) % SUPPLIERS.length][0]))
+  return {
+    supplier: { slug: supplier.slug, name: supplier.name },
+    // Chỉ ấn phẩm đầu của An Phát có hậu tố "Quyển 2" trong Figma.
+    title: here === 0 && i === 0 ? `${pub.title} – Quyển 2` : pub.title,
+    date: pub.date,
+    category: 'Tổng hợp',
+    views: Math.max(40, 532 - i * 29),
+    downloads: Math.max(10, 214 - i * 11),
+    size: `${SIZES[i % SIZES.length]} MB`,
+    description:
+      i === 0
+        ? FIRST_DESCRIPTION
+        : [
+            `${pub.title} do ${supplier.name} phát hành, tổng hợp số liệu và nhận định phục vụ doanh nghiệp nhỏ và vừa.`,
+            'Nội dung đầy đủ có trong tệp PDF đính kèm, có thể tải về hoặc xem trực tuyến.',
+          ],
+    coverLabel: i === 0 ? 'TRIỂN VỌNG THỊ TRƯỜNG 2026' : coverLabelOf(pub.title),
+    sameSupplier: supplier.publications.filter((_, k) => k !== i).slice(0, 4).map(toRef(supplier)),
+    sameField: neighbor ? neighbor.publications.slice(0, 4).map(toRef(neighbor)) : [],
   }
 }
 
