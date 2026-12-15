@@ -17044,6 +17044,8 @@ body .fbd-box .ant-radio::after {
 
 .mk-slide.is-5 {
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* Thẻ nhà cung cấp cao bằng nhau dù tên dài ngắn khác nhau. */
+  align-items: stretch;
 }
 
 .mk-dots {
@@ -17135,7 +17137,8 @@ body .fbd-box .ant-radio::after {
 
 .mk-tiles {
   display: grid;
-  align-items: start;
+  /* Các ô ngành / thị trường cao bằng nhau dù tên xuống 1 hay 2 dòng. */
+  align-items: stretch;
   gap: 16px;
   margin: 0;
   padding: 0;
