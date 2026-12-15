@@ -97,7 +97,9 @@ export function Nav() {
           const active =
             isActivePath(pathname, item.href) ||
             !!item.children?.some((c) => isActivePath(pathname, c.href)) ||
-            (item.href === '/blog' && siteConfig.newsLinks.some((l) => isActivePath(pathname, l.href)))
+            (item.href === '/blog' && siteConfig.newsLinks.some((l) => isActivePath(pathname, l.href))) ||
+            // Figma: menu Hỗ trợ Doanh nghiệp sáng ở trang phản ánh (URL giữ theo link sẵn có ở footer).
+            (item.href === '/ho-tro-doanh-nghiep' && isActivePath(pathname, '/phan-anh-kien-nghi'))
           return (
             <li key={item.href} className={`main-nav-item${item.children ? ' has-children' : ''}`}>
               <Link

@@ -10945,3 +10945,521 @@ button.eform-empty-step {
   background: #c8102e;
   color: #fff;
 }
+
+/* ===== Phản ánh, kiến nghị (features/feedback), số đo theo Figma ===== */
+/* .fb-web / .fb-mobile: chữ hoặc khối khác nhau giữa hai khổ, đổi bằng CSS để không lệch hydrate. */
+.fb-page .fb-mobile,
+.fb-mobile {
+  display: none;
+}
+
+.fb-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #d5e2ef;
+}
+
+.fb-tabs button {
+  height: 37px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px 4px 0 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #10365f;
+  cursor: pointer;
+}
+
+.fb-tabs button[aria-selected='true'] {
+  background: #c8102e;
+  color: #fff;
+}
+
+.fb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 20px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.fb-main {
+  min-width: 0;
+}
+
+.fb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fb-card .section-card-body {
+  padding: 18px 24px;
+}
+
+.fb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fb-form .app-field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #10365f;
+}
+
+.fb-form .ant-input-lg,
+.fb-form .ant-input-affix-wrapper {
+  height: 44px;
+  font-size: 14px;
+}
+
+.fb-editor-box {
+  border: 1px solid #d5e2ef;
+  border-radius: 6px;
+}
+
+.fb-editor-box textarea.ant-input {
+  border: 0;
+  box-shadow: none;
+}
+
+.fb-toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px;
+  border-bottom: 1px solid #d5e2ef;
+  border-radius: 6px 6px 0 0;
+  background: #f5f8fc;
+}
+
+.fb-toolbar button,
+.fb-toolbar label {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #10365f;
+  cursor: pointer;
+}
+
+.fb-toolbar input,
+.fb-pick input {
+  display: none;
+}
+
+.fb-counter {
+  margin: 6px 0 0;
+  text-align: right;
+  font-size: 12px;
+  color: #6b8299;
+}
+
+.fb-dropzone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px dashed #a9c2da;
+  border-radius: 6px;
+  background: #fafcfe;
+}
+
+.fb-dropzone p,
+.fb-hint {
+  margin: 0;
+  font-size: 13px;
+  color: #6b8299;
+}
+
+.fb-pick {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #1458a8;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1458a8;
+  cursor: pointer;
+}
+
+.fb-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fb-files li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d5e2ef;
+  border-radius: 6px;
+}
+
+.fb-files li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #fdecee;
+  color: #c8102e;
+}
+
+.fb-files li > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fb-files strong,
+.fb-files small {
+  display: block;
+  font-size: 13px;
+}
+
+.fb-files small {
+  font-size: 12px;
+  color: #6b8299;
+}
+
+.fb-files button {
+  border: 0;
+  background: none;
+  font-size: 16px;
+  color: #c8102e;
+  cursor: pointer;
+}
+
+.fb-captcha {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fb-captcha .app-field {
+  width: 200px;
+}
+
+/* Nhãn cao 27px: đẩy mã và nút đổi mã xuống ngang ô nhập. */
+.fb-code,
+.fb-captcha > button {
+  flex: none;
+  height: 44px;
+  margin-top: 34px;
+}
+
+.fb-code {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  border-radius: 6px;
+  background: linear-gradient(110deg, #e8eef5, #cfdae7);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #3f5a77;
+  user-select: none;
+}
+
+.fb-captcha > button {
+  width: 36px;
+  border: 0;
+  background: none;
+  font-size: 18px;
+  color: #1458a8;
+  cursor: pointer;
+}
+
+.fb-required {
+  margin: 0;
+  font-size: 13px;
+  color: #b42332;
+}
+
+.fb-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: -6px;
+  padding-top: 10px;
+  border-top: 1px solid #e3ecf4;
+}
+
+.fb-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fb-actions .fb-reset {
+  color: #5d738f;
+}
+
+.fb-actions .fb-preview {
+  border-color: #1458a8;
+  background: #fff;
+  color: #1458a8;
+}
+
+.fb-actions .fb-send {
+  background: #c8102e;
+  color: #fff;
+}
+
+.fb-summary {
+  margin: 0;
+}
+
+.fb-summary > div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #e3ecf4;
+}
+
+.fb-summary dt {
+  font-weight: 700;
+}
+
+.fb-summary dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fb-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.fb-stats > div {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f5f8fc;
+}
+
+.fb-stats dd {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #10365f;
+}
+
+.fb-stats dt {
+  font-size: 12px;
+  color: #6b8299;
+}
+
+.fb-stats .is-blue dd {
+  color: #1458a8;
+}
+
+.fb-stats .is-purple dd {
+  color: #5b34a8;
+}
+
+.fb-stats .is-green dd {
+  color: #2e7d4f;
+}
+
+.fb-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fb-steps li {
+  display: flex;
+  gap: 10px;
+}
+
+.fb-steps li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1458a8;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.fb-steps li:first-child > span {
+  background: #c8102e;
+}
+
+.fb-steps strong,
+.fb-steps small {
+  display: block;
+}
+
+.fb-steps strong {
+  font-size: 14px;
+  color: #10365f;
+}
+
+.fb-steps small {
+  font-size: 12px;
+  color: #6b8299;
+}
+
+/* Figma: khối hỗ trợ ở trang này không có icon đầu dòng. */
+.fb-support .support-box-icon {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .fb-page .fb-web,
+  .fb-side,
+  .fb-toolbar,
+  .fb-counter,
+  .fb-actions .fb-reset {
+    display: none;
+  }
+
+  .fb-page .fb-mobile {
+    display: inline;
+  }
+
+  .fb-page p.fb-mobile {
+    display: block;
+  }
+
+  /* Tab dạng viên như app. */
+  /* Thanh tab trắng tràn hết bề ngang, bù lại padding của .fb-layout. */
+  .fb-tabs {
+    margin: -16px -16px 16px;
+    padding: 12px 16px;
+    background: #fff;
+  }
+
+  .fb-tabs button {
+    flex: 1;
+    height: 38px;
+    border-radius: 19px;
+    background: #eef3f8;
+    color: #5d738f;
+  }
+
+  .fb-tabs button[aria-selected='true'] {
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(16, 54, 95, 0.18);
+    color: #1458a8;
+  }
+
+  .fb-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px 16px 84px;
+    background: #f5f8fc;
+  }
+
+  .fb-card .section-card-body {
+    padding: 14px;
+  }
+
+  .fb-card .section-card-title {
+    text-transform: uppercase;
+  }
+
+  .fb-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fb-form .ant-input-lg,
+  .fb-form .ant-input-affix-wrapper,
+  .fb-editor-box textarea.ant-input {
+    font-size: 16px;
+  }
+
+  .fb-editor-box textarea.ant-input {
+    height: 120px;
+  }
+
+  .fb-dropzone {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .fb-pick {
+    height: 42px;
+    border: 0;
+    background: none;
+    font-size: 14px;
+  }
+
+  .fb-page .fb-hint {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .fb-captcha .app-field {
+    flex: 1;
+    width: auto;
+  }
+
+  .fb-code {
+    width: 108px;
+  }
+
+  /* Figma điện thoại: "Xem trước" + "Gửi phản ánh" ghim ngay trên thanh tab đáy. */
+  .fb-actions {
+    position: fixed;
+    inset: auto 0 calc(var(--tabbar-height) + env(safe-area-inset-bottom)) 0;
+    z-index: 850;
+    margin: 0;
+    padding: 10px 16px;
+    background: #fff;
+  }
+
+  .fb-actions button {
+    flex: 1;
+    height: 43px;
+  }
+}
