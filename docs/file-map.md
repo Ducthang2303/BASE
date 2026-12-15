@@ -40,6 +40,10 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/app/(marketing)/ho-tro-doanh-nghiep/ho-so-doanh-nghiep/page.tsx` | `/ho-tro-doanh-nghiep/ho-so-doanh-nghiep`: tra cứu Hồ sơ DNNVV cho Bạn đọc |
 | `src/app/(marketing)/ho-tro-doanh-nghiep/ket-noi-doi-tac/page.tsx` | `/ho-tro-doanh-nghiep/ket-noi-doi-tac`: Kết nối nhà cung cấp, đối tác |
 | `src/app/(marketing)/ho-tro-doanh-nghiep/chuong-trinh-ho-tro/page.tsx` | `/ho-tro-doanh-nghiep/chuong-trinh-ho-tro`: Chương trình hỗ trợ DNNVV (Trung ương / Địa phương) |
+| `src/app/(marketing)/ho-so-cua-toi/[code]/bo-sung-tai-lieu/page.tsx` | Bổ sung tài liệu cho hồ sơ "Cần bổ sung" (dữ liệu mẫu, noIndex) |
+| `src/app/(marketing)/ho-tro-doanh-nghiep/page.tsx` | Chuyển sang Hồ sơ doanh nghiệp (chưa có trang tổng) |
+| `src/app/(marketing)/phan-anh-kien-nghi/page.tsx` | `/phan-anh-kien-nghi`, gửi phản ánh, kiến nghị (dữ liệu mẫu) |
+| `src/app/(marketing)/tiep-nhan-phan-anh/page.tsx`, `[code]/page.tsx` | Quản trị hệ thống: tiếp nhận và xử lý phản ánh (dữ liệu mẫu, noIndex) |
 | `src/app/sitemap.ts` | `/sitemap.xml`, thêm route tĩnh vào `staticRoutes` |
 | `src/app/robots.ts` | `/robots.txt` |
 | `src/proxy.ts` | Proxy Next 16 (middleware cũ): gọi `authGuard` cho route trong `config.matcher` |
@@ -75,6 +79,9 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/core/services/posts.ts` | Dữ liệu blog mẫu + `getPost(slug)` |
 | `src/core/services/events.ts` | Quản lý / phê duyệt sự kiện (/quan-ly-su-kien, /phe-duyet-su-kien): `getEvents()`, `getEvent(id)` (dữ liệu mẫu), `isEventReview` / `isSummaryReview` (hàng chờ duyệt) + nhãn/tông trạng thái sự kiện, bài tổng hợp, hình thức, danh mục chọn |
 | `src/core/services/event-catalog.ts` | Dữ liệu mẫu menu con sự kiện: `getCompanies`, `getOrganizers`, `getFormats`, `getTags`, `TAG_COLORS`, `ORGANIZER_TYPES` |
+| `src/core/services/enterprises.ts`, `core/types/enterprise.ts` | `getEnterprises()` + kiểu `Enterprise` (dữ liệu mẫu) |
+| `src/core/services/feedback.ts`, `core/types/feedback.ts` | Dữ liệu mẫu phản ánh, kiến nghị: thống kê, quy trình, link hỗ trợ |
+| `src/core/services/feedback-admin.ts` | Phản ánh mẫu phía quản trị, nhãn trạng thái, số thống kê |
 | `src/core/services/procedures.ts` | Thủ tục hành chính: danh sách, chi tiết, thành phần hồ sơ, kết quả gửi (dữ liệu mẫu) |
 | `src/core/services/dossiers.ts` | `getDossiers()` + nội dung chi tiết hồ sơ (dữ liệu mẫu) |
 | `src/core/services/home.ts` | `getHomeData()`: tin nổi bật, tin mới, sự kiện cho trang chủ (dữ liệu mẫu) |
@@ -84,7 +91,6 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/core/services/event-registrations.ts` | Đăng ký tham dự của doanh nghiệp (localStorage + 3 đăng ký mẫu): `registerEvent`, `getRegistrations`, `CURRENT_COMPANY` |
 | `src/core/services/current-user.ts` | Tài khoản DN giả lập (`DEMO_DN_LOGIN`, `CURRENT_DN_USER`) tới khi có đăng nhập; tắt cờ để về nút Đăng nhập; `DEMO_NOTIFICATION_COUNT` cho badge chuông |
 | `src/core/services/legal-docs.ts` | Văn bản pháp luật (dữ liệu mẫu): `getLegalDocs`, `getLegalDoc(slug)`, nhãn loại/lĩnh vực/cơ quan, `toIsoDate` |
-| `src/core/services/companies.ts` | Hồ sơ DNNVV (dữ liệu mẫu 400 DN): `getCompanies`, `COMPANY_TYPE_LABELS`, `COMPANY_SECTORS`, `PROVINCE_DISTRICTS` |
 | `src/core/services/partner-connect.ts` | Kết nối đối tác (dữ liệu mẫu): `getPartnerConnect()` trả thống kê + 3 khối danh sách |
 | `src/core/services/support-programs.ts` | Chương trình hỗ trợ DNNVV (dữ liệu mẫu): `getSupportPrograms()` trả 2 cột Trung ương / Địa phương |
 | `src/core/utils/helpers/calendar.ts` | Tạo/tải tệp lịch `.ics` ("Thêm vào lịch"), `downloadText` (tải .csv...) |
@@ -101,6 +107,7 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/core/utils/helpers/e-form-conditions.ts` | Điều kiện hiển thị: trường đang hiện, bỏ giá trị trường ẩn, phép so sánh theo loại trường |
 | `src/core/utils/helpers/e-form-factory.ts` | Tạo trường/bước/form rỗng/form mẫu, `fieldTypeLabels` |
 | `src/core/utils/helpers/e-form-permissions.ts` | Bảng quyền e-form theo vai trò, `can(role, action)` |
+| `src/core/utils/constants/validation.ts` | `REQUIRE_VALIDATION`: công tắc kiểm tra bắt buộc / xác nhận của các biểu mẫu (đang tắt) |
 | `src/core/utils/constants/auth.ts` | `TOKEN_KEY`, `USER_KEY`, `REMEMBER_USERNAME_KEY`, `LOGIN_PATH` |
 | `src/core/utils/helpers/jwt.ts` | `decodeJwt`, `isTokenExpired` |
 | `src/core/utils/helpers/seo-metadata.ts` | `buildMetadata`, `absoluteUrl` |
@@ -172,13 +179,16 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/features/events/ReviewDetail.tsx` | Xem xét sự kiện hoặc bài tổng hợp: danh mục kiểm tra, ý kiến, hộp thoại Phê duyệt / Từ chối (lý do thường gặp) |
 | `src/features/legal-docs/LegalDocList.tsx` | Danh sách Văn bản pháp luật: bộ lọc nháp (áp dụng khi bấm Tìm kiếm), sắp xếp, kết xuất, in, lưới thẻ, phân trang |
 | `src/features/legal-docs/HeroBars.tsx` | Biểu đồ cột trang trí góc phải dải đầu trang (PageHero `aside`), dùng ở Văn bản pháp luật, Chương trình hỗ trợ |
-| `src/features/companies/CompanyDirectory.tsx` | Tra cứu Hồ sơ DN: khối lọc (máy tính) / sheet Bộ lọc + chip (điện thoại), sắp xếp, lưới thẻ, phân trang |
 | `src/features/partner-connect/PartnerConnect.tsx` | Kết nối đối tác: thống kê, tìm kiếm, 2 khối kêu gọi, 3 khối carousel (máy tính) / danh sách (điện thoại) |
 | `src/features/support-programs/ProgramBoard.tsx` | Chương trình hỗ trợ: 2 cột Trung ương / Địa phương, nhóm Hỗ trợ chung / trọng tâm, tìm kiếm không dấu |
 | `src/features/procedures/ApplicationForm.tsx`, `AttachmentForm.tsx`, `ReviewForm.tsx` | Nộp hồ sơ: biểu mẫu (bước 1), đính kèm (bước 2), kiểm tra và xác nhận gửi (bước 3) |
 | `src/features/procedures/ApplicationProgress.tsx` | Thanh tiến độ 4 bước |
-| `src/features/procedures/draft.ts` | Lưu nháp trên trình duyệt; công tắc `REQUIRE_VALIDATION` (đang tắt) |
+| `src/features/procedures/draft.ts` | Lưu nháp trên trình duyệt; xuất lại `REQUIRE_VALIDATION` |
 | `src/features/dossiers/DossierList.tsx`, `DossierDetailModal.tsx`, `status.tsx` | Hồ sơ của tôi: bảng + lọc, hộp chi tiết, nhãn trạng thái |
+| `src/features/dossiers/DossierAccountAside.tsx`, `SupplementForm.tsx` | Cột tài khoản dùng chung; bảng chọn tệp và nút gửi của trang bổ sung tài liệu |
+| `src/features/enterprises/EnterpriseList.tsx` | Hồ sơ doanh nghiệp: bộ lọc, lưới/danh sách thẻ, bảng lọc trên điện thoại |
+| `src/features/feedback/FeedbackScreen.tsx`, `FeedbackForm.tsx`, `MyFeedbackList.tsx`, `FeedbackSidebar.tsx` | Trang phản ánh: tab, biểu mẫu gửi (tệp, mã xác nhận, xem trước), danh sách của tôi, cột phải |
+| `src/features/feedback/AdminFeedbackList.tsx`, `AdminFeedbackDetail.tsx` | Màn quản trị: danh sách chờ tiếp nhận; chi tiết và xử lý phản ánh |
 | `src/features/e-form/FormList.tsx` | Danh sách form, thao tác theo quyền |
 | `src/features/e-form/FormBuilder.tsx` | Builder: máy tính 3 cột kéo thả; điện thoại (≤ 860px) nút "+", menu ⋮, xem trước phủ kín; lưu form |
 | `src/features/e-form/AddFieldModal.tsx` | Bảng trượt từ đáy (bottom sheet) chọn loại trường + vị trí thêm (builder khổ điện thoại) |

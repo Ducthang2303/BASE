@@ -19,8 +19,27 @@ export const CURRENT_DN_USER = {
 /** Số thông báo chưa đọc trên chuông header (ảnh thiết kế: badge đỏ "3"). ponytail: chưa có API thông báo. */
 export const DEMO_NOTIFICATION_COUNT = 3
 
-/** Lối vào màn sự kiện của doanh nghiệp: dùng cho menu tài khoản (header). */
+/** Thông tin liên hệ điền sẵn vào biểu mẫu phản ánh (dữ liệu mẫu theo Figma). */
+export const CURRENT_DN_CONTACT = {
+  email: 'an.nguyen@anphu.example.vn',
+  phone: '0912 345 678',
+  address: 'Số 18, đường Duy Tân, phường Dịch Vọng Hậu, Cầu Giấy, Hà Nội',
+}
+
+/** Lối vào các màn riêng của doanh nghiệp: dùng cho menu tài khoản (header). */
 export const DN_ACCOUNT_LINKS = [
+  // Đứng đầu: trang hồ sơ trước đó chỉ vào được từ màn kết quả nộp hồ sơ.
+  { href: '/ho-so-cua-toi', label: 'Hồ sơ của tôi' },
   { href: '/su-kien/danh-sach', label: 'Danh sách sự kiện' },
   { href: '/su-kien/cua-toi', label: 'Sự kiện của tôi' },
 ]
+
+/** Tài khoản Quản trị hệ thống mẫu (Figma): header hiện khi đang ở màn quản trị. */
+export const CURRENT_ADMIN_USER = {
+  name: 'Quản trị viên',
+  initials: 'NA',
+  role: 'Quản trị hệ thống',
+  company: 'Cổng thông tin DNNVV',
+}
+
+export const ADMIN_PATHS = ['/tiep-nhan-phan-anh']

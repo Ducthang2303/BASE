@@ -1,29 +1,28 @@
 /**
- * Trang "/ho-tro-doanh-nghiep/ho-so-doanh-nghiep": Hồ sơ doanh nghiệp nhỏ và vừa cho Bạn đọc
- * (ảnh thiết kế "MH - Hồ sơ doanh nghiệp danh sách - Bạn đọc" web + mobile, "· Bộ lọc - Bạn đọc").
- * Máy tính: dải đầu trang (breadcrumb + h1) → khối Tra cứu → khối danh sách. Điện thoại: thanh "‹ Hồ sơ doanh nghiệp"
- * thay dải đầu trang. Server Component; tra cứu, sắp xếp, phân trang ở features/companies/CompanyDirectory.
+ * Trang "/ho-tro-doanh-nghiep/ho-so-doanh-nghiep": danh sách doanh nghiệp nhỏ và vừa cho bạn đọc
+ * (Figma "MH - Hồ sơ doanh nghiệp"). Server Component; lọc/sắp xếp/phân trang ở features/enterprises.
  */
 
+import { getEnterprises } from '@/core/services/enterprises'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
-import { getCompanies } from '@/core/services/companies'
-import { PageHero } from '@/shared/components/ui/PageHero'
+import { EnterpriseList } from '@/features/enterprises/EnterpriseList'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
-import { CompanyDirectory } from '@/features/companies/CompanyDirectory'
+import { PageHero } from '@/shared/components/ui/PageHero'
 
 const PATH = '/ho-tro-doanh-nghiep/ho-so-doanh-nghiep'
 
 export const metadata = buildMetadata({
   title: 'Hồ sơ doanh nghiệp nhỏ và vừa',
-  description: 'Tra cứu hồ sơ doanh nghiệp nhỏ và vừa theo tên, tỉnh/thành phố, lĩnh vực ngành nghề và loại hình doanh nghiệp.',
+  description: 'Tra cứu doanh nghiệp nhỏ và vừa theo tên, địa bàn, lĩnh vực ngành nghề và loại hình doanh nghiệp.',
   path: PATH,
 })
 
-export default async function CompanyProfilesPage() {
-  const companies = await getCompanies()
+export default async function EnterprisesPage() {
+  const enterprises = await getEnterprises()
   return (
-    <div className="page-full hs-page">
-      <MobileAppBar title="Hồ sơ doanh nghiệp" backHref="/" />
+    <div className="page-full ent-page">
+      {/* Điện thoại: thanh "‹ Hồ sơ doanh nghiệp" thay dải logo và dải tiêu đề. */}
+      <MobileAppBar title="Hồ sơ doanh nghiệp" />
       <PageHero
         title="Hồ sơ doanh nghiệp nhỏ và vừa"
         breadcrumb={[
@@ -32,7 +31,7 @@ export default async function CompanyProfilesPage() {
           { name: 'Hồ sơ doanh nghiệp', path: PATH },
         ]}
       />
-      <CompanyDirectory companies={companies} />
+      <EnterpriseList enterprises={enterprises} />
     </div>
   )
 }

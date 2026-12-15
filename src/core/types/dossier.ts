@@ -15,6 +15,15 @@ export type Dossier = {
   /** Chuỗi rỗng khi chưa gửi. */
   sentAt: string
   status: DossierStatus
+  /** Các mốc xử lý, cũ trước mới sau; rỗng khi hồ sơ còn nháp. */
+  timeline: DossierEvent[]
+}
+
+export type DossierEvent = {
+  /** `DD/MM/YYYY HH:mm` */
+  at: string
+  title: string
+  note: string
 }
 
 export type DossierDetail = {
@@ -22,4 +31,9 @@ export type DossierDetail = {
   applicant: { label: string; value: string }[]
   business: { label: string; value: string }[]
   documents: { name: string; hint?: string; file: string }[]
+  /** Yêu cầu của cán bộ, dùng cho trang bổ sung tài liệu. */
+  supplement: {
+    note: string
+    documents: { id: string; name: string; hint: string }[]
+  }
 }

@@ -11,7 +11,7 @@ import { env } from '@/config/env'
  * Tên icon của mục menu con. Lưu tên (chuỗi) thay vì component icon để file này vẫn là dữ liệu thuần,
  * import được cả ở server (metadata) lẫn client; Nav map tên → icon antd.
  */
-export type NavIcon = 'profile' | 'market' | 'partner' | 'program' | 'account' | 'news' | 'event' | 'ticket' | 'approve'
+export type NavIcon = 'profile' | 'market' | 'partner' | 'program' | 'account' | 'news' | 'event' | 'ticket' | 'approve' | 'feedback'
 
 export type NavLink = {
   href: string
@@ -19,13 +19,21 @@ export type NavLink = {
   /** Dòng mô tả nhỏ dưới tên (chỉ hiện trong bottom sheet trên điện thoại, theo Figma). */
   description?: string
   icon?: NavIcon
+  /** Nhãn nhỏ sau tên, vd "Quản trị" để phân biệt màn của quản trị viên. */
+  tag?: string
+  /** Menu cấp con, hiện thụt vào ngay dưới mục cha (luôn mở: cảm ứng không có rê chuột). */
+  children?: NavLink[]
 }
 
 /**
  * Mục menu chính; có children thì hiện danh mục thả xuống (desktop) / bottom sheet (điện thoại).
  * also: đường dẫn khác cũng làm sáng mục này (trang không nằm trong danh mục con, vd Văn bản pháp luật).
  */
-export type NavItem = NavLink & { children?: NavLink[]; also?: string[] }
+export type NavItem = NavLink & { also?: string[] }
+
+/** Trải phẳng mọi cấp, để biết đường dẫn đang xem có thuộc một nhóm menu không. */
+export const flattenLinks = (links: NavLink[]): NavLink[] =>
+  links.flatMap((link) => [link, ...flattenLinks(link.children ?? [])])
 
 const supportChildren: NavLink[] = [
   {
@@ -33,6 +41,23 @@ const supportChildren: NavLink[] = [
     label: 'Hồ sơ doanh nghiệp',
     description: 'Tra cứu hồ sơ DNNVV',
     icon: 'profile',
+    // Trang nằm ngoài /ho-tro-doanh-nghiep (footer, trang chủ đã trỏ sẵn); là cấp con nên menu cha vẫn sáng.
+    children: [
+      {
+        href: '/phan-anh-kien-nghi',
+        label: 'Phản ánh, kiến nghị',
+        description: 'Gửi và theo dõi phản ánh',
+        icon: 'feedback',
+      },
+      // Chưa phân quyền nên ai cũng thấy; nhãn "Quản trị" để phân biệt. Có đăng nhập thật thì lọc theo vai trò.
+      {
+        href: '/tiep-nhan-phan-anh',
+        label: 'Tiếp nhận phản ánh',
+        description: 'Tiếp nhận, xử lý phản ánh',
+        icon: 'approve',
+        tag: 'Quản trị',
+      },
+    ],
   },
   {
     href: '/ho-tro-doanh-nghiep/thong-tin-thi-truong',

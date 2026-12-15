@@ -24,6 +24,7 @@ const staticRoutes = [
   { path: '/ho-tro-doanh-nghiep/chuong-trinh-ho-tro', lastModified: '2026-12-15' },
   { path: '/thu-tuc-hanh-chinh', lastModified: '2026-12-14' },
   { path: '/van-ban-phap-luat', lastModified: '2026-12-15' },
+  { path: '/phan-anh-kien-nghi', lastModified: '2026-12-15' },
 ]
 
 const postDate = (p: (typeof posts)[number]) => p.updatedAt ?? p.publishedAt

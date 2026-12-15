@@ -5,6 +5,7 @@
  * HTML thuần → gọi được từ Server Component.
  *
  * @param className Class thêm cho khung ngoài (vd thứ tự khối trên điện thoại).
+ * @param links     Danh sách link riêng (vd trang phản ánh); mặc định siteConfig.supportLinks.
  */
 
 import Link from 'next/link'
@@ -25,14 +26,20 @@ const ICONS = [
   <CustomerServiceOutlined key="contact" />,
 ]
 
-export function SupportBox({ className }: { className?: string }) {
+export function SupportBox({
+  className,
+  links = siteConfig.supportLinks,
+}: {
+  className?: string
+  links?: { href: string; label: string }[]
+}) {
   return (
     <nav className={`support-box${className ? ` ${className}` : ''}`} aria-labelledby="support-box-title">
       <h2 id="support-box-title" className="support-box-title">
         <CustomerServiceOutlined /> Hỗ trợ doanh nghiệp
       </h2>
       <ul>
-        {siteConfig.supportLinks.map((l, i) => (
+        {links.map((l, i) => (
           <li key={l.href}>
             <Link href={l.href}>
               <span className="support-box-icon">{ICONS[i]}</span>

@@ -18,7 +18,7 @@ import {
   ProfileOutlined,
   ShoppingOutlined,
 } from '@ant-design/icons'
-import { siteConfig, type NavLink } from '@/core/constants/site'
+import { flattenLinks, siteConfig, type NavLink } from '@/core/constants/site'
 import { LOGIN_PATH } from '@/core/utils/constants/auth'
 import { Drawer } from '@/shared/components/ui/antd'
 import { NavMenuList, isActivePath } from '@/layouts/header/Nav'
@@ -40,6 +40,8 @@ const supportLinks = supportItem?.children ?? []
 const newsSubLinks = siteConfig.newsLinks.filter((l) => l.href !== '/blog')
 const moreLinks: NavLink[] = [
   { href: LOGIN_PATH, label: 'Tài khoản', description: 'Đăng nhập, hồ sơ tài khoản', icon: 'account' },
+  // Ô tài khoản ở header bị ẩn trên điện thoại nên lối vào "Hồ sơ của tôi" phải có ở đây.
+  { href: '/ho-so-cua-toi', label: 'Hồ sơ của tôi', description: 'Tra cứu, theo dõi hồ sơ đã nộp', icon: 'profile' },
   ...newsSubLinks,
   ...siteConfig.nav.filter((item) => !item.children && !LINK_TABS.some((tab) => tab.href === item.href)),
 ]
@@ -63,7 +65,7 @@ export function MobileTabBar() {
   // Trang đã thuộc một tab link (kể cả qua also) thì tab sheet không sáng theo, tránh 2 tab cùng sáng.
   const inGroup = (links: NavLink[], also: string[] = []) =>
     !LINK_TABS.some(tabActive) &&
-    (links.some((l) => isActivePath(pathname, l.href)) || also.some((href) => isActivePath(pathname, href)))
+    (flattenLinks(links).some((l) => isActivePath(pathname, l.href)) || also.some((href) => isActivePath(pathname, href)))
   const sheetTabs = [
     { key: 'support' as const, label: 'Hỗ trợ DN', icon: <ShoppingOutlined />, links: supportLinks, also: supportItem?.also },
     { key: 'more' as const, label: 'Thêm', icon: <MenuOutlined />, links: moreLinks },

@@ -18,11 +18,12 @@ import {
   FileTextOutlined,
   GiftOutlined,
   LinkOutlined,
+  MessageOutlined,
   QrcodeOutlined,
   RightOutlined,
   UserOutlined,
 } from '@ant-design/icons'
-import { siteConfig, type NavIcon, type NavLink } from '@/core/constants/site'
+import { flattenLinks, siteConfig, type NavIcon, type NavLink } from '@/core/constants/site'
 
 const ICONS: Record<NavIcon, React.ReactNode> = {
   profile: <BankOutlined />,
@@ -34,6 +35,7 @@ const ICONS: Record<NavIcon, React.ReactNode> = {
   event: <CalendarOutlined />,
   ticket: <QrcodeOutlined />,
   approve: <AuditOutlined />,
+  feedback: <MessageOutlined />,
 }
 
 /** true nếu đang ở href hoặc trang con của nó (vd /blog/abc thuộc /blog). */
@@ -43,6 +45,7 @@ export function isActivePath(pathname: string, href: string) {
 
 /**
  * Danh sách mục con: ô icon + tên (+ mô tả) + mũi tên ›. Mục đang xem được tô nền và viền trái.
+ * Mục có children thì vẽ thêm một danh sách thụt vào ngay bên dưới (menu cấp kế tiếp).
  * @param showDescription hiện dòng mô tả (bottom sheet điện thoại có, dropdown desktop không, theo Figma).
  * @param onNavigate gọi khi bấm một mục (MobileTabBar dùng để đóng sheet).
  */
@@ -57,12 +60,12 @@ export function NavMenuList({
 }) {
   const pathname = usePathname()
   // Chỉ tô mục khớp dài nhất: /su-kien/danh-sach khớp cả "/su-kien" lẫn "/su-kien/danh-sach" (menu Tin tức).
-  const best = items
+  const best = flattenLinks(items)
     .filter((i) => isActivePath(pathname, i.href))
     .reduce<string | undefined>((a, i) => (!a || i.href.length > a.length ? i.href : a), undefined)
-  return (
-    <ul className="nav-menu">
-      {items.map((item) => {
+  const renderList = (list: NavLink[], className: string) => (
+    <ul className={className}>
+      {list.map((item) => {
         const active = item.href === best
         return (
           <li key={item.href}>
@@ -74,16 +77,21 @@ export function NavMenuList({
             >
               {item.icon && <span className="nav-menu-icon">{ICONS[item.icon]}</span>}
               <span className="nav-menu-text">
-                <strong>{item.label}</strong>
+                <strong>
+                  {item.label}
+                  {item.tag && <span className="nav-menu-tag">{item.tag}</span>}
+                </strong>
                 {showDescription && item.description && <small>{item.description}</small>}
               </span>
               <RightOutlined className="nav-menu-arrow" />
             </Link>
+            {item.children && renderList(item.children, 'nav-menu nav-menu-sub')}
           </li>
         )
       })}
     </ul>
   )
+  return renderList(items, 'nav-menu')
 }
 
 export function Nav() {
@@ -96,7 +104,7 @@ export function Nav() {
           // Tin tức không có danh mục thả xuống nhưng vẫn sáng ở các trang Sự kiện (newsLinks), như Figma sự kiện.
           const active =
             isActivePath(pathname, item.href) ||
-            !!item.children?.some((c) => isActivePath(pathname, c.href)) ||
+            flattenLinks(item.children ?? []).some((c) => isActivePath(pathname, c.href)) ||
             !!item.also?.some((href) => isActivePath(pathname, href)) ||
             (item.href === '/blog' && siteConfig.newsLinks.some((l) => isActivePath(pathname, l.href)))
           return (

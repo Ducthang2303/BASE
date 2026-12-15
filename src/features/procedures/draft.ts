@@ -5,11 +5,8 @@
  * Khi có backend: thay các hàm trong file này bằng lời gọi API.
  */
 
-/**
- * Công tắc bắt buộc nhập / kiểm tra ở ba bước nộp hồ sơ (ô bắt buộc, tờ khai, mã xác nhận).
- * Đang tắt vì mới làm giao diện; đổi thành true để bật lại (luật kiểm tra vẫn giữ trong các form).
- */
-export const REQUIRE_VALIDATION: boolean = false
+// Công tắc bật/tắt kiểm tra nằm ở core/utils/constants/validation.ts (dùng chung với form khác).
+export { REQUIRE_VALIDATION } from '@/core/utils/constants/validation'
 
 export const draftKey = (slug: string) => `ho-so-nhap:${slug}`
 /** Có giá trị khi tờ khai đã qua kiểm tra hợp lệ ở bước 1. */
