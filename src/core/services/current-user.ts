@@ -16,8 +16,10 @@ export const CURRENT_DN_USER = {
   company: CURRENT_COMPANY.name,
 }
 
-/** Lối vào màn sự kiện của doanh nghiệp: dùng cho menu tài khoản (header). */
+/** Lối vào các màn riêng của doanh nghiệp: dùng cho menu tài khoản (header). */
 export const DN_ACCOUNT_LINKS = [
+  // Đứng đầu: trang hồ sơ trước đó chỉ vào được từ màn kết quả nộp hồ sơ.
+  { href: '/ho-so-cua-toi', label: 'Hồ sơ của tôi' },
   { href: '/su-kien/danh-sach', label: 'Danh sách sự kiện' },
   { href: '/su-kien/cua-toi', label: 'Sự kiện của tôi' },
 ]

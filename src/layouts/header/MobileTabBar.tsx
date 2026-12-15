@@ -40,6 +40,8 @@ const supportLinks = supportItem?.children ?? []
 const newsSubLinks = siteConfig.newsLinks.filter((l) => l.href !== '/blog')
 const moreLinks: NavLink[] = [
   { href: LOGIN_PATH, label: 'Tài khoản', description: 'Đăng nhập, hồ sơ tài khoản', icon: 'account' },
+  // Ô tài khoản ở header bị ẩn trên điện thoại nên lối vào "Hồ sơ của tôi" phải có ở đây.
+  { href: '/ho-so-cua-toi', label: 'Hồ sơ của tôi', description: 'Tra cứu, theo dõi hồ sơ đã nộp', icon: 'profile' },
   ...newsSubLinks,
   ...siteConfig.nav.filter((item) => !item.children && !LINK_TABS.some((tab) => tab.href === item.href)),
 ]
