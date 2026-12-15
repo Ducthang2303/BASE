@@ -4,6 +4,30 @@ import type { MarketIconName } from '@/features/market-info/MarketIcons'
 
 export type MarketTile = { label: string; icon: MarketIconName }
 
+/** Một báo cáo ngành trong trang "Báo cáo ngành"; `date` dạng DD/MM/YYYY. */
+export type IndustryReport = {
+  id: string
+  title: string
+  /** Tên nhà cung cấp phát hành. */
+  org: string
+  date: string
+  /** Lĩnh vực nghiên cứu (một trong `IndustryReports.fields`). */
+  field: string
+  /** true: báo cáo miễn phí; false: phải trả phí. */
+  free: boolean
+  views: number
+  downloads: number
+  tone: 'blue' | 'green' | 'red' | 'orange' | 'indigo' | 'teal'
+}
+
+/** Dữ liệu trang "Báo cáo ngành" (services/market-info `getIndustryReports`). */
+export type IndustryReports = {
+  /** Danh sách lĩnh vực nghiên cứu theo thứ tự hiển thị ở cột "Tìm nhanh". */
+  fields: string[]
+  suppliers: string[]
+  reports: IndustryReport[]
+}
+
 /** Ấn phẩm của nhà cung cấp (bảng "Ấn phẩm của nhà cung cấp"); `date` dạng DD/MM/YYYY. */
 export type SupplierPublication = {
   id: string

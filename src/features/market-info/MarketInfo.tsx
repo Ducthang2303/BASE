@@ -6,12 +6,13 @@
  * - Carousel: máy tính mỗi trang 3 báo cáo / 5 nhà cung cấp; điện thoại cuộn từng thẻ (cùng render, CSS chọn bản).
  * - Tìm kiếm lọc theo tên (không dấu), áp dụng khi bấm "Tìm kiếm" / Enter.
  * Thẻ nhà cung cấp dẫn sang chi tiết (features/market-info/SupplierDetail).
- * ponytail: chưa có trang chi tiết báo cáo, "Xem tất cả" và tìm nâng cao nên các chỗ đó chưa dẫn đi đâu.
+ * Ô Báo cáo ngành, "Xem tất cả" của khối đó và "Tìm nâng cao" dẫn sang trang Báo cáo ngành (features/market-info/IndustryReports).
+ * ponytail: chưa có trang chi tiết báo cáo và các khối khác nên "Xem tất cả" của chúng chưa dẫn đi đâu.
  */
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { supplierPath } from '@/core/services/market-info'
+import { INDUSTRY_REPORTS_PATH, supplierPath } from '@/core/services/market-info'
 import {
   ClockCircleOutlined,
   DownloadOutlined,
@@ -21,7 +22,6 @@ import {
   SearchOutlined,
   UserOutlined,
 } from '@ant-design/icons'
-import { App } from '@/shared/components/ui/antd'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppSearch } from '@/shared/components/ui/AppSearch'
 import { CarouselDots } from '@/shared/components/ui/CarouselDots'
@@ -41,6 +41,14 @@ const allLink = (
     <span className="mk-web">Xem tất cả</span>
     <span className="mk-mobile">Tất cả</span> →
   </span>
+)
+
+/** "Xem tất cả" của khối Báo cáo ngành dẫn sang trang Báo cáo ngành. */
+const industryLink = (
+  <Link href={INDUSTRY_REPORTS_PATH} className="section-card-more">
+    <span className="mk-web">Xem tất cả</span>
+    <span className="mk-mobile">Tất cả</span> →
+  </Link>
 )
 
 const empty = <p className="mk-empty">Không có kết quả phù hợp.</p>
@@ -69,15 +77,27 @@ function Supplier({ item }: { item: Data['suppliers'][number] }) {
   )
 }
 
-function Tiles({ tiles, className }: { tiles: MarketTile[]; className: string }) {
+/** `hrefOf`: có thì ô là liên kết (Báo cáo ngành dẫn sang trang lọc theo lĩnh vực), không thì ô tĩnh. */
+function Tiles({ tiles, className, hrefOf }: { tiles: MarketTile[]; className: string; hrefOf?: (label: string) => string }) {
   return (
     <ul className={`mk-tiles ${className}`}>
       {tiles.map((tile) => (
         <li key={tile.label}>
-          <span>
-            <MarketIcon name={tile.icon} />
-          </span>
-          <h3>{tile.label}</h3>
+          {hrefOf ? (
+            <Link href={hrefOf(tile.label)}>
+              <span>
+                <MarketIcon name={tile.icon} />
+              </span>
+              <h3>{tile.label}</h3>
+            </Link>
+          ) : (
+            <>
+              <span>
+                <MarketIcon name={tile.icon} />
+              </span>
+              <h3>{tile.label}</h3>
+            </>
+          )}
         </li>
       ))}
     </ul>
@@ -85,7 +105,6 @@ function Tiles({ tiles, className }: { tiles: MarketTile[]; className: string })
 }
 
 export function MarketInfo({ data }: { data: Data }) {
-  const { message } = App.useApp()
   const [keyword, setKeyword] = useState('')
   const [query, setQuery] = useState('')
   const [showAll, setShowAll] = useState(false)
@@ -99,7 +118,7 @@ export function MarketInfo({ data }: { data: Data }) {
   const latest = data.latest.filter((r) => match(`${r.title} ${r.org}`))
   const featuredPages = chunk(featured, 3)
   const supplierPages = chunk(suppliers, 5)
-  const advanced = () => message.info('Tìm kiếm nâng cao chưa có trong giai đoạn này')
+  const advancedHref = `${INDUSTRY_REPORTS_PATH}?tab=nang-cao`
 
   return (
     <div className="container mk-body">
@@ -123,8 +142,8 @@ export function MarketInfo({ data }: { data: Data }) {
           onSearch={setQuery}
         />
         <AppButton type="submit" className="mk-web" leadingIcon={<SearchOutlined />} label="Tìm kiếm" />
-        <AppButton variant="primary-outline" className="mk-web" leadingIcon={<FilterOutlined />} label="Tìm nâng cao" onClick={advanced} />
-        <AppButton className="mk-mobile mk-filter" leadingIcon={<FilterOutlined />} aria-label="Tìm nâng cao" onClick={advanced} />
+        <AppButton variant="primary-outline" className="mk-web" leadingIcon={<FilterOutlined />} label="Tìm nâng cao" href={advancedHref} />
+        <AppButton className="mk-mobile mk-filter" leadingIcon={<FilterOutlined />} aria-label="Tìm nâng cao" href={advancedHref} />
       </form>
 
       <SectionCard title="Báo cáo nổi bật" className="mk-card" extra={allLink}>
@@ -174,8 +193,12 @@ export function MarketInfo({ data }: { data: Data }) {
         </div>
       </SectionCard>
 
-      <SectionCard title="Báo cáo ngành" className="mk-card" extra={allLink}>
-        {industries.length ? <Tiles tiles={industries} className="is-5" /> : empty}
+      <SectionCard title="Báo cáo ngành" className="mk-card" extra={industryLink}>
+        {industries.length ? (
+          <Tiles tiles={industries} className="is-5" hrefOf={(label) => `${INDUSTRY_REPORTS_PATH}?linh-vuc=${encodeURIComponent(label)}`} />
+        ) : (
+          empty
+        )}
       </SectionCard>
 
       <SectionCard title="Báo cáo thị trường" className="mk-card" extra={allLink}>

@@ -15146,3 +15146,598 @@ button.eform-empty-step {
   }
 }
 
+/* Ô Báo cáo ngành ở trang thị trường là liên kết: nội dung nằm trong <a>, dàn y như ô tĩnh. */
+.mk-tiles li > a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mk-tiles li > a > span {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: #1362a7;
+  color: #fff;
+}
+
+@media (max-width: 860px) {
+  .mk-tiles li > a {
+    flex-direction: row;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .mk-tiles li > a > span {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ===== Báo cáo ngành (features/market-info/IndustryReports) — tiền tố .br-, số đo theo Figma ===== */
+.br-page .br-mobile {
+  display: none;
+}
+
+.br-body {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding-top: 26px;
+  padding-bottom: 48px;
+}
+
+.br-card-box .section-card-body {
+  padding: 12px;
+}
+
+.br-acc {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  margin: 4px 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #e3f0fb;
+  font: inherit;
+  font-weight: 700;
+  color: #10365f;
+  cursor: pointer;
+}
+
+.br-acc > span:not(.anticon) {
+  flex: 1;
+  text-align: left;
+}
+
+.br-side-list {
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.br-side-list button {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  color: #33475f;
+  cursor: pointer;
+}
+
+.br-side-list button::before {
+  content: '›';
+  flex: none;
+  color: #5d738f;
+}
+
+.br-side-list button:hover {
+  background: #f3f7fc;
+}
+
+.br-side-list button.is-active {
+  border-left-color: #1458a8;
+  background: #eaf2fc;
+  font-weight: 700;
+  color: #1458a8;
+}
+
+.br-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.br-back {
+  align-self: flex-start;
+  font-weight: 600;
+  color: #1458a8;
+}
+
+.br-search {
+  padding: 0 20px 20px;
+  border: 1px solid #d5e2ef;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.br-tabs {
+  display: flex;
+  border-bottom: 1px solid #d5e2ef;
+}
+
+.br-tabs button {
+  padding: 16px 18px 13px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  font: inherit;
+  color: #5d738f;
+  cursor: pointer;
+}
+
+.br-tabs button[aria-selected='true'] {
+  border-bottom-color: #1458a8;
+  font-weight: 700;
+  color: #1458a8;
+}
+
+.br-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 18px;
+}
+
+.br-form label,
+.br-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #10365f;
+}
+
+.br-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 400;
+}
+
+.br-form-actions {
+  display: flex;
+  gap: 12px;
+  grid-column: 1 / -1;
+}
+
+.br-page .br-form-actions .ant-btn,
+.br-sheet-actions .ant-btn {
+  height: 44px;
+  font-weight: 600;
+  /* !important: antd đặt bóng bằng selector mạnh hơn class. */
+  box-shadow: none !important;
+}
+
+.br-page .ant-select,
+.br-page .ant-input-affix-wrapper,
+.br-sheet .ant-select,
+.br-sheet .ant-input-affix-wrapper {
+  width: 100%;
+  height: 44px;
+}
+
+.br-results .section-card-body {
+  padding: 20px;
+}
+
+.br-toolbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.br-count {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #10365f;
+}
+
+.br-sort {
+  flex: none;
+  width: 230px;
+}
+
+.br-grid,
+.br-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-card {
+  overflow: hidden;
+  border: 1px solid #d5e2ef;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.br-card > div {
+  min-width: 0;
+  padding: 14px;
+}
+
+.br-cover {
+  display: grid;
+  place-items: center;
+  height: 160px;
+  font-size: 32px;
+  color: #fff;
+}
+
+.br-cover.is-blue {
+  background: linear-gradient(180deg, #0a6cbe, #0b2a5e);
+}
+
+.br-cover.is-green {
+  background: linear-gradient(180deg, #1c8a5a, #0e4d33);
+}
+
+.br-cover.is-red {
+  background: linear-gradient(180deg, #c0392b, #6f1c14);
+}
+
+.br-cover.is-orange {
+  background: linear-gradient(180deg, #e08a1e, #8a4b06);
+}
+
+.br-cover.is-indigo {
+  background: linear-gradient(180deg, #4a57c2, #1f2a6b);
+}
+
+.br-cover.is-teal {
+  background: linear-gradient(180deg, #139aa6, #0b4f5c);
+}
+
+.br-card h3 {
+  overflow: hidden;
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #10365f;
+}
+
+.br-card p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 12.5px;
+  color: #5d738f;
+}
+
+.br-card p span {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.br-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 14.5px;
+  color: #5d738f;
+}
+
+.br-empty {
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+  color: #5d738f;
+}
+
+@media (max-width: 1100px) {
+  .br-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .br-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .br-page .br-web {
+    display: none;
+  }
+
+  .br-page .br-mobile {
+    display: block;
+  }
+
+  .br-body {
+    display: block;
+    padding: 0 16px 16px;
+    background: #f5f8fc;
+  }
+
+  .br-page {
+    background: #f5f8fc;
+  }
+
+  .br-top {
+    padding: 16px 16px 12px;
+    background: #f5f8fc;
+  }
+
+  .br-chips {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .br-chips button {
+    flex: none;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #1458a8;
+    border-radius: 18px;
+    background: #fff;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #1458a8;
+  }
+
+  .br-chips .br-chip {
+    background: #1458a8;
+    color: #fff;
+  }
+
+  /* Điện thoại: bỏ khung khối, chỉ giữ thanh "n kết quả + sắp xếp" và danh sách. */
+  .br-results {
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .br-results .section-card-head {
+    display: none;
+  }
+
+  .br-results .section-card-body {
+    padding: 0;
+  }
+
+  .br-toolbar {
+    margin-bottom: 12px;
+  }
+
+  .br-page p.br-count {
+    font-size: 15px;
+  }
+
+  .br-page .br-sort-mobile {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: #1458a8;
+  }
+
+  .br-page .br-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .br-list .br-card {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .br-list .br-cover {
+    flex: none;
+    width: 96px;
+    height: auto;
+    min-height: 120px;
+    border-radius: 6px;
+    font-size: 24px;
+  }
+
+  .br-list .br-card > div {
+    flex: 1;
+    padding: 0;
+  }
+
+  .br-list .br-card p {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .br-list .br-card p span {
+    white-space: normal;
+  }
+
+  .br-list .br-card p.br-stats {
+    flex-direction: row;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  .br-page .br-more {
+    padding: 16px 0 8px;
+    font-size: 13px;
+    text-align: center;
+    color: #5d738f;
+  }
+}
+
+/* Bảng lọc điện thoại (render qua portal). */
+.br-sheet .ant-drawer-header {
+  border-bottom: 0;
+  padding: 18px 16px 8px;
+}
+
+/* Vạch kéo ở mép trên bảng. */
+.br-sheet .ant-drawer-header::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #c9d3de;
+}
+
+.br-sheet .ant-drawer-body {
+  padding: 0 16px;
+}
+
+.br-sheet .br-tabs button {
+  flex: 1;
+  text-align: center;
+}
+
+.br-sheet-body {
+  padding-top: 14px;
+}
+
+.br-sheet .br-field {
+  margin-bottom: 14px;
+}
+
+.br-radios {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #d5e2ef;
+  border-radius: 8px;
+  list-style: none;
+}
+
+.br-radios li + li {
+  border-top: 1px solid #e6eef6;
+}
+
+.br-radios label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 400;
+  color: #33475f;
+  cursor: pointer;
+}
+
+.br-radios label.is-active {
+  background: #eef5fd;
+  font-weight: 700;
+  color: #1458a8;
+}
+
+.br-radios input {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid #8aa0b4;
+  border-radius: 50%;
+}
+
+.br-radios input:checked {
+  border: 6px solid #1458a8;
+}
+
+.br-expand {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: #1458a8;
+  cursor: pointer;
+}
+
+.br-expand .anticon {
+  margin-left: 4px;
+  font-size: 11px;
+  transition: transform 0.15s;
+}
+
+.br-expand .anticon.is-open {
+  transform: rotate(180deg);
+}
+
+.br-sheet-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid #e3ecf4;
+  background: #fff;
+}
+
+.br-sheet-actions .ant-btn {
+  flex: 1;
+}
+
+/* Ô tick của Checkbox antd là <label>: nằm ngang như Figma, không xếp dọc theo .br-form label. */
+.br-types label {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+/* Figma: nút chính xanh #1458a8 (màu chủ đạo của theme đậm hơn). */
+.br-form-actions .ant-btn-variant-solid,
+.br-sheet-actions .ant-btn-variant-solid {
+  background: #1458a8;
+}

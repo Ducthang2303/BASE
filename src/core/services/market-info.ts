@@ -3,7 +3,7 @@
  * 2, 3 của carousel) là giả định để chấm vị trí có nội dung. Khi có API: thay thân getMarketInfo().
  */
 
-import type { MarketInfo, PublicationDetail, PublicationRef, SupplierDetail } from '@/core/types/market-info'
+import type { IndustryReport, IndustryReports, MarketInfo, PublicationDetail, PublicationRef, SupplierDetail } from '@/core/types/market-info'
 import { slugify } from '@/core/utils/helpers/slugify'
 
 const APED = 'Cục Phát triển doanh nghiệp tư nhân và Kinh tế tập thể'
@@ -46,6 +46,7 @@ const SUPPLIERS: Supplier[] = [
 
 /** Trang chính và đường dẫn chi tiết nhà cung cấp (dùng cho breadcrumb, sitemap, liên kết). */
 export const MARKET_INFO_PATH = '/ho-tro-doanh-nghiep/thong-tin-thi-truong'
+export const INDUSTRY_REPORTS_PATH = `${MARKET_INFO_PATH}/bao-cao-nganh`
 export const supplierPath = (slug: string) => `${MARKET_INFO_PATH}/nha-cung-cap/${slug}`
 export const publicationPath = (supplierSlug: string, slug: string) => `${supplierPath(supplierSlug)}/an-pham/${slug}`
 
@@ -168,6 +169,79 @@ export async function getPublication(supplierSlug: string, slug: string): Promis
     coverLabel: i === 0 ? 'TRIỂN VỌNG THỊ TRƯỜNG 2026' : coverLabelOf(pub.title),
     sameSupplier: supplier.publications.filter((_, k) => k !== i).slice(0, 4).map(toRef(supplier)),
     sameField: neighbor ? neighbor.publications.slice(0, 4).map(toRef(neighbor)) : [],
+  }
+}
+
+/** 16 lĩnh vực nghiên cứu, thứ tự như cột "Tìm nhanh" trong Figma. */
+const FIELDS = [
+  'Công nghiệp chế biến và chế tạo',
+  'Đầu tư',
+  'Khoa học công nghệ',
+  'Lao động',
+  'Lưu trú và dịch vụ ăn uống',
+  'Nghiên cứu ngành/lĩnh vực',
+  'Nghiên cứu thị trường/lĩnh vực',
+  'Nhân lực',
+  'Nông nghiệp, Lâm nghiệp và Thuỷ sản',
+  'Quy chuẩn, tiêu chuẩn',
+  'Tài chính',
+  'Thị trường',
+  'Thông tin và Chuyển đổi số',
+  'Thuế',
+  'Tổng hợp',
+  'Vận tải và kho bãi',
+]
+
+type Tone = IndustryReport['tone']
+type Row = [title: string, org: string, date: string, field: string, free: boolean, views: number, downloads: number, tone: Tone]
+const [CN, DT, LD, LT, NN, TC, TT, TH, VT, CT] = [
+  FIELDS[0], FIELDS[1], FIELDS[3], FIELDS[4], FIELDS[8], FIELDS[10], FIELDS[11], FIELDS[12], FIELDS[15], FIELDS[13],
+]
+
+/**
+ * Dữ liệu MẪU báo cáo ngành. 6 dòng đầu là 6 thẻ đầu trang trong Figma (số lượt xem/tải cũng đúng Figma). 8 dòng
+ * "Lưu trú..." là kết quả lọc miễn phí trong Figma (8 kết quả); ngày của chúng cố ý cũ hơn 6 dòng đầu để mặc định
+ * "Mới nhất" vẫn hiện đúng 6 thẻ đầu như Figma thay vì xen kẽ. 6 dòng cuối là giả định cho đủ 20.
+ */
+const INDUSTRY_ROWS: Row[] = [
+  ['Sổ tay hướng dẫn phương pháp triển khai dự án hạ tầng', APED, '15/07/2025', CN, true, 611, 328, 'blue'],
+  ['Tổng quan thị trường chè: thách thức và cơ hội', BINH_MINH, '28/11/2024', NN, true, 74, 50, 'green'],
+  ['Cẩm nang doanh nghiệp: hiệp định thương mại tự do', SAO_VIET, '10/05/2023', TT, true, 165, 55, 'red'],
+  ['Báo cáo triển vọng ngành điện năm 2023', HONG_HA, '10/04/2023', CN, true, 843, 309, 'orange'],
+  ['Chuyển dịch năng lượng Việt Nam: cơ hội và thách thức', TOAN_NANG, '08/11/2022', CN, true, 186, 119, 'indigo'],
+  ['Cơ hội từ các hiệp định thương mại tự do thế hệ mới', APED, '27/10/2022', TT, true, 240, 96, 'teal'],
+  ['Báo cáo thị trường du lịch và lưu trú Việt Nam', APED, '20/10/2022', LT, true, 520, 210, 'blue'],
+  ['Xu hướng tiêu dùng dịch vụ ăn uống sau đại dịch', BINH_MINH, '12/09/2022', LT, true, 310, 140, 'green'],
+  ['Cẩm nang chuyển đổi số cho doanh nghiệp nhà hàng, khách sạn', SAO_VIET, '25/08/2022', LT, true, 275, 120, 'red'],
+  ['Đánh giá năng lực cạnh tranh ngành lưu trú', HONG_HA, '02/07/2022', LT, true, 198, 87, 'orange'],
+  ['Thị trường homestay và du lịch cộng đồng', TOAN_NANG, '18/05/2022', LT, true, 160, 70, 'indigo'],
+  ['Chuỗi cung ứng thực phẩm cho ngành dịch vụ ăn uống', APED, '07/04/2022', LT, true, 132, 58, 'teal'],
+  ['Khảo sát chi phí vận hành khách sạn quy mô nhỏ', HONG_HA, '15/03/2022', LT, true, 118, 44, 'blue'],
+  ['Báo cáo thị trường ẩm thực đường phố', BINH_MINH, '03/02/2022', LT, true, 96, 39, 'green'],
+  ['Dòng vốn đầu tư vào doanh nghiệp nhỏ và vừa năm 2021', SAO_VIET, '20/12/2021', DT, false, 205, 64, 'red'],
+  ['Tín dụng cho doanh nghiệp nhỏ và vừa: rào cản và giải pháp', HONG_HA, '15/10/2021', TC, false, 150, 52, 'orange'],
+  ['Chính sách thuế mới và tác động tới doanh nghiệp nhỏ', BINH_MINH, '30/08/2021', CT, true, 340, 180, 'indigo'],
+  ['Thị trường lao động ngành chế biến năm 2021', TOAN_NANG, '12/06/2021', LD, true, 122, 61, 'teal'],
+  ['Chi phí logistics và chuỗi vận tải nội địa', SAO_VIET, '05/04/2021', VT, true, 188, 73, 'blue'],
+  ['Chuyển đổi số trong doanh nghiệp nhỏ và vừa 2020', APED, '10/12/2020', TH, true, 410, 205, 'green'],
+]
+
+/** Dữ liệu mẫu trang "Báo cáo ngành"; lọc, sắp xếp làm phía client. Khi có API: thay thân hàm này. */
+export async function getIndustryReports(): Promise<IndustryReports> {
+  return {
+    fields: FIELDS,
+    suppliers: [APED, ...SUPPLIERS.map(([name]) => name)],
+    reports: INDUSTRY_ROWS.map(([title, org, date, field, free, views, downloads, tone], i) => ({
+      id: `bc-${i}`,
+      title,
+      org,
+      date,
+      field,
+      free,
+      views,
+      downloads,
+      tone,
+    })),
   }
 }
 
