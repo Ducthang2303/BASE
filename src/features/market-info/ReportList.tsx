@@ -427,6 +427,21 @@ export function ReportList({ config, data }: { config: ReportConfig; data: Data 
         title={sheetTab === 'quick' ? config.quickSheetTitle : 'Tìm kiếm nâng cao'}
         closable={{ placement: 'end' }}
         className="br-sheet"
+        // Hai nút nằm ở footer của Drawer (ghim đáy bảng, ngoài vùng cuộn): để trong thân thì nút trôi giữa danh sách khi mở "Xem thêm".
+        footer={
+          sheet && (
+            <div className="br-sheet-actions">
+              <AppButton variant="primary-outline" leadingIcon={<ReloadOutlined />} label="Thiết lập lại" onClick={() => setSheet({ ...empty })} />
+              <AppButton
+                label={`${sheetTab === 'quick' ? 'Áp dụng' : 'Tìm kiếm'} (${applyFilters(data.reports, sheet, config).length})`}
+                onClick={() => {
+                  apply(sheet)
+                  setSheet(null)
+                }}
+              />
+            </div>
+          )
+        }
         // Figma Báo cáo ngành / thị trường: bảng lọc phủ cả thanh tab đáy (khác bảng lọc Hồ sơ doanh nghiệp để thanh tab hiện dưới bảng).
         styles={{ wrapper: { borderRadius: '20px 20px 0 0', overflow: 'hidden', maxHeight: '100%' } }}
       >
@@ -508,10 +523,6 @@ export function ReportList({ config, data }: { config: ReportConfig; data: Data 
                   </div>
                 </>
               )}
-            </div>
-            <div className="br-sheet-actions">
-              <AppButton variant="primary-outline" leadingIcon={<ReloadOutlined />} label="Thiết lập lại" onClick={() => setSheet({ ...empty })} />
-              <AppButton type="submit" label={`${sheetTab === 'quick' ? 'Áp dụng' : 'Tìm kiếm'} (${applyFilters(data.reports, sheet, config).length})`} />
             </div>
           </form>
         )}
