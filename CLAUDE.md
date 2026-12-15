@@ -50,6 +50,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/app/(marketing)/ho-tro-doanh-nghiep/page.tsx` | Chuyển sang Hồ sơ doanh nghiệp (chưa có trang tổng) |
 | `src/app/(marketing)/ho-tro-doanh-nghiep/ho-so-doanh-nghiep/page.tsx` | Danh sách doanh nghiệp nhỏ và vừa (dữ liệu mẫu) |
 | `src/app/(marketing)/phan-anh-kien-nghi/page.tsx` | `/phan-anh-kien-nghi`, gửi phản ánh, kiến nghị (dữ liệu mẫu) |
+| `src/app/(marketing)/tiep-nhan-phan-anh/page.tsx`, `[code]/page.tsx` | Quản trị hệ thống: tiếp nhận và xử lý phản ánh (dữ liệu mẫu, noIndex) |
 | `src/app/sitemap.ts` | `/sitemap.xml`, thêm route tĩnh vào `staticRoutes` |
 | `src/app/robots.ts` | `/robots.txt` |
 | `src/proxy.ts` | Proxy Next 16 (middleware cũ): gọi `authGuard` cho route trong `config.matcher` |
@@ -87,6 +88,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/services/event-catalog.ts` | Dữ liệu mẫu menu con sự kiện: `getCompanies`, `getOrganizers`, `getFormats`, `getTags`, `TAG_COLORS`, `ORGANIZER_TYPES` |
 | `src/core/services/enterprises.ts`, `core/types/enterprise.ts` | `getEnterprises()` + kiểu `Enterprise` (dữ liệu mẫu) |
 | `src/core/services/feedback.ts`, `core/types/feedback.ts` | Dữ liệu mẫu phản ánh, kiến nghị: thống kê, quy trình, link hỗ trợ |
+| `src/core/services/feedback-admin.ts` | Phản ánh mẫu phía quản trị, nhãn trạng thái, số thống kê |
 | `src/core/services/procedures.ts` | Thủ tục hành chính: danh sách, chi tiết, thành phần hồ sơ, kết quả gửi (dữ liệu mẫu) |
 | `src/core/services/dossiers.ts` | `getDossiers()` + nội dung chi tiết hồ sơ (dữ liệu mẫu) |
 | `src/core/services/home.ts` | `getHomeData()`: tin nổi bật, tin mới, sự kiện cho trang chủ (dữ liệu mẫu) |
@@ -186,6 +188,7 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/features/dossiers/DossierAccountAside.tsx`, `SupplementForm.tsx` | Cột tài khoản dùng chung; bảng chọn tệp và nút gửi của trang bổ sung tài liệu |
 | `src/features/enterprises/EnterpriseList.tsx` | Hồ sơ doanh nghiệp: bộ lọc, lưới/danh sách thẻ, bảng lọc trên điện thoại |
 | `src/features/feedback/FeedbackScreen.tsx`, `FeedbackForm.tsx`, `MyFeedbackList.tsx`, `FeedbackSidebar.tsx` | Trang phản ánh: tab, biểu mẫu gửi (tệp, mã xác nhận, xem trước), danh sách của tôi, cột phải |
+| `src/features/feedback/AdminFeedbackList.tsx`, `AdminFeedbackDetail.tsx` | Màn quản trị: danh sách chờ tiếp nhận; chi tiết và xử lý phản ánh |
 | `src/features/e-form/FormList.tsx` | Danh sách form, thao tác theo quyền |
 | `src/features/e-form/FormBuilder.tsx` | Builder: máy tính 3 cột kéo thả; điện thoại (≤ 860px) nút "+", menu ⋮, xem trước phủ kín; lưu form |
 | `src/features/e-form/AddFieldModal.tsx` | Bảng trượt từ đáy (bottom sheet) chọn loại trường + vị trí thêm (builder khổ điện thoại) |
