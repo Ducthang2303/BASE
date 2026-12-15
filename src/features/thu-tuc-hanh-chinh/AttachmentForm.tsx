@@ -130,9 +130,10 @@ export function AttachmentForm({
     <span className="attach-actions">
       {item.declaration ? (
         <>
-          <Link href={declarationHref} aria-label="Xem tờ khai" className="attach-view">
+          {/* ponytail: chưa có màn xem chi tiết tờ khai nên nút xem chưa dẫn đi đâu (không có onClick); sửa tờ khai vẫn qua link "Xem / sửa tờ khai". */}
+          <button type="button" className="attach-view" aria-label="Xem tờ khai">
             <EyeOutlined />
-          </Link>
+          </button>
           <Popconfirm title="Xóa nội dung tờ khai đã nhập?" okText="Xóa" cancelText="Không" onConfirm={removeDeclaration}>
             <button type="button" className="attach-delete" aria-label="Xóa tờ khai" disabled={!declared}>
               <DeleteOutlined />
