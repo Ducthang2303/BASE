@@ -13,8 +13,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {
   BookOutlined,
-  DownOutlined,
-  GlobalOutlined,
   QuestionCircleOutlined,
   BellOutlined,
   SearchOutlined,
@@ -40,8 +38,8 @@ export function Header() {
         <MobileMenuButton />
         <Link href="/" className="brand" aria-label={`${siteConfig.name} - Trang chủ`}>
           <Image src={agency.logo} alt="Biểu trưng APED" width={121} height={43} priority className="brand-logo" />
-          {/* Bản logo trắng nền trong cho dải header navy trên điện thoại (logo gốc có nền trắng đặc,
-              lọc CSS sẽ thành khối trắng). CSS chỉ hiện 1 trong 2 ảnh theo khổ màn hình. */}
+          {/* Bản logo cho dải header navy trên điện thoại: nền trong, chữ "ED" xanh sáng (xanh đậm gốc chìm trên navy).
+              CSS chỉ hiện 1 trong 2 ảnh theo khổ màn hình. */}
           <Image src={agency.logoLight} alt="" width={121} height={43} priority className="brand-logo-light" />
           <span className="brand-divider" aria-hidden />
           <span className="brand-agency">
@@ -58,12 +56,6 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          {/* ponytail: chưa có i18n (CLAUDE.md: không thêm khi chưa yêu cầu) → chỉ hiển thị, chưa đổi được ngôn ngữ. */}
-          <span className="header-link">
-            <GlobalOutlined />
-            Tiếng Việt
-            <DownOutlined className="header-link-caret" />
-          </span>
           {/* Đã đăng nhập (hiện là tài khoản DN giả lập, xem core/services/current-user.ts): ô tài khoản + menu
               Danh sách sự kiện / Sự kiện của tôi thay nút Đăng nhập. */}
           {DEMO_DN_LOGIN ? (

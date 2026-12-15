@@ -16,7 +16,7 @@ export const metadata = buildMetadata({ title: 'Tiếp nhận phản ánh, kiế
 export default async function AdminFeedbackPage() {
   const items = await getAdminFeedbacks()
   return (
-    <div className="page-full">
+    <div className="page-full fbq-page">
       <MobileAppBar title="Tiếp nhận phản ánh" />
       <PageHero
         title="Tiếp nhận phản ánh, kiến nghị"

@@ -113,8 +113,8 @@ export const siteConfig = {
   /** Logo + tên cơ quan ở header (Figma: "Biểu trưng APED và tên cơ quan"). */
   agency: {
     logo: '/images/logo-aped.png',
-    /** Logo trắng nền trong, dùng trên header navy khổ điện thoại. */
-    logoLight: '/images/logo-aped-white.png',
+    /** Logo nền trong, chữ "ED" đổi xanh sáng để nổi trên header navy khổ điện thoại (ảnh Trang chủ mobile 15/12). */
+    logoLight: '/images/logo-aped-light.png',
     parent: 'Bộ Tài chính',
     // Tách 2 dòng đúng như Figma; để CSS tự xuống dòng thì vị trí ngắt đổi theo font.
     nameLines: ['Cục Phát triển doanh nghiệp tư nhân', 'và Kinh tế tập thể'],
@@ -129,7 +129,8 @@ export const siteConfig = {
     { href: '/thu-tuc-hanh-chinh', label: 'Thủ tục hành chính' },
     // Văn bản pháp luật không có ở danh mục con nhưng ảnh thiết kế (web chi tiết, mobile) sáng mục Hỗ trợ DN.
     { href: '/ho-tro-doanh-nghiep', label: 'Hỗ trợ Doanh nghiệp', children: supportChildren, also: ['/van-ban-phap-luat'] },
-    { href: '/lien-he', label: 'Liên hệ' },
+    // User đổi mục Liên hệ thành FAQ (15/12). ponytail: trang /hoi-dap chưa có, đang ra 404 như các link Hỏi đáp khác.
+    { href: '/hoi-dap', label: 'FAQ' },
   ] satisfies NavItem[] as NavItem[],
   /** Mục con của Tin tức (Sự kiện...): không hiện ở menu chính, MobileTabBar đưa vào sheet "Thêm". */
   newsLinks: newsChildren,

@@ -18,7 +18,7 @@ import {
   ReloadOutlined,
   SearchOutlined,
 } from '@ant-design/icons'
-import { App, Table, type TableColumnsType } from '@/shared/components/ui/antd'
+import { App, Checkbox, Table, type TableColumnsType } from '@/shared/components/ui/antd'
 import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppInputDate } from '@/shared/components/ui/AppInputDate'
 import { AppPagination } from '@/shared/components/ui/AppPagination'
@@ -72,6 +72,12 @@ export function AdminFeedbackList({ initialItems }: { initialItems: AdminFeedbac
   const current = Math.min(page, Math.max(1, Math.ceil(matched.length / PAGE_SIZE)))
   const start = (current - 1) * PAGE_SIZE
   const shown = matched.slice(start, start + PAGE_SIZE)
+  // Ô chọn tất cả chỉ tính các dòng trang đang xem; mục chọn ở trang khác giữ nguyên (preserveSelectedRowKeys).
+  const allShownSelected = shown.length > 0 && shown.every((i) => selected.includes(i.code))
+  const toggleShown = (on: boolean) => {
+    const codes = shown.map((i) => i.code)
+    setSelected((prev) => (on ? [...new Set([...prev, ...codes])] : prev.filter((c) => !codes.includes(c))))
+  }
 
   const setStatus = (codes: string[], status: AdminFeedbackStatus) => {
     setItems((list) => list.map((i) => (codes.includes(i.code) ? { ...i, status } : i)))
@@ -126,7 +132,7 @@ export function AdminFeedbackList({ initialItems }: { initialItems: AdminFeedbac
   )
 
   const columns: TableColumnsType<AdminFeedback> = [
-    { title: 'Mã phản ánh', key: 'code', width: 140, render: (_, i) => <Link href={hrefOf(i.code)} className="fbq-code">{i.code}</Link> },
+    { title: 'Mã phản ánh', key: 'code', width: 136, render: (_, i) => <Link href={hrefOf(i.code)} className="fbq-code">{i.code}</Link> },
     {
       title: 'Tiêu đề / Người gửi',
       key: 'title',
@@ -137,11 +143,11 @@ export function AdminFeedbackList({ initialItems }: { initialItems: AdminFeedbac
         </div>
       ),
     },
-    { title: 'Lĩnh vực', dataIndex: 'field', width: 160 },
-    { title: 'Ngày gửi', dataIndex: 'sentDate', width: 110 },
-    { title: 'Hạn tiếp nhận', key: 'deadline', width: 120, render: (_, i) => deadline(i) },
+    { title: 'Lĩnh vực', dataIndex: 'field', width: 156 },
+    { title: 'Ngày gửi', dataIndex: 'sentDate', width: 104 },
+    { title: 'Hạn tiếp nhận', key: 'deadline', width: 116, render: (_, i) => deadline(i) },
     { title: 'Trạng thái', key: 'status', width: 150, render: (_, i) => pill(i.status) },
-    { title: 'Thao tác', key: 'actions', width: 150, render: (_, i) => actions(i) },
+    { title: 'Thao tác', key: 'actions', width: 154, render: (_, i) => actions(i) },
   ]
 
   return (
@@ -229,12 +235,24 @@ export function AdminFeedbackList({ initialItems }: { initialItems: AdminFeedbac
             columns={columns}
             dataSource={shown}
             pagination={false}
+            tableLayout="fixed"
             // Cảm ứng: tắt hiệu ứng rê chuột, iOS nuốt lần chạm đầu (docs/mobile-app.md).
             rowHoverable={!touch}
             rowSelection={{
+              columnWidth: 52,
               selectedRowKeys: selected,
               preserveSelectedRowKeys: true,
               onChange: (keys) => setSelected(keys as string[]),
+              // Yêu cầu 15/12: ô chọn tất cả để trắng khi mới chọn một phần, chỉ tích khi chọn đủ cả trang.
+              // Tự vẽ vì antd luôn tính lại indeterminate (getTitleCheckboxProps không ghi đè được).
+              columnTitle: (
+                <Checkbox
+                  aria-label="Chọn tất cả phản ánh trang này"
+                  disabled={shown.length === 0}
+                  checked={allShownSelected}
+                  onChange={(e) => toggleShown(e.target.checked)}
+                />
+              ),
             }}
             locale={{ emptyText: 'Không có phản ánh chờ tiếp nhận' }}
           />
