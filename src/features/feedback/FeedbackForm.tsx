@@ -4,6 +4,7 @@
  * Biểu mẫu "Tiếp nhận phản ánh, kiến nghị" (Figma web + điện thoại): thông tin người gửi, tiêu đề, nội dung,
  * tệp đính kèm, mã xác nhận, cam kết; "Xem trước" mở hộp xem lại, "Gửi phản ánh" kiểm tra rồi báo thành công.
  * Chưa có API: không gửi đi đâu, tệp chỉ nằm trên trang. Mã xác nhận là mô phỏng phía client.
+ * `fromAccount`: biến thể người dùng đã đăng nhập (dải thông báo, nhãn và chữ gợi ý theo Figma).
  * Điện thoại: hàng nút ghim trên thanh tab đáy, ẩn "Nhập lại" và thanh công cụ soạn thảo (đúng Figma).
  */
 
@@ -13,6 +14,7 @@ import {
   DeleteOutlined,
   EyeOutlined,
   FileOutlined,
+  InfoCircleOutlined,
   ItalicOutlined,
   LinkOutlined,
   ReloadOutlined,
@@ -70,14 +72,17 @@ const fileSize = (bytes: number) =>
   bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`
 
 /**
- * @param initial  Giá trị ban đầu; "Nhập lại" trả về đúng giá trị này.
+ * @param initial     Giá trị ban đầu; "Nhập lại" trả về đúng giá trị này.
+ * @param fromAccount Thông tin người gửi được điền sẵn từ tài khoản.
  * @param onSubmit Gọi sau khi kiểm tra hợp lệ.
  */
 export function FeedbackForm({
   initial = EMPTY_FEEDBACK,
+  fromAccount = false,
   onSubmit,
 }: {
   initial?: FeedbackInput
+  fromAccount?: boolean
   onSubmit?: (values: FeedbackInput) => void
 }) {
   const { message } = App.useApp()
@@ -164,9 +169,23 @@ export function FeedbackForm({
           submit()
         }}
       >
+        {fromAccount && (
+          <p className="fb-notice">
+            <InfoCircleOutlined aria-hidden />
+            <span className="fb-web">
+              Thông tin người gửi được lấy từ tài khoản doanh nghiệp đang đăng nhập. Bạn có thể chỉnh sửa trước khi gửi.
+            </span>
+            <span className="fb-mobile">Thông tin người gửi lấy từ tài khoản đăng nhập.</span>
+          </p>
+        )}
         <div className="fb-grid">
           <AppInput label="Họ và tên" required size="lg" placeholder="Nhập họ và tên" {...field('name')} />
-          <AppInput label="Tên doanh nghiệp" size="lg" placeholder="Nhập tên doanh nghiệp" {...field('company')} />
+          <AppInput
+            label={fromAccount ? 'Doanh nghiệp' : 'Tên doanh nghiệp'}
+            size="lg"
+            placeholder="Nhập tên doanh nghiệp"
+            {...field('company')}
+          />
           <AppInput label="Email" required type="email" size="lg" placeholder="Nhập địa chỉ email" {...field('email')} />
           <AppInput label="Số điện thoại" required type="tel" size="lg" placeholder="Nhập số điện thoại" {...field('phone')} />
         </div>
@@ -200,7 +219,11 @@ export function FeedbackForm({
               id={CONTENT_ID}
               rows={8}
               maxLength={MAX_CONTENT}
-              placeholder="Nhập nội dung phản ánh, kiến nghị"
+              placeholder={
+                fromAccount
+                  ? 'Mô tả cụ thể nội dung phản ánh, kiến nghị: sự việc, thời gian, địa điểm, cơ quan liên quan và đề xuất của doanh nghiệp...'
+                  : 'Nhập nội dung phản ánh, kiến nghị'
+              }
               {...field('content')}
             />
           </div>
@@ -242,7 +265,7 @@ export function FeedbackForm({
                   <div>
                     <strong>{file.name}</strong>
                     <small>
-                      {file.name.split('.').pop()?.toUpperCase()} · {fileSize(file.size)}
+                      {file.name.split('.').pop()?.toUpperCase()} · {fileSize(file.size)} · Đã tải lên
                     </small>
                   </div>
                   <button type="button" aria-label={`Xoá tệp ${file.name}`} onClick={() => setFiles(files.filter((_, n) => n !== i))}>

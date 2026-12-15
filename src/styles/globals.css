@@ -11007,6 +11007,23 @@ button.eform-empty-step {
   gap: 16px;
 }
 
+/* Dải thông báo lấy thông tin từ tài khoản. */
+.fb-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #e8f2fc;
+  font-size: 13px;
+  color: #10365f;
+}
+
+.fb-notice .anticon {
+  color: #1458a8;
+}
+
 .fb-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

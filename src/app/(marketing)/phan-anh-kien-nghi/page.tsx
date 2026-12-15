@@ -1,7 +1,9 @@
 /**
  * Trang "/phan-anh-kien-nghi" (Figma "Phản ánh, kiến nghị"). Server Component; phần tương tác ở features/feedback.
+ * Đã đăng nhập (tài khoản mẫu) thì biểu mẫu điền sẵn; `?mau=trong` để xem màn "biểu mẫu trống" khi còn dữ liệu mẫu.
  */
 
+import { DEMO_DN_LOGIN } from '@/core/services/current-user'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { FeedbackScreen } from '@/features/feedback/FeedbackScreen'
 import { MobileAppBar } from '@/shared/components/ui/MobileAppBar'
@@ -15,7 +17,8 @@ export const metadata = buildMetadata({
   path: PATH,
 })
 
-export default function FeedbackPage() {
+export default async function FeedbackPage({ searchParams }: { searchParams: Promise<{ mau?: string }> }) {
+  const loggedIn = DEMO_DN_LOGIN && (await searchParams).mau !== 'trong'
   return (
     <div className="page-full fb-page">
       <MobileAppBar title="Phản ánh, kiến nghị" />
@@ -27,7 +30,7 @@ export default function FeedbackPage() {
           { name: 'Phản ánh, kiến nghị', path: PATH },
         ]}
       />
-      <FeedbackScreen />
+      <FeedbackScreen loggedIn={loggedIn} />
     </div>
   )
 }

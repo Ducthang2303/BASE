@@ -16,6 +16,13 @@ export const CURRENT_DN_USER = {
   company: CURRENT_COMPANY.name,
 }
 
+/** Thông tin liên hệ điền sẵn vào biểu mẫu phản ánh (dữ liệu mẫu theo Figma). */
+export const CURRENT_DN_CONTACT = {
+  email: 'an.nguyen@anphu.example.vn',
+  phone: '0912 345 678',
+  address: 'Số 18, đường Duy Tân, phường Dịch Vọng Hậu, Cầu Giấy, Hà Nội',
+}
+
 /** Lối vào các màn riêng của doanh nghiệp: dùng cho menu tài khoản (header). */
 export const DN_ACCOUNT_LINKS = [
   // Đứng đầu: trang hồ sơ trước đó chỉ vào được từ màn kết quả nộp hồ sơ.
