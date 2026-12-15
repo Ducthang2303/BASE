@@ -10492,7 +10492,8 @@ button.eform-empty-step {
   white-space: pre;
 }
 
-.supplement-remove {
+.ant-btn.supplement-remove {
+  height: auto;
   margin-left: 10px;
   padding: 0;
   border: 0;
@@ -10600,7 +10601,7 @@ button.eform-empty-step {
   height: 44px;
 }
 
-.ent-search-button {
+.ant-btn.ent-search-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -10616,7 +10617,7 @@ button.eform-empty-step {
   cursor: pointer;
 }
 
-.ent-clear {
+.ant-btn.ent-clear {
   padding: 0;
   border: 0;
   background: none;
@@ -10932,7 +10933,7 @@ button.eform-empty-step {
   border-top: 1px solid #e3ecf4;
 }
 
-.ent-sheet-actions button {
+.ent-sheet-actions .ant-btn {
   flex: 1;
   height: 43px;
   border: 1px solid #1458a8;
@@ -10944,7 +10945,7 @@ button.eform-empty-step {
   color: #1458a8;
 }
 
-.ent-sheet-actions button[type='submit'] {
+.ent-sheet-actions .ant-btn[type='submit'] {
   border-color: #c8102e;
   background: #c8102e;
   color: #fff;
@@ -11836,7 +11837,9 @@ button.eform-empty-step {
 }
 
 /* Nút của các màn này viết bằng AppButton: Figma không vẽ bóng mặc định của antd. */
-.ant-btn.application-button {
+.ant-btn.application-button,
+.ant-btn.ent-search-button,
+.ent-sheet-actions .ant-btn {
   /* !important: antd đặt bóng bằng selector mạnh hơn class. */
   box-shadow: none !important;
 }

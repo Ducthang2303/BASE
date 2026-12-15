@@ -11,6 +11,7 @@
 import { useState } from 'react'
 import { CloseOutlined, FilterOutlined, RightOutlined, SearchOutlined, SortAscendingOutlined } from '@ant-design/icons'
 import { Drawer, Dropdown } from '@/shared/components/ui/antd'
+import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppPagination } from '@/shared/components/ui/AppPagination'
 import { AppSearch } from '@/shared/components/ui/AppSearch'
 import { AppSelect } from '@/shared/components/ui/AppSelect'
@@ -156,12 +157,8 @@ export function EnterpriseList({ enterprises }: { enterprises: Enterprise[] }) {
               {select(draft, pickDraft, 'type', 'Tìm kiếm theo loại hình doanh nghiệp', 'Loại hình doanh nghiệp')}
             </div>
             <div className="ent-filter-actions">
-              <button type="submit" className="ent-search-button">
-                <SearchOutlined /> Tìm kiếm
-              </button>
-              <button type="button" className="ent-clear" onClick={() => apply(EMPTY)}>
-                Xoá bộ lọc
-              </button>
+              <AppButton type="submit" variant="danger" className="ent-search-button" leadingIcon={<SearchOutlined />} label="Tìm kiếm" />
+              <AppButton variant="primary-link" className="ent-clear" label="Xoá bộ lọc" onClick={() => apply(EMPTY)} />
             </div>
           </form>
         </SectionCard>
@@ -294,10 +291,8 @@ export function EnterpriseList({ enterprises }: { enterprises: Enterprise[] }) {
               ))}
             </fieldset>
             <div className="ent-sheet-actions">
-              <button type="button" onClick={() => setSheet({ ...EMPTY, sort: 'az' })}>
-                Đặt lại
-              </button>
-              <button type="submit">Xem {applyFilters(enterprises, sheet).length} kết quả</button>
+              <AppButton variant="primary-outline" label="Đặt lại" onClick={() => setSheet({ ...EMPTY, sort: 'az' })} />
+              <AppButton type="submit" variant="danger" label={`Xem ${applyFilters(enterprises, sheet).length} kết quả`} />
             </div>
           </form>
         )}
