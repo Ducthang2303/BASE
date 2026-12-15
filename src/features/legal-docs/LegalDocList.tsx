@@ -124,11 +124,19 @@ export function LegalDocList({ docs }: { docs: LegalDoc[] }) {
       >
         <div className="vb-f vb-f-keyword">
           <AppInput
+            clearable
             aria-label="Tìm văn bản, quyết định"
             leadingIcon={<SearchOutlined />}
             placeholder="Tìm văn bản, quyết định"
             value={draft.keyword}
-            onChange={(keyword) => setDraft((d) => ({ ...d, keyword }))}
+            onChange={(keyword) => {
+              setDraft((d) => ({ ...d, keyword }))
+              // Bấm x (hoặc xoá hết chữ) thì bỏ luôn từ khoá đang lọc, không cần bấm lại "Tìm kiếm".
+              if (!keyword) {
+                setFilters((f) => ({ ...f, keyword: '' }))
+                setPage(1)
+              }
+            }}
           />
         </div>
         <div className="vb-f">

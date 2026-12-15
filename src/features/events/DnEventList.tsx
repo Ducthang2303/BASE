@@ -135,6 +135,7 @@ export function DnEventList({ events, today }: { events: EventItem[]; today: str
         >
           <h2 className="dn-panel-title">Bộ lọc</h2>
           <AppInput
+            clearable
             label="Từ khoá"
             leadingIcon={<SearchOutlined />}
             placeholder="Tên sự kiện, ban tổ chức..."
@@ -202,6 +203,7 @@ export function DnEventList({ events, today }: { events: EventItem[]; today: str
         {/* Chỉ điện thoại: tìm kiếm + nút mở sheet lọc, dãy chip trạng thái. */}
         <div className="dn-msearch">
           <AppInput
+            clearable
             aria-label="Tìm sự kiện"
             leadingIcon={<SearchOutlined />}
             placeholder="Tìm tên sự kiện, ban tổ chức..."

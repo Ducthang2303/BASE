@@ -125,6 +125,7 @@ export function CompanyDirectory({ companies }: { companies: Company[] }) {
       <div className="hs-mbar">
         <div className="hs-msearch">
           <AppInput
+            clearable
             aria-label="Tên doanh nghiệp"
             leadingIcon={<SearchOutlined />}
             placeholder="Nhập tên doanh nghiệp"
@@ -165,11 +166,19 @@ export function CompanyDirectory({ companies }: { companies: Company[] }) {
           >
             <div className="hs-form-row is-top">
               <AppInput
+                clearable
                 aria-label="Tên doanh nghiệp"
                 leadingIcon={<SearchOutlined />}
                 placeholder="Nhập tên doanh nghiệp"
                 value={draft.keyword}
-                onChange={(keyword) => setDraft((d) => ({ ...d, keyword }))}
+                onChange={(keyword) => {
+                  setDraft((d) => ({ ...d, keyword }))
+                  // Bấm x (hoặc xoá hết chữ) thì bỏ luôn từ khoá đang lọc, không cần bấm lại "Tìm kiếm".
+                  if (!keyword) {
+                    setFilters((f) => ({ ...f, keyword: '' }))
+                    setPage(1)
+                  }
+                }}
               />
               <AppSelect<string>
                 aria-label="Tỉnh/Thành phố"
@@ -309,6 +318,7 @@ export function CompanyDirectory({ companies }: { companies: Company[] }) {
         }
       >
         <AppInput
+          clearable
           label="Tên doanh nghiệp"
           leadingIcon={<SearchOutlined />}
           placeholder="Nhập tên doanh nghiệp"
