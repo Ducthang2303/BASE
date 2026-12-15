@@ -91,7 +91,6 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/core/services/event-registrations.ts` | Đăng ký tham dự của doanh nghiệp (localStorage + 3 đăng ký mẫu): `registerEvent`, `getRegistrations`, `CURRENT_COMPANY` |
 | `src/core/services/current-user.ts` | Tài khoản DN giả lập (`DEMO_DN_LOGIN`, `CURRENT_DN_USER`) tới khi có đăng nhập; tắt cờ để về nút Đăng nhập; `DEMO_NOTIFICATION_COUNT` cho badge chuông |
 | `src/core/services/legal-docs.ts` | Văn bản pháp luật (dữ liệu mẫu): `getLegalDocs`, `getLegalDoc(slug)`, nhãn loại/lĩnh vực/cơ quan, `toIsoDate` |
-| `src/core/services/companies.ts` | Hồ sơ DNNVV (dữ liệu mẫu 400 DN): `getCompanies`, `COMPANY_TYPE_LABELS`, `COMPANY_SECTORS`, `PROVINCE_DISTRICTS`. **Chưa trang nào dùng** (trang Hồ sơ doanh nghiệp đang dùng `features/enterprises`). |
 | `src/core/services/partner-connect.ts` | Kết nối đối tác (dữ liệu mẫu): `getPartnerConnect()` trả thống kê + 3 khối danh sách |
 | `src/core/services/support-programs.ts` | Chương trình hỗ trợ DNNVV (dữ liệu mẫu): `getSupportPrograms()` trả 2 cột Trung ương / Địa phương |
 | `src/core/utils/helpers/calendar.ts` | Tạo/tải tệp lịch `.ics` ("Thêm vào lịch"), `downloadText` (tải .csv...) |
@@ -180,7 +179,6 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/features/events/ReviewDetail.tsx` | Xem xét sự kiện hoặc bài tổng hợp: danh mục kiểm tra, ý kiến, hộp thoại Phê duyệt / Từ chối (lý do thường gặp) |
 | `src/features/legal-docs/LegalDocList.tsx` | Danh sách Văn bản pháp luật: bộ lọc nháp (áp dụng khi bấm Tìm kiếm), sắp xếp, kết xuất, in, lưới thẻ, phân trang |
 | `src/features/legal-docs/HeroBars.tsx` | Biểu đồ cột trang trí góc phải dải đầu trang (PageHero `aside`), dùng ở Văn bản pháp luật, Chương trình hỗ trợ |
-| `src/features/companies/CompanyDirectory.tsx` | Tra cứu Hồ sơ DN: khối lọc (máy tính) / sheet Bộ lọc + chip (điện thoại), sắp xếp, lưới thẻ, phân trang. **Chưa trang nào dùng** (trang Hồ sơ doanh nghiệp đang dùng `features/enterprises`). |
 | `src/features/partner-connect/PartnerConnect.tsx` | Kết nối đối tác: thống kê, tìm kiếm, 2 khối kêu gọi, 3 khối carousel (máy tính) / danh sách (điện thoại) |
 | `src/features/support-programs/ProgramBoard.tsx` | Chương trình hỗ trợ: 2 cột Trung ương / Địa phương, nhóm Hỗ trợ chung / trọng tâm, tìm kiếm không dấu |
 | `src/features/procedures/ApplicationForm.tsx`, `AttachmentForm.tsx`, `ReviewForm.tsx` | Nộp hồ sơ: biểu mẫu (bước 1), đính kèm (bước 2), kiểm tra và xác nhận gửi (bước 3) |
