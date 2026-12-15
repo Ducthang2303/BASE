@@ -46,6 +46,11 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/app/(marketing)/thu-tuc-hanh-chinh/[slug]/page.tsx` | Chi tiết thủ tục |
 | `src/app/(marketing)/thu-tuc-hanh-chinh/[slug]/nop-ho-so/page.tsx` | Nộp hồ sơ bước 1; bước 2–4 ở `thanh-phan-ho-so/`, `kiem-tra-ho-so/`, `ket-qua/` (noIndex) |
 | `src/app/(marketing)/ho-so-cua-toi/page.tsx` | `/ho-so-cua-toi`, tra cứu hồ sơ (dữ liệu mẫu, noIndex) |
+| `src/app/(marketing)/van-ban-phap-luat/page.tsx` | `/van-ban-phap-luat`: danh sách Văn bản pháp luật (lọc, sắp xếp, kết xuất, in; menu Hỗ trợ DN sáng qua `also`) |
+| `src/app/(marketing)/van-ban-phap-luat/[slug]/page.tsx` | Chi tiết văn bản pháp luật: Thông tin chung, Nội dung chi tiết, Tệp đính kèm |
+| `src/app/(marketing)/ho-tro-doanh-nghiep/ho-so-doanh-nghiep/page.tsx` | `/ho-tro-doanh-nghiep/ho-so-doanh-nghiep`: tra cứu Hồ sơ DNNVV cho Bạn đọc |
+| `src/app/(marketing)/ho-tro-doanh-nghiep/ket-noi-doi-tac/page.tsx` | `/ho-tro-doanh-nghiep/ket-noi-doi-tac`: Kết nối nhà cung cấp, đối tác |
+| `src/app/(marketing)/ho-tro-doanh-nghiep/chuong-trinh-ho-tro/page.tsx` | `/ho-tro-doanh-nghiep/chuong-trinh-ho-tro`: Chương trình hỗ trợ DNNVV (Trung ương / Địa phương) |
 | `src/app/sitemap.ts` | `/sitemap.xml`, thêm route tĩnh vào `staticRoutes` |
 | `src/app/robots.ts` | `/robots.txt` |
 | `src/proxy.ts` | Proxy Next 16 (middleware cũ): gọi `authGuard` cho route trong `config.matcher` |
@@ -88,7 +93,11 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/core/services/public-events.ts` | Sự kiện công khai /su-kien (dữ liệu mẫu theo Figma): `getEvents`, `getEventDetail`, `getRelatedEvents`, nhãn trạng thái/hình thức, `formatEventTime`, `canRegister`, `dateKey` |
 | `src/core/services/event-reports.ts` | `getReport`, `getReports`: bài tổng hợp sự kiện (dữ liệu mẫu); sự kiện trỏ tới bài qua `reportSlug` |
 | `src/core/services/event-registrations.ts` | Đăng ký tham dự của doanh nghiệp (localStorage + 3 đăng ký mẫu): `registerEvent`, `getRegistrations`, `CURRENT_COMPANY` |
-| `src/core/services/current-user.ts` | Tài khoản DN giả lập (`DEMO_DN_LOGIN`, `CURRENT_DN_USER`) tới khi có đăng nhập; tắt cờ để về nút Đăng nhập |
+| `src/core/services/current-user.ts` | Tài khoản DN giả lập (`DEMO_DN_LOGIN`, `CURRENT_DN_USER`) tới khi có đăng nhập; tắt cờ để về nút Đăng nhập; `DEMO_NOTIFICATION_COUNT` cho badge chuông |
+| `src/core/services/legal-docs.ts` | Văn bản pháp luật (dữ liệu mẫu): `getLegalDocs`, `getLegalDoc(slug)`, nhãn loại/lĩnh vực/cơ quan, `toIsoDate` |
+| `src/core/services/companies.ts` | Hồ sơ DNNVV (dữ liệu mẫu 400 DN): `getCompanies`, `COMPANY_TYPE_LABELS`, `COMPANY_SECTORS`, `PROVINCE_DISTRICTS` |
+| `src/core/services/partner-connect.ts` | Kết nối đối tác (dữ liệu mẫu): `getPartnerConnect()` trả thống kê + 3 khối danh sách |
+| `src/core/services/support-programs.ts` | Chương trình hỗ trợ DNNVV (dữ liệu mẫu): `getSupportPrograms()` trả 2 cột Trung ương / Địa phương |
 | `src/core/utils/helpers/calendar.ts` | Tạo/tải tệp lịch `.ics` ("Thêm vào lịch"), `downloadText` (tải .csv...) |
 | `src/core/interceptors/auth.ts` | Gắn `Bearer token`; 401 → `logout()` |
 | `src/core/interceptors/loader.ts` | Bật/tắt overlay loading theo request (`skipLoader: true` để tắt) |
@@ -172,6 +181,11 @@ Mỗi file trong `src/` có comment đầu file giải thích chi tiết hơn.
 | `src/features/events/parts.tsx` | `EvTag`, `EventSteps`, `InfoGrid`, `AgendaTable`, `HistoryList`, `CoverPlaceholder`, `UploadBox`, `downloadCsv` |
 | `src/features/events/ReviewList.tsx` | Hàng chờ Kiểm duyệt nội dung: ô thống kê, tab Sự kiện / Bài tổng hợp (điện thoại: Segmented), tìm kiếm, bảng / thẻ "Xem xét" |
 | `src/features/events/ReviewDetail.tsx` | Xem xét sự kiện hoặc bài tổng hợp: danh mục kiểm tra, ý kiến, hộp thoại Phê duyệt / Từ chối (lý do thường gặp) |
+| `src/features/legal-docs/LegalDocList.tsx` | Danh sách Văn bản pháp luật: bộ lọc nháp (áp dụng khi bấm Tìm kiếm), sắp xếp, kết xuất, in, lưới thẻ, phân trang |
+| `src/features/legal-docs/HeroBars.tsx` | Biểu đồ cột trang trí góc phải dải đầu trang (PageHero `aside`), dùng ở Văn bản pháp luật, Chương trình hỗ trợ |
+| `src/features/companies/CompanyDirectory.tsx` | Tra cứu Hồ sơ DN: khối lọc (máy tính) / sheet Bộ lọc + chip (điện thoại), sắp xếp, lưới thẻ, phân trang |
+| `src/features/partner-connect/PartnerConnect.tsx` | Kết nối đối tác: thống kê, tìm kiếm, 2 khối kêu gọi, 3 khối carousel (máy tính) / danh sách (điện thoại) |
+| `src/features/support-programs/ProgramBoard.tsx` | Chương trình hỗ trợ: 2 cột Trung ương / Địa phương, nhóm Hỗ trợ chung / trọng tâm, tìm kiếm không dấu |
 | `src/features/procedures/ApplicationForm.tsx`, `AttachmentForm.tsx`, `ReviewForm.tsx` | Nộp hồ sơ: biểu mẫu (bước 1), đính kèm (bước 2), kiểm tra và xác nhận gửi (bước 3) |
 | `src/features/procedures/ApplicationProgress.tsx` | Thanh tiến độ 4 bước |
 | `src/features/procedures/draft.ts` | Lưu nháp trên trình duyệt; công tắc `REQUIRE_VALIDATION` (đang tắt) |
