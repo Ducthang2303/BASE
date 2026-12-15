@@ -5,7 +5,8 @@
  *   nút ☰ bên trái (mở sheet "Thêm"), bên phải icon Tìm kiếm + Chuông (.header-icon, CSS ẩn trên máy tính).
  * - Dòng dưới: Nav (menu chính dải xanh). Điện thoại: ẩn liên kết nhanh + Nav, điều hướng bằng MobileTabBar.
  * - Biến thể "đã đăng nhập": ô tài khoản HeaderAccount (avatar, tên, menu sự kiện của doanh nghiệp). Hiện dùng tài
- *   khoản DN giả lập (DEMO_DN_LOGIN) vì chưa có màn đăng nhập; chuông có số thông báo trong Figma chưa làm.
+ *   khoản DN giả lập (DEMO_DN_LOGIN) vì chưa có màn đăng nhập; trước ô tài khoản là chuông tròn có badge số thông báo
+ *   (.header-bell, chỉ máy tính; điện thoại dùng chuông .header-icon cũng có badge).
  */
 
 import Image from 'next/image'
@@ -25,7 +26,7 @@ import { Nav } from '@/layouts/header/Nav'
 import { MobileTabBar } from '@/layouts/header/MobileTabBar'
 import { MobileMenuButton } from '@/layouts/header/MobileMenuButton'
 import { HeaderAccount } from '@/layouts/header/HeaderAccount'
-import { DEMO_DN_LOGIN } from '@/core/services/current-user'
+import { DEMO_DN_LOGIN, DEMO_NOTIFICATION_COUNT } from '@/core/services/current-user'
 
 // Icon theo thứ tự siteConfig.quickLinks (Hướng dẫn sử dụng, Hỏi đáp).
 const QUICK_LINK_ICONS = [<BookOutlined key="book" />, <QuestionCircleOutlined key="help" />]
@@ -66,7 +67,14 @@ export function Header() {
           {/* Đã đăng nhập (hiện là tài khoản DN giả lập, xem core/services/current-user.ts): ô tài khoản + menu
               Danh sách sự kiện / Sự kiện của tôi thay nút Đăng nhập. */}
           {DEMO_DN_LOGIN ? (
-            <HeaderAccount />
+            <>
+              {/* ponytail: chưa có trang/API thông báo nên chuông chưa mở gì; số lấy từ DEMO_NOTIFICATION_COUNT. */}
+              <button type="button" className="header-bell" aria-label={`Thông báo (${DEMO_NOTIFICATION_COUNT} chưa đọc)`}>
+                <BellOutlined />
+                {DEMO_NOTIFICATION_COUNT > 0 && <span className="notif-badge">{DEMO_NOTIFICATION_COUNT}</span>}
+              </button>
+              <HeaderAccount />
+            </>
           ) : (
             <span className="header-login">
               {/* header-login-btn: kích thước nút theo Figma (CSS); span .header-login để ẩn cả ô trên điện thoại. */}
@@ -80,6 +88,7 @@ export function Header() {
           {/* ponytail: Figma là chuông thông báo; chưa có đăng nhập/thông báo nên chuông dẫn tới trang đăng nhập. */}
           <Link href={LOGIN_PATH} className="header-icon" aria-label="Thông báo (cần đăng nhập)">
             <BellOutlined />
+            {DEMO_DN_LOGIN && DEMO_NOTIFICATION_COUNT > 0 && <span className="notif-badge">{DEMO_NOTIFICATION_COUNT}</span>}
           </Link>
         </div>
       </div>

@@ -16,6 +16,9 @@ export const CURRENT_DN_USER = {
   company: CURRENT_COMPANY.name,
 }
 
+/** Số thông báo chưa đọc trên chuông header (ảnh thiết kế: badge đỏ "3"). ponytail: chưa có API thông báo. */
+export const DEMO_NOTIFICATION_COUNT = 3
+
 /** Lối vào màn sự kiện của doanh nghiệp: dùng cho menu tài khoản (header). */
 export const DN_ACCOUNT_LINKS = [
   { href: '/su-kien/danh-sach', label: 'Danh sách sự kiện' },

@@ -12,6 +12,7 @@
 import Link from 'next/link'
 import { BellOutlined, LeftOutlined, SearchOutlined } from '@/shared/components/ui/icons'
 import { LOGIN_PATH } from '@/core/utils/constants/auth'
+import { DEMO_DN_LOGIN, DEMO_NOTIFICATION_COUNT } from '@/core/services/current-user'
 
 type Props = { title: string; subtitle?: string; backHref?: string }
 
@@ -31,6 +32,7 @@ export function MobileAppBar({ title, subtitle, backHref = '/' }: Props) {
       {/* ponytail: chưa có thông báo/đăng nhập thật, chuông dẫn tới trang đăng nhập. */}
       <Link href={LOGIN_PATH} className="mobile-appbar-btn" aria-label="Thông báo (cần đăng nhập)">
         <BellOutlined />
+        {DEMO_DN_LOGIN && DEMO_NOTIFICATION_COUNT > 0 && <span className="notif-badge">{DEMO_NOTIFICATION_COUNT}</span>}
       </Link>
     </div>
   )

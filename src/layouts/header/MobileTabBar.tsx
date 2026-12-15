@@ -61,10 +61,11 @@ export function MobileTabBar() {
   const tabActive = (tab: (typeof LINK_TABS)[number]) =>
     [tab.href, ...(tab.also ?? [])].some((href) => isActivePath(pathname, href))
   // Trang đã thuộc một tab link (kể cả qua also) thì tab sheet không sáng theo, tránh 2 tab cùng sáng.
-  const inGroup = (links: NavLink[]) =>
-    !LINK_TABS.some(tabActive) && links.some((l) => isActivePath(pathname, l.href))
+  const inGroup = (links: NavLink[], also: string[] = []) =>
+    !LINK_TABS.some(tabActive) &&
+    (links.some((l) => isActivePath(pathname, l.href)) || also.some((href) => isActivePath(pathname, href)))
   const sheetTabs = [
-    { key: 'support' as const, label: 'Hỗ trợ DN', icon: <ShoppingOutlined />, links: supportLinks },
+    { key: 'support' as const, label: 'Hỗ trợ DN', icon: <ShoppingOutlined />, links: supportLinks, also: supportItem?.also },
     { key: 'more' as const, label: 'Thêm', icon: <MenuOutlined />, links: moreLinks },
   ]
 
@@ -86,7 +87,7 @@ export function MobileTabBar() {
           )
         })}
         {sheetTabs.map((tab) => {
-          const active = sheet === tab.key || (sheet === null && inGroup(tab.links))
+          const active = sheet === tab.key || (sheet === null && inGroup(tab.links, tab.also))
           return (
             <button
               key={tab.key}
