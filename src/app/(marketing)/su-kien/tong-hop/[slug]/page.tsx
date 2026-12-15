@@ -93,7 +93,7 @@ export default async function EventReportPage({ params }: Props) {
         titleAs="p"
         breadcrumb={[
           { name: 'Trang chủ', path: '/' },
-          { name: 'Tin tức', path: '/blog' },
+          { name: 'Tin tức', path: '/tin-tuc' },
           { name: 'Tổng hợp sự kiện', path: '/su-kien?trang-thai=da-ket-thuc' },
           { name: 'Chi tiết', path },
         ]}

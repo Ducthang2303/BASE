@@ -31,7 +31,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
   return (
     // keep-hero: trang này trên điện thoại vẫn hiện dải đầu dưới MobileAppBar (Figma 580:3325), khác trang Giới thiệu.
     <div className="page-full keep-hero">
-      <MobileAppBar title="Sự kiện doanh nghiệp" backHref="/blog" />
+      <MobileAppBar title="Sự kiện doanh nghiệp" backHref="/tin-tuc" />
       <PageHero
         title="Sự kiện doanh nghiệp"
         description="Cập nhật các hội nghị, diễn đàn, hội thảo, triển lãm và chương trình hỗ trợ doanh nghiệp nhỏ và vừa."
@@ -40,7 +40,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
         breadcrumb={[
           { name: 'Trang chủ', path: '/' },
           // Figma sự kiện đặt Sự kiện dưới Tin tức.
-          { name: 'Tin tức', path: '/blog' },
+          { name: 'Tin tức', path: '/tin-tuc' },
           { name: 'Sự kiện doanh nghiệp', path: PATH },
         ]}
         aside={

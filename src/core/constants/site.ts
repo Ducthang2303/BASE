@@ -82,7 +82,7 @@ const supportChildren: NavLink[] = [
 // Figma sự kiện (767:3246...) đặt Sự kiện dưới Tin tức (menu sáng "Tin tức", breadcrumb Tin tức › Sự kiện)
 // nên Sự kiện là mục con của Tin tức thay vì mục riêng trên menu chính.
 const newsChildren: NavLink[] = [
-  { href: '/blog', label: 'Tin tức, thông báo', description: 'Tin hoạt động, chính sách mới', icon: 'news' },
+  { href: '/tin-tuc', label: 'Tin tức, thông báo', description: 'Tin hoạt động, chính sách mới', icon: 'news' },
   { href: '/su-kien', label: 'Sự kiện doanh nghiệp', description: 'Hội nghị, hội thảo, triển lãm', icon: 'event' },
   { href: '/su-kien/danh-sach', label: 'Đăng ký tham dự sự kiện', description: 'Lọc sự kiện, đăng ký, nhận vé QR', icon: 'ticket' },
   { href: '/su-kien/cua-toi', label: 'Sự kiện của tôi', description: 'Sự kiện đã đăng ký, mã QR check-in', icon: 'account' },
@@ -119,11 +119,11 @@ export const siteConfig = {
     // Tách 2 dòng đúng như Figma; để CSS tự xuống dòng thì vị trí ngắt đổi theo font.
     nameLines: ['Cục Phát triển doanh nghiệp tư nhân', 'và Kinh tế tập thể'],
   },
-  // ponytail: các route ngoài /about, /blog chưa có trang → tạm ra 404; thêm trang thì giữ nguyên href.
+  // ponytail: các route ngoài /about, /tin-tuc và các trang đã dựng chưa có trang → tạm ra 404; thêm trang thì giữ nguyên href.
   nav: [
     { href: '/about', label: 'Giới thiệu' },
     // Không có danh mục thả xuống (user chốt 14/12). Mục Sự kiện vẫn vào được qua sheet "Thêm" (newsLinks).
-    { href: '/blog', label: 'Tin tức' },
+    { href: '/tin-tuc', label: 'Tin tức' },
     // Menu 5 mục theo Figma Trang chủ / Giới thiệu (ảnh thiết kế user gửi 14/12): Văn bản pháp luật và
     // Phản ánh kiến nghị không còn ở menu chính (vẫn vào được từ ô dịch vụ trang chủ, footer, khối Hỗ trợ DN).
     { href: '/thu-tuc-hanh-chinh', label: 'Thủ tục hành chính' },
@@ -165,7 +165,7 @@ export const siteConfig = {
         title: 'Thông tin',
         links: [
           { href: '/about', label: 'Giới thiệu' },
-          { href: '/blog', label: 'Tin tức' },
+          { href: '/tin-tuc', label: 'Tin tức' },
           { href: '/van-ban-phap-luat', label: 'Văn bản pháp luật' },
           { href: '/nghien-cuu-thi-truong', label: 'Nghiên cứu thị trường' },
         ],

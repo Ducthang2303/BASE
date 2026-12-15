@@ -74,7 +74,7 @@ export default async function EventDetailPage({ params }: Props) {
         titleAs="p"
         breadcrumb={[
           { name: 'Trang chủ', path: '/' },
-          { name: 'Tin tức', path: '/blog' },
+          { name: 'Tin tức', path: '/tin-tuc' },
           { name: 'Sự kiện', path: '/su-kien' },
           { name: 'Chi tiết sự kiện', path },
         ]}

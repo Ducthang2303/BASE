@@ -30,7 +30,7 @@ export async function getHomeData() {
     title: 'Các chương trình hỗ trợ doanh nghiệp chuyển đổi số năm 2026',
     summary:
       'Bộ Kế hoạch và Đầu tư triển khai chương trình hỗ trợ doanh nghiệp nhỏ và vừa chuyển đổi số, tập trung vào đào tạo, tư vấn, hỗ trợ tài chính và kết nối giải pháp công nghệ phù hợp với từng lĩnh vực.',
-    href: '/blog',
+    href: '/tin-tuc',
     image: '/images/news-featured.png',
     date: '18/01/2027',
     location: 'Hà Nội',
@@ -40,7 +40,7 @@ export async function getHomeData() {
     {
       title: 'Tăng cường thanh tra việc chấp hành pháp luật và hoạt động của các hội quần chúng',
       summary: 'Tăng cường công tác thanh tra, kiểm tra việc chấp hành pháp luật của các hội quần chúng.',
-      href: '/blog',
+      href: '/tin-tuc',
       image: '/images/news-2.png',
       date: '09/11/2026',
       location: 'Hà Nội',
@@ -48,7 +48,7 @@ export async function getHomeData() {
     {
       title: 'PV GAS tăng trưởng mạnh mẽ, tiếp tục khẳng định vai trò trụ cột ngành công nghiệp khí',
       summary: 'Kết quả kinh doanh tích cực, tiếp tục giữ vai trò dẫn dắt ngành công nghiệp khí.',
-      href: '/blog',
+      href: '/tin-tuc',
       image: '/images/news-3.png',
       date: '06/11/2026',
       location: 'Hà Nội',
@@ -56,7 +56,7 @@ export async function getHomeData() {
     {
       title: 'Hội nghị kết nối doanh nghiệp và đối tác phát triển',
       summary: 'Tạo cơ hội hợp tác, mở rộng thị trường và thu hút nguồn lực cho DNNVV.',
-      href: '/blog',
+      href: '/tin-tuc',
       date: '02/11/2026',
       location: 'Hà Nội',
     },

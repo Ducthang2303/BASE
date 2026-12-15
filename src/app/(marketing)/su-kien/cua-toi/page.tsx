@@ -29,7 +29,7 @@ export default async function MyEventsPage() {
         description="Theo dõi các sự kiện doanh nghiệp đã đăng ký, mã QR check-in và lịch sử tham dự."
         breadcrumb={[
           { name: 'Trang chủ', path: '/' },
-          { name: 'Tin tức', path: '/blog' },
+          { name: 'Tin tức', path: '/tin-tuc' },
           { name: 'Sự kiện', path: '/su-kien/danh-sach' },
           { name: 'Sự kiện của tôi', path: PATH },
         ]}

@@ -26,7 +26,7 @@ const navIcon = (name: 'nav-home' | 'nav-news' | 'nav-file' | 'nav-briefcase' | 
 // /quan-ly-su-kien, /phe-duyet-su-kien (Biên tập viên, Kiểm duyệt) cũng nằm dưới Tin tức (newsLinks) nên sáng cùng tab.
 const LINK_TABS: { href: string; label: string; icon: React.ReactNode; also?: string[] }[] = [
   { href: '/', label: 'Trang chủ', icon: navIcon('nav-home') },
-  { href: '/blog', label: 'Tin tức', icon: navIcon('nav-news'), also: ['/su-kien', '/quan-ly-su-kien', '/phe-duyet-su-kien'] },
+  { href: '/tin-tuc', label: 'Tin tức', icon: navIcon('nav-news'), also: ['/su-kien', '/quan-ly-su-kien', '/phe-duyet-su-kien'] },
   { href: '/thu-tuc-hanh-chinh', label: 'Thủ tục', icon: navIcon('nav-file') },
 ]
 
@@ -34,7 +34,7 @@ const LINK_TABS: { href: string; label: string; icon: React.ReactNode; also?: st
 const supportItem = siteConfig.nav.find((item) => item.href === '/ho-tro-doanh-nghiep')
 const supportLinks = supportItem?.children ?? []
 // Mục con của Tin tức (Sự kiện...) không có tab riêng: đưa vào sheet "Thêm" để vẫn có lối vào trên điện thoại.
-const newsSubLinks = siteConfig.newsLinks.filter((l) => l.href !== '/blog')
+const newsSubLinks = siteConfig.newsLinks.filter((l) => l.href !== '/tin-tuc')
 const moreLinks: NavLink[] = [
   { href: LOGIN_PATH, label: 'Tài khoản', description: 'Đăng nhập, hồ sơ tài khoản', icon: 'account' },
   // Ô tài khoản ở header bị ẩn trên điện thoại nên lối vào "Hồ sơ của tôi" phải có ở đây.

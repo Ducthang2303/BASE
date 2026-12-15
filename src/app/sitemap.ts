@@ -1,11 +1,11 @@
 /**
  * Sinh /sitemap.xml cho Google.
  * - Trang tĩnh mới: thêm vào staticRoutes (kèm ngày sửa nội dung).
- * - Trang động (blog...): map từ dữ liệu như posts bên dưới.
+ * - Trang động (tin tức, văn bản...): map từ dữ liệu như bên dưới.
  */
 
 import type { MetadataRoute } from 'next'
-import { posts } from '@/core/services/posts'
+import { getNewsList, NEWS_PATH } from '@/core/services/news'
 import { getEvents } from '@/core/services/public-events'
 import { getReports } from '@/core/services/event-reports'
 import { procedureDetails } from '@/core/services/procedures'
@@ -27,20 +27,15 @@ const staticRoutes = [
   { path: '/phan-anh-kien-nghi', lastModified: '2026-12-15' },
 ]
 
-const postDate = (p: (typeof posts)[number]) => p.updatedAt ?? p.publishedAt
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [events, reports, legalDocs] = await Promise.all([getEvents(), getReports(), getLegalDocs()])
+  const [events, reports, legalDocs, news] = await Promise.all([getEvents(), getReports(), getLegalDocs(), getNewsList()])
   return [
     ...staticRoutes.map(({ path, lastModified }) => ({ url: absoluteUrl(path), lastModified })),
     ...legalDocs.map((d) => ({ url: absoluteUrl(`/van-ban-phap-luat/${d.slug}`), lastModified: toIsoDate(d.issuedAt) })),
     ...procedureDetails.map((p) => ({ url: absoluteUrl(`/thu-tuc-hanh-chinh/${p.slug}`), lastModified: p.updatedAt })),
-    // Trang danh sách blog đổi khi có bài mới/cập nhật -> lấy ngày mới nhất của các bài.
-    { url: absoluteUrl('/blog'), lastModified: posts.map(postDate).sort().at(-1) },
-    ...posts.map((post) => ({
-      url: absoluteUrl(`/blog/${post.slug}`),
-      lastModified: postDate(post),
-    })),
+    // Danh sách tin đổi khi có tin mới -> lấy ngày của tin mới nhất (news đã xếp mới nhất trước).
+    { url: absoluteUrl(NEWS_PATH), lastModified: news[0]?.publishedAt },
+    ...news.map((n) => ({ url: absoluteUrl(`${NEWS_PATH}/${n.slug}`), lastModified: n.publishedAt })),
     // Chi tiết sự kiện; /su-kien/cua-toi là trang riêng của tài khoản nên không đưa vào.
     // ponytail: chưa có ngày cập nhật trong dữ liệu sự kiện → không ghi lastModified.
     ...events.map((e) => ({ url: absoluteUrl(`/su-kien/${e.slug}`) })),

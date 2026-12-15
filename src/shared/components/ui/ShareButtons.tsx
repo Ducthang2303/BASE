@@ -7,12 +7,23 @@
  * lúc render để HTML server và client giống nhau (tránh lệch hydrate).
  *
  * @param url URL tuyệt đối của trang cần chia sẻ.
+ * @param variant 'pill' (mặc định, trang Giới thiệu: chữ "Chia sẻ:" + nút viên thuốc) | 'outline' (ảnh "Chi tiết tin":
+ *                nút viền xanh, không chữ "Chia sẻ:", ghi "Sao chép link").
+ * @param withPrint Thêm nút "In" (window.print), như ảnh "Chi tiết tin".
  */
 
-import { CopyOutlined, FacebookFilled, ShareAltOutlined } from '@ant-design/icons'
+import { CopyOutlined, FacebookFilled, FacebookOutlined, LinkOutlined, MessageOutlined, PrinterOutlined, ShareAltOutlined } from '@ant-design/icons'
 import { App } from '@/shared/components/ui/antd'
 
-export function ShareButtons({ url }: { url: string }) {
+export function ShareButtons({
+  url,
+  variant = 'pill',
+  withPrint,
+}: {
+  url: string
+  variant?: 'pill' | 'outline'
+  withPrint?: boolean
+}) {
   const { message } = App.useApp()
   const encoded = encodeURIComponent(url)
 
@@ -24,6 +35,29 @@ export function ShareButtons({ url }: { url: string }) {
       // Clipboard bị chặn (http thường, WebView cũ): báo để người dùng tự sao chép trên thanh địa chỉ.
       message.error('Không sao chép được, hãy sao chép trên thanh địa chỉ')
     }
+  }
+
+  // Bản viền (Tin tức): icon nét, nhãn ngắn "Sao chép link" theo ảnh thiết kế.
+  if (variant === 'outline') {
+    return (
+      <div className="share-buttons is-outline">
+        <a className="share-btn" href={`https://www.facebook.com/sharer/sharer.php?u=${encoded}`} target="_blank" rel="noopener noreferrer">
+          <FacebookOutlined /> Facebook
+        </a>
+        {/* ponytail: như bản pill, link share_inline tạm thời; có OA của Cục thì đổi sang Zalo SDK. */}
+        <a className="share-btn" href={`https://sp.zalo.me/share_inline?u=${encoded}`} target="_blank" rel="noopener noreferrer">
+          <MessageOutlined /> Zalo
+        </a>
+        <button type="button" className="share-btn" onClick={copy}>
+          <LinkOutlined /> Sao chép link
+        </button>
+        {withPrint && (
+          <button type="button" className="share-btn" onClick={() => window.print()}>
+            <PrinterOutlined /> In
+          </button>
+        )}
+      </div>
+    )
   }
 
   return (
@@ -55,6 +89,11 @@ export function ShareButtons({ url }: { url: string }) {
           Sao chép<span className="share-btn-long"> liên kết</span>
         </span>
       </button>
+      {withPrint && (
+        <button type="button" className="share-btn" onClick={() => window.print()}>
+          <PrinterOutlined /> In
+        </button>
+      )}
     </div>
   )
 }

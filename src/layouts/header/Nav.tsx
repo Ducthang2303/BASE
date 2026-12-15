@@ -38,7 +38,7 @@ const ICONS: Record<NavIcon, React.ReactNode> = {
   feedback: <MessageOutlined />,
 }
 
-/** true nếu đang ở href hoặc trang con của nó (vd /blog/abc thuộc /blog). */
+/** true nếu đang ở href hoặc trang con của nó (vd /tin-tuc/abc thuộc /tin-tuc). */
 export function isActivePath(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
 }
@@ -106,7 +106,7 @@ export function Nav() {
             isActivePath(pathname, item.href) ||
             flattenLinks(item.children ?? []).some((c) => isActivePath(pathname, c.href)) ||
             !!item.also?.some((href) => isActivePath(pathname, href)) ||
-            (item.href === '/blog' && siteConfig.newsLinks.some((l) => isActivePath(pathname, l.href)))
+            (item.href === '/tin-tuc' && siteConfig.newsLinks.some((l) => isActivePath(pathname, l.href)))
           return (
             <li key={item.href} className={`main-nav-item${item.children ? ' has-children' : ''}`}>
               <Link

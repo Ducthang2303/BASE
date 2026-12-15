@@ -9,6 +9,7 @@
  */
 
 import { useId } from 'react'
+import { CloseOutlined } from '@ant-design/icons'
 import { Avatar, Checkbox, Select } from 'antd'
 import { normalizeText } from '@/core/utils/helpers/slugify'
 import { FormField, type FieldProps } from '@/shared/components/ui/FormField'
@@ -104,7 +105,8 @@ export function AppSelect<V extends string | number>({
         size={SIZES[size]}
         status={errorMessage ? 'error' : undefined}
         placeholder={placeholder}
-        allowClear={allowClear}
+        // Nút xoá là dấu x nét mảnh (user 15/12): khi đã chọn, globals.css cho x hiện luôn thay chỗ mũi tên xuống.
+        allowClear={allowClear && { clearIcon: <CloseOutlined /> }}
         disabled={disabled}
         options={options}
         value={multiple ? selected : (value ?? null)}

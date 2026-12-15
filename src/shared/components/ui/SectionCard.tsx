@@ -10,7 +10,7 @@
  * @param bodyClassName Class thêm cho phần thân (vd lưới ô dịch vụ).
  * @param extra    Nội dung bên phải tiêu đề thay cho "Xem tất cả" (nút, số liệu tóm tắt).
  * @example
- *   <SectionCard title="Tin tức" moreHref="/blog">...</SectionCard>
+ *   <SectionCard title="Tin tức" moreHref="/tin-tuc">...</SectionCard>
  */
 
 import Link from 'next/link'

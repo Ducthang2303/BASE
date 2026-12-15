@@ -17,8 +17,9 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/app/(marketing)/su-kien/cua-toi/page.tsx` | `/su-kien/cua-toi`: Sự kiện của tôi (đã đăng ký, vé QR, check-in; noIndex; Figma 767:4154) |
 | `src/app/(marketing)/su-kien/[slug]/page.tsx` | `/su-kien/[slug]`: chi tiết sự kiện (JSON-LD Event, đăng ký, lịch, sự kiện liên quan; Figma 767:3627) |
 | `src/app/(marketing)/su-kien/tong-hop/[slug]/page.tsx` | `/su-kien/tong-hop/[slug]`: bài tổng hợp kết quả sự kiện (số liệu, nội dung, hình ảnh, tài liệu, chia sẻ/in; Figma 797:5240) |
-| `src/app/(marketing)/blog/page.tsx` | `/blog`, danh sách bài viết |
-| `src/app/(marketing)/blog/[slug]/page.tsx` | `/blog/[slug]`, mẫu trang chi tiết / route động (generateStaticParams, generateMetadata, Breadcrumb, JSON-LD) |
+| `src/app/(marketing)/tin-tuc/page.tsx` | `/tin-tuc`: Tin tức cho Bạn đọc, danh sách (lọc, chip chuyên mục, Tin nổi bật, Tin tức mới nhất, cột phải); `?q=`, `?chuyen-muc=` mở sẵn bộ lọc |
+| `src/app/(marketing)/tin-tuc/[slug]/page.tsx` | Chi tiết tin: chia sẻ/in, mục lục (điện thoại), tài liệu, từ khoá, tin liên quan, cột phải; JSON-LD Article |
+| `src/app/(marketing)/blog/page.tsx`, `blog/[slug]/page.tsx` | Route cũ của base: chuyển hướng 308 sang `/tin-tuc` |
 | `src/app/not-found.tsx` | Trang 404 (noIndex) |
 | `src/app/(marketing)/e-form/page.tsx` | `/e-form`, danh sách form (noIndex, không vào sitemap vì dữ liệu nằm ở trình duyệt) |
 | `src/app/(marketing)/e-form/[id]/page.tsx` | `/e-form/[id]`, điền form |
@@ -76,7 +77,8 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/core/services/api.ts` | `api.getList / getDetail / saveOrUpdate / delete`: gọi API từ màn hình |
 | `src/core/services/auth.ts` | `authService`: token (cookie), user (localStorage), `logout()` |
 | `src/core/services/loader.ts` | `loaderService`: state "đang tải" dùng chung (mẫu cho state chung khác) |
-| `src/core/services/posts.ts` | Dữ liệu blog mẫu + `getPost(slug)` |
+| `src/core/services/posts.ts` | Dữ liệu blog mẫu của base (không còn trang dùng; kiểu `Post` vẫn dùng cho `articleSchema`) |
+| `src/core/services/news.ts` | Tin tức (dữ liệu mẫu theo ảnh + tin sinh đủ số chuyên mục): `getNewsList`, `getNewsDetail`, `getRelatedNews`, `getNewsHighlights` (ghim nổi bật, xem nhiều, cột phải, số theo chuyên mục), `NEWS_PATH`, `timeAgo` |
 | `src/core/services/events.ts` | Quản lý / phê duyệt sự kiện (/quan-ly-su-kien, /phe-duyet-su-kien): `getEvents()`, `getEvent(id)` (dữ liệu mẫu), `isEventReview` / `isSummaryReview` (hàng chờ duyệt) + nhãn/tông trạng thái sự kiện, bài tổng hợp, hình thức, danh mục chọn |
 | `src/core/services/event-catalog.ts` | Dữ liệu mẫu menu con sự kiện: `getCompanies`, `getOrganizers`, `getFormats`, `getTags`, `TAG_COLORS`, `ORGANIZER_TYPES` |
 | `src/core/services/enterprises.ts`, `core/types/enterprise.ts` | `getEnterprises()` + kiểu `Enterprise` (dữ liệu mẫu) |
@@ -134,8 +136,8 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/shared/components/ui/SectionCard.tsx` | Khung khối nội dung: vạch đỏ + tiêu đề + "Xem tất cả →" (đổi chữ qua `moreLabel`) hoặc `extra` bên phải; `className` cho biến thể ( HTML thuần, dùng được từ Server Component) |
 | `src/shared/components/ui/SupportBox.tsx` | Khối "Hỗ trợ doanh nghiệp" (đầu xanh, 4 link từ `siteConfig.supportLinks`), dùng ở trang chủ + Giới thiệu |
 | `src/shared/components/ui/PageHero.tsx` | Dải đầu trang con: breadcrumb (JSON-LD) + `<h1>` (hoặc `<p>` qua `titleAs`) + mô tả + `actions` nút bên phải + `aside` trang trí góc phải; trang bọc trong `.page-full` để tràn viền |
-| `src/shared/components/ui/FileList.tsx` | Danh sách tệp tải về (icon PDF, tên, dung lượng, nút tải) |
-| `src/shared/components/ui/ShareButtons.tsx` | Nút chia sẻ Facebook / Zalo / Sao chép liên kết (client) |
+| `src/shared/components/ui/FileList.tsx` | Danh sách tệp tải về (icon PDF, tên, dung lượng, nút tải); `icon`/`downloadIcon` đổi icon |
+| `src/shared/components/ui/ShareButtons.tsx` | Nút chia sẻ Facebook / Zalo / Sao chép liên kết (client); `variant="outline"` + `withPrint` cho trang chi tiết tin |
 | `src/shared/components/ui/MobileAppBar.tsx` | Thanh "‹ Tiêu đề + Tìm kiếm + Chuông" cho trang con trên điện thoại; có nó thì CSS ẩn dải logo header và PageHero |
 | `src/shared/components/ui/CarouselDots.tsx` | Chấm vị trí cho danh sách cuộn ngang (client), vd sự kiện trang chủ trên điện thoại |
 | `src/shared/components/ui/AppTreeSelect.tsx` | Cây phân cấp có tìm kiếm, chọn node, nút ⋮ |
@@ -179,6 +181,9 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/features/events/ReviewList.tsx` | Hàng chờ Kiểm duyệt nội dung: ô thống kê, tab Sự kiện / Bài tổng hợp (điện thoại: Segmented), tìm kiếm, bảng / thẻ "Xem xét" |
 | `src/features/events/ReviewDetail.tsx` | Xem xét sự kiện hoặc bài tổng hợp: danh mục kiểm tra, ý kiến, hộp thoại Phê duyệt / Từ chối (lý do thường gặp) |
 | `src/features/legal-docs/LegalDocList.tsx` | Danh sách Văn bản pháp luật: bộ lọc nháp (áp dụng khi bấm Tìm kiếm), sắp xếp, kết xuất, in, lưới thẻ, phân trang |
+| `src/features/news/NewsBoard.tsx` | Phần client `/tin-tuc`: khung lọc (bộ lọc nâng cao gập/mở), Tin nổi bật, Tin tức mới nhất + phân trang, nhận cột phải qua prop `aside` |
+| `src/features/news/NewsParts.tsx` | Mảnh dùng chung Tin tức: `NewsThumb`, `NewsTag`, `NewsDate`, `CategoryBox`, `MostViewedBox`, `KeywordBox`, `SideNewsBox`, `NewsMiniCard` |
+| `src/features/news/NewsletterBox.tsx` | Khối Đăng ký nhận bản tin (kiểm tra email, chưa có API) |
 | `src/features/legal-docs/HeroBars.tsx` | Biểu đồ cột trang trí góc phải dải đầu trang (PageHero `aside`), dùng ở Văn bản pháp luật, Chương trình hỗ trợ |
 | `src/features/partner-connect/PartnerConnect.tsx` | Kết nối đối tác: thống kê, tìm kiếm, 2 khối kêu gọi, 3 khối carousel (máy tính) / danh sách (điện thoại) |
 | `src/features/support-programs/ProgramBoard.tsx` | Chương trình hỗ trợ: 2 cột Trung ương / Địa phương, nhóm Hỗ trợ chung / trọng tâm, tìm kiếm không dấu |

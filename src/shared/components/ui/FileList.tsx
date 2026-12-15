@@ -4,6 +4,8 @@
  * Cần xem trước PDF trong trang thì dùng AppFilePreview (client) thay vì link tải.
  *
  * @param files Danh sách tệp; `href` là link tải (thẻ <a download>).
+ * @param icon  Icon tệp thay icon PDF đỏ (Tin tức: icon tệp nét xanh theo ảnh "Chi tiết tin").
+ * @param downloadIcon Icon nút tải thay DownloadOutlined (Tin tức dùng icon nét Figma).
  */
 
 import { DownloadOutlined, FilePdfOutlined } from '@/shared/components/ui/icons'
@@ -15,20 +17,28 @@ export type FileItem = {
   meta: string
 }
 
-export function FileList({ files }: { files: FileItem[] }) {
+export function FileList({
+  files,
+  icon,
+  downloadIcon,
+}: {
+  files: FileItem[]
+  icon?: React.ReactNode
+  downloadIcon?: React.ReactNode
+}) {
   return (
     <ul className="file-list">
       {files.map((f) => (
         <li key={f.name} className="file-item">
           <span className="file-item-icon" aria-hidden>
-            <FilePdfOutlined />
+            {icon ?? <FilePdfOutlined />}
           </span>
           <span className="file-item-text">
             <strong>{f.name}</strong>
             <small>{f.meta}</small>
           </span>
           <a href={f.href} download className="file-item-download" aria-label={`Tải ${f.name}`}>
-            <DownloadOutlined />
+            {downloadIcon ?? <DownloadOutlined />}
           </a>
         </li>
       ))}

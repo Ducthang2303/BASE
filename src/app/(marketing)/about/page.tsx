@@ -52,7 +52,7 @@ const SITEMAP = [
   {
     title: 'Thông tin',
     links: [
-      { href: '/blog', label: 'Tin tức, thông báo' },
+      { href: '/tin-tuc', label: 'Tin tức, thông báo' },
       { href: '/van-ban-phap-luat', label: 'Văn bản pháp luật' },
       { href: '/nghien-cuu-thi-truong', label: 'Nghiên cứu thị trường' },
     ],
@@ -111,7 +111,7 @@ export default async function AboutPage() {
           </SectionCard>
 
           {/* Khối này không có trên bản điện thoại (CSS ẩn ≤ 860px). */}
-          <SectionCard title="Một số nội dung, nền tảng nổi bật" moreHref="/blog" moreLabel="Xem thêm" className="about-sitemap-card">
+          <SectionCard title="Một số nội dung, nền tảng nổi bật" moreHref="/tin-tuc" moreLabel="Xem thêm" className="about-sitemap-card">
             <div className="about-sitemap">
               {SITEMAP.map((g) => (
                 <section key={g.title}>

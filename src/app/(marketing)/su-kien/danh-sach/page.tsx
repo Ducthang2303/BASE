@@ -33,7 +33,7 @@ export default async function DnEventsPage() {
         description="Hội thảo, tập huấn, diễn đàn dành cho doanh nghiệp nhỏ và vừa do Cổng thông tin doanh nghiệp tổ chức và đăng tải."
         breadcrumb={[
           { name: 'Trang chủ', path: '/' },
-          { name: 'Tin tức', path: '/blog' },
+          { name: 'Tin tức', path: '/tin-tuc' },
           { name: 'Sự kiện', path: PATH },
         ]}
         actions={<EventExportButtons events={events} />}

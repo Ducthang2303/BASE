@@ -11,8 +11,19 @@ export const theme: ThemeConfig = {
     colorPrimary: '#0b3d7a',
     borderRadius: 8,
     fontFamily: 'var(--font-sans), system-ui, sans-serif',
+    // Nền mục đang chọn (dải ngày đã chọn của DatePicker, dòng đã chọn của Select): antd tự sinh từ colorPrimary navy
+    // ra xám (#a9b4ba) trông xỉn; đặt tông xanh nhạt thương hiệu (user 15/12).
+    controlItemBgActive: '#dceafa',
+    controlItemBgActiveHover: '#cce0f6',
   },
   components: {
+    // Dải ngày đã chọn / đang rê chuột của RangePicker: xanh nhạt, viền nét đứt xanh; ngày đầu/cuối vẫn nền colorPrimary.
+    DatePicker: {
+      cellActiveWithRangeBg: '#e3eefb',
+      cellHoverWithRangeBg: '#d3e5f8',
+      cellHoverBg: '#eef5fc',
+      cellRangeBorderColor: '#7fb0df',
+    },
     // Figma: nút không có bóng đổ; antd mặc định thêm bóng 0 2px 0 dưới nút (primary / default / danger, và màu preset
     // green / orange / cyan mà AppButton dùng cho success / warning / info).
     // `<màu>ShadowColor` là token nội bộ antd (chưa có trong kiểu ComponentToken) nhưng vẫn được nhận lúc chạy.

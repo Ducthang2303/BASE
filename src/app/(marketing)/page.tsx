@@ -129,7 +129,7 @@ export default async function HomePage() {
 
       <div className="container-wide home-grid">
         <div className="home-col">
-          <SectionCard title="Tin tức" moreHref="/blog" className="home-sec-news">
+          <SectionCard title="Tin tức" moreHref="/tin-tuc" className="home-sec-news">
             <article className="home-featured">
               {featured.image && (
                 <Image src={featured.image} alt={featured.title} width={343} height={170} className="home-featured-img" />
