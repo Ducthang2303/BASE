@@ -19,6 +19,7 @@ const staticRoutes = [
   { path: '/su-kien', lastModified: '2026-12-14' },
   { path: '/su-kien/danh-sach', lastModified: '2026-12-14' },
   { path: '/thu-tuc-hanh-chinh', lastModified: '2026-12-14' },
+  { path: '/ho-tro-doanh-nghiep/ho-so-doanh-nghiep', lastModified: '2026-12-15' },
 ]
 
 const postDate = (p: (typeof posts)[number]) => p.updatedAt ?? p.publishedAt

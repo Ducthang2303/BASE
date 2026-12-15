@@ -10541,3 +10541,407 @@ button.eform-empty-step {
     border-bottom: 0;
   }
 }
+
+/* ===== Hồ sơ doanh nghiệp (features/enterprises/EnterpriseList), số đo theo Figma ===== */
+.ent-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 26px;
+  padding-bottom: 48px;
+}
+
+.ent-card .section-card-body {
+  padding: 14px 16px 16px;
+}
+
+.ent-mobile-search,
+.ent-count-mobile,
+.ent-sort-mobile,
+.ent-grid .ent-arrow {
+  display: none;
+}
+
+.ent-filter {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.ent-filter-name {
+  grid-column: span 6;
+}
+
+.ent-filter > .ant-select,
+.ent-filter > .app-field {
+  grid-column: span 3;
+}
+
+.ent-filter-half {
+  grid-column: span 6;
+}
+
+.ent-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  grid-column: 1 / -1;
+}
+
+.ent-page .ant-input-affix-wrapper,
+.ent-page .ent-filter .ant-select,
+.ent-sheet .ant-input-affix-wrapper,
+.ent-sheet .ant-select {
+  width: 100%;
+  height: 44px;
+}
+
+.ent-search-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 6px;
+  background: #c8102e;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+}
+
+.ent-clear {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1458a8;
+  cursor: pointer;
+}
+
+.ent-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ent-count,
+.ent-count-mobile {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #10365f;
+}
+
+.ent-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #526b80;
+}
+
+.ent-sort .ant-select {
+  width: 240px;
+  height: 44px;
+}
+
+.ent-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ent-grid li {
+  padding: 16px;
+  border: 1px solid #d5e2ef;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.ent-logo {
+  display: grid;
+  place-items: center;
+  height: 199px;
+  border: 1px solid #e6ecf2;
+  border-radius: 6px;
+  background: #f3f6fa;
+}
+
+.ent-logo b {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.ent-grid h3 {
+  margin: 14px 0 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #10365f;
+}
+
+.ent-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #d5e2ef;
+  font-size: 14px;
+  color: #526b80;
+}
+
+@media (max-width: 1100px) {
+  .ent-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .ent-lookup,
+  .ent-count,
+  .ent-sort {
+    display: none;
+  }
+
+  .ent-count-mobile,
+  .ent-grid .ent-arrow {
+    display: block;
+  }
+
+  .ent-card .section-card-title {
+    text-transform: uppercase;
+  }
+
+  .ent-mobile-search {
+    display: block;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e3ecf4;
+    background: #fff;
+  }
+
+  .ent-mobile-search-row {
+    display: flex;
+    gap: 9px;
+  }
+
+  .ent-filter-button {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: #e6f1fc;
+    font-size: 19px;
+    color: #1458a8;
+  }
+
+  .ent-filter-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #c8102e;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #fff;
+  }
+
+  .ent-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ent-chips button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 14px;
+    background: #e6f1fc;
+    font: inherit;
+    font-size: 12.5px;
+    color: #1458a8;
+  }
+
+  .ent-body {
+    padding: 16px;
+    background: #f5f8fc;
+  }
+
+  .ent-card .section-card-body {
+    padding: 12px;
+  }
+
+  .ent-sort-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1458a8;
+  }
+
+  .ent-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .ent-grid li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .ent-logo {
+    flex: none;
+    width: 64px;
+    height: 64px;
+  }
+
+  .ent-logo b {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+
+  .ent-grid h3 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .ent-arrow {
+    color: #8aa0b4;
+  }
+
+  .ent-footer {
+    justify-content: center;
+    border-top: 0;
+  }
+}
+
+/* Bảng bộ lọc (render qua portal, chỉ mở được từ nút trên điện thoại). */
+.ent-sheet .ant-drawer-header {
+  border-bottom: 0;
+  padding: 18px 16px 8px;
+}
+
+/* Vạch kéo ở mép trên bảng. */
+.ent-sheet .ant-drawer-header::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #c9d3de;
+}
+
+.ent-sheet .ant-drawer-body {
+  padding: 8px 16px 16px;
+}
+
+.ent-sheet-field,
+.ent-sheet-sort {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #10365f;
+}
+
+.ent-sheet-sort {
+  flex-direction: row;
+  gap: 8px;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ent-sheet-sort legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.ent-sheet-sort button {
+  flex: 1;
+  height: 40px;
+  border: 1px solid #d5e2ef;
+  border-radius: 20px;
+  background: #fff;
+  font: inherit;
+  color: #10365f;
+}
+
+.ent-sheet-sort button[aria-pressed='true'] {
+  border-color: #1458a8;
+  background: #1458a8;
+  color: #fff;
+}
+
+.ent-sheet-actions {
+  display: flex;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 14px 16px 0;
+  border-top: 1px solid #e3ecf4;
+}
+
+.ent-sheet-actions button {
+  flex: 1;
+  height: 43px;
+  border: 1px solid #1458a8;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1458a8;
+}
+
+.ent-sheet-actions button[type='submit'] {
+  border-color: #c8102e;
+  background: #c8102e;
+  color: #fff;
+}
