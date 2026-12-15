@@ -3,7 +3,8 @@
  * 2, 3 của carousel) là giả định để chấm vị trí có nội dung. Khi có API: thay thân getMarketInfo().
  */
 
-import type { MarketInfo } from '@/core/types/market-info'
+import type { MarketInfo, SupplierDetail } from '@/core/types/market-info'
+import { slugify } from '@/core/utils/helpers/slugify'
 
 const APED = 'Cục Phát triển doanh nghiệp tư nhân và Kinh tế tập thể'
 const BINH_MINH = 'Viện Nghiên cứu Kinh tế Bình Minh'
@@ -43,10 +44,85 @@ const SUPPLIERS: Supplier[] = [
   ['Công ty TNHH Tư vấn Tân Tiến', 'TT', '#2e8b57'],
 ]
 
+/** Trang chính và đường dẫn chi tiết nhà cung cấp (dùng cho breadcrumb, sitemap, liên kết). */
+export const MARKET_INFO_PATH = '/ho-tro-doanh-nghiep/thong-tin-thi-truong'
+export const supplierPath = (slug: string) => `${MARKET_INFO_PATH}/nha-cung-cap/${slug}`
+
+/** Địa chỉ mẫu, xoay vòng theo thứ tự nhà cung cấp (nhà cung cấp đầu lấy đúng địa chỉ trong Figma). */
+const ADDRESSES = [
+  'Số 25 phố Mẫu Sơn, phường Ba Đình, thành phố Hà Nội',
+  'Số 112 đường Láng, phường Đống Đa, thành phố Hà Nội',
+  'Số 48 đường Nguyễn Huệ, phường Bến Nghé, thành phố Hồ Chí Minh',
+  'Số 9 đường Bạch Đằng, phường Hải Châu, thành phố Đà Nẵng',
+  'Số 71 đường Lê Lợi, phường Hồng Bàng, thành phố Hải Phòng',
+]
+
+/** Phần sau tiền tố của tiêu đề ấn phẩm; 5 cái đầu và ngày ban hành đúng Figma, phần còn lại là giả định (ngày cũ hơn 5 cái đầu để trang 1 khi sắp xếp mới nhất trước đúng Figma). */
+const PUBLICATIONS: [title: string, date: string][] = [
+  ['Báo cáo triển vọng thị trường năm 2026: Tìm về giá trị thực', '28/08/2025'],
+  ['Triển vọng kinh tế vĩ mô năm 2025: Tăng trưởng bền vững', '25/01/2025'],
+  ['Báo cáo ngành ngân hàng quý IV/2024', '10/12/2024'],
+  ['Báo cáo ngành bất động sản khu công nghiệp năm 2024', '05/09/2024'],
+  ['Triển vọng thị trường năm 2024: Bước lùi chiến lược', '25/01/2024'],
+  ['Báo cáo ngành bán lẻ quý IV/2023', '18/12/2023'],
+  ['Phân tích thị trường trái phiếu doanh nghiệp năm 2023', '12/11/2023'],
+  ['Báo cáo ngành thép: Áp lực giá và cơ hội xuất khẩu', '30/09/2023'],
+  ['Cập nhật vĩ mô tháng 8/2023', '08/08/2023'],
+  ['Báo cáo ngành dệt may quý II/2023', '20/07/2023'],
+  ['Triển vọng ngành năng lượng tái tạo giai đoạn 2023 – 2025', '15/05/2023'],
+  ['Báo cáo ngành logistics: Chi phí và chuyển đổi số', '22/03/2023'],
+  ['Khảo sát niềm tin doanh nghiệp nhỏ và vừa đầu năm 2023', '05/02/2023'],
+  ['Báo cáo ngành thực phẩm và đồ uống năm 2022', '14/12/2022'],
+  ['Tổng quan thị trường lao động năm 2022', '30/06/2022'],
+]
+const TONES = ['blue', 'green', 'red', 'orange', 'indigo'] as const
+
+/** Phần giới thiệu An Phát theo Figma; nhà cung cấp khác dùng đoạn chung ở `introOf`. */
+const AN_PHAT_INTRO = [
+  'Công ty CP Chứng khoán An Phát (tên viết tắt: APS) được cấp phép thành lập và hoạt động từ năm 2007, với các nghiệp vụ: môi giới chứng khoán, tự doanh, tư vấn đầu tư, lưu ký và bảo lãnh phát hành chứng khoán.',
+  'Bộ phận Phân tích – Nghiên cứu của công ty định kỳ phát hành các báo cáo triển vọng kinh tế vĩ mô, báo cáo ngành và báo cáo thị trường phục vụ cộng đồng doanh nghiệp nhỏ và vừa.',
+  'Giá trị cốt lõi: con người và công nghệ là nền tảng; lợi ích của khách hàng là trọng tâm.',
+]
+
+const introOf = (name: string) => [
+  `${name} cung cấp thông tin, báo cáo và nghiên cứu thị trường, ngành hàng phục vụ cộng đồng doanh nghiệp nhỏ và vừa.`,
+  'Các ấn phẩm được phát hành định kỳ, tổng hợp số liệu và nhận định để doanh nghiệp tham khảo khi lập kế hoạch kinh doanh.',
+  'Mọi ấn phẩm có thể tải về miễn phí dưới dạng PDF.',
+]
+
+/** Dữ liệu mẫu chi tiết một nhà cung cấp; không có slug này thì trả null (trang báo 404). */
+export async function getSupplier(slug: string): Promise<SupplierDetail | null> {
+  const index = SUPPLIERS.findIndex(([name]) => slugify(name) === slug)
+  if (index < 0) return null
+  const [name, initials, color] = SUPPLIERS[index]
+  // Tiền tố tiêu đề ấn phẩm: tên viết tắt (APS cho An Phát như Figma, còn lại là chữ cái đầu).
+  const prefix = index === 0 ? 'APS' : initials
+  const domain = `${slugify(initials)}-${index}.example.vn`
+  return {
+    slug,
+    name,
+    initials,
+    color,
+    kind: name.startsWith('Công ty') ? 'Doanh nghiệp' : 'Tổ chức',
+    address: ADDRESSES[index % ADDRESSES.length],
+    phone: index === 0 ? '1900 6868' : `1900 ${String(6000 + index * 137).slice(0, 4)}`,
+    email: index === 0 ? 'research@anphat-sec.example.vn' : `lienhe@${domain}`,
+    website: index === 0 ? 'www.anphat-sec.example.vn' : `www.${domain}`,
+    intro: index === 0 ? AN_PHAT_INTRO : introOf(name),
+    publications: PUBLICATIONS.map(([title, date], i) => ({
+      id: `${slug}-${i}`,
+      slug: slugify(`${prefix} ${title}`),
+      title: `${prefix} – ${title}`,
+      date,
+      tone: TONES[i % TONES.length],
+    })),
+  }
+}
+
 export async function getMarketInfo(): Promise<MarketInfo> {
   return {
     featured: FEATURED.map(([title, org, date], i) => ({ id: `nb-${i}`, title, org, date })),
-    suppliers: SUPPLIERS.map(([name, initials, color], i) => ({ id: `cc-${i}`, name, initials, color })),
+    suppliers: SUPPLIERS.map(([name, initials, color], i) => ({ id: `cc-${i}`, slug: slugify(name), name, initials, color })),
     industries: [
       { label: 'Công nghiệp chế biến và chế tạo', icon: 'factory' },
       { label: 'Lưu trú và dịch vụ ăn uống', icon: 'hotel' },

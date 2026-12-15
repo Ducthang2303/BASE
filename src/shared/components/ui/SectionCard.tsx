@@ -3,7 +3,7 @@
  * gradient, vạch đỏ + tiêu đề in hoa, link "Xem tất cả →" bên phải.
  * HTML thuần, không dùng antd → gọi thẳng được từ Server Component (trang chủ, trang danh mục...).
  *
- * @param title    Tiêu đề khối (render <h2>; trang vẫn chỉ có 1 <h1>).
+ * @param title    Tiêu đề khối (render <h2>; trang vẫn chỉ có 1 <h1>). Nhận ReactNode để web/điện thoại ghi khác nhau (chi tiết nhà cung cấp).
  * @param moreHref Có thì hiện link "Xem tất cả →".
  * @param moreLabel Chữ của link (mặc định "Xem tất cả"); Figma có biến thể "Xem đầy đủ", "Gửi liên hệ".
  * @param className Class thêm cho khung ngoài (vd CSS order trên điện thoại, biến thể khối trang quản lý sự kiện).
@@ -16,7 +16,7 @@
 import Link from 'next/link'
 
 export type SectionCardProps = {
-  title: string
+  title: React.ReactNode
   moreHref?: string
   moreLabel?: string
   className?: string

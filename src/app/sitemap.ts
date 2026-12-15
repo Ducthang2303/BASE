@@ -10,6 +10,7 @@ import { getEvents } from '@/core/services/public-events'
 import { getReports } from '@/core/services/event-reports'
 import { procedureDetails } from '@/core/services/procedures'
 import { getLegalDocs, toIsoDate } from '@/core/services/legal-docs'
+import { getMarketInfo, getSupplier, supplierPath } from '@/core/services/market-info'
 import { absoluteUrl } from '@/core/utils/helpers/seo-metadata'
 
 // Thêm route tĩnh mới vào đây. Sửa nội dung trang thì cập nhật lastModified (YYYY-MM-DD).
@@ -31,10 +32,13 @@ const staticRoutes = [
 const postDate = (p: (typeof posts)[number]) => p.updatedAt ?? p.publishedAt
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [events, reports, legalDocs] = await Promise.all([getEvents(), getReports(), getLegalDocs()])
+  const [events, reports, legalDocs, market] = await Promise.all([getEvents(), getReports(), getLegalDocs(), getMarketInfo()])
+  const suppliers = (await Promise.all(market.suppliers.map((s) => getSupplier(s.slug)))).flatMap((s) => (s ? [s] : []))
   return [
     ...staticRoutes.map(({ path, lastModified }) => ({ url: absoluteUrl(path), lastModified })),
     ...legalDocs.map((d) => ({ url: absoluteUrl(`/van-ban-phap-luat/${d.slug}`), lastModified: toIsoDate(d.issuedAt) })),
+    // Chi tiết nhà cung cấp thị trường. ponytail: dữ liệu mẫu chưa có ngày cập nhật nên không ghi lastModified.
+    ...suppliers.map((s) => ({ url: absoluteUrl(supplierPath(s.slug)) })),
     ...procedureDetails.map((p) => ({ url: absoluteUrl(`/thu-tuc-hanh-chinh/${p.slug}`), lastModified: p.updatedAt })),
     // Trang danh sách blog đổi khi có bài mới/cập nhật -> lấy ngày mới nhất của các bài.
     { url: absoluteUrl('/blog'), lastModified: posts.map(postDate).sort().at(-1) },

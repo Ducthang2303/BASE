@@ -5,10 +5,13 @@
  * Nhà cung cấp, Báo cáo ngành, Báo cáo thị trường, Báo cáo mới công bố.
  * - Carousel: máy tính mỗi trang 3 báo cáo / 5 nhà cung cấp; điện thoại cuộn từng thẻ (cùng render, CSS chọn bản).
  * - Tìm kiếm lọc theo tên (không dấu), áp dụng khi bấm "Tìm kiếm" / Enter.
+ * Thẻ nhà cung cấp dẫn sang chi tiết (features/market-info/SupplierDetail).
  * ponytail: chưa có trang chi tiết báo cáo, "Xem tất cả" và tìm nâng cao nên các chỗ đó chưa dẫn đi đâu.
  */
 
 import { useState } from 'react'
+import Link from 'next/link'
+import { supplierPath } from '@/core/services/market-info'
 import {
   ClockCircleOutlined,
   DownloadOutlined,
@@ -56,12 +59,13 @@ function Featured({ item }: { item: Data['featured'][number] }) {
 
 function Supplier({ item }: { item: Data['suppliers'][number] }) {
   return (
-    <article className="mk-supplier">
+    // Thẻ là liên kết sang trang chi tiết nhà cung cấp (Figma: bấm vào thẻ để xem).
+    <Link href={supplierPath(item.slug)} className="mk-supplier">
       <b style={{ background: item.color }} aria-hidden>
         {item.initials}
       </b>
       <h3>{item.name}</h3>
-    </article>
+    </Link>
   )
 }
 
