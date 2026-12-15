@@ -16456,167 +16456,6 @@ body .ant-select .ant-select-suffix svg,
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 
-/* ===== Thông tin thị trường, ngành hàng (features/market-info) — tiền tố .mk-, số đo theo Figma ===== */
-.mk-page .mk-mobile {
-  display: none;
-}
-
-.mk-body {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  padding-top: 26px;
-  padding-bottom: 48px;
-}
-
-.mk-search {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 8px 12px;
-  padding: 20px 24px;
-  border: 1px solid #cbddec;
-  border-radius: 10px;
-  background: #fff;
-}
-
-.mk-search h2 {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 17px;
-  color: #12375e;
-}
-
-.mk-page .mk-search .ant-input-affix-wrapper {
-  height: 48px;
-}
-
-.mk-page .mk-search .ant-btn {
-  height: 48px;
-  padding-inline: 20px;
-  font-weight: 700;
-  /* !important: antd đặt bóng bằng selector mạnh hơn class. */
-  box-shadow: none !important;
-}
-
-.mk-card .section-card-body {
-  padding: 16px 20px;
-}
-
-.mk-track {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.mk-slide {
-  display: grid;
-  flex: 0 0 100%;
-  align-items: start;
-  gap: 16px;
-  scroll-snap-align: start;
-}
-
-.mk-slide.is-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-}
-
-.mk-slide.is-5 {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-.mk-dots {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 14px;
-}
-
-.mk-dots button {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: #c9d9ea;
-  cursor: pointer;
-}
-
-.mk-dots button.is-active {
-  width: 20px;
-  background: #1362a7;
-}
-
-.mk-featured {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  min-height: 230px;
-  padding: 20px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #0a6cbe, #081c42);
-  color: #fff;
-}
-
-.mk-featured:nth-child(3n + 2) {
-  background: linear-gradient(180deg, #1e3f7a, #081c42);
-}
-
-.mk-featured:nth-child(3n) {
-  background: linear-gradient(180deg, #0f8d9c, #081c42);
-}
-
-.mk-featured span {
-  padding: 1px 8px;
-  border-radius: 4px;
-  background: #e01a33;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.mk-featured h3 {
-  margin: 10px 0 8px;
-  font-size: 18px;
-  line-height: 1.35;
-}
-
-.mk-featured p {
-  margin: 0;
-  font-size: 12px;
-  color: #cbddec;
-}
-
-.mk-supplier {
-  display: block;
-  padding: 14px 10px;
-  border: 1px solid #cbddec;
-  border-radius: 8px;
-  text-align: center;
-}
-
-.mk-supplier b {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 10px;
-  border-radius: 8px;
-  font-size: 20px;
-  color: #fff;
-}
-
-.mk-supplier h3 {
-  margin: 0;
-  font-size: 12.5px;
-  color: #12375e;
-}
-
-.mk-tiles {
-  display: grid;
-  align-items: start;
-  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -16647,124 +16486,6 @@ body .ant-select .ant-select-suffix svg,
   }
 
   .tt-adv {
-
-.mk-tiles.is-5 {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-.mk-tiles.is-6 {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.mk-tiles li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 18px 12px;
-  border: 1px solid #e6eef6;
-  border-radius: 8px;
-  background: #f5f9fe;
-  text-align: center;
-}
-
-.mk-tiles li > span {
-  flex: none;
-  width: 56px;
-  height: 56px;
-  border-radius: 8px;
-  background: #1362a7;
-  color: #fff;
-}
-
-.mk-tiles svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.mk-tiles h3 {
-  margin: 0;
-  font-size: 13px;
-  color: #12375e;
-}
-
-.mk-latest {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mk-latest li {
-  overflow: hidden;
-  border: 1px solid #cbddec;
-  border-radius: 8px;
-}
-
-.mk-latest li > div {
-  min-width: 0;
-  padding: 14px;
-}
-
-.mk-cover {
-  display: grid;
-  place-items: center;
-  height: 170px;
-  font-size: 34px;
-  color: #fff;
-}
-
-.mk-cover.is-blue {
-  background: linear-gradient(180deg, #0a6cbe, #0b2a5e);
-}
-
-.mk-cover.is-green {
-  background: linear-gradient(180deg, #1c8a5a, #0e4d33);
-}
-
-.mk-cover.is-red {
-  background: linear-gradient(180deg, #c0392b, #6f1c14);
-}
-
-.mk-cover.is-orange {
-  background: linear-gradient(180deg, #e08a1e, #8a4b06);
-}
-
-.mk-latest h3 {
-  overflow: hidden;
-  margin: 0 0 8px;
-  font-size: 15px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: #12375e;
-}
-
-.mk-latest p {
-  overflow: hidden;
-  margin: 4px 0 0;
-  font-size: 12px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: #5d738f;
-}
-
-.mk-empty {
-  margin: 0;
-  text-align: center;
-  color: #5d738f;
-}
-
-@media (max-width: 1100px) {
-  .mk-slide.is-5,
-  .mk-tiles.is-5,
-  .mk-tiles.is-6 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .mk-latest {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -16962,6 +16683,514 @@ body .ant-select .ant-select-suffix svg,
   }
 
   .tt-toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tt-toc li + li {
+    border-top: 1px solid var(--tt-line);
+  }
+
+  .tt-toc a {
+    display: block;
+    padding: 11px 0;
+    font-size: 13px;
+    color: var(--brand-text);
+  }
+
+  .tt-body {
+    font-size: 16px;
+  }
+
+  .tt-body h2 {
+    font-size: 20px;
+  }
+
+  .tt-sec-title-sm {
+    font-size: 20px;
+  }
+
+  /* Tin liên quan: thẻ ngang (ảnh trái cao bằng thẻ) theo ảnh mobile. */
+  .tt-related ul {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tt-related .tt-mini {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .tt-related .tt-mini-thumb {
+    flex: none;
+    width: 104px;
+    height: auto;
+    min-height: 138px;
+  }
+
+  .tt-related .tt-mini-body {
+    min-width: 0;
+  }
+}
+
+/* Ô chọn bộ lọc: chữ mặc định ("Tất cả thời gian") đậm như giá trị đã chọn (ảnh thiết kế), không mờ như placeholder. */
+.tt-filter .ant-select .ant-select-selection-placeholder,
+.tt-filter .ant-select .ant-select-placeholder {
+  color: var(--brand-text);
+}
+
+.tt-filter .tt-search-row .ant-input-prefix {
+  color: var(--brand-muted);
+}
+
+.tt-quick-sort > span {
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  /* Thắng .page-full.keep-hero:has(.mobile-appbar) .page-hero (dải đầu mobile mặc định thấp hơn ảnh Tin tức). */
+  .page-full.keep-hero.tt-page:has(.mobile-appbar) .page-hero {
+    padding: 40px 0 36px;
+  }
+
+  /* ShareButtons trên điện thoại mặc định lưới 3 cột: bản viền của Tin tức xếp hàng tự xuống dòng như ảnh mobile. */
+  .tt-article .share-buttons.is-outline {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .tt-article .share-buttons.is-outline .share-btn {
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+}
+
+/* ===== Mũi tên xuống của mọi ô chọn (Select / TreeSelect antd), toàn site, web + mobile ===== */
+/* User 15/12: mũi tên mặc định của antd (xám nhạt, nét mảnh) khó thấy. Tô đậm màu chữ + vẽ thêm nét viền cho path
+   (icon DownOutlined là hình đặc, stroke làm dày nét). Chỉ nhắm .anticon-down để nút x xoá (allowClear) không đổi. */
+.ant-select .ant-select-suffix,
+.ant-select .ant-select-arrow {
+  color: var(--brand-text) !important;
+}
+
+.ant-select .ant-select-suffix .anticon-down svg,
+.ant-select .ant-select-arrow .anticon-down svg {
+  stroke: currentColor;
+  stroke-width: 70;
+}
+
+
+/* ===== Footer trên điện thoại: chừa khoảng trống (user 15/12 "bên dưới sát quá") ===== */
+/* .container-wide trên điện thoại đặt padding: 0 16px (shorthand) nên xoá mất padding trên/dưới của .footer-grid,
+   tiêu đề footer dính mép trên. Đặt lại sau rule đó, kèm khoảng cách giữa nội dung trang và footer. */
+@media (max-width: 860px) {
+  .site-footer {
+    margin-top: 24px;
+  }
+
+  .site-footer .footer-grid {
+    padding-top: 28px;
+    padding-bottom: 24px;
+  }
+}
+
+/* ===== Select / ô chọn ngày đã có giá trị: nút xoá ⊗ hiện luôn thay chỗ mũi tên / lịch (user 15/12) ===== */
+/* antd chỉ hiện nút xoá khi rê chuột; nút .ant-select-clear / .ant-picker-clear chỉ được render khi có giá trị
+   + allowClear, nên :has() là dấu hiệu "đã chọn". Cảm ứng không có hover nên trước đây không có cách xoá nhanh.
+   Giữ màu xám mặc định của antd để giống ⊗ trong ô tìm kiếm (user yêu cầu đồng bộ). */
+.ant-select:has(.ant-select-clear) .ant-select-clear,
+.ant-picker:has(.ant-picker-clear) .ant-picker-clear {
+  opacity: 1 !important;
+}
+
+.ant-select:has(.ant-select-clear) .ant-select-suffix,
+.ant-picker:has(.ant-picker-clear) .ant-picker-suffix > :not(.ant-picker-clear) {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* ===== Trang chủ điện thoại theo ảnh "Trang chủ - mobile" user gửi 15/12 + bỏ footer trên điện thoại/app =====
+   Đặt cuối file (và tiền tố .home) để thắng các rule trang chủ cũ phía trên, kể cả bản trùng sau lần gộp nhánh. */
+@media (max-width: 860px) {
+
+  /* Header: ảnh có icon Tìm kiếm + Chuông bên phải. Một rule cũ phía trên ẩn cả .header-actions trên điện thoại,
+     ở đây hiện lại khối đó nhưng chỉ giữ .header-icon (liên kết nhanh, nút Đăng nhập, ô tài khoản vẫn ẩn). */
+  .site-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+  }
+
+  .site-header .header-actions > :not(.header-icon) {
+    display: none;
+  }
+
+  /* Nền xám xanh sau các thẻ trắng như ảnh. */
+  .home {
+    background: #eef4fa;
+  }
+
+  .home .home-hero-inner {
+    gap: 12px;
+    padding-bottom: 24px;
+  }
+
+  .home .home-hero-title {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  /* Ô tìm kiếm: không icon kính lúp bên trái, nút xanh chỉ có icon. */
+  .home .home-search {
+    height: 46px;
+    padding-left: 14px;
+    border-radius: 24px;
+  }
+
+  .home .home-search-icon {
+    display: none;
+  }
+
+  .home .home-search input {
+    font-size: 12px;
+  }
+
+  .home .home-search button {
+    width: 66px;
+    padding: 0;
+  }
+
+  /* Tìm kiếm phổ biến: nhãn 1 dòng, 3 thẻ một hàng (ảnh chỉ có 3). */
+  .home .home-popular {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .home .home-popular > span {
+    width: 100%;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .home .home-popular a {
+    padding: 2px 9px;
+    font-size: 10.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .home .home-popular a:nth-of-type(n + 4) {
+    display: none;
+  }
+
+  .home .home-grid {
+    gap: 12px;
+    padding: 12px 12px 16px;
+  }
+
+  .home .section-card {
+    border-radius: 12px;
+  }
+
+  .home .section-card-head {
+    background: #fff;
+  }
+
+  .home .section-card-title {
+    font-size: 16px;
+  }
+}
+
+/* ===== Thông tin thị trường, ngành hàng (features/market-info) — tiền tố .mk-, số đo theo Figma ===== */
+.mk-page .mk-mobile {
+  display: none;
+}
+
+.mk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 26px;
+  padding-bottom: 48px;
+}
+
+.mk-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px 12px;
+  padding: 20px 24px;
+  border: 1px solid #cbddec;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.mk-search h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 17px;
+  color: #12375e;
+}
+
+.mk-page .mk-search .ant-input-affix-wrapper {
+  height: 48px;
+}
+
+.mk-page .mk-search .ant-btn {
+  height: 48px;
+  padding-inline: 20px;
+  font-weight: 700;
+  /* !important: antd đặt bóng bằng selector mạnh hơn class. */
+  box-shadow: none !important;
+}
+
+.mk-card .section-card-body {
+  padding: 16px 20px;
+}
+
+.mk-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.mk-slide {
+  display: grid;
+  flex: 0 0 100%;
+  align-items: start;
+  gap: 16px;
+  scroll-snap-align: start;
+}
+
+.mk-slide.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.mk-slide.is-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.mk-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.mk-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #c9d9ea;
+  cursor: pointer;
+}
+
+.mk-dots button.is-active {
+  width: 20px;
+  background: #1362a7;
+}
+
+.mk-featured {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  min-height: 230px;
+  padding: 20px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #0a6cbe, #081c42);
+  color: #fff;
+}
+
+.mk-featured:nth-child(3n + 2) {
+  background: linear-gradient(180deg, #1e3f7a, #081c42);
+}
+
+.mk-featured:nth-child(3n) {
+  background: linear-gradient(180deg, #0f8d9c, #081c42);
+}
+
+.mk-featured span {
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #e01a33;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mk-featured h3 {
+  margin: 10px 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.mk-featured p {
+  margin: 0;
+  font-size: 12px;
+  color: #cbddec;
+}
+
+.mk-supplier {
+  display: block;
+  padding: 14px 10px;
+  border: 1px solid #cbddec;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.mk-supplier b {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  border-radius: 8px;
+  font-size: 20px;
+  color: #fff;
+}
+
+.mk-supplier h3 {
+  margin: 0;
+  font-size: 12.5px;
+  color: #12375e;
+}
+
+.mk-tiles {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-tiles.is-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.mk-tiles.is-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.mk-tiles li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 12px;
+  border: 1px solid #e6eef6;
+  border-radius: 8px;
+  background: #f5f9fe;
+  text-align: center;
+}
+
+.mk-tiles li > span {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background: #1362a7;
+  color: #fff;
+}
+
+.mk-tiles svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mk-tiles h3 {
+  margin: 0;
+  font-size: 13px;
+  color: #12375e;
+}
+
+.mk-latest {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-latest li {
+  overflow: hidden;
+  border: 1px solid #cbddec;
+  border-radius: 8px;
+}
+
+.mk-latest li > div {
+  min-width: 0;
+  padding: 14px;
+}
+
+.mk-cover {
+  display: grid;
+  place-items: center;
+  height: 170px;
+  font-size: 34px;
+  color: #fff;
+}
+
+.mk-cover.is-blue {
+  background: linear-gradient(180deg, #0a6cbe, #0b2a5e);
+}
+
+.mk-cover.is-green {
+  background: linear-gradient(180deg, #1c8a5a, #0e4d33);
+}
+
+.mk-cover.is-red {
+  background: linear-gradient(180deg, #c0392b, #6f1c14);
+}
+
+.mk-cover.is-orange {
+  background: linear-gradient(180deg, #e08a1e, #8a4b06);
+}
+
+.mk-latest h3 {
+  overflow: hidden;
+  margin: 0 0 8px;
+  font-size: 15px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #12375e;
+}
+
+.mk-latest p {
+  overflow: hidden;
+  margin: 4px 0 0;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #5d738f;
+}
+
+.mk-empty {
+  margin: 0;
+  text-align: center;
+  color: #5d738f;
+}
+
+@media (max-width: 1100px) {
+  .mk-slide.is-5,
+  .mk-tiles.is-5,
+  .mk-tiles.is-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mk-latest {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 860px) {
   .mk-page .mk-web {
@@ -17515,127 +17744,6 @@ body .ant-select .ant-select-suffix svg,
     padding: 0;
     list-style: none;
   }
-
-  .tt-toc li + li {
-    border-top: 1px solid var(--tt-line);
-  }
-
-  .tt-toc a {
-    display: block;
-    padding: 11px 0;
-    font-size: 13px;
-    color: var(--brand-text);
-  }
-
-  .tt-body {
-    font-size: 16px;
-  }
-
-  .tt-body h2 {
-    font-size: 20px;
-  }
-
-  .tt-sec-title-sm {
-    font-size: 20px;
-  }
-
-  /* Tin liên quan: thẻ ngang (ảnh trái cao bằng thẻ) theo ảnh mobile. */
-  .tt-related ul {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .tt-related .tt-mini {
-    flex-direction: row;
-    gap: 12px;
-  }
-
-  .tt-related .tt-mini-thumb {
-    flex: none;
-    width: 104px;
-    height: auto;
-    min-height: 138px;
-  }
-
-  .tt-related .tt-mini-body {
-    min-width: 0;
-  }
-}
-
-/* Ô chọn bộ lọc: chữ mặc định ("Tất cả thời gian") đậm như giá trị đã chọn (ảnh thiết kế), không mờ như placeholder. */
-.tt-filter .ant-select .ant-select-selection-placeholder,
-.tt-filter .ant-select .ant-select-placeholder {
-  color: var(--brand-text);
-}
-
-.tt-filter .tt-search-row .ant-input-prefix {
-  color: var(--brand-muted);
-}
-
-.tt-quick-sort > span {
-  white-space: nowrap;
-}
-
-@media (max-width: 860px) {
-  /* Thắng .page-full.keep-hero:has(.mobile-appbar) .page-hero (dải đầu mobile mặc định thấp hơn ảnh Tin tức). */
-  .page-full.keep-hero.tt-page:has(.mobile-appbar) .page-hero {
-    padding: 40px 0 36px;
-  }
-
-  /* ShareButtons trên điện thoại mặc định lưới 3 cột: bản viền của Tin tức xếp hàng tự xuống dòng như ảnh mobile. */
-  .tt-article .share-buttons.is-outline {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .tt-article .share-buttons.is-outline .share-btn {
-    padding: 0 12px;
-    white-space: nowrap;
-  }
-}
-
-/* ===== Mũi tên xuống của mọi ô chọn (Select / TreeSelect antd), toàn site, web + mobile ===== */
-/* User 15/12: mũi tên mặc định của antd (xám nhạt, nét mảnh) khó thấy. Tô đậm màu chữ + vẽ thêm nét viền cho path
-   (icon DownOutlined là hình đặc, stroke làm dày nét). Chỉ nhắm .anticon-down để nút x xoá (allowClear) không đổi. */
-.ant-select .ant-select-suffix,
-.ant-select .ant-select-arrow {
-  color: var(--brand-text) !important;
-}
-
-.ant-select .ant-select-suffix .anticon-down svg,
-.ant-select .ant-select-arrow .anticon-down svg {
-  stroke: currentColor;
-  stroke-width: 70;
-}
-
-
-/* ===== Footer trên điện thoại: chừa khoảng trống (user 15/12 "bên dưới sát quá") ===== */
-/* .container-wide trên điện thoại đặt padding: 0 16px (shorthand) nên xoá mất padding trên/dưới của .footer-grid,
-   tiêu đề footer dính mép trên. Đặt lại sau rule đó, kèm khoảng cách giữa nội dung trang và footer. */
-@media (max-width: 860px) {
-  .site-footer {
-    margin-top: 24px;
-  }
-
-  .site-footer .footer-grid {
-    padding-top: 28px;
-    padding-bottom: 24px;
-  }
-}
-
-/* ===== Select / ô chọn ngày đã có giá trị: nút xoá ⊗ hiện luôn thay chỗ mũi tên / lịch (user 15/12) ===== */
-/* antd chỉ hiện nút xoá khi rê chuột; nút .ant-select-clear / .ant-picker-clear chỉ được render khi có giá trị
-   + allowClear, nên :has() là dấu hiệu "đã chọn". Cảm ứng không có hover nên trước đây không có cách xoá nhanh.
-   Giữ màu xám mặc định của antd để giống ⊗ trong ô tìm kiếm (user yêu cầu đồng bộ). */
-.ant-select:has(.ant-select-clear) .ant-select-clear,
-.ant-picker:has(.ant-picker-clear) .ant-picker-clear {
-  opacity: 1 !important;
-}
-
-.ant-select:has(.ant-select-clear) .ant-select-suffix,
-.ant-picker:has(.ant-picker-clear) .ant-picker-suffix > :not(.ant-picker-clear) {
-  opacity: 0 !important;
-  pointer-events: none;
 
   .sd-list li {
     display: flex;
@@ -18571,99 +18679,4 @@ body .ant-select .ant-select-suffix svg,
   border-color: #1362a7;
   background: #1362a7;
   color: #fff;
-}
-
-/* ===== Trang chủ điện thoại theo ảnh "Trang chủ - mobile" user gửi 15/12 + bỏ footer trên điện thoại/app =====
-   Đặt cuối file (và tiền tố .home) để thắng các rule trang chủ cũ phía trên, kể cả bản trùng sau lần gộp nhánh. */
-@media (max-width: 860px) {
-
-  /* Header: ảnh có icon Tìm kiếm + Chuông bên phải. Một rule cũ phía trên ẩn cả .header-actions trên điện thoại,
-     ở đây hiện lại khối đó nhưng chỉ giữ .header-icon (liên kết nhanh, nút Đăng nhập, ô tài khoản vẫn ẩn). */
-  .site-header .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    margin-left: auto;
-  }
-
-  .site-header .header-actions > :not(.header-icon) {
-    display: none;
-  }
-
-  /* Nền xám xanh sau các thẻ trắng như ảnh. */
-  .home {
-    background: #eef4fa;
-  }
-
-  .home .home-hero-inner {
-    gap: 12px;
-    padding-bottom: 24px;
-  }
-
-  .home .home-hero-title {
-    font-size: 24px;
-    line-height: 1.3;
-  }
-
-  /* Ô tìm kiếm: không icon kính lúp bên trái, nút xanh chỉ có icon. */
-  .home .home-search {
-    height: 46px;
-    padding-left: 14px;
-    border-radius: 24px;
-  }
-
-  .home .home-search-icon {
-    display: none;
-  }
-
-  .home .home-search input {
-    font-size: 12px;
-  }
-
-  .home .home-search button {
-    width: 66px;
-    padding: 0;
-  }
-
-  /* Tìm kiếm phổ biến: nhãn 1 dòng, 3 thẻ một hàng (ảnh chỉ có 3). */
-  .home .home-popular {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-  }
-
-  .home .home-popular > span {
-    width: 100%;
-    text-align: left;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .home .home-popular a {
-    padding: 2px 9px;
-    font-size: 10.5px;
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .home .home-popular a:nth-of-type(n + 4) {
-    display: none;
-  }
-
-  .home .home-grid {
-    gap: 12px;
-    padding: 12px 12px 16px;
-  }
-
-  .home .section-card {
-    border-radius: 12px;
-  }
-
-  .home .section-card-head {
-    background: #fff;
-  }
-
-  .home .section-card-title {
-    font-size: 16px;
-  }
 }
