@@ -267,6 +267,7 @@ export function EventList() {
           }}
         >
           <AppInput
+            clearable
             label="Từ khoá"
             type="search"
             leadingIcon={<SvgIcon name="search" />}

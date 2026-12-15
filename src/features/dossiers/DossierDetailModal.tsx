@@ -1,15 +1,17 @@
 'use client'
 
 /**
- * Hộp "Thông tin hồ sơ" (Figma "Chi tiết hồ sơ"): tab Chi tiết (mục I–V) và tab Tiến trình.
+ * Hộp chi tiết hồ sơ: tab Chi tiết (Figma "Chi tiết hồ sơ", mục I–V) và tab Tiến trình (Figma "Tiến trình").
+ * Tiêu đề và chân hộp đổi theo tab như hai khung Figma.
  * Dữ liệu mẫu: "Xem" không có tệp thật, "Xóa" chỉ bỏ dòng khỏi hộp đang mở.
- * ponytail: Figma không vẽ tab Tiến trình → dựng danh sách mốc đơn giản từ ngày tạo/gửi.
  */
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { App, Popconfirm, Tabs } from '@/shared/components/ui/antd'
+import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppModal } from '@/shared/components/ui/AppModal'
-import { STATUS_LABELS } from '@/features/dossiers/status'
+import { STATUS_LABELS, StatusPill, supplementHref } from '@/features/dossiers/status'
 import type { Dossier, DossierDetail } from '@/core/types/dossier'
 
 const RESULT_NOTES: Record<Dossier['status'], string> = {
@@ -46,15 +48,33 @@ export function DossierDetailModal({
   const [tab, setTab] = useState('detail')
   const [documents, setDocuments] = useState(detail.documents)
 
-  const events = [
-    { date: dossier.createdAt, text: 'Tạo hồ sơ' },
-    ...(dossier.sentAt
-      ? [
-          { date: dossier.sentAt, text: 'Gửi hồ sơ trực tuyến' },
-          { date: dossier.sentAt, text: `Trạng thái hiện tại: ${STATUS_LABELS[dossier.status]}` },
-        ]
-      : []),
-  ]
+  const progress = (
+    <div className="dossier-progress">
+      <p className="dossier-progress-summary">
+        <span>Trạng thái hiện tại:</span>
+        <StatusPill status={dossier.status} />
+        <span>Ngày gửi: {dossier.sentAt || '—'}</span>
+      </p>
+      {dossier.timeline.length ? (
+        <ol className="dossier-timeline">
+          {dossier.timeline.map((event, i) => (
+            <li key={event.title}>
+              <span className="dossier-timeline-dot" aria-hidden>
+                {i + 1}
+              </span>
+              <div className="dossier-timeline-card">
+                <time>{event.at}</time>
+                <strong>{event.title}</strong>
+                <p>{event.note}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="dossiers-empty">Hồ sơ chưa được gửi nên chưa có tiến trình xử lý.</p>
+      )}
+    </div>
+  )
 
   const content = (
     <>
@@ -130,22 +150,33 @@ export function DossierDetailModal({
       width={860}
       title={
         <div className="dossier-modal-title">
-          <strong>THÔNG TIN HỒ SƠ · {dossier.code}</strong>
+          <strong>
+            {tab === 'detail' ? 'THÔNG TIN HỒ SƠ' : 'TIẾN TRÌNH XỬ LÝ HỒ SƠ'} · {dossier.code}
+          </strong>
           <small>{dossier.procedureTitle}</small>
         </div>
       }
       footer={
         <div className="application-actions">
-          <button
-            type="button"
-            className="application-button"
-            onClick={() => setTab(tab === 'detail' ? 'progress' : 'detail')}
-          >
-            {tab === 'detail' ? 'Xem tiến trình' : 'Xem chi tiết'}
-          </button>
-          <button type="button" className="application-button is-primary" onClick={onClose}>
-            Đóng
-          </button>
+          {tab === 'detail' ? (
+            <>
+              <AppButton variant="primary-outline" className="application-button" label="Xem tiến trình" onClick={() => setTab('progress')} />
+              <AppButton className="application-button is-primary" label="Đóng" onClick={onClose} />
+            </>
+          ) : (
+            <>
+              <AppButton variant="primary-outline" className="application-button" label="Đóng" onClick={onClose} />
+              {/* Chỉ hồ sơ cần bổ sung mới có việc để làm: sang trang bổ sung tài liệu. */}
+              {dossier.status === 'supplement' && (
+                <Link
+                  href={supplementHref(dossier.code)}
+                  className="application-button is-primary"
+                >
+                  Bổ sung tài liệu
+                </Link>
+              )}
+            </>
+          )}
         </div>
       }
     >
@@ -154,20 +185,7 @@ export function DossierDetailModal({
         onChange={setTab}
         items={[
           { key: 'detail', label: 'Chi tiết hồ sơ', children: <div className="dossier-modal-body">{content}</div> },
-          {
-            key: 'progress',
-            label: 'Tiến trình xử lý hồ sơ',
-            children: (
-              <ol className="dossier-timeline">
-                {events.map((event) => (
-                  <li key={event.text}>
-                    <time>{event.date}</time>
-                    <span>{event.text}</span>
-                  </li>
-                ))}
-              </ol>
-            ),
-          },
+          { key: 'progress', label: 'Tiến trình xử lý hồ sơ', children: progress },
         ]}
       />
     </AppModal>

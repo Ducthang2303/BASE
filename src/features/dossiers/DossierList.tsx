@@ -3,7 +3,7 @@
 /**
  * Trang "Hồ sơ của tôi" (Figma "Tra cứu hồ sơ của tôi"): cột tài khoản + bộ lọc + bảng hồ sơ.
  * Dữ liệu mẫu nhận từ Server Component: lọc và xóa chỉ diễn ra trên trang, tải lại là về như cũ.
- * Chưa có đăng nhập nên tên tài khoản là chữ mẫu; các mục menu khác chưa có trang nên không bấm được.
+ * Cột tài khoản nằm ở DossierAccountAside, dùng chung với trang bổ sung tài liệu.
  */
 
 import { useState } from 'react'
@@ -13,23 +13,12 @@ import { Popconfirm } from '@/shared/components/ui/antd'
 import { AppInput } from '@/shared/components/ui/AppInput'
 import { AppSelect } from '@/shared/components/ui/AppSelect'
 import { normalizeText } from '@/core/utils/helpers/slugify'
+import { DossierAccountAside } from '@/features/dossiers/DossierAccountAside'
 import { DossierDetailModal } from '@/features/dossiers/DossierDetailModal'
-import { STATUS_LABELS, StatusPill } from '@/features/dossiers/status'
+import { STATUS_LABELS, StatusPill, supplementHref } from '@/features/dossiers/status'
 import type { Dossier, DossierDetail, DossierStatus } from '@/core/types/dossier'
 
-const MENU = [
-  'Thông tin tài khoản',
-  'Dịch vụ công của tôi',
-  'Hồ sơ của tôi',
-  'Tài liệu điện tử',
-  'Phản ánh, kiến nghị',
-  'Hỗ trợ',
-]
-const ACTIVE_MENU = 'Hồ sơ của tôi'
-
 const STATUS_OPTIONS = Object.entries(STATUS_LABELS).map(([value, label]) => ({ value: value as DossierStatus, label }))
-
-const two = (n: number) => String(n).padStart(2, '0')
 
 export function DossierList({
   initialDossiers,
@@ -55,39 +44,18 @@ export function DossierList({
       normalizeText(`${d.code} ${d.procedureTitle}`).includes(needle),
   )
 
-  /** Nháp: điền lại từ bước 1; cần bổ sung: vào thẳng bước đính kèm. */
+  /** Nháp: điền lại từ bước 1; cần bổ sung: sang trang bổ sung tài liệu (không kê khai lại). */
   const editHref = (d: Dossier) => {
-    const base = `/thu-tuc-hanh-chinh/${d.procedureSlug}/nop-ho-so`
-    if (d.status === 'draft') return base
-    return d.status === 'supplement' ? `${base}/thanh-phan-ho-so` : null
+    if (d.status === 'draft') return `/thu-tuc-hanh-chinh/${d.procedureSlug}/nop-ho-so`
+    return d.status === 'supplement' ? supplementHref(d.code) : null
   }
 
   return (
     <div className="dossiers-layout">
-      <aside className="dossiers-account">
-        <span className="dossiers-avatar" aria-hidden>
-          NA
-        </span>
-        <strong>Tài khoản người dùng</strong>
-        <small>Thông tin cá nhân / tổ chức</small>
-        <dl>
-          <div>
-            <dd>{two(dossiers.length)}</dd>
-            <dt>Hồ sơ đã tạo</dt>
-          </div>
-          <div>
-            <dd>{two(dossiers.filter((d) => d.status === 'supplement').length)}</dd>
-            <dt>Cần bổ sung</dt>
-          </div>
-        </dl>
-        <ul>
-          {MENU.map((item) => (
-            <li key={item} aria-current={item === ACTIVE_MENU ? 'page' : undefined}>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </aside>
+      <DossierAccountAside
+        total={dossiers.length}
+        supplement={dossiers.filter((d) => d.status === 'supplement').length}
+      />
 
       <div className="dossiers-main">
         {children}

@@ -202,6 +202,7 @@ export function ReviewList({ initialTab = 'events' }: { initialTab?: ReviewTab }
           }}
         >
           <AppInput
+            clearable
             label="Từ khoá"
             type="search"
             leadingIcon={<SvgIcon name="search" />}

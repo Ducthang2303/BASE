@@ -91,7 +91,7 @@ Token lưu ở cookie `APP_TOKEN_KEY` để `proxy.ts` đọc được.
 
 ## Thêm một trang chuẩn SEO
 
-### Trang tĩnh (ví dụ `/lien-he`)
+1. Copy `src/app/(marketing)/about/gioi-thieu-cuc/page.tsx` (trang con có PageHero + breadcrumb) thành `src/app/(marketing)/lien-he/page.tsx`, bỏ các khối không cần.
 1. Copy `src/app/(marketing)/about/page.tsx` thành `src/app/(marketing)/lien-he/page.tsx`.
 2. Sửa metadata, luôn đi qua helper:
    ```ts

@@ -232,6 +232,7 @@ export function CatalogScreen<T extends EventCatalogBase>(p: CatalogScreenProps<
           }}
         >
           <AppInput
+            clearable
             label="Từ khoá"
             type="search"
             leadingIcon={<SvgIcon name="search" />}
