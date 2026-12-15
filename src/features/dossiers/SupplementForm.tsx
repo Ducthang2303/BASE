@@ -9,6 +9,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { App } from '@/shared/components/ui/antd'
+import { AppButton } from '@/shared/components/ui/AppButton'
 import type { DossierDetail } from '@/core/types/dossier'
 
 const MAX_SIZE_MB = 10
@@ -85,13 +86,12 @@ export function SupplementForm({
                           />
                         </label>
                         {file && (
-                          <button
-                            type="button"
+                          <AppButton
+                            variant="danger-link"
                             className="supplement-remove"
+                            label="Bỏ tệp"
                             onClick={() => setFiles((current) => ({ ...current, [doc.id]: undefined }))}
-                          >
-                            Bỏ tệp
-                          </button>
+                          />
                         )}
                       </td>
                     </tr>
@@ -107,9 +107,7 @@ export function SupplementForm({
         <Link href="/ho-so-cua-toi" className="application-button">
           ← Quay lại hồ sơ của tôi
         </Link>
-        <button type="button" className="application-button is-primary" onClick={submit}>
-          Gửi bổ sung tài liệu
-        </button>
+        <AppButton className="application-button is-primary" label="Gửi bổ sung tài liệu" onClick={submit} />
       </div>
     </>
   )

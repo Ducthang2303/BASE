@@ -9,6 +9,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { App, Popconfirm, Tabs } from '@/shared/components/ui/antd'
+import { AppButton } from '@/shared/components/ui/AppButton'
 import { AppModal } from '@/shared/components/ui/AppModal'
 import { STATUS_LABELS, StatusPill, supplementHref } from '@/features/dossiers/status'
 import type { Dossier, DossierDetail } from '@/core/types/dossier'
@@ -159,18 +160,12 @@ export function DossierDetailModal({
         <div className="application-actions">
           {tab === 'detail' ? (
             <>
-              <button type="button" className="application-button" onClick={() => setTab('progress')}>
-                Xem tiến trình
-              </button>
-              <button type="button" className="application-button is-primary" onClick={onClose}>
-                Đóng
-              </button>
+              <AppButton variant="primary-outline" className="application-button" label="Xem tiến trình" onClick={() => setTab('progress')} />
+              <AppButton className="application-button is-primary" label="Đóng" onClick={onClose} />
             </>
           ) : (
             <>
-              <button type="button" className="application-button" onClick={onClose}>
-                Đóng
-              </button>
+              <AppButton variant="primary-outline" className="application-button" label="Đóng" onClick={onClose} />
               {/* Chỉ hồ sơ cần bổ sung mới có việc để làm: sang trang bổ sung tài liệu. */}
               {dossier.status === 'supplement' && (
                 <Link

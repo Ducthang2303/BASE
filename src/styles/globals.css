@@ -9247,7 +9247,10 @@ button.eform-empty-step {
   gap: 12px;
 }
 
-.application-button {
+/* .ant-btn.application-button: cùng kiểu cho nút viết bằng AppButton. */
+.application-button,
+.ant-btn.application-button {
+  height: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -9263,7 +9266,8 @@ button.eform-empty-step {
   cursor: pointer;
 }
 
-.application-button.is-primary {
+.application-button.is-primary,
+.ant-btn.application-button.is-primary {
   border-color: #08639d;
   background: #08639d;
   color: #fff;
@@ -11829,4 +11833,10 @@ button.eform-empty-step {
   .fb-item-actions {
     display: none !important;
   }
+}
+
+/* Nút của các màn này viết bằng AppButton: Figma không vẽ bóng mặc định của antd. */
+.ant-btn.application-button {
+  /* !important: antd đặt bóng bằng selector mạnh hơn class. */
+  box-shadow: none !important;
 }
