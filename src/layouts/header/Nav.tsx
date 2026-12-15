@@ -77,7 +77,10 @@ export function NavMenuList({
             >
               {item.icon && <span className="nav-menu-icon">{ICONS[item.icon]}</span>}
               <span className="nav-menu-text">
-                <strong>{item.label}</strong>
+                <strong>
+                  {item.label}
+                  {item.tag && <span className="nav-menu-tag">{item.tag}</span>}
+                </strong>
                 {showDescription && item.description && <small>{item.description}</small>}
               </span>
               <RightOutlined className="nav-menu-arrow" />
@@ -102,7 +105,6 @@ export function Nav() {
           const active =
             isActivePath(pathname, item.href) ||
             flattenLinks(item.children ?? []).some((c) => isActivePath(pathname, c.href)) ||
-            (item.href === '/ho-tro-doanh-nghiep' && isActivePath(pathname, '/tiep-nhan-phan-anh')) ||
             (item.href === '/blog' && siteConfig.newsLinks.some((l) => isActivePath(pathname, l.href)))
           return (
             <li key={item.href} className={`main-nav-item${item.children ? ' has-children' : ''}`}>

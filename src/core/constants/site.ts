@@ -19,6 +19,8 @@ export type NavLink = {
   /** Dòng mô tả nhỏ dưới tên (chỉ hiện trong bottom sheet trên điện thoại, theo Figma). */
   description?: string
   icon?: NavIcon
+  /** Nhãn nhỏ sau tên, vd "Quản trị" để phân biệt màn của quản trị viên. */
+  tag?: string
   /** Menu cấp con, hiện thụt vào ngay dưới mục cha (luôn mở: cảm ứng không có rê chuột). */
   children?: NavLink[]
 }
@@ -43,6 +45,14 @@ const supportChildren: NavLink[] = [
         label: 'Phản ánh, kiến nghị',
         description: 'Gửi và theo dõi phản ánh',
         icon: 'feedback',
+      },
+      // Chưa phân quyền nên ai cũng thấy; nhãn "Quản trị" để phân biệt. Có đăng nhập thật thì lọc theo vai trò.
+      {
+        href: '/tiep-nhan-phan-anh',
+        label: 'Tiếp nhận phản ánh',
+        description: 'Tiếp nhận, xử lý phản ánh',
+        icon: 'approve',
+        tag: 'Quản trị',
       },
     ],
   },

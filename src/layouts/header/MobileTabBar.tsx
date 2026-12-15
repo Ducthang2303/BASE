@@ -42,8 +42,6 @@ const moreLinks: NavLink[] = [
   { href: LOGIN_PATH, label: 'Tài khoản', description: 'Đăng nhập, hồ sơ tài khoản', icon: 'account' },
   // Ô tài khoản ở header bị ẩn trên điện thoại nên lối vào "Hồ sơ của tôi" phải có ở đây.
   { href: '/ho-so-cua-toi', label: 'Hồ sơ của tôi', description: 'Tra cứu, theo dõi hồ sơ đã nộp', icon: 'profile' },
-  // Điện thoại ẩn ô tài khoản nên lối vào màn quản trị (mô phỏng) đặt ở đây.
-  { href: '/tiep-nhan-phan-anh', label: 'Tiếp nhận phản ánh (Quản trị)', description: 'Tiếp nhận, xử lý phản ánh', icon: 'approve' },
   ...newsSubLinks,
   ...siteConfig.nav.filter((item) => !item.children && !LINK_TABS.some((tab) => tab.href === item.href)),
 ]

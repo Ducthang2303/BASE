@@ -31,17 +31,12 @@ export const DN_ACCOUNT_LINKS = [
   { href: '/su-kien/cua-toi', label: 'Sự kiện của tôi' },
 ]
 
-/** Tài khoản Quản trị hệ thống mẫu: ô thứ hai trên header (HeaderAccount). */
+/** Tài khoản Quản trị hệ thống mẫu (Figma): header hiện khi đang ở màn quản trị. */
 export const CURRENT_ADMIN_USER = {
   name: 'Quản trị viên',
-  initials: 'QT',
+  initials: 'NA',
   role: 'Quản trị hệ thống',
   company: 'Cổng thông tin DNNVV',
 }
 
 export const ADMIN_PATHS = ['/tiep-nhan-phan-anh']
-
-export const ADMIN_ACCOUNT_LINKS = [{ href: '/tiep-nhan-phan-anh', label: 'Tiếp nhận phản ánh' }]
-
-/** Màn riêng của doanh nghiệp: đang ở đây thì header chọn tài khoản doanh nghiệp. */
-export const DN_PATHS = ['/ho-so-cua-toi', '/phan-anh-kien-nghi', '/su-kien/cua-toi']

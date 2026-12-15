@@ -269,6 +269,18 @@ img {
   border-left: 1px solid #d5e2ef;
 }
 
+.nav-menu-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #fdecee;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #c8102e;
+}
+
 .nav-menu-link {
   display: flex;
   align-items: center;
@@ -5018,52 +5030,6 @@ button.eform-empty-step {
 .header-account:hover,
 .header-account[aria-expanded='true'] {
   background: #e1ecf7;
-}
-
-/* Hai tài khoản cạnh nhau: ô đang chọn nền xanh có viền, ô còn lại nền trắng. */
-.header-accounts {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.header-accounts .header-account {
-  border: 1px solid #d5e2ef;
-  background: #fff;
-}
-
-.header-accounts .header-account:hover {
-  background: #f2f8fd;
-}
-
-.header-accounts .header-account.is-selected {
-  border-color: #1458a8;
-  background: #eef4fa;
-}
-
-.header-account-company {
-  font-style: normal;
-}
-
-/* Màn hẹp không đủ chỗ: bỏ tên công ty, ô chưa chọn chỉ còn avatar (tên nằm ở title). */
-@media (max-width: 1439px) {
-  .header-account-company {
-    display: none;
-  }
-
-  .header-accounts .header-account:not(.is-selected) {
-    padding-right: 6px;
-  }
-
-  .header-accounts .header-account:not(.is-selected) .header-account-text {
-    display: none;
-  }
-}
-
-@media (max-width: 1199px) {
-  .header-accounts .header-account-text {
-    display: none;
-  }
 }
 
 .header-avatar {
