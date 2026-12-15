@@ -18612,6 +18612,20 @@ body .fbd-box .ant-radio::after {
   padding: 0 16px;
 }
 
+/* Mở "Xem thêm N lĩnh vực" làm bảng cao hơn màn hình mà thân bảng không cuộn được (bảng size auto bị wrapper cắt). Giới hạn chiều cao
+   bảng theo màn hình (trừ thanh tab đáy) và cho riêng thân bảng cuộn; nút Thiết lập lại / Áp dụng đã sticky ở đáy thân. */
+.br-sheet.ant-drawer-section {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--tabbar-height, 64px) - env(safe-area-inset-bottom) - 16px);
+}
+
+.br-sheet .ant-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .br-sheet .br-tabs button {
   flex: 1;
   text-align: center;
