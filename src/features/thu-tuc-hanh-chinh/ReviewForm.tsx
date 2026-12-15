@@ -241,6 +241,7 @@ export function ReviewForm({
         open={confirming}
         title={<span className="review-confirm-title">Xác nhận gửi hồ sơ</span>}
         width={520}
+        className="review-confirm-modal"
         cancelText="Hủy"
         submitText="Xác nhận gửi"
         onCancel={() => setConfirming(false)}

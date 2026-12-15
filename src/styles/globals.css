@@ -10934,6 +10934,38 @@ button.eform-empty-step {
   color: #00599b;
 }
 
+/* Hộp "Xác nhận gửi hồ sơ" theo Figma: góc vuông hơn (bo 6px thay vì 8px của theme), nút bo 4px, không có nút ×.
+   Chỉ áp cho hộp này qua className, không đổi theme toàn app; "html body" nâng độ ưu tiên hơn CSS-in-JS của antd. */
+html body .review-confirm-modal.ant-modal .ant-modal-container {
+  border-radius: 6px;
+}
+
+html body .review-confirm-modal.ant-modal .ant-modal-header {
+  border-radius: 6px 6px 0 0;
+}
+
+html body .review-confirm-modal.ant-modal .ant-modal-close {
+  display: none;
+}
+
+html body .review-confirm-modal.ant-modal .ant-modal-footer .ant-btn {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html body .review-confirm-modal.ant-modal .ant-modal-footer .ant-btn-variant-solid {
+  background: #1362a7;
+}
+
+/* Nút Hủy: nền trắng viền xanh nhạt như Figma (AppButton secondary mặc định là nền xám). */
+html body .review-confirm-modal.ant-modal .ant-modal-footer .ant-btn-variant-filled {
+  border: 1px solid #cbddec;
+  background: #fff;
+}
+
 /* ----- Nộp hồ sơ, bước 4: kết quả gửi (nop-ho-so/ket-qua/page.tsx) ----- */
 /* Đường nối giữa các bước (Figma màn kết quả). */
 .application-result .application-progress li {
