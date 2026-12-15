@@ -10620,6 +10620,35 @@ button.eform-empty-step {
   height: 44px;
 }
 
+/* Mũi tên dropdown dùng chung theo mẫu Figma: nhỏ (10px) và đậm. Mặc định antd vẽ mũi tên to, mảnh, nhạt.
+   Gồm .ant-select-arrow (antd cũ) lẫn .ant-select-suffix (antd 6); "body" nâng độ ưu tiên hơn CSS-in-JS của antd.
+   stroke cùng màu làm nét chữ V dày lên. Mũi tên mở/đóng (header, "Xem thêm", cột Tìm nhanh) cùng kiểu. */
+body .ant-select .ant-select-arrow,
+body .ant-select .ant-select-suffix {
+  font-size: 10px;
+  color: #1f2a44;
+}
+
+body .ant-select .ant-select-arrow svg,
+body .ant-select .ant-select-suffix svg,
+.header-link-caret svg,
+.br-acc > .anticon:last-child svg,
+.br-expand .anticon svg,
+.sd-more .anticon svg {
+  width: 10px;
+  height: 10px;
+  stroke: currentColor;
+  stroke-width: 40;
+}
+
+/* Mũi tên trong khung xanh nhạt (cột Tìm nhanh, "Xem thêm") của Figma là xanh #1458a8. */
+.br-acc > .anticon:last-child,
+.br-expand .anticon,
+.sd-more .anticon {
+  font-size: 10px;
+  color: #1458a8;
+}
+
 .ant-btn.ent-search-button {
   display: inline-flex;
   align-items: center;
