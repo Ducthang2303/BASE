@@ -57,13 +57,13 @@ const supportChildren: NavLink[] = [
         icon: 'approve',
         tag: 'Quản trị',
       },
+      {
+        href: '/ho-tro-doanh-nghiep/thong-tin-thi-truong',
+        label: 'Thông tin thị trường – ngành hàng',
+        description: 'Báo cáo ngành, bản tin thị trường',
+        icon: 'market',
+      },
     ],
-  },
-  {
-    href: '/ho-tro-doanh-nghiep/thong-tin-thi-truong',
-    label: 'Thông tin thị trường – ngành hàng',
-    description: 'Báo cáo ngành, bản tin thị trường',
-    icon: 'market',
   },
   {
     href: '/ho-tro-doanh-nghiep/ket-noi-doi-tac',

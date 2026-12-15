@@ -51,6 +51,8 @@ export {
   SearchOutlined,
   ShareAltOutlined,
   TeamOutlined,
+  TrophyOutlined,
+  UnorderedListOutlined,
   UserOutlined,
   YoutubeFilled,
 } from '@ant-design/icons'
