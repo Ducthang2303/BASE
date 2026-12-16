@@ -3,7 +3,8 @@
 Theo sơ đồ kiến trúc: **App Mobile là React Native** (thư mục `mobile/`, dựng bằng Expo). Phần lớn màn
 làm native (điều hướng, Thủ tục hành chính, Thông báo, Eform Renderer RN, FCM/APNs). **3 màn là WebView**
 mở trang của Cổng TTĐT tin tức (web Next.js ở thư mục gốc): trang chủ, tin tức, doanh nghiệp (người dùng chốt 15/12/2026).
-Sửa code liên quan đến app hoặc 3 màn đó thì đọc file này trước. Cấu trúc thư mục và quy ước code của app:
+Sửa code liên quan đến app hoặc 3 màn đó thì đọc file này trước. Sơ đồ kiến trúc gốc (khối "App Mobile"):
+`docs/kien-truc/kien-truc-dich-vu-htttqg-ptdn.html`. Cấu trúc thư mục và quy ước code của app:
 `mobile/CLAUDE.md`.
 
 ## Đã chốt

@@ -29,6 +29,10 @@ BASE/
 └── docs/mobile-app.md                ← chi tiết kiến trúc app, cách chạy, bảng khác biệt web/app
 ```
 
+**Sơ đồ kiến trúc hệ thống** (nguồn sự thật, mở bằng trình duyệt): `docs/kien-truc/kien-truc-dich-vu-htttqg-ptdn.html`
+("Kiến trúc dịch vụ HTTTQG PTDN"). Làm màn / tính năng mới thì đối chiếu khối tương ứng trong sơ đồ (web hay native, gọi
+API nào); lệch sơ đồ thì hỏi người dùng trước, không tự quyết.
+
 **Mối liên hệ web ↔ app** (theo sơ đồ kiến trúc, người dùng chốt 15/12/2026: App Mobile là React Native,
 WebView CHỈ mở 3 màn của Cổng TTĐT tin tức):
 - App KHÔNG chứa code Next.js. 3 màn **Trang chủ `/`, Tin tức `/tin-tuc`, Doanh nghiệp `/ho-tro-doanh-nghiep`**

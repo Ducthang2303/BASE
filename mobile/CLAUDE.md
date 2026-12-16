@@ -53,6 +53,8 @@ mobile/
 | `styles/globals.css`, `theme.ts` | `styles/global.css`, `theme.ts` | Màu khớp `--brand-*` |
 
 ## Quan hệ với web
+- Sơ đồ kiến trúc gốc: `../docs/kien-truc/kien-truc-dich-vu-htttqg-ptdn.html` (khối "App Mobile": React Native,
+  WebView cho 3 màn). Màn nào web hay native thì theo sơ đồ này.
 - **3 màn Trang chủ, Tin tức, Doanh nghiệp (tab Hỗ trợ DN)** là WebView (`PortalWebView`) mở trang của web đang chạy
   (`WEB_URL`), theo kiến trúc người dùng chốt 15/12/2026. App KHÔNG chứa code giao diện của web và KHÔNG làm lại 3 màn
   này bằng native, kể cả khi có Figma điện thoại (web làm responsive). Sửa nội dung 3 màn đó thì sửa ở `../src/`.

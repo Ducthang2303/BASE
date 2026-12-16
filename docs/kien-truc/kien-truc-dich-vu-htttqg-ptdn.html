@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiến trúc dịch vụ HTTTQG PTDN</title>
+<meta name="claude:search" content="Sơ đồ kiến trúc dịch vụ tương tác cho hệ thống phát triển doanh nghiệp theo phương án ATTT cấp độ 4: một vùng ứng dụng nghiệp vụ gồm Cổng tin tức (Next.js), Cổng kê khai (ReactJS), CMS, App và QL DNNVV; kho dữ liệu sau Data Diode/BSG, Job kết quả cho kho đẩy kết quả vào kho; DR Site. Chọn một khối để xem luồng dữ liệu, máy chủ triển khai, sizing và port dự kiến ở khung bên phải.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: bản vẽ kiến trúc cho nhóm kỹ thuật và PM
+   IDEA bản vẽ phân vùng mạng trong trung tâm dữ liệu; bấm một khối thì đường dữ liệu của nó sáng lên
+   PICTURE sơ đồ hai vùng ở cột trái, mũi tên không cắt nhau; luồng được chọn sáng xanh, chạy chấm
+   COLOUR trắng, mực #10223a, trời nhạt cho vùng ứng dụng nghiệp vụ, thép nhạt cho vùng kho dữ liệu, xanh #0a7bd0 cho luồng, cam #ff7a1a cho phần thay đổi và chiều về
+   TYPE Be Vietnam Pro (theo yêu cầu)
+   LAYOUT trái: sơ đồ; phải: khung mô tả rộng, cố định; dưới 1000px khung mô tả nằm dưới sơ đồ */
+:root{color-scheme:light dark;--yl:light-dark(#d49b00,#f2c14e);--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef6);--mute:light-dark(#4a5b70,#9fb2c6);--sky:light-dark(#4fb3e8,#1f5f86);--skyt:light-dark(#eef8fe,#0f2639);--steel:light-dark(#f0f3f6,#142030);--line:light-dark(#c3d1de,#2c4057);--hi:light-dark(#0a7bd0,#5cc0ff);--hit:light-dark(#e3f1fc,#123a5a);--or:#ff7a1a;--ort:light-dark(#fff1e6,#3a2412);--card:light-dark(#ffffff,#0f1f31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,38vw,600px)}
+.canvas{padding:8px max(1vw,10px)}
+.tools{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12.5px;color:var(--mute);margin-bottom:6px}
+.ttl{font-weight:600;font-size:16px;color:var(--ink)}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg i{display:inline-block;width:22px;height:0;border-top:3px solid var(--hi)}
+.lg i.y{border-color:var(--yl)}
+.lg b{display:inline-block;width:14px;height:10px;border:2px solid var(--or);border-radius:3px}
+.figwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#dg{display:block;width:100%;min-width:760px;height:auto;user-select:none}
+aside{border-left:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto;padding:14px 20px 40px;background:var(--card)}
+aside h2{font-weight:600;font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:6px 0 8px}
+aside h3{font-size:13px;font-weight:600;color:var(--mute);margin:18px 0 6px}
+aside ul,aside ol{margin:0;padding-left:1.2em}
+aside li{margin-bottom:6px}
+aside p{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:2px 9px;border-radius:10px;background:var(--steel);border:1px solid var(--line);white-space:nowrap}
+.tag.n{background:var(--ort);border-color:var(--or)}
+.back{font:inherit;font-size:13px;background:none;border:0;color:var(--hi);cursor:pointer;padding:4px 0;min-height:30px}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl button{font:inherit;font-size:14px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.fl button.on{border-color:var(--hi);box-shadow:inset 3px 0 0 var(--hi)}
+.fl button small{display:block;color:var(--mute);font-size:12.5px}
+.steps{list-style:none;padding-left:0}
+.sno{display:inline-block;min-width:2.1em;font-weight:700;color:var(--hi)}
+.steps li{cursor:pointer}
+.steps li:hover{color:var(--hi)}
+.steps b{font-weight:600}
+.dep{width:100%;border-collapse:collapse;font-size:14px}
+.dep th{text-align:left;vertical-align:top;font-weight:600;color:var(--mute);width:7.5em;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+.dep td{padding:6px 0;border-bottom:1px solid var(--line)}
+.dep td ul{padding-left:1.1em}
+.dep code{font-size:13px;background:var(--steel);padding:0 4px;border-radius:4px}
+.note{background:var(--ort);border-left:3px solid var(--or);padding:8px 10px;border-radius:6px;margin:6px 0;font-size:14px}
+.note.dk{background:var(--skyt);border-color:var(--hi)}
+.note.ch{background:var(--steel);border-color:var(--ink)}
+.nk{display:inline-block;font-size:12px;font-weight:600;padding:0 8px;border-radius:9px;background:var(--or);color:#fff;margin-right:2px}
+.note.dk .nk{background:var(--hi)}
+.note.ch .nk{background:var(--ink);color:var(--bg)}
+.nw{margin-top:4px;color:var(--mute);font-size:13.5px}
+.leg{font-size:12.5px;color:var(--mute);margin:0 0 6px}
+.cite{margin:8px 0 2px;padding:6px 10px;border-left:3px solid var(--line);background:var(--card);font-size:13px;font-style:italic;border-radius:4px}
+.cite cite{display:block;font-style:normal;color:var(--mute);font-size:12px;margin-top:4px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.kpi div{background:var(--steel);border-radius:8px;padding:8px 10px;font-size:13px}
+.kpi b{display:block;font-weight:600;font-size:22px;line-height:1.15}
+.lk{color:var(--hi);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+svg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.zo{fill:var(--skyt);stroke:var(--sky);stroke-width:1.5}
+.zi{fill:var(--steel);stroke:var(--line);stroke-width:1.5}
+.zl{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.kv{fill:var(--card);fill-opacity:.5;stroke:var(--line);stroke-width:1.2}
+.kl{font-size:11.5px;font-weight:700;fill:var(--ink)}
+.grp{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:6 4}
+.tier{fill:none;stroke:var(--mute);stroke-opacity:.35;stroke-width:1;stroke-dasharray:3 4}
+.tl{font-size:11px;font-weight:700;fill:var(--mute);opacity:.7;letter-spacing:.06em}
+.gl{font-size:11px;font-weight:600;fill:var(--mute)}
+.blk{cursor:pointer;outline:none}
+.blk:focus{outline:none}
+.blk .r{fill:var(--card);stroke:var(--line);stroke-width:1.3}
+.blk.k .r{stroke:var(--or);stroke-width:2}
+.blk.s .r{stroke:var(--sky);stroke-width:2}
+.blk.d .r{fill:var(--steel)}
+.blk.m .r{fill:var(--steel);stroke-dasharray:4 3}
+.blk.x .r{stroke-dasharray:5 4}
+.blk.u .r{fill:none}
+.blk.g .r,.blk.dd .r{fill:var(--ink);stroke:var(--ink)}
+.blk.g text,.blk.dd text{fill:var(--bg)!important}
+.blk:hover .r{stroke:var(--hi)}
+.blk.sel .r{fill:var(--hit);stroke:var(--hi);stroke-width:2.5}
+.blk.g.sel .r,.blk.dd.sel .r{fill:var(--hi);stroke:var(--hi)}
+.blk.g.sel text,.blk.dd.sel text{fill:#fff!important}
+.t{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.ic{color:var(--hi);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.blk.g .ic,.blk.dd .ic{color:var(--bg)}
+.blk.g.sel .ic,.blk.dd.sel .ic{color:#fff}
+.blk.u .ic{color:var(--mute)}
+.cyl-top{fill:none;stroke:var(--line);stroke-width:1.1}
+.st{font-size:11px;fill:var(--mute)}
+.ut{font-size:11.5px;fill:var(--mute)}
+.c{fill:var(--steel);stroke:var(--line)}
+.ca{fill:var(--ort);stroke:var(--or)}
+.ct{font-size:10.5px;fill:var(--ink)}
+.dim{opacity:.22}
+.edge path{fill:none;stroke:var(--ink);stroke-width:1.3;opacity:.55}
+.edge.o path{stroke:var(--or);opacity:.9;stroke-width:1.8}
+.edge.hid:not(.on){display:none}
+.lb rect{fill:var(--card);stroke:var(--hi);stroke-width:.8}
+.ld{stroke:var(--hi);stroke-width:1;stroke-dasharray:2 2}
+.lbt{font-size:10.5px;fill:var(--ink);font-weight:600}
+#meas{visibility:hidden}
+.tg rect{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.tg text{font-size:9.5px;font-weight:600;fill:var(--mute);font-family:ui-monospace,Consolas,monospace}
+.blk.dim .tg{opacity:.45}
+.edge.on.pl path{stroke:var(--yl)}
+.kd{display:inline-block;font-size:.78em;font-weight:700;border-radius:4px;padding:0 5px;margin-right:5px;color:#fff;background:var(--hi)}
+.kd.pl{background:var(--yl);color:#10223a}
+.calls li{margin:3px 0}
+.dt{display:block;margin-top:2px;color:var(--mute);font-size:.92em}
+#ovl{display:none}
+svg.ov #ovl{display:inline}
+svg.ov .edge:not(.ovs){display:none}
+.ova{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.75}
+.ovt{font-size:10.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.sn rect{fill:var(--hi);stroke:var(--card);stroke-width:1.5}
+.sn text{fill:#fff;font-size:10px;font-weight:700}
+.edge.on path{stroke:var(--hi);stroke-width:2.6;opacity:1;stroke-dasharray:9 5;animation:run .8s linear infinite}
+.edge.o.on path{stroke:var(--or)}
+.edge.off path{opacity:.1}
+.edge text{font-size:10.5px;fill:var(--hi);font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px;display:none}
+.edge.o text{fill:var(--or)}
+.edge.on text,.edge.always text{display:block}
+.edge.always:not(.on) text{fill:var(--mute);font-weight:400}
+.edge.off text{display:none}
+@keyframes run{to{stroke-dashoffset:-14}}
+@media(prefers-reduced-motion:reduce){.edge.on path{animation:none}}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="canvas">
+<div class="tools">
+<b class="ttl">Kiến trúc dịch vụ HTTTQG PTDN</b>
+<span class="lg"><i></i>đẩy dữ liệu (push)</span><span class="lg"><i class="y"></i>lấy dữ liệu (pull)</span>
+
+<button class="back" id="reset">Bỏ chọn</button>
+</div>
+<div class="figwrap"><svg id="dg" viewBox="0 0 1492 1630" role="img" aria-label="Sơ đồ kiến trúc: vùng ứng dụng nghiệp vụ có CMS, Cổng TTĐT, App, QL DNNVV, API Gateway người dùng, API Gateway cán bộ, API Gateway tích hợp, dịch vụ dùng chung, dịch vụ xử lý hồ sơ; Data Diode/BSG, Job kết quả cho kho đẩy kết quả vào kho; vùng kho dữ liệu có lớp Lakehouse giai đoạn sau; DR Site"></svg></div>
+</div>
+<aside id="panel" aria-live="polite"></aside>
+</div>
+<script>
+{
+const B=[
+["u_cms",852,10,252,26,"Cán bộ biên tập, quản trị",[],[],[],"u"],
+["u_web",40,10,500,26,"Doanh nghiệp, HTX, người dân",[],[],[],"u"],
+["u_mob",576,10,240,26,"Người dùng điện thoại",[],[],[],"u"],
+["u_cb",1140,10,296,26,"Cán bộ xử lý hồ sơ",[],[],[],"u"],
+["waf",40,84,1396,26,"WAF · cân bằng tải · CDN ảnh, tệp tĩnh",[],[],[],""],
+["cms",852,156,252,116,"CMS",["ReactJS · qua Internet, 2FA"],["Soạn, duyệt tin bài","Sự kiện","Trang con, bố cục","Cấu hình App","Gửi thông báo"],["Cấu hình eform"],""],
+["cong",40,156,217,116,"Cổng TTĐT: tin tức",["Next.js, SSR, responsive"],["Tin tức, trang con","Thủ tục hành chính","Sự kiện, phản ánh"],[],""],
+["kk",283,156,257,116,"Cổng TTĐT: kê khai",["ReactJS, responsive"],["Kê khai eform 4 bước","Hồ sơ của tôi","Tài khoản"],["Eform Renderer (JS)"],""],
+["app",576,156,240,116,"App Mobile",["React Native"],["Điều hướng gốc","TTHC màn gốc","Màn Thông báo","WebView 3 màn","FCM, APNs"],["Eform Renderer (RN)"],""],
+["qlweb",1140,156,296,116,"QL DNNVV web",["ReactJS · qua Internet, 2FA"],["Tiếp nhận, xử lý","Phân công, duyệt","Trả kết quả","Cấu hình luồng"],["Eform Renderer (chỉ xem)"],""],
+["gw_pub",40,324,776,30,"API Gateway người dùng · Cổng, App (JWT, phân quyền, giới hạn tần suất)",[],[],[],"g"],
+["gw_cb",852,324,584,30,"API Gateway cán bộ · CMS, QL DNNVV (2FA, phân quyền)",[],[],[],"g"],
+["mon",1180,666,256,56,"Giám sát, cảnh báo",["sản phẩm chưa chọn"],[],[],"m"],
+["jlog",936,822,160,46,"Consumer nhật ký",[".NET worker"],[],[],"m"],
+["elk",1180,914,256,46,"ELK",[],[],[],"m"],
+["mq",1180,822,256,46,"RabbitMQ",["queue nhật ký, thông báo"],[],[],"m"],
+["ctb",742,822,170,46,"Consumer thông báo",[".NET worker"],[],[],"m"],
+["esrch",1180,548,256,58,"Elasticsearch",["chỉ mục tìm kiếm"],[],[],"d"],
+["job_bc",192,822,160,46,"Job báo cáo",[".NET worker"],[],[],"m"],
+["search",956,548,140,58,"Tìm kiếm",[".NET API", "chỉ mục công khai"],[],[],""],
+["sl",48,822,120,46,"Job sao lưu",["Oracle RMAN"],[],[],"m"],
+["nd",706,548,162,58,"Nội dung",[".NET API", "tin bài, sự kiện"],[],[],""],
+["sso",924,430,172,58,"Xác thực tập trung",["OIDC, LDAP v3", "VNeID, SSO, 2FA"],[],[],""],
+["cfg",319,430,166,58,"Cấu hình, mã hóa",[".NET API", "bí mật, khóa, SHA-256"],[],[],""],
+["ef",48,548,98,58,"Eform",[".NET API", "định nghĩa"],[],[],""],
+["hs",234,548,168,58,"Hồ sơ (kê khai)",[".NET API", "nháp, nộp; JSON ở S3"],[],[],""],
+["bcc",491,548,126,58,"Báo cáo",[".NET API", "thống kê Cổng"],[],[],""],
+["tb",603,430,204,58,"Thông báo tập trung",[".NET API", "API gửi, mẫu tin, queue"],[],[],""],
+["tep",48,430,154,58,"Tệp",[".NET API", "tệp, quét virus"],[],[],""],
+["redis",1180,430,256,58,"Redis",["bộ đệm dùng chung"],[],[],"d"],
+["db",300,1086,840,72,"CSDL Oracle",["Oracle 19c, RAC · 1 cụm vật lý, 2 schema · Schema Cổng: nội dung, eform, hồ sơ (path, cột báo cáo), hàng đợi gửi","Schema nghiệp vụ: hồ sơ (path), bước, bảng kết quả theo nghiệp vụ, danh mục, hàng đợi gửi kho"],[],[],"d"],
+["job_o",375,822,160,46,"Job parser",[".NET worker"],[],[],"s"],
+["s3",48,1086,200,72,"Object Storage",["S3 API · tệp dùng chung"],[],[],"d"],
+["luong",48,666,190,56,"Luồng, phân công",[".NET API", "SLA, ủy quyền, hàng chờ"],[],[],""],
+["bc",329,666,200,56,"Báo cáo, danh mục",[".NET API", "báo cáo từ cột cơ bản"],[],[],""],
+["xl",620,666,180,56,"Xử lý hồ sơ",[".NET API", "bước, ý kiến, kết quả"],[],[],""],
+["gw_tich",898,666,198,56,"API Gateway tích hợp",["ESB, LGSP, NDXP/NDOP"],[],[],"g"],
+["api_kq",559,822,160,46,"Job kết quả cho kho",[".NET worker"],[],[],"s"],
+["bgv",40,1214,500,40,"business.gov.vn · tham khảo nội dung",[],[],[],"x"],
+["diode",1044,1214,166,40,"Data Diode / BSG",[],[],[],"dd"],
+["ext",1232,1204,238,98,"Hệ thống ngoài",[],["VNeID","ĐKDN","Ký số","LGSP BTC","NDXP/NDOP","CSDL dân cư","CSDL BTC"],[],"x"],
+["pt",40,1356,536,52,"Phân tích chuyên sâu, AI",["cây sức khỏe doanh nghiệp · giai đoạn sau"],[],[],"m"],
+["u_k",606,1369,184.7,26,"Cán bộ qua WAN",[],[],[],"u"],
+["rcv",968,1356,306,52,"Tiếp nhận dữ liệu",[".NET worker", "nhận gói qua BSG, kiểm tra, xác nhận"],[],[],"s"],
+["mon_k",1302,1356,158,52,"Giám sát, nhật ký",["riêng vùng kho"],[],[],"m"],
+["lh",40,1450,328,68,"Lớp Lakehouse",["Bronze → Silver → Gold","tham khảo Gói 2 · giai đoạn sau"],[],[],"m"],
+["kho_db",400,1450,360,68,"Kho dữ liệu",["kết quả hồ sơ có giá trị pháp lý"],[],[],"d"],
+["kho_s3",968,1450,306,68,"Tệp kết quả",[],[],[],"d"],
+["dr",40,1574,1396,44,"DR Site · hạ tầng hiện có của Bộ Tài chính · 30–70% năng lực hệ thống chính",[],[],[],"x"]
+];
+const BK={};for(const b of B)BK[b[0]]={id:b[0],x:b[1],y:b[2],w:b[3],h:b[4],t:b[5],sub:b[6],ch:b[7],ach:b[8],cls:b[9]};
+const E=[
+{id:"e_ucms_cms",f:"u_cms",t:"cms",p:[[978,36],[978,154]],via:["waf"],l:"thao tác, dữ liệu nhập của cán bộ"},
+{id:"e_uweb_cong",f:"u_web",t:"cong",k:"pull",p:[[130,36],[130,154]],via:["waf"],l:"yêu cầu trang, thông tin đăng nhập"},
+{id:"e_uweb_kk",f:"u_web",t:"kk",p:[[413,36],[413,154]],via:["waf"],l:"dữ liệu kê khai, tệp đính kèm"},
+{id:"e_umob_app",f:"u_mob",t:"app",p:[[696.3,36],[696.3,154]],via:["waf"],l:"thao tác người dùng"},
+{id:"e_ucb_ql",f:"u_cb",t:"qlweb",p:[[1306,36],[1306,154]],via:["waf"],l:"thao tác xử lý, ý kiến"},
+{id:"e_app_cong",f:"app",t:"cong",k:"pull",p:[[620,156],[620,122],[245,122],[245,154]],l:"yêu cầu 3 màn: trang chủ, tin tức, doanh nghiệp"},
+{id:"e_xl_tb",f:"xl",t:"tb",p:[[632,666],[632,486]],l:"yêu cầu báo cán bộ"},
+{id:"e_cong_kk",f:"cong",t:"kk",p:[[257,250],[283,250]],l:"token đăng nhập"},
+{id:"e_cms_gwa",f:"cms",t:"gw_cb",p:[[978,272],[978,322]],l:"yêu cầu API, token cán bộ (2FA)"},
+{id:"e_cong_gwp",f:"cong",t:"gw_pub",k:"pull",p:[[130,272],[130,322]],l:"yêu cầu API, token người dùng"},
+{id:"e_kk_gwp",f:"kk",t:"gw_pub",p:[[413,272],[413,322]],l:"JSON kê khai, token người dùng"},
+{id:"e_app_gwp",f:"app",t:"gw_pub",p:[[696.3,272],[696.3,322]],l:"yêu cầu API, token, device token"},
+{id:"e_ql_gwn",f:"qlweb",t:"gw_cb",p:[[1306,272],[1306,322]],l:"yêu cầu xử lý, token cán bộ (2FA)"},
+{id:"e_tb_app",f:"ctb",t:"app",p:[[880,822],[880,568],[888,568],[888,368],[832,368],[832,296],[800,296],[800,270]],l:"thông báo đẩy (FCM, APNs)"},
+{id:"e_nd_db",f:"nd",t:"db",p:[[856,606],[856,800],[1152,800],[1152,1104],[1138,1104]],l:"tin bài, sự kiện"},
+{id:"e_ef_db",f:"ef",t:"db",p:[[128,606],[128,632],[1472,632],[1472,1136],[1138,1136]],l:"định nghĩa eform, phiên bản"},
+{id:"e_bcc_db",f:"bcc",t:"db",k:"pull",p:[[600,606],[600,792],[1160,792],[1160,1112],[1138,1112]],l:"cột báo cáo, lượt truy cập"},
+{id:"e_sl_db",f:"sl",t:"db",k:"pull",p:[[152,868],[152,1072],[264,1072],[264,1112],[302,1112]],l:"dữ liệu 2 schema cần sao lưu"},
+{id:"e_sl_cfg",f:"sl",t:"cfg",k:"pull",p:[[136,822],[136,792],[280,792],[280,636],[208,636],[208,508],[340,508],[340,490]],l:"chính sách sao lưu, phân loại dữ liệu"},
+{id:"e_cfg_db",f:"cfg",t:"db",p:[[472,430],[472,408],[1456,408],[1456,1120],[1138,1120]],l:"tham số, bí mật đã mã hóa"},
+{id:"e_hs_db",f:"hs",t:"db",p:[[376,606],[376,640],[1136,640],[1136,1040],[1056,1040],[1056,1092]],l:"path JSON, cột báo cáo"},
+{id:"e_tep_s3",f:"tep",t:"s3",p:[[64,488],[64,520],[32,520],[32,1104],[50,1104]],l:"tệp, JSON hồ sơ"},
+{id:"e_jobo_tb",f:"job_o",t:"tb",p:[[512,822],[512,736],[608,736],[608,616],[640,616],[640,486]],l:"tin trạng thái hồ sơ"},
+{id:"e_tb_mq",f:"tb",t:"mq",p:[[792,488],[792,528],[1160,528],[1160,784],[1192,784],[1192,824]],l:"tin cần gửi: kênh, người nhận, nội dung"},
+{id:"e_mq_ctb",f:"ctb",t:"mq",k:"pull",p:[[896,866],[896,896],[1112,896],[1112,856],[1180,856]],l:"tin cần gửi"},
+{id:"e_db_jobo",f:"job_o",t:"db",k:"pull",p:[[392,866],[392,1089.8]],l:"hàng đợi gửi: hồ sơ mới"},
+{id:"e_jobo_db",f:"job_o",t:"db",p:[[400,868],[400,1091.5]],l:"trạng thái, kết quả"},
+{id:"e_jobo_xl",f:"job_o",t:"xl",p:[[520,822],[520,744],[632,744],[632,720]],l:"path JSON hồ sơ; trạng thái"},
+{id:"e_mq_jlog",f:"jlog",t:"mq",k:"pull",p:[[1094,832],[1180,832]],l:"bản ghi nhật ký"},
+{id:"e_jlog_elk",f:"jlog",t:"elk",p:[[1080,868],[1080,928],[1182,928]],l:"log ứng dụng, log truy cập"},
+{id:"e_search_es",f:"search",t:"esrch",k:"pull",p:[[1096,568],[1182,568]],l:"truy vấn, chỉ mục"},
+{id:"e_jobbc_db",f:"job_bc",t:"db",p:[[272,868],[272,1104],[302,1104]],l:"dữ liệu gốc; bảng tổng hợp"},
+{id:"e_nd_search",f:"nd",t:"search",p:[[868,560],[958,560]],l:"nội dung công khai, truy vấn"},
+{id:"e_jlog_db",f:"jlog",t:"db",p:[[952,868],[952,1089.7]],l:"job log, audit log"},
+{id:"e_luong_dbin",f:"luong",t:"db",p:[[224,722],[224,768],[1464,768],[1464,1128],[1138,1128]],l:"bước, người xử lý"},
+{id:"e_bc_dbin",f:"bc",t:"db",k:"pull",p:[[504,722],[504,784],[1128,784],[1128,1056],[1064,1056],[1064,1092.3]],l:"bảng tổng hợp, danh mục"},
+{id:"e_xl_dbin",f:"xl",t:"db",p:[[784,722],[784,808],[1120,808],[1120,1064],[1072,1064],[1072,1092.5]],l:"bước, ý kiến, kết quả"},
+{id:"e_xl_gwt",f:"xl",t:"gw_tich",k:"pull",p:[[800,680],[900,680]],l:"danh mục ngành nghề, dữ liệu DNNVV, HTX"},
+{id:"e_hs_gwt",f:"hs",t:"gw_tich",k:"pull",p:[[384,606],[384,648],[912,648],[912,668]],l:"mã DN, TTHC, dữ liệu HTX"},
+{id:"e_sso_gwt",f:"sso",t:"gw_tich",k:"pull",p:[[936,488],[936,668]],l:"thông tin công dân; số định danh người đại diện"},
+{id:"e_gwt_ext",f:"gw_tich",t:"ext",k:"pull",p:[[1080,722],[1080,776],[1448,776],[1448,1204]],l:"yêu cầu, kết quả tra cứu"},
+{id:"e_kq_dbin",f:"api_kq",t:"db",k:"pull",p:[[576,868],[576,1088.6]],l:"kết quả chưa gửi kho"},
+{id:"e_kq_diode",f:"api_kq",t:"diode",p:[[704,868],[704,1048],[1168,1048],[1168,1216]],always:1,l:"gói kết quả, mã gói, checksum"},
+{id:"e_diode_rcv",f:"diode",t:"rcv",p:[[1155,1254],[1155,1354]],always:1,l:"gói kết quả một chiều; xác nhận"},
+{id:"e_rcv_kho",f:"rcv",t:"kho_db",p:[[998,1408],[998,1436],[720,1436],[720,1451]],l:"kết quả chính thức"},
+{id:"e_rcv_khos3",f:"rcv",t:"kho_s3",p:[[1113,1408],[1113,1448]],l:"tệp kết quả"},
+{id:"e_kho_lh",f:"lh",t:"kho_db",k:"pull",p:[[370,1484],[400,1484]],l:"dữ liệu kho (Bronze, Silver, Gold)"},
+{id:"e_lh_pt",f:"pt",t:"lh",k:"pull",p:[[173,1410],[173,1448]],l:"dữ liệu lớp Gold"},
+{id:"e_sso_redis",f:"sso",t:"redis",p:[[1096,456],[1182,456]],l:"phiên, khóa tạm"},
+{id:"e_sso_db",f:"sso",t:"db",p:[[1080,488],[1080,536],[1144,536],[1144,1032],[1048,1032],[1048,1091.8]],l:"tài khoản, nhóm quyền, liên kết doanh nghiệp"},
+{id:"e_gwp_redis",f:"gw_pub",t:"redis",p:[[800,354],[800,400],[1160,400],[1160,416],[1208,416],[1208,435.1]],l:"bộ đếm lượt gọi"},
+{id:"e_gwc_redis",f:"gw_cb",t:"redis",p:[[1152,354],[1152,448],[1182,448]],l:"bộ đếm lượt gọi"},
+{id:"e_ef_redis",f:"ef",t:"redis",k:"pull",p:[[128,548],[128,520],[1216,520],[1216,483.5]],l:"định nghĩa eform (đệm)"},
+{id:"e_bcc_redis",f:"bcc",t:"redis",k:"pull",p:[[617,560],[696,560],[696,512],[1208,512],[1208,482.9]],l:"số liệu tổng hợp (đệm)"},
+{id:"e_cfg_redis",f:"cfg",t:"redis",p:[[485,440],[592,440],[592,416],[1144,416],[1144,464],[1182,464]],l:"tham số không bí mật (đệm)"},
+{id:"e_hs_tep",f:"hs",t:"tep",p:[[234,560],[184,560],[184,486]],l:"tệp base64, JSON hồ sơ; path"},
+{id:"e_xl_tep",f:"xl",t:"tep",k:"pull",p:[[620,680],[544,680],[544,656],[296,656],[296,616],[176,616],[176,486]],l:"path; JSON hồ sơ, tệp kết quả"},
+{id:"e_uk_pt",f:"u_k",t:"pt",k:"pull",p:[[606,1382],[578,1382]],l:"truy vấn phân tích qua WAN"}
+];
+E.push({id:"ga_sso",f:"gw_cb",t:"sso",k:"pull",p:[[936,354],[936,432]],hid:1,l:"người dùng, nhóm quyền"},
+{id:"gn_sso",f:"gw_cb",t:"sso",k:"pull",p:[[944,354],[944,432]],hid:1,l:"khóa công khai kiểm tra token"},
+{id:"gp_hs",f:"gw_pub",t:"hs",p:[[248,354],[248,550]],hid:1,l:"JSON kê khai; trạng thái hồ sơ"},
+{id:"gp_bcc",f:"gw_pub",t:"bcc",k:"pull",p:[[504,354],[504,550]],hid:1,l:"yêu cầu thống kê công khai"},
+{id:"gp_tb",f:"gw_pub",t:"tb",k:"pull",p:[[616,354],[616,432]],hid:1,l:"device token; danh sách thông báo"},
+{id:"gp_tep",f:"gw_pub",t:"tep",p:[[160,354],[160,432]],hid:1,l:"tệp đính kèm"},
+{id:"ga_tb",f:"gw_cb",t:"tb",p:[[864,354],[864,392],[792,392],[792,432]],hid:1,l:"chiến dịch, thông báo, sự kiện"},
+{id:"gn_tb",f:"gw_cb",t:"tb",k:"pull",p:[[872,354],[872,448],[805,448]],hid:1,l:"danh sách thông báo cán bộ"},
+{id:"gp_ef",f:"gw_pub",t:"ef",k:"pull",p:[[216,354],[216,512],[120,512],[120,550]],hid:1,l:"mã thủ tục; định nghĩa eform"},
+{id:"ga_nd",f:"gw_cb",t:"nd",p:[[880,354],[880,536],[856,536],[856,550]],hid:1,l:"tin bài, sự kiện, lệnh duyệt"},
+{id:"gp_nd",f:"gw_pub",t:"nd",k:"pull",p:[[584,354],[584,528],[720,528],[720,550]],hid:1,l:"yêu cầu đọc tin"},
+{id:"gp_sso",f:"gw_pub",t:"sso",p:[[792,354],[792,384],[904,384],[904,448],[926,448]],hid:1,l:"đăng nhập, đăng ký; token"},
+{id:"gn_xl",f:"gw_cb",t:"xl",p:[[896,354],[896,656],[784,656],[784,668]],hid:1,l:"lệnh xử lý, ý kiến, kết quả"},
+{id:"ga_bcc",f:"gw_cb",t:"bcc",k:"pull",p:[[904,354],[904,376],[576,376],[576,550]],hid:1,l:"yêu cầu báo cáo"},
+{id:"ga_cfg",f:"gw_cb",t:"cfg",p:[[1120,354],[1120,624],[472,624],[472,486]],hid:1,l:"tham số, bí mật, chính sách"},
+{id:"gn_cfg",f:"gw_cb",t:"cfg",p:[[912,354],[912,432],[832,432],[832,536],[728,536],[728,504],[648,504],[648,512],[496,512],[496,472],[483,472]],hid:1,l:"tham số hệ thống xử lý"},
+{id:"gn_bc",f:"gw_cb",t:"bc",k:"pull",p:[[1128,354],[1128,752],[552,752],[552,712],[527,712]],hid:1,l:"yêu cầu báo cáo, dashboard"},
+{id:"ga_tep",f:"gw_cb",t:"tep",p:[[1424,354],[1424,376],[1448,376],[1448,760],[304,760],[304,624],[168,624],[168,486]],hid:1,l:"ảnh tin bài"},
+{id:"gn_tep",f:"gw_cb",t:"tep",k:"pull",p:[[1136,354],[1136,504],[1152,504],[1152,744],[640,744],[640,776],[312,776],[312,640],[160,640],[160,486]],hid:1,l:"tệp đính kèm, tệp kết quả"},
+{id:"ga_ef",f:"gw_cb",t:"ef",p:[[1112,354],[1112,440],[1160,440],[1160,504],[1168,504],[1168,560],[1136,560],[1136,616],[864,616],[864,664],[816,664],[816,616],[648,616],[648,536],[592,536],[592,504],[480,504],[480,528],[192,528],[192,568],[144,568]],hid:1,l:"định nghĩa eform mới"},
+{id:"gn_ef",f:"gw_cb",t:"ef",k:"pull",p:[[1290,354],[1290,378]],hid:1,l:"định nghĩa eform đúng phiên bản"},
+{id:"gn_luong",f:"gw_cb",t:"luong",p:[[1290,354],[1290,378]],hid:1,l:"bước tiếp theo, người nhận"});
+const EK={};for(const e of E)EK[e.id]=e;
+
+const F=[
+{id:"tin",t:"Xem tin tức",d:"Người dùng ẩn danh đọc tin. Hệ thống không lưu đệm tin tức: mỗi lần xem, Nội dung đọc tin từ CSDL.",s:[
+["e_uweb_cong","Người dùng mở trang tin qua WAF.","yêu cầu trang tin"],["e_cong_gwp","Cổng gọi API đọc tin (Cổng làm BFF).","yêu cầu đọc tin"],["e_gwp_redis","API Gateway người dùng đếm lượt gọi trong Redis để giới hạn tần suất."],["gp_nd","API Gateway người dùng chuyển yêu cầu tới dịch vụ Nội dung.","yêu cầu đọc tin"],["e_nd_db", "Nội dung đọc tin từ Schema Cổng. Tin tức không lưu đệm.", "tin bài", null, "pull"],["e_nd_search", "Khi người dùng tìm kiếm, Nội dung gửi truy vấn tới Tìm kiếm.", "truy vấn tìm kiếm", null, "pull"],["e_search_es","Tìm kiếm gửi truy vấn tới Elasticsearch và trả kết quả."]]},
+{id:"dangnhap",t:"Đăng nhập tập trung",d:"Doanh nghiệp, người dân đăng nhập ở Cổng tin tức hoặc App, bằng cùng một tài khoản (SSO, VNeID). Cổng kê khai kế thừa token từ Cổng tin tức.",s:[
+["e_uweb_cong", "Người dùng chọn Đăng nhập trên Cổng tin tức.", "tài khoản, mật khẩu hoặc VNeID", "1a", "push"],["e_umob_app", "Người dùng mở App và chọn Đăng nhập.", "thao tác đăng nhập", "1b"],["e_cong_gwp", "Cổng tin tức (BFF) gọi đăng nhập qua API Gateway người dùng.", "thông tin đăng nhập", "2a", "push"],["e_app_gwp", "App gọi đăng nhập qua API Gateway người dùng, cùng tài khoản với Cổng.", "thông tin đăng nhập", "2b"],["gp_sso", "Xác thực tập trung kiểm tra tài khoản hoặc VNeID, rồi cấp token có quyền của người dùng. Ở mọi lời gọi sau, gateway tự kiểm tra token và quyền.", "thông tin đăng nhập; token"],["e_sso_db", "Xác thực tập trung đọc tài khoản và nhóm quyền từ CSDL."],["e_sso_redis", "Xác thực tập trung tự gọi Redis: kiểm tra trạng thái khóa tạm và số lần đăng nhập sai, rồi lưu phiên đăng nhập. Luồng đăng nhập chỉ gọi Xác thực tập trung, không gọi thẳng Redis.", "khóa tạm, số lần sai, phiên"],["e_cong_kk", "Người dùng chuyển sang Cổng kê khai. Cổng kê khai kế thừa token từ Cổng tin tức, người dùng không đăng nhập lại."],["e_kk_gwp", "Cổng kê khai gọi API bằng token đã kế thừa."]]},
+{id:"apptin",t:"Xem tin trên App",d:"App mở trang chủ, tin tức, doanh nghiệp của Cổng TTĐT: tin tức trong WebView.",s:[
+["e_umob_app", "Người dùng mở App.", "thao tác mở App", null, "pull"],["e_app_cong","App mở màn trang chủ, tin tức hoặc doanh nghiệp của Cổng TTĐT: tin tức trong WebView. App chỉ có 3 màn WebView này."],["e_cong_gwp","Cổng tin tức gọi API đọc tin qua API Gateway người dùng (Cổng làm BFF).","yêu cầu đọc tin"],["gp_nd","Gateway chuyển yêu cầu tới dịch vụ Nội dung."],["e_nd_db", "Nội dung đọc tin từ Schema Cổng. Tin tức không lưu đệm.", "tin bài", null, "pull"],["e_nd_search", "Khi người dùng tìm kiếm trên App, Nội dung gửi truy vấn tới Tìm kiếm.", "truy vấn tìm kiếm", null, "pull"],["e_search_es","Tìm kiếm gửi truy vấn tới Elasticsearch và trả kết quả."]]},
+{id:"nop",t:"Nộp hồ sơ eform",d:"Doanh nghiệp kê khai và nộp hồ sơ. Job parser chuyển hồ sơ sang hệ thống xử lý trong cùng vùng.",s:[
+["e_uweb_kk", "Doanh nghiệp chọn thủ tục và mở Cổng kê khai để nộp hồ sơ.", "dữ liệu kê khai, tệp", "1a"],["e_umob_app", "Trên App, người dùng mở thủ tục và kê khai bằng màn gốc React Native.", "dữ liệu kê khai, tệp", "1b"],["e_kk_gwp", "Cổng kê khai gọi API qua API Gateway người dùng.", "JSON kê khai, tệp base64, token", "2a"],["e_app_gwp", "App gọi cùng các API qua API Gateway người dùng.", "JSON kê khai, tệp base64, token", "2b"],["gp_sso", "Gateway kiểm tra token bằng khóa công khai của Xác thực tập trung, không gọi Xác thực tập trung ở mỗi lời gọi. Gateway kiểm tra quyền nộp hồ sơ. Thiếu quyền thì gateway từ chối. Đủ quyền thì gateway giải mã token và chuyển tiếp lời gọi bằng header chuẩn.", "khóa công khai kiểm tra token", null, "pull"],["gp_ef", "Cổng kê khai lấy định nghĩa eform của thủ tục. Eform Renderer dựng màn nhập."],["e_ef_redis", "Eform đọc định nghĩa từ Redis. Nếu bộ đệm chưa có, Eform đọc CSDL."],["gp_tep", "Người dùng tải tệp đính kèm. Dịch vụ Tệp quét virus.", "tệp đính kèm"],["e_tep_s3", "Dịch vụ Tệp lưu tệp vào Object Storage dùng chung.", "tệp đính kèm"],["gp_hs", "Người dùng lưu nháp, rồi nộp. Dịch vụ Hồ sơ kiểm tra dữ liệu theo định nghĩa eform.", "JSON kê khai (nháp, nộp)"],["e_hs_tep", "Dịch vụ Hồ sơ gửi từng tệp base64 tới dịch vụ Tệp. Dịch vụ Tệp quét virus và trả path. Dịch vụ Hồ sơ thay base64 bằng path trong JSON, rồi gửi JSON chi tiết hồ sơ tới dịch vụ Tệp."],["e_tep_s3", "Dịch vụ Tệp lưu tệp và JSON hồ sơ vào Object Storage.", "tệp, JSON hồ sơ"],["e_hs_db", "Dịch vụ Hồ sơ lưu path JSON và các cột báo cáo vào Schema Cổng, rồi ghi một bản ghi vào hàng đợi gửi.", "path JSON, cột báo cáo, bản ghi hàng đợi"],["e_db_jobo", "Job parser đọc hồ sơ mới từ hàng đợi gửi trong Schema Cổng.", "hồ sơ mới trong hàng đợi"],["e_jobo_xl", "Job parser gọi API Xử lý hồ sơ để tạo hồ sơ. JSON hồ sơ và tệp nằm sẵn trong Object Storage dùng chung, nên Job chỉ chuyển path.", "path JSON hồ sơ, path tệp"],["e_xl_dbin", "Xử lý hồ sơ lưu path JSON và các cột cơ bản vào Schema nghiệp vụ, đặt trạng thái Chờ tiếp nhận."]]},
+{id:"xuly",t:"Xử lý hồ sơ",d:"Cán bộ tiếp nhận, xử lý, trình duyệt và trả kết quả qua Internet.",s:[
+["e_ucb_ql","Cán bộ mở QL DNNVV qua Internet. WAF lọc yêu cầu.","thao tác xử lý"],["e_ql_gwn","QL DNNVV gọi API qua API Gateway cán bộ, bắt buộc 2FA.","yêu cầu xử lý, token 2FA"],["gn_sso","Gateway kiểm tra token bằng khóa công khai của Xác thực tập trung, không gọi Xác thực tập trung ở mỗi lời gọi. Token phải có 2FA. Gateway kiểm tra quyền của cán bộ trên route. Thiếu quyền thì gateway từ chối."],["gn_xl","Cán bộ tiếp nhận hồ sơ, xử lý, trình duyệt, trả kết quả.","lệnh tiếp nhận, xử lý, trả kết quả"],["e_xl_tep","Xử lý hồ sơ gọi dịch vụ Tệp để đọc JSON chi tiết hồ sơ theo path.","path; JSON hồ sơ"],["e_tep_s3","Dịch vụ Tệp đọc JSON hồ sơ từ Object Storage.","JSON hồ sơ"],["gn_ef","QL DNNVV lấy định nghĩa eform đúng phiên bản từ dịch vụ Eform dùng chung. Eform Renderer (chỉ xem) hiện dữ liệu kê khai."],["gn_tep","Cán bộ xem tệp đính kèm, tải lên tệp kết quả."],["e_xl_dbin","Xử lý hồ sơ lưu bước, ý kiến. Hồ sơ vẫn ở dạng tệp JSON trên Object Storage.","bước, ý kiến"],["gn_luong","Dịch vụ Luồng xác định bước tiếp theo và người nhận (phân công, SLA, ủy quyền)."],["e_luong_dbin","Dịch vụ Luồng lưu bước và người xử lý."],["e_xl_gwt","Khi cần, hệ thống tra cứu dữ liệu ĐKDN qua Gateway tích hợp.","yêu cầu tra cứu ĐKDN"],["e_gwt_ext","Gateway tích hợp gọi ESB, LGSP hoặc NDXP/NDOP.","yêu cầu, kết quả ĐKDN"],["e_xl_tb","Xử lý hồ sơ gọi Thông báo tập trung để báo cán bộ: hồ sơ mới, được phân công, sắp hết hạn.","hồ sơ mới, phân công, sắp hết hạn"],["e_tb_mq","Thông báo tập trung đưa tin vào queue thông báo của RabbitMQ.","tin báo cán bộ"],["e_mq_ctb","Consumer thông báo nhận tin và gửi email cho cán bộ.","tin báo cán bộ"],["gn_tb","QL DNNVV đọc danh sách thông báo của cán bộ qua API Gateway cán bộ."],["gn_bc","Báo cáo đọc các cột cơ bản của hồ sơ.","cột cơ bản của hồ sơ"],["e_bc_dbin","Báo cáo đọc Schema nghiệp vụ để tổng hợp."]]},
+{id:"ve",t:"Trạng thái về Cổng",d:"Job parser lấy trạng thái và kết quả từ hệ thống xử lý, rồi báo cho doanh nghiệp.",s:[
+["e_jobo_xl", "Job parser gọi API Xử lý hồ sơ định kỳ, lấy trạng thái, kết quả mới.", "trạng thái, kết quả mới", null, "pull"],["e_jobo_db","Job parser ghi trạng thái, kết quả vào Schema Cổng. Màn Hồ sơ của tôi đọc dữ liệu này qua dịch vụ Hồ sơ."],["e_jobo_tb","Job parser báo Thông báo tập trung khi trạng thái đổi.","trạng thái đổi"],["e_tb_mq","Thông báo tập trung đưa tin vào queue thông báo của RabbitMQ.","tin trạng thái"],["e_mq_ctb","Consumer thông báo nhận tin và gửi.","tin trạng thái"],["e_tb_app","Consumer thông báo gửi thông báo đẩy tới App qua FCM, APNs. Consumer cũng gửi email cho doanh nghiệp.","thông báo đẩy, email"],["e_kk_gwp", "Doanh nghiệp mở Hồ sơ của tôi trên Cổng kê khai.", "yêu cầu Hồ sơ của tôi", null, "pull"],["gp_hs", "Dịch vụ Hồ sơ đọc trạng thái, kết quả mới từ Schema Cổng.", null, null, "pull"]]},
+{id:"kho",t:"Kết quả vào kho dữ liệu",d:"Sau khi hoàn tất thủ tục, Job kết quả cho kho đẩy kết quả chính thức qua BSG vào vùng kho. Dữ liệu chỉ đi vào kho.",s:[
+["e_xl_dbin","Cán bộ trả kết quả. Hồ sơ đã xử lý xong hẳn, nên Xử lý hồ sơ ghi kết quả chính thức vào bảng kết quả tĩnh theo nghiệp vụ, và ghi một bản ghi vào hàng đợi gửi kho.","kết quả chính thức, bản ghi hàng đợi kho"],["e_kq_dbin","Job kết quả cho kho chạy theo lịch. Job đọc các kết quả chưa gửi trong hàng đợi gửi kho.","kết quả chưa gửi"],["e_kq_diode","Job đóng gói kết quả và tệp kết quả, gắn mã gói và checksum, rồi đẩy gói qua BSG."],["e_diode_rcv","BSG chuyển gói một chiều tới Tiếp nhận dữ liệu ở vùng kho. Vùng ứng dụng không đọc được dữ liệu trong vùng kho.","gói một chiều; xác nhận"],["e_rcv_kho","Tiếp nhận dữ liệu kiểm tra gói, ghi kết quả vào Kho dữ liệu, rồi gửi xác nhận qua BSG. Job kết quả đánh dấu bản ghi là đã gửi."],["e_rcv_khos3","Tiếp nhận dữ liệu lưu tệp kết quả."],["e_kho_lh","Giai đoạn sau, tham khảo Gói 2: dữ liệu kho đi qua các lớp Bronze, Silver, Gold.","dữ liệu kho"],["e_lh_pt","Giai đoạn sau: phân tích chuyên sâu, AI, cây sức khỏe doanh nghiệp đọc lớp Gold."],["e_uk_pt","Cán bộ phân tích dùng công cụ phân tích qua mạng WAN, không qua Internet.","truy vấn phân tích"]]},
+{id:"nhatky",t:"Ghi nhật ký",d:"Dịch vụ và job gửi bản ghi vào queue nhật ký của RabbitMQ. Consumer nhật ký nhận và đẩy vào ELK hoặc CSDL.",s:[
+["e_mq_jlog","Dịch vụ, job gửi bản ghi vào queue nhật ký của RabbitMQ. Consumer nhật ký nhận bản ghi.","bản ghi nhật ký, mã truy vết"],["e_jlog_elk","Consumer nhật ký đẩy log ứng dụng, log truy cập vào ELK để tìm và xem theo mã truy vết."],["e_jlog_db","Consumer nhật ký ghi job log, audit log vào CSDL để tra cứu và báo cáo."]]},
+{id:"cauhinh",t:"Cấu hình hệ thống, sao lưu",d:"Quản trị đặt tham số, bí mật, chính sách sao lưu. Job sao lưu chạy theo chính sách.",s:[
+["e_ucms_cms","Quản trị hệ thống mở màn cấu hình qua Internet, đăng nhập 2FA.","tham số, bí mật, chính sách"],["e_cms_gwa","Màn cấu hình gọi API qua API Gateway cán bộ.","tham số, bí mật, token 2FA"],["ga_cfg","Gateway chuyển yêu cầu tới Phân hệ cấu hình, mã hóa.","tham số, bí mật, chính sách sao lưu"],["gn_cfg","Quản trị QL DNNVV đặt cấu hình của hệ thống xử lý qua cùng phân hệ và cùng gateway."],["e_cfg_db","Phân hệ mã hóa giá trị bí mật rồi lưu vào Schema Cổng.","giá trị bí mật đã mã hóa"],["e_cfg_redis","Phân hệ cập nhật đệm tham số không bí mật. Giá trị bí mật không vào Redis.","tham số không bí mật"],["e_sl_cfg", "Job sao lưu đọc chính sách sao lưu và chính sách phân loại dữ liệu từ Phân hệ cấu hình, mã hóa.", "chính sách sao lưu, phân loại dữ liệu"],["e_sl_db", "Job sao lưu sao lưu CSDL và cấu hình theo chính sách, phân loại bản sao lưu theo nhóm dữ liệu."]]},
+{id:"push",t:"Gửi thông báo, mở App",d:"Cán bộ tạo chiến dịch quảng cáo, thông báo, sự kiện trên CMS. Thông báo tập trung đưa tin vào RabbitMQ. Consumer đẩy tới App. Người dùng chạm thông báo, App mở đúng màn: màn gốc của App, hoặc màn tin tức trong WebView.",s:[
+["e_cms_gwa","Cán bộ tạo chiến dịch quảng cáo, thông báo hoặc sự kiện trên CMS, qua API Gateway cán bộ.","chiến dịch, thông báo, sự kiện"],["ga_tb","Gateway chuyển yêu cầu tới Thông báo tập trung.","nội dung, đối tượng nhận"],["e_tb_mq","Thông báo tập trung đưa tin vào queue thông báo của RabbitMQ."],["e_mq_ctb","Consumer thông báo nhận tin từ queue thông báo."],["e_tb_app","Consumer gửi thông báo đẩy qua FCM, APNs. App nhận thông báo.","thông báo đẩy, deep link"],["e_umob_app", "Người dùng chạm thông báo.", "chạm thông báo", null, "pull"],["e_app_cong","App mở đúng màn theo deep link. Màn hồ sơ, thủ tục là màn gốc của App. Màn tin tức mở trong WebView tới Cổng TTĐT: tin tức.","deep link màn tin tức"],["e_app_gwp", "App đọc danh sách thông báo, đăng ký device token.", "device token; danh sách thông báo", null, "pull"],["gp_tb","API Gateway người dùng chuyển yêu cầu tới Thông báo tập trung."]]},
+{id:"bientap",t:"Biên tập, duyệt tin",d:"Cán bộ soạn, duyệt và xuất bản tin bài, sự kiện trên CMS.",s:[
+["e_ucms_cms","Cán bộ mở CMS qua Internet. WAF lọc yêu cầu. Cán bộ đăng nhập 2FA.","tin bài, ảnh"],["e_cms_gwa","CMS gọi API qua API Gateway cán bộ, bắt buộc 2FA.","tin bài, ảnh, token 2FA"],["e_gwc_redis","API Gateway cán bộ giới hạn tần suất bằng bộ đếm trong Redis."],["ga_sso","Gateway kiểm tra token bằng khóa công khai của Xác thực tập trung, không gọi Xác thực tập trung ở mỗi lời gọi. Token phải có 2FA. Gateway kiểm tra quyền biên tập, duyệt. Thiếu quyền thì gateway từ chối.","khóa công khai kiểm tra token"],["ga_tep","Cán bộ tải ảnh tin bài."],["e_tep_s3","Dịch vụ Tệp lưu ảnh.","ảnh"],["ga_nd","Cán bộ soạn, gửi duyệt, duyệt, xuất bản. Bước duyệt bật, tắt theo từng cổng.","tin bài, lệnh duyệt, xuất bản"],["e_nd_db","Dịch vụ Nội dung lưu tin bài.","tin bài"],["e_nd_search","Khi xuất bản hoặc gỡ tin, Nội dung cập nhật chỉ mục tìm kiếm.","tin xuất bản hoặc gỡ"],["e_search_es", "Tìm kiếm ghi chỉ mục mới vào Elasticsearch.", null, null, "push"]]},
+{id:"eform",t:"Cấu hình eform",d:"Cán bộ cấu hình biểu mẫu trên CMS. Cổng và QL DNNVV đọc cùng định nghĩa.",s:[
+["e_ucms_cms","Cán bộ mở màn cấu hình eform trên CMS qua Internet, đăng nhập 2FA.","định nghĩa eform"],["e_cms_gwa","CMS gọi API qua API Gateway cán bộ, bắt buộc 2FA.","định nghĩa eform, token 2FA"],["ga_ef","Cán bộ tạo, sửa định nghĩa, xem trước bằng Eform Renderer, xuất bản phiên bản mới.","định nghĩa, phiên bản mới"],["e_ef_db","Dịch vụ Eform lưu định nghĩa và phiên bản."],["e_ef_redis", "Dịch vụ Eform xoá đệm của thủ tục khi xuất bản phiên bản mới.", "lệnh xóa đệm", null, "push"],["gp_ef","Cổng kê khai dùng phiên bản mới cho hồ sơ nộp sau thời điểm xuất bản.","định nghĩa phiên bản mới"],["gn_ef","QL DNNVV đọc định nghĩa từ cùng dịch vụ Eform. Không cần bản sao."]]}
+,{id:"baocao",t:"Báo cáo trên Cổng",d:"Cán bộ xem thống kê, báo cáo của Cổng trên CMS. Người dùng xem báo cáo công khai trên Cổng.",s:[
+["e_ucms_cms", "Cán bộ mở màn báo cáo trên CMS, đăng nhập 2FA.", "yêu cầu báo cáo", null, "pull"],["e_cms_gwa", "CMS gọi API báo cáo qua API Gateway cán bộ.", "yêu cầu báo cáo, token 2FA", "2a", "pull"],["ga_sso", "Gateway kiểm tra token bằng khóa công khai của Xác thực tập trung, không gọi Xác thực tập trung ở mỗi lời gọi. Token phải có 2FA. Gateway kiểm tra quyền xem báo cáo.", "khóa công khai kiểm tra token"],["ga_bcc", "Gateway chuyển yêu cầu tới dịch vụ Báo cáo của Cổng.", "", "4a"],["e_bcc_db", "Báo cáo đọc tin bài, lượt truy cập và các cột cơ bản của hồ sơ trong Schema Cổng.", "tin bài, lượt truy cập, cột hồ sơ"],["e_bcc_redis", "Báo cáo lưu đệm số liệu tổng hợp vào Redis, có thời hạn.", "số liệu tổng hợp"],["e_cong_gwp", "Người dùng mở trang báo cáo công khai trên Cổng.", "yêu cầu báo cáo công khai", "2b"],["gp_bcc", "API Gateway người dùng chuyển yêu cầu tới dịch vụ Báo cáo.", "", "4b"]]}
+,{id:"ketnoi",t:"Kết nối hệ thống ngoài",d:"Các phần mềm gọi hệ thống ngoài qua API Gateway tích hợp, theo 3 kênh: ESB ĐKDN, LGSP, NDXP/NDOP. App không kết nối trực tiếp ra ngoài.",s:[
+["e_kk_gwp", "Cổng kê khai gọi API qua API Gateway người dùng.", "mã DN, mã hồ sơ", "1a", "pull"],["gp_hs", "Gateway chuyển yêu cầu tới dịch vụ Hồ sơ.", "mã DN, mã hồ sơ", "2a", "pull"],["e_hs_gwt", "Cổng TTDN xác thực thông tin doanh nghiệp và lấy tình hình xử lý TTHC. Cổng HTX đồng bộ dữ liệu HTX.", "mã DN; thông tin DN, tình hình TTHC", "3a"],["e_xl_gwt", "QL DNNVV đồng bộ danh mục ngành nghề và chia sẻ thông tin DNNVV. CSDL HTX chia sẻ dữ liệu HTX cho cơ quan có thẩm quyền.", "", "3b"],["e_gwt_ext", "Gateway tích hợp gọi ESB ĐKDN, LGSP hoặc NDXP/NDOP."]]}
+,{id:"dangky",t:"Cá nhân đăng nhập VNeID, liên kết doanh nghiệp",d:"Tạm thời (người dùng quyết định ngày 15/12/2026): cá nhân đăng nhập bằng VNeID qua Xác thực tập trung. Chưa có tài khoản thì hệ thống tạo mới. Mỗi lần đăng nhập, hệ thống tra CSDL Bộ Tài chính và liên kết các doanh nghiệp có người đại diện là người này vào tài khoản.",s:[
+["e_uweb_cong", "Người dùng chọn Đăng nhập bằng VNeID trên Cổng tin tức.", "yêu cầu đăng nhập VNeID", "1a", "push"],["e_umob_app", "Trên App, người dùng chọn Đăng nhập bằng VNeID.", "yêu cầu đăng nhập VNeID", "1b"],["e_cong_gwp", "Cổng tin tức gọi API đăng nhập qua API Gateway người dùng.", "kết quả xác thực VNeID", "2a", "push"],["e_app_gwp", "App gọi API đăng nhập qua API Gateway người dùng.", "kết quả xác thực VNeID", "2b"],["gp_sso", "Xác thực tập trung xác thực người dùng với VNeID và nhận thông tin định danh. VNeID đi kênh riêng, sơ đồ không vẽ đường này.", "kết quả xác thực VNeID; token"],["e_sso_db", "Xác thực tập trung tìm tài khoản theo số định danh. Chưa có tài khoản thì tạo tài khoản mới. Đã có tài khoản thì đăng nhập luôn.", "số định danh; tài khoản (tạo mới nếu chưa có)"],["e_sso_gwt", "Ở cả hai trường hợp, Xác thực tập trung gọi API Gateway tích hợp để tra CSDL Bộ Tài chính: doanh nghiệp nào có người đại diện là người này.", "số định danh của người đại diện"],["e_gwt_ext", "Gateway tích hợp gọi CSDL Bộ Tài chính (sơ đồ giả định qua LGSP) và trả danh sách doanh nghiệp.", "danh sách doanh nghiệp có người này là người đại diện"],["e_sso_db", "Xác thực tập trung liên kết các doanh nghiệp tìm được vào tài khoản. Tài khoản đã có thì cập nhật liên kết theo kết quả mới.", "liên kết tài khoản với doanh nghiệp"],["e_sso_redis", "Xác thực tập trung lưu phiên đăng nhập, rồi cấp token cho Cổng hoặc App.", "phiên đăng nhập"]]}
+,{id:"captk",t:"Quản trị cấp tài khoản",d:"Quy trình CTTDN_05, chiều quản trị. Quản trị hệ thống thêm người dùng, kiểm tra thông tin công dân với CSDL quốc gia về dân cư, rồi gán quyền.",s:[["e_ucms_cms","Quản trị hệ thống mở màn quản lý người dùng, đăng nhập 2FA. Quản trị tạo nhóm quyền (B1–B2).","người dùng, nhóm quyền"],["e_cms_gwa","CMS gọi API qua API Gateway cán bộ, bắt buộc 2FA.","người dùng, nhóm quyền, token 2FA"],["ga_sso", "Quản trị thêm mới hoặc cập nhật người dùng. Xác thực tập trung kiểm tra thông tin người dùng tập trung (B3–B4).", "thông tin người dùng", null, "push"],["e_sso_gwt","Xác thực tập trung gửi yêu cầu kiểm tra thông tin công dân (B5)."],["e_gwt_ext","Gateway tích hợp gửi yêu cầu tới LGSP Bộ Tài chính. LGSP chuyển yêu cầu tới CSDL quốc gia về dân cư qua NDXP/NDOP và trả kết quả (B6–B9). Thông tin khớp: hệ thống gán quyền, lưu thông tin và ghi nhật ký (B10–B11). Không khớp: quản trị sửa thông tin (về B3).","yêu cầu kiểm tra; kết quả"],["e_sso_db","Xác thực tập trung lưu nhóm quyền (B2), người dùng và quyền đã gán (B10) vào CSDL."]]},
+{id:"tonghop",t:"Tổng hợp báo cáo, dashboard",d:"Job báo cáo tổng hợp sẵn số liệu. Cán bộ và người dùng xem báo cáo từ bảng tổng hợp.",s:[
+["e_jobbc_db", "Job báo cáo chạy theo lịch. Job đọc dữ liệu từ CSDL, tổng hợp báo cáo, thống kê, số liệu dashboard theo nhu cầu, rồi ghi vào bảng tổng hợp.", null, null, "push"],["gn_bc", "Cán bộ mở báo cáo, dashboard trên QL DNNVV. API Gateway cán bộ kiểm tra quyền và chuyển tới Báo cáo, danh mục.", "yêu cầu báo cáo, dashboard", "2a"],["e_bc_dbin", "Báo cáo, danh mục đọc bảng tổng hợp, không tính lại từ dữ liệu gốc.", "bảng tổng hợp", "3a"],["gp_bcc", "Người dùng xem thống kê công khai trên Cổng hoặc App qua API Gateway người dùng.", "", "2b"],["e_bcc_db", "Báo cáo của Cổng đọc bảng tổng hợp và các cột báo cáo.", "", "3b"]]}
+];
+const FK={};for(const f of F)FK[f.id]=f;
+const OVS=new Set(["e_uweb_cong","e_uweb_kk","e_umob_app","e_ucms_cms","e_ucb_ql","e_cong_gwp","e_kk_gwp","e_app_gwp","e_cms_gwa","e_ql_gwn","e_app_cong","e_cong_kk"]);
+const OVL_LBL=["e_cong_gwp","e_kk_gwp","e_app_gwp","e_cms_gwa","e_ql_gwn","e_app_cong","e_cong_kk"];
+const flowsOf=id=>F.filter(f=>f.s.some(([e])=>{const x=EK[e];return x.f===id||x.t===id||(x.via||[]).includes(id)}));
+
+const C={
+yckt:{q:"Ứng dụng được xây dựng theo công nghệ đa nền tảng (Cross-platform) React Native, sử dụng thành phần giao diện gốc (Native UI Component) của hệ điều hành, một bộ mã nguồn dùng chung cho Android và iOS; ứng dụng không xây dựng theo mô hình ứng dụng lai (Hybrid App) hiển thị nội dung web trong WebView.",s:"YCKT (PL01.1.YCKT PM_He Thong TTQG PTDN), mục 1.3.2 Kiến trúc phần mềm"},
+apple:{q:"Your app should include features, content, and UI that elevate it beyond a repackaged website. If your app is not particularly useful, unique, or “app-like,” it doesn’t belong on the App Store.",s:"Apple App Store Review Guidelines, mục 4.2 Minimum Functionality",u:"https://developer.apple.com/app-store/review/guidelines/#minimum-functionality"},
+h3:{q:"Trang H1 có khối “Thông báo tập trung”. Trang H3_UngDungDiDong không có khối thông báo nào.",s:"Goi1_MoHinhKienTruc_5PM_06112026.drawio.html, trang H1 và H3"},
+tkct:{q:"Hệ thống thông tin quốc gia về phát triển doanh nghiệp được thiết kế theo hướng kiến trúc Microservice nhằm tăng tính độc lập giữa các dịch vụ, khả năng mở rộng, dễ dàng bảo trì và tích hợp.",s:"TKCT (2. PL01_TKCT_PTDN), phần kiến trúc tổng thể"},
+tcf:{q:"Xử lý phân tán | trọng số 1 | giá trị 4 | Hệ thống sử dụng kiến trúc microservices, thực hiện xử lý phân tán.",s:"Dự toán QL DNNVV (2.HTTTQGvPTDN_DuToan_PMNB_HT.Ho tro DNNVV_2026_12_04_13h45), sheet hệ số TCF"},
+uc:{q:"UC 117 Cấu hình đa ngôn ngữ. UC 134 Tìm kiếm danh mục hiệp hội. UC 135 Quản lý danh mục hiệp hội.",s:"Dự toán Cổng TTDN (1_HTTTQGvPTDN_DuToan_PMNB_HT_Cong_thong_tin_DN_2026_12_04_13h45), sheet DSCN"},
+bgv:{q:"Menu: Giới thiệu; Tin tức và sự kiện; Doanh nghiệp nhỏ và vừa; Doanh nghiệp nhà nước; Diễn đàn; Tiếng Việt, English.",s:"business.gov.vn, đọc ngày 11/12/2026",u:"https://business.gov.vn/"},
+gw:{q:"API Gateway | BE | 3 | 24 | 48 | 150",s:"TKCT, bảng quy hoạch máy chủ ảo, mục III Các máy chủ dịch vụ dùng chung (Số lượng | vCPU | RAM GB | OS GB)"},
+mon:{q:"Monitoring | BE | 2 | 16 | 32 | 400. Log Server | BE | 2 | 16 | 32 | 400",s:"TKCT, bảng quy hoạch máy chủ ảo, mục III Các máy chủ dịch vụ dùng chung"},
+dbql:{q:"2,3 | Database Server | (để trống)",s:"TKCT, bảng quy hoạch máy chủ ảo, mục I.2 Quản lý và hỗ trợ doanh nghiệp vừa và nhỏ"},
+bbkt:{q:"Bố trí các ứng dụng nghiệp vụ trong cùng vùng mạng, cho phép cán bộ truy cập và xử lý hồ sơ qua Internet. Xây dựng kho dữ liệu lưu trữ kết quả hồ sơ và phục vụ phân tích chuyên sâu tại vùng mạng có mức độ bảo mật cao, được bảo vệ thông qua giải pháp Data Diode/BSG.",s:"Biên bản tóm tắt cuộc họp 10/12/2026, mục 3"},
+bb1c:{q:"Sau khi hoàn tất thủ tục, kết quả chính thức có giá trị pháp lý được đồng bộ vào kho dữ liệu bảo mật bên trong. Trường hợp sử dụng Data Diode, dữ liệu được truyền theo cơ chế một chiều.",s:"Biên bản tóm tắt cuộc họp 10/12/2026, mục 3"},
+bbc12:{q:"Hạ tầng C12 cung cấp dưới dạng ảo hóa, trong khi Data Diode/BSG là thiết bị vật lý. Hiện chưa xác định được phương án đấu nối giữa thiết bị vật lý và hạ tầng ảo hóa do C12 cấp phát. … C12 hiện chưa trang bị các thiết bị Data Diode/BSG để cung cấp cho các bộ, ngành và cũng đang nghiên cứu phương án triển khai.",s:"Biên bản tóm tắt cuộc họp 10/12/2026, mục 2"},
+bbtt:{q:"Nghiên cứu áp dụng phương án kiểm soát rủi ro tương đương trên cơ sở giải trình, chứng minh khả năng đáp ứng các yêu cầu ATTT theo tiêu chuẩn quy định.",s:"Biên bản tóm tắt cuộc họp 10/12/2026, mục 2"},
+bbrr:{q:"Trường hợp C12 chưa có khả năng cung cấp thiết bị Data Diode/BSG, dự án có thể phải bổ sung hạng mục đầu tư và thực hiện các thủ tục mua sắm liên quan, tiềm ẩn nguy cơ ảnh hưởng đến tiến độ chung.",s:"Biên bản tóm tắt cuộc họp 10/12/2026, mục 3"},
+bbmr:{q:"Tạo nền tảng mở rộng hệ thống, phục vụ phân tích dữ liệu chuyên sâu, ứng dụng AI và xây dựng cây sức khỏe doanh nghiệp trong các giai đoạn tiếp theo.",s:"Biên bản tóm tắt cuộc họp 10/12/2026, mục 3"},
+bbdr:{q:"Tận dụng hạ tầng hiện có của Bộ Tài chính; bổ sung hạng mục cài đặt, thiết lập DR Site vào phạm vi dự án với quy mô dự kiến khoảng 30–70% năng lực của hệ thống chính.",s:"Biên bản tóm tắt cuộc họp 10/12/2026, mục 4"},
+bbdr2:{q:"C12 dự kiến đến năm 2028 mới hoàn thiện hạ tầng trung tâm dữ liệu dự phòng tập trung. … Đối với phần tài nguyên còn thiếu, Cục chủ động bố trí nguồn kinh phí ngoài dự án để thuê bổ sung; chi phí thuê hạ tầng không tính vào chi phí của dự án.",s:"Biên bản tóm tắt cuộc họp 10/12/2026, mục 4"}
+};
+C.g2bsg={q:"BSG: đồng bộ dữ liệu 02 chiều. Phiên kết nối do vùng lõi khởi tạo. Dữ liệu và xác nhận trả về trong cùng phiên.",s:"Mô hình triển khai HTTTQG về đăng ký doanh nghiệp (Gói 2), ảnh người dùng gửi ngày 12/12/2026, chỉ để tham khảo"};
+const T="TKCT, bảng quy hoạch máy chủ ảo";
+const BB="Biên bản tóm tắt cuộc họp 10/12/2026";
+const G2LBL="Mô hình triển khai HTTTQG về đăng ký doanh nghiệp (Gói 2), ảnh người dùng gửi ngày 12/12/2026, chỉ để tham khảo";
+const I={
+u_cms:{z:"Internet",tech:"Trình duyệt",sw:"CMS",role:["Cán bộ Cục biên tập, duyệt nội dung và cấu hình eform.","Truy cập CMS qua Internet, sau WAF, đăng nhập 2FA."],notes:[["dk","Bắt buộc 2FA cho mọi tài khoản CMS. Phân quyền theo vai trò: biên tập, duyệt, quản trị.","CMS xuất bản nội dung lên Cổng. Tài khoản CMS bị lộ có thể làm thay đổi trang công khai."]]},
+u_web:{z:"Internet",tech:"Trình duyệt",sw:"Cổng TTDN, Cổng HTX",role:["Doanh nghiệp, HTX, người dân dùng trình duyệt trên máy tính và điện thoại.","Người dùng ẩn danh đọc tin. Người dùng đăng nhập nộp hồ sơ."],size:["Cổng TTDN: 100.000 DN + 3.000 TVV, 5.600 CCU đỉnh, 150 TPS (TKCT).","Cổng HTX: 185.340 THT/HTX/LHHTX, 11.820 CCU đỉnh, 180 TPS (TKCT)."],src:"TKCT, giả định tải"},
+u_mob:{z:"Thiết bị",tech:"iOS, Android",sw:"Mobile",role:["Doanh nghiệp, HTX, người dân dùng App tải từ App Store, Google Play."],size:["100.000 DNNVV dùng chung, 5.600 CCU đỉnh, 80 TPS (TKCT)."],src:"TKCT, giả định tải"},
+waf:{z:"Vùng ứng dụng nghiệp vụ, lớp biên",tech:"WAF, cân bằng tải, CDN",sw:"Cổng TTDN, Cổng HTX, Mobile, QL DNNVV, CSDL HTX, CMS",role:["Chặn tấn công web.","Chia tải cho Cổng TTĐT, CMS và QL DNNVV web.","CDN lưu đệm ảnh và tệp tĩnh. CDN không lưu đệm trang tin tức."],srv:"Hạ tầng mạng của TTDLQG (C12). Bảng máy chủ của TKCT không có dòng cho WAF.",port:["<code>80</code> chuyển sang <code>443</code>","<code>443</code> HTTPS cho Cổng TTĐT, CMS, QL DNNVV và API"],src:"TKCT: phân vùng mạng (lớp biên, DMZ); hạ tầng TTDLQG (C12)"},
+cms:{z:"Vùng ứng dụng nghiệp vụ, qua Internet",tech:"ReactJS SPA",sw:"Cổng TTDN, Cổng HTX, Mobile",role:["Soạn, duyệt tin bài và sự kiện. Công tắc bật, tắt bước duyệt theo từng cổng.","Quản lý trang con, bố cục trang chủ, bố cục điện thoại và App.","Cấu hình eform; xem trước bằng Eform Renderer.","Gửi thông báo hàng loạt.","Cán bộ dùng qua Internet, sau WAF, đăng nhập 2FA, giống QL DNNVV web."],srv:"Web Server - FE của Cổng TTDN (tệp tĩnh).",size:["Web Server - FE Cổng TTDN: 2 máy, 16 vCPU, 32 GB RAM, 100 GB OS (TKCT)."],port:["<code>443</code> công khai qua WAF, tên miền riêng cho CMS","<code>8081</code> máy chủ tệp tĩnh sau cân bằng tải"],notes:[["dk","Bắt buộc 2FA, giới hạn tần suất đăng nhập, khóa tài khoản sau số lần sai. Ghi audit log mọi thao tác xuất bản và cấu hình eform.","CMS mở ra Internet theo cùng nguyên tắc với QL DNNVV (phương án họp 10/12/2026)."],["dk","Giữ bước duyệt trước khi xuất bản cho tin bài và sự kiện.","Một tài khoản bị lộ không tự xuất bản được nội dung."],["rr","CMS mở ra Internet nên rủi ro cao hơn khi đặt trong VPN. Tài khoản bị lộ có thể sửa trang công khai hoặc định nghĩa eform.","Nếu Cục yêu cầu chặt hơn: giới hạn địa chỉ IP nguồn cho vai trò quản trị, hoặc chỉ vai trò quản trị dùng VPN."]],src:T+"; "+BB},
+cong:{z:"Vùng ứng dụng nghiệp vụ",tech:"Next.js (React), hiển thị phía máy chủ (SSR)",sw:"Cổng TTDN; Cổng HTX (cùng mã, khác cấu hình); Mobile qua WebView (3 màn)",role:["Màn đăng nhập của doanh nghiệp, người dân (người dùng quyết định ngày 15/12/2026). Cổng kê khai kế thừa token từ Cổng tin tức.","App Mobile mở 3 màn của Cổng tin tức trong WebView: trang chủ, tin tức, doanh nghiệp.","Trang công khai: tin tức, trang con, thủ tục, sự kiện, phản ánh, báo cáo công khai.","Làm BFF: gọi API qua API Gateway người dùng. Trình duyệt không gọi thẳng dịch vụ.","Kê khai, Hồ sơ của tôi và tài khoản nằm ở Cổng kê khai (ReactJS), tách riêng từ ngày 15/12/2026. Cổng tin tức dùng Next.js (người dùng quyết định ngày 15/12/2026). Hai ứng dụng dùng chung tài khoản qua Xác thực tập trung."],srv:"Web Server - FE của Cổng TTDN.",size:["Web Server - FE Cổng TTDN: 2 máy, 16 vCPU, 32 GB RAM, 100 GB OS (TKCT).","Sizing DNNVV, tầng FE: 32 vCPU, 64 GB RAM (DNNVV.xlsx, SizingSum).","Tải Cổng TTDN: 5.600 CCU đỉnh, 150 TPS (TKCT)."],port:["<code>443</code> công khai qua WAF","<code>3000</code> máy chủ Node.js (Next.js) sau cân bằng tải","<code>/health/ready</code> cho Giám sát"],notes:[["dk","Cổng TTĐT dùng Next.js, hiển thị trang tin phía máy chủ (người dùng quyết định ngày 15/12/2026; trước là .NET MVC).","Trang tin cần tải nhanh và dễ được công cụ tìm kiếm đọc."],["rr","Cổng tin tức (Next.js), Cổng kê khai và CMS (ReactJS) là ba ứng dụng. Nếu mỗi ứng dụng tự làm thành phần giao diện thì giao diện dễ lệch nhau.","Dùng một thư viện thành phần React và một bộ thiết kế chung cho cả ba ứng dụng."]],src:T+"; sizing DNNVV.xlsx"},
+kk:{z:"Vùng ứng dụng nghiệp vụ",tech:"ReactJS (ứng dụng một trang), responsive",sw:"Cổng TTDN; Cổng HTX (cùng mã, khác cấu hình)",role:["Kê khai eform 4 bước, Hồ sơ của tôi, tài khoản.","Không có màn đăng nhập. Cổng kê khai kế thừa token từ Cổng tin tức (người dùng quyết định ngày 15/12/2026).","Nhúng Eform Renderer dùng chung (xem khối Eform).","Gọi API qua API Gateway người dùng bằng token của người dùng.","App không mở Cổng kê khai. App hiển thị thủ tục hành chính bằng màn gốc (người dùng quyết định ngày 15/12/2026)."],srv:"Web Server - FE của Cổng TTDN (tệp tĩnh sau cân bằng tải).",size:["Dùng chung Web Server - FE Cổng TTDN: 2 máy, 16 vCPU, 32 GB RAM (TKCT)."],port:["<code>443</code> công khai qua WAF"],notes:[["ch","Cổng kê khai nhận token từ Cổng tin tức bằng cách nào?","Có hai cách: hai ứng dụng dùng chung miền cha và cookie phiên; hoặc Cổng kê khai chạy luồng OIDC im lặng với Xác thực tập trung. Cách thứ hai không làm lộ token qua URL."],["dk","Tách Cổng kê khai khỏi Cổng tin tức, dùng ReactJS (người dùng quyết định ngày 15/12/2026).","Màn kê khai có nhiều tương tác. ReactJS không tải lại cả trang."],["dk","Cổng tin tức và Cổng kê khai dùng chung tài khoản qua Xác thực tập trung.","Người dùng đi từ trang thủ tục sang màn kê khai không phải đăng nhập lại."]],src:T},
+app:{z:"Thiết bị",tech:"React Native; WebView cho 3 màn",sw:"Mobile",role:["Khung gốc bằng React Native: thanh điều hướng 5 mục, màn Thông báo, màn mất mạng.","Đăng nhập qua Xác thực tập trung (SSO, OIDC, VNeID), cùng tài khoản với Cổng TTĐT.","WebView chỉ mở 3 màn của Cổng TTĐT: tin tức: trang chủ, tin tức, doanh nghiệp (người dùng quyết định ngày 15/12/2026).","Thủ tục hành chính (kê khai eform, nộp hồ sơ, hồ sơ của tôi) là màn gốc React Native. App gọi API qua API Gateway người dùng. App không mở Cổng kê khai.","Nhận thông báo đẩy FCM, APNs. Chạm thông báo thì mở đúng màn (deep link)."],srv:"Thiết bị người dùng. API của App chạy trên App Server - BE của Mobile.",size:["App Server - BE Mobile: 3 máy, 48 vCPU, 96 GB RAM, 200 GB OS (TKCT)."],port:["Gọi ra <code>443</code> tới API Gateway người dùng","Nhận đẩy qua FCM, APNs (máy chủ Google, Apple)"],notes:[["dk","App dựng màn kê khai bằng Eform Renderer bản React Native. Bản này đọc cùng định nghĩa eform với Cổng kê khai.","Thủ tục hành chính trên App là màn gốc, nên App không dùng Eform Renderer (JS) của Cổng kê khai."],["rr","YCKT cấm ứng dụng lai (WebView). App vẫn dùng WebView cho 3 màn trang chủ, tin tức, doanh nghiệp, nên 3 màn này trái YCKT.","Thống nhất với Cục trước khi nghiệm thu.",[C.yckt]],["rr","Apple có thể từ chối App chỉ bọc trang web (quy định 4.2).","Làm thanh điều hướng, màn Thông báo, màn mất mạng bằng React Native gốc.",[C.apple]],["ch","Cục có chấp nhận React Native kèm WebView không?","Câu trả lời quyết định App có qua nghiệm thu theo YCKT không."]],src:"YCKT mục 1.3; "+T},
+gw_pub:{z:"Vùng ứng dụng nghiệp vụ",tech:"Sản phẩm API Gateway",sw:"Cổng TTDN, Cổng HTX, Mobile",role:["Cụm API Gateway cho người dùng công khai: Cổng TTĐT (BFF) và App. API quản trị và API xử lý hồ sơ không đi qua gateway này.","Route công khai: đọc tin, kê khai, lưu nháp, tải tệp, thông báo. Kiểm tra JWT người dùng, giới hạn tần suất chặt.","Kiểm tra quyền ở mọi lời gọi: gateway đọc token, so quyền trong token với quyền của route. Thiếu quyền thì gateway từ chối (HTTP 403), lời gọi không tới dịch vụ.","Đủ quyền thì gateway giải mã token, đặt các header chuẩn (mã người dùng, vai trò, đơn vị, mã truy vết), rồi chuyển tiếp lời gọi tới dịch vụ đích. Dịch vụ đích chỉ đọc header chuẩn, không giải mã token.","Ghi nhật ký mọi lời gọi."],srv:"Cụm API Gateway dùng chung trong TKCT.",size:["Cụm API Gateway: 3 máy, 24 vCPU, 48 GB RAM, 150 GB OS (TKCT).","Tải dịch vụ dùng chung: 24.890 CCU, 500 TPS / 300 API (TKCT)."],port:["<code>8000</code> sau WAF, công bố ra <code>443</code>: tên miền công khai","<code>8090</code> cổng quản trị gateway, chỉ mạng quản trị"],notes:[["dk","Gateway xoá mọi header chuẩn do client gửi lên trước khi đặt header mới. Dịch vụ chỉ nhận lời gọi từ gateway (chính sách mạng hoặc mTLS).","Nếu không, client tự đặt header chuẩn để giả danh người dùng khác hoặc vai trò khác."],["dk","Gateway người dùng không chuyển API quản trị hoặc API xử lý hồ sơ.","Token của doanh nghiệp không gọi được API sửa nội dung, cấu hình eform hoặc xử lý hồ sơ."],["dk","Đặt giới hạn tần suất riêng cho từng nhóm API.","Lượng truy cập tăng mạnh vào hạn nộp không làm hỏng các API khác."]],src:T+"; TKCT, giả định tải. Người dùng yêu cầu tách gateway ngày 14/12/2026, yêu cầu gateway kiểm tra quyền ngày 15/12/2026."},
+gw_cb:{z:"Vùng ứng dụng nghiệp vụ",tech:"Sản phẩm API Gateway, bản triển khai riêng",sw:"CMS (Cổng TTDN, Cổng HTX, Mobile), QL DNNVV, CSDL HTX",role:["Gateway riêng cho cán bộ: CMS (nội dung, cấu hình eform, cấu hình App) và QL DNNVV web (luồng, phân công, xử lý hồ sơ, báo cáo).","Mọi lời gọi phải có token cán bộ đã qua 2FA.","Kiểm tra quyền ở mọi lời gọi: gateway đọc token, so quyền trong token với quyền của route. Thiếu quyền thì gateway từ chối (HTTP 403), lời gọi không tới dịch vụ.","Đủ quyền thì gateway giải mã token, đặt các header chuẩn (mã người dùng, vai trò, đơn vị, mã truy vết), rồi chuyển tiếp lời gọi tới dịch vụ đích. Dịch vụ đích chỉ đọc header chuẩn, không giải mã token.","CMS và QL DNNVV đi một đường riêng sau WAF: tên miền cán bộ, cổng riêng. Lỗi cấu hình hoặc tải cao ở API Gateway người dùng không ảnh hưởng cán bộ.","Ghi nhật ký mọi lời gọi."],srv:"TKCT chỉ có 1 cụm API Gateway dùng chung. Gateway riêng cho cán bộ cần thêm máy hoặc chia cụm.",size:["TKCT chưa có sizing riêng. Đề xuất của nhóm, chưa thống nhất với Cục."],port:["<code>8002</code> sau WAF, công bố ra <code>443</code>: tên miền cán bộ (CMS, QL DNNVV)","<code>8091</code> cổng quản trị gateway, chỉ mạng quản trị"],notes:[["dk","Gateway xoá mọi header chuẩn do client gửi lên trước khi đặt header mới. Dịch vụ chỉ nhận lời gọi từ gateway (chính sách mạng hoặc mTLS).","Nếu không, client tự đặt header chuẩn để giả danh người dùng khác hoặc vai trò khác."],["dk","Tách gateway cán bộ (2FA) khỏi gateway người dùng.","Route công khai không thể chuyển nhầm tới API quản trị nội dung hoặc API xử lý hồ sơ. Lượng truy cập công khai vào hạn nộp không làm chậm cán bộ."],["rr","Thêm một bản triển khai gateway thì thêm việc vận hành và cấu hình.","Dùng chung sản phẩm và mẫu cấu hình với API Gateway người dùng."]],src:"Người dùng yêu cầu ngày 14/12/2026: chia 2 gateway riêng; QL DNNVV web và CMS đi chung gateway có 2FA. Ngày 15/12/2026: gateway kiểm tra quyền, rồi chuyển tiếp bằng header chuẩn. "+T},
+mon:{z:"Vùng ứng dụng nghiệp vụ",tech:"Giải pháp giám sát, cảnh báo (chọn ở giai đoạn thiết kế)",sw:"Mọi dịch vụ vùng ứng dụng",role:["Giám sát, cảnh báo cho mọi dịch vụ. Nhóm chọn giải pháp và công cụ thu số liệu ở giai đoạn thiết kế.","Kiểm tra sức khỏe dịch vụ: gọi /health/ready của mọi dịch vụ, gateway, Redis, CSDL theo chu kỳ. Sơ đồ không còn khối kiểm tra sức khỏe riêng (người dùng yêu cầu ngày 14/12/2026).","Thu số liệu: CPU, RAM, độ trễ, số lỗi, độ dài hàng đợi gửi.","Gửi cảnh báo qua email hoặc SMS khi vượt ngưỡng.","Bảng điều khiển giám sát cho quản trị."],srv:"Máy chủ Monitoring.",size:["Monitoring: 2 máy, 16 vCPU, 32 GB RAM, 400 GB OS (TKCT)."],port:["<code>9090</code> thu số liệu","<code>3000</code> bảng điều khiển, chỉ mạng quản trị","Số cổng đổi theo sản phẩm được chọn"],notes:[["rr","Data Diode/BSG chặn số liệu từ vùng kho đi ra cụm Monitoring dùng chung.","Vùng kho có khối Giám sát, nhật ký riêng.",[C.mon]]],src:T+". Sơ đồ không chỉ định sản phẩm giám sát (người dùng yêu cầu ngày 14/12/2026)."},
+jlog:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET worker (consumer RabbitMQ)",sw:"Mọi dịch vụ và job vùng ứng dụng",role:["Consumer nhật ký: nhận bản ghi từ queue nhật ký của RabbitMQ.","Log ứng dụng, log truy cập: đẩy vào ELK.","Job log (mỗi lần chạy job: thời điểm, số bản ghi, số lỗi, thời gian chạy) và audit log: ghi vào CSDL để tra cứu, báo cáo. Audit log thao tác của cán bộ trên hồ sơ là yêu cầu của ATTT cấp độ 4.","Bản ghi lỗi chuyển vào hàng đợi lỗi (dead-letter) để xử lý lại."],srv:"App Server - BE của Cổng TTDN, pod trên Kubernetes.",size:["App Server - BE Cổng TTDN: 8 máy, 128 vCPU, 256 GB RAM (TKCT)."],port:["Không mở cổng nhận","<code>8080</code> chỉ cho <code>/health/ready</code>"],src:T},
+elk:{z:"Vùng ứng dụng nghiệp vụ",tech:"Elasticsearch, Logstash, Kibana",sw:"Quản trị, vận hành",role:["Lưu và đánh chỉ mục log ứng dụng, log truy cập.","Tìm log theo mã truy vết, theo dịch vụ, theo thời gian.","Lưu nhật ký an toàn thông tin và tệp giao dịch API theo QCVN 09:2025/BCA; bản lưu dài hạn trên Object Storage."],srv:"Máy chủ Log Server.",size:["Log Server: 2 máy, 16 vCPU, 32 GB RAM, 400 GB OS (TKCT).","Audit Log an ninh mạng và tệp giao dịch API: 2.030 GB trên S3 (TKCT)."],port:["<code>9200</code> Elasticsearch, chỉ consumer và Kibana gọi","<code>5044</code> Logstash","<code>5601</code> Kibana, chỉ mạng quản trị"],notes:[["dk","Tách cụm Elasticsearch của ELK khỏi cụm Elasticsearch của Tìm kiếm.","Lượng log lớn không làm chậm ô tìm kiếm của người dùng."]],src:T+"; TKCT, giả định dung lượng dữ liệu"},
+esrch:{z:"Vùng ứng dụng nghiệp vụ",tech:"Elasticsearch",sw:"Cổng TTDN, Cổng HTX, Mobile",role:["Lưu chỉ mục toàn văn của nội dung công khai, có tìm không dấu.","Chỉ dịch vụ Tìm kiếm gọi Elasticsearch. Hồ sơ, thông tin doanh nghiệp, dữ liệu cá nhân không vào chỉ mục.","Cụm riêng, tách khỏi Elasticsearch của ELK nhật ký."],srv:"Máy chủ Search Engine.",size:["Search Engine: 3 máy, 24 vCPU, 96 GB RAM, 150 GB OS (TKCT)."],port:["<code>9200</code> HTTP API, chỉ dịch vụ Tìm kiếm gọi","<code>9300</code> giao tiếp giữa các node trong cụm"],src:"Người dùng xác nhận dùng Elasticsearch ngày 15/12/2026. Sizing: "+T+"."},
+job_bc:{z:"Vùng ứng dụng nghiệp vụ",tech:"Job chạy theo lịch (.NET worker)",sw:"Cổng TTDN, Cổng HTX, Mobile, QL DNNVV, CSDL HTX",role:["Đọc dữ liệu từ CSDL theo lịch.","Tổng hợp sẵn báo cáo, thống kê, số liệu dashboard theo nhu cầu, rồi ghi vào bảng tổng hợp trong CSDL.","Báo cáo (Cổng) và Báo cáo, danh mục (hệ thống xử lý) đọc bảng tổng hợp. Hai dịch vụ này không tính lại từ dữ liệu gốc mỗi lần xem."],srv:"Chạy trên cụm ứng dụng của vùng nghiệp vụ.",size:["TKCT chưa có máy chủ riêng cho job này. Đề xuất của nhóm."],port:["Gọi <code>1521</code> tới CSDL"],notes:[["ch","Bảng tổng hợp nằm ở schema nào: Schema Cổng, Schema nghiệp vụ, hay mỗi schema một bộ?","Quyết định 12/12/2026: hai schema không dùng chung bảng."],["ch","Danh sách báo cáo, dashboard cần tổng hợp sẵn, và độ trễ số liệu chấp nhận được (theo giờ hay theo ngày)?","Lịch chạy của Job báo cáo phụ thuộc vào độ trễ này."]],src:"Người dùng yêu cầu ngày 15/12/2026."},
+search:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET API",sw:"Cổng TTDN, Cổng HTX, Mobile",role:["Tìm kiếm toàn văn nội dung công khai, có tìm không dấu. Danh sách dưới đây lấy từ các UC tìm kiếm cho người dùng trong dự toán 04/12/2026, sheet PLII_UseCase. Số dòng là số dòng Excel của UC.","Cổng TTDN (tệp 1_..._Cong_thong_tin_DN): văn bản pháp luật (UC2, dòng 8); tin bài (UC4, dòng 15; UC5, dòng 18); sự kiện cần đăng ký (UC31, dòng 61); bộ công cụ đánh giá (UC39, dòng 88); báo cáo nghiên cứu ngành, thị trường (UC156, dòng 314; UC163, dòng 321; UC166, dòng 325).","Mobile (tệp 3._..._UD.Mobile): tin tức (UC4, dòng 16); nghiên cứu ngành, thị trường (UC6, dòng 23); nhà cung cấp (UC8, dòng 30); báo cáo (UC10 đến UC18, dòng 36, 43, 50, 57, 64); đối tác phát triển (UC20, dòng 71); hiệp hội (UC22, dòng 79); công cụ đánh giá (UC24, dòng 86); sự kiện cần đăng ký (UC34, dòng 124); khóa học (UC42, dòng 152); lộ trình (UC45, dòng 162).","Cổng HTX (tệp 4._..._CongHTX): tin mới, tin nổi bật, tin theo chuyên mục (UC73, dòng 321; UC74, dòng 325; UC75, dòng 329); khóa học (UC92, dòng 406); lộ trình (UC95, dòng 416); sự kiện cần đăng ký (UC108, dòng 472).","Dự toán chưa có UC tìm kiếm công khai cho thủ tục hành chính, văn bản dự thảo và hỏi đáp.","Không đưa vào chỉ mục: hồ sơ, thông tin doanh nghiệp, dữ liệu cá nhân. Các UC tìm kiếm hồ sơ, phản ánh, tài khoản, danh mục trên CMS dùng truy vấn CSDL, theo quyền của người dùng.","Nội dung cập nhật chỉ mục khi xuất bản, sửa hoặc gỡ. Nội dung gửi truy vấn khi người dùng tìm trên Cổng hoặc App.","Tìm kiếm gọi Elasticsearch để ghi chỉ mục và truy vấn (người dùng xác nhận ngày 15/12/2026)."],srv:"App Server - BE của Cổng TTDN, pod trên Kubernetes.",size:["Dùng chung App Server - BE Cổng TTDN (TKCT)."],port:["<code>5106</code> API nội bộ, chỉ Nội dung gọi","Gọi <code>9200</code> tới Elasticsearch"],src:T+". UC: dự toán 04/12/2026, sheet PLII_UseCase."},
+nd:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET API",sw:"Cổng TTDN, Cổng HTX, Mobile",role:["Tin bài, trang con, menu, banner, sự kiện, nguồn tin.","Thu thập tin bài tự động.","Luồng duyệt có công tắc bật, tắt."],srv:"App Server - BE của Cổng TTDN, chạy dạng pod trên cụm Kubernetes.",size:["App Server - BE Cổng TTDN: 8 máy, 128 vCPU, 256 GB RAM, 400 GB OS (TKCT).","Sizing DNNVV, tầng BE: 272 vCPU, 544 GB RAM (DNNVV.xlsx, SizingSum).","Cụm Kubernetes, Master (Control Plane): 3 máy, 48 vCPU, 96 GB RAM (TKCT)."],port:["<code>5101</code> API nội bộ, chỉ gateway gọi","<code>/health/ready</code> cho Giám sát"],notes:[["dk","Không gộp Nội dung với Hồ sơ thành một API.","Đọc tin là đọc ẩn danh. Nộp hồ sơ có đăng nhập, tải cao vào hạn nộp. Tách ra để mở rộng riêng."],["dk","Không lưu đệm tin tức ở Redis và CDN (người dùng quyết định ngày 15/12/2026).","Tin vừa xuất bản hoặc vừa gỡ hiện đúng ngay. Nội dung không phải xoá đệm."]],src:T+"; sizing DNNVV.xlsx"},
+cfg:{z:"Vùng ứng dụng nghiệp vụ",tech:"API nội bộ; thư viện mật mã chuẩn; kho khóa tách khỏi CSDL; cấu hình lưu trong Schema Cổng, đệm qua Redis",sw:"5 phần mềm",role:["Phân hệ cấu hình, mã hóa, dùng chung cho 5 phần mềm. Phân hệ gộp 2 chức năng: cấu hình tập trung; mã hóa, giải mã và băm SHA.","Cấu hình tập trung: lưu tham số cấu hình hệ thống của 5 phần mềm: thông tin kết nối LGSP, NDXP/NDOP, ESB, BSG, SMTP, ký số, thông báo đẩy; thời gian chờ phiên. Mã nguồn không chứa thông tin xác thực và bí mật (QĐ 742, Phụ lục mục 4.4).","Mã hóa, giải mã: mã hóa các giá trị bí mật trước khi lưu, giải mã khi dịch vụ được phép đọc. Giao diện chỉ hiện giá trị đã che.","Băm một chiều bằng SHA-256 trở lên khi dịch vụ cần giá trị không giải mã được.","Quản lý khóa: tạo, xoay vòng, thu hồi khóa mã hóa.","Lưu chính sách sao lưu CSDL và cấu hình hệ thống: lịch sao lưu, loại sao lưu, thời gian giữ bản sao lưu (mục 6.1). Job sao lưu chạy theo chính sách này.","Lưu chính sách phân loại dữ liệu sao lưu: nhóm dữ liệu và định dạng tên của từng loại (mục 6.2).","Quản trị hệ thống đặt cấu hình qua giao diện, qua API Gateway cán bộ (2FA). Các dịch vụ khác đọc cấu hình và giải mã qua API nội bộ, không qua API Gateway.","Mỗi lần đổi cấu hình được ghi vào nhật ký, nhóm thay đổi cấu hình (mục 3.1 b)."],srv:"Chạy trên cụm ứng dụng của vùng nghiệp vụ. TKCT chưa có máy chủ riêng cho phân hệ này.",size:["Chưa có sizing trong TKCT. Đề xuất của nhóm, chưa thống nhất với Cục."],port:["API nội bộ, chỉ mạng BE. TKCT chưa có số cổng."],src:"Người dùng yêu cầu ngày 14/12/2026: gộp mã hóa, giải mã và cấu hình tập trung thành một phân hệ dùng chung, tên là phân hệ cấu hình, mã hóa. Căn cứ tai-lieu/742qd.pdf, Phụ lục mục 4.4, 6.1, 6.2."},
+sl:{z:"Vùng ứng dụng nghiệp vụ",tech:"Job chạy theo lịch, dùng Oracle RMAN (đề xuất của nhóm)",sw:"5 phần mềm",role:["Sao lưu Schema Cổng, Schema nghiệp vụ và cấu hình hệ thống theo chính sách sao lưu lưu ở Phân hệ cấu hình, mã hóa (QĐ 742, Phụ lục mục 6.1).","Phân loại bản sao lưu theo nhóm dữ liệu của sheet \u201cDs_ Dữ liệu\u201d. Tên bản sao lưu theo định dạng của từng loại (mục 6.2).","Chuyển bản sao lưu tới vùng lưu trữ sao lưu do TTDLQG cấp. Ghi kết quả mỗi lần sao lưu vào nhật ký.","Khôi phục từ bản sao lưu khi có sự cố."],srv:"Chạy trên cụm ứng dụng của vùng nghiệp vụ. Theo TKCT, TTDLQG cấp vùng lưu trữ sao lưu; phần mềm thực hiện sao lưu và khôi phục.",size:["TKCT chưa có dung lượng riêng cho bản sao lưu của phần mềm. Đề xuất của nhóm, chưa thống nhất với Cục."],src:"Người dùng yêu cầu ngày 14/12/2026 để đáp ứng tai-lieu/742qd.pdf, Phụ lục mục 6.1, 6.2. TKCT (2. PL01_TKCT): bảng phân công \u201cTài khoản, phân quyền, dữ liệu, sao lưu\u201d."},
+sso:{z:"Vùng ứng dụng nghiệp vụ",tech:"SSO, OIDC, LDAP",sw:"5 phần mềm",role:["Tài khoản doanh nghiệp, HTX, người dân; đăng nhập bằng VNeID.","Tài khoản cán bộ trong thư mục LDAP v3; 2FA cho cán bộ.","Chỉ API Gateway gọi Xác thực tập trung: đăng nhập, cấp và làm mới token, lấy khóa công khai (JWKS). Ở mỗi lời gọi, gateway tự kiểm tra token và quyền, không gọi Xác thực tập trung. Các dịch vụ khác không gọi Xác thực tập trung (người dùng xác nhận ngày 15/12/2026).","Xác thực tập trung chỉ gọi: CSDL (tài khoản, nhóm quyền), Redis (phiên, khóa tạm), API Gateway tích hợp (kiểm tra thông tin công dân; tra CSDL Bộ Tài chính tìm doanh nghiệp có người đại diện là người dùng).","Nguồn tài khoản duy nhất cho 5 phần mềm. Cán bộ và doanh nghiệp cùng vùng nên không cần đồng bộ tài khoản qua diode.","Cá nhân đăng nhập bằng VNeID (tạm thời, người dùng quyết định ngày 15/12/2026). Chưa có tài khoản thì tạo mới; đã có thì đăng nhập luôn. Mỗi lần đăng nhập, Xác thực tập trung tra CSDL Bộ Tài chính qua API Gateway tích hợp, rồi liên kết hoặc cập nhật các doanh nghiệp có người đại diện là người này. Bước tự đăng ký có mã OTP và kiểm tra CSDL dân cư của quy trình CTTDN_05 tạm không dùng.","Quản trị cấp tài khoản vẫn kiểm tra thông tin công dân với CSDL quốc gia về dân cư (quy trình CTTDN_05, tai-lieu/anh_63.jpg): Xác thực tập trung gọi LGSP Bộ Tài chính qua API Gateway tích hợp; Bộ Tài chính kết nối CSDL dân cư qua NDXP/NDOP.","Kết nối VNeID theo hướng dẫn của Bộ Công an. Cung cấp đăng nhập một lần cho các trang hiện có của Cục: Elearning, Chuyển đổi số, A2F (TKCT 14.12.2026, bảng luồng kết nối, dòng 6 và 8)."],srv:"Máy chủ Web SSO.",size:["Web SSO: 2 máy FE, 16 vCPU, 32 GB RAM, 100 GB OS (TKCT)."],port:["<code>443</code> công khai: đăng nhập, <code>/.well-known/openid-configuration</code>","<code>5100</code> API nội bộ, chỉ gateway gọi: cấp, làm mới token, khóa công khai","<code>636</code> LDAPS, chỉ mạng BE"],notes:[["ch","CSDL Bộ Tài chính có thông tin người đại diện doanh nghiệp là CSDL nào, kết nối qua kênh nào (LGSP hay ESB ĐKDN)? Tra theo số định danh cá nhân được không?","Sơ đồ giả định gọi qua API Gateway tích hợp, kênh LGSP. Cần biết nguồn để thiết kế API tra cứu và tần suất gọi khi mỗi lần đăng nhập đều tra."],["ch","Tài khoản và nhóm quyền lưu ở schema nào: Schema Cổng hay một schema riêng cho Xác thực tập trung? Tài khoản cán bộ có ở thư mục LDAP không?","Sơ đồ vẽ Xác thực tập trung ghi vào khối CSDL Oracle, chưa ghi schema."]],src:"TKCT: phân hệ quản lý người dùng tập trung (SSO, LDAP); chuẩn LDAP v3; "+T},
+ef:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET API + gói JS Eform Renderer",sw:"Cổng TTDN, Cổng HTX, QL DNNVV, CSDL HTX",role:["Định nghĩa eform: trường, logic ẩn hiện, danh sách chọn.","Phiên bản: hồ sơ giữ phiên bản tại lúc nộp.","Kiểm tra dữ liệu phía máy chủ theo cùng định nghĩa JSON.","Cổng, CMS và QL DNNVV đọc cùng một dịch vụ. Không cần bản sao định nghĩa."],srv:"App Server - BE của Cổng TTDN, pod trên Kubernetes.",size:["App Server - BE Cổng TTDN: 8 máy, 128 vCPU, 256 GB RAM (TKCT)."],port:["<code>5102</code> API nội bộ","<code>/health/ready</code> cho Giám sát"],notes:[["dk","Viết Eform Renderer một lần, dạng gói JS không phụ thuộc framework (Web Component). Cổng kê khai (ReactJS), CMS (xem trước) và QL DNNVV (chỉ xem) cùng nhúng gói này.","Nếu mỗi nơi tự viết, logic ẩn hiện và kiểm tra dữ liệu bị viết 3 lần và dễ lệch nhau."],["dk","Dịch vụ Eform kiểm tra lại dữ liệu phía máy chủ theo cùng định nghĩa JSON.","Không tin dữ liệu gửi từ trình duyệt."],["rr","Gói phải chạy được trong cả trang Razor và ứng dụng React.","Làm mẫu thử (POC) gói này trong sprint đầu."]],src:T},
+bcc:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET API",sw:"Cổng TTDN, Cổng HTX, Mobile",role:["Thống kê, báo cáo của Cổng: tin bài, lượt truy cập, sự kiện, phản ánh, hồ sơ kê khai.","Đọc bảng tổng hợp do Job báo cáo tạo sẵn.","Đọc các cột cơ bản của hồ sơ eform trong Schema Cổng để làm báo cáo.","Cán bộ xem báo cáo trên CMS qua API Gateway cán bộ. Người dùng xem báo cáo công khai trên Cổng và App qua API Gateway người dùng.","Báo cáo xử lý hồ sơ nằm ở dịch vụ Báo cáo của hệ thống xử lý."],srv:"App Server - BE của Cổng TTDN, pod trên Kubernetes.",size:["Dùng chung App Server - BE Cổng TTDN (TKCT)."],port:["<code>5105</code> API nội bộ","<code>/health/ready</code> cho Giám sát"],src:T},
+hs:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET API",sw:"Cổng TTDN, Cổng HTX, Mobile",role:["Lưu nháp, nộp, bổ sung hồ sơ.","Lưu JSON chi tiết hồ sơ vào Object Storage qua dịch vụ Tệp. CSDL chỉ lưu path tới JSON và các cột cơ bản để làm báo cáo (người dùng quyết định ngày 15/12/2026).","Khi lưu: gửi từng tệp base64 trong JSON tới dịch vụ Tệp trước, thay base64 bằng path, rồi lưu JSON và lưu hồ sơ.","Ghi hồ sơ đã nộp vào hàng đợi gửi.","Đọc trạng thái do Job parser ghi về cho màn Hồ sơ của tôi."],srv:"App Server - BE của Cổng TTDN, pod trên Kubernetes.",size:["App Server - BE Cổng TTDN: 8 máy, 128 vCPU, 256 GB RAM (TKCT).","Tệp đính kèm hồ sơ DNNVV và HTX: 5.000 GB trên S3 (TKCT)."],port:["<code>5103</code> API nội bộ","Gọi API dịch vụ Tệp <code>5104</code>","<code>/health/ready</code> cho Giám sát"],notes:[["dk","Hồ sơ lưu tệp base64 và JSON hồ sơ qua dịch vụ Tệp, không ghi thẳng vào Object Storage (người dùng quyết định ngày 15/12/2026).","Mọi tệp đều được quét virus. Chỉ dịch vụ Tệp giữ thông tin truy cập Object Storage."],["dk","Ghi JSON theo phiên bản: mỗi lần lưu là một đối tượng mới, CSDL trỏ tới path mới nhất.","Không ghi đè JSON cũ, nên lưu lỗi giữa chừng không làm hỏng hồ sơ đã có."]],src:T+"; TKCT, giả định dung lượng dữ liệu"},
+tep:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET API",sw:"Cổng, CMS, QL DNNVV, CSDL HTX",role:["Nhận tệp tải lên, quét virus.","Cổng duy nhất tới Object Storage: mọi dịch vụ khác gọi dịch vụ Tệp để tải lên, tải về tệp và JSON hồ sơ. Chỉ dịch vụ Tệp giữ thông tin truy cập Object Storage (người dùng quyết định ngày 15/12/2026).","Cổng và QL DNNVV dùng chung một kho tệp. Job parser chỉ chuyển đường dẫn tệp.","Chỉ tệp kết quả chính thức đi vào vùng kho."],srv:"App Server - BE của Cổng TTDN, pod trên Kubernetes.",size:["App Server - BE Cổng TTDN: 8 máy, 128 vCPU, 256 GB RAM (TKCT)."],port:["<code>5104</code> API nội bộ","Gọi <code>443</code> tới Object Storage"],src:T},
+tb:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET, FCM, APNs, email, SMS",sw:"5 phần mềm",role:["Nhận yêu cầu gửi thông báo trong hệ thống, email, SMS, thông báo đẩy. Đưa tin vào queue thông báo của RabbitMQ. Consumer thông báo gửi tin.","Nguồn yêu cầu do người dùng nêu ngày 15/12/2026: Xử lý hồ sơ (báo cán bộ: hồ sơ mới, được phân công, sắp hết hạn); Job parser (trạng thái hồ sơ đổi); CMS (chiến dịch quảng cáo, thông báo, sự kiện).","Lưu device token của App, mẫu tin và lịch sử thông báo cho màn Thông báo của App và của cán bộ."],srv:"App Server - BE của Mobile, pod trên Kubernetes.",size:["App Server - BE Mobile: 3 máy, 48 vCPU, 96 GB RAM (TKCT)."],port:["<code>5105</code> API nội bộ"],notes:[["dk","Bổ sung kết nối App với Thông báo tập trung vào sơ đồ H3.","Sơ đồ H3 hiện chưa nối App với dịch vụ này.",[C.h3]]],src:"Goi1_MoHinhKienTruc_5PM_06112026, trang H1, H2, H4, H5; "+T},
+mq:{z:"Vùng ứng dụng nghiệp vụ",tech:"RabbitMQ",sw:"5 phần mềm",role:["Một RabbitMQ dùng chung cho cả hệ thống (người dùng quyết định ngày 15/12/2026). Trước đây sơ đồ có 2 khối: RabbitMQ nhật ký và hàng đợi thông báo (Kafka hoặc RabbitMQ).","Queue nhật ký: mọi dịch vụ và job gửi bản ghi nhật ký. Consumer nhật ký nhận bản ghi.","Queue thông báo: Thông báo tập trung đưa tin cần gửi (thông báo trong hệ thống, email, SMS, thông báo đẩy). Các dịch vụ khác không đưa tin thẳng vào queue này. Consumer thông báo nhận tin và gửi.","Dịch vụ gửi bản ghi rồi chạy tiếp, không chờ ghi xong vào ELK hoặc CSDL. Mỗi bản ghi có mã truy vết (trace id).","Tin ở lại queue khi kênh gửi lỗi. Consumer gửi lại sau. Tin lỗi chuyển vào queue lỗi (dead-letter)."],srv:"1 máy RabbitMQ.",size:["TKCT dự trù Log Server: 2 máy, 16 vCPU, 32 GB RAM, 400 GB OS."],port:["<code>5672</code> AMQP, hoặc <code>5671</code> AMQPS","<code>15672</code> giao diện quản trị, chỉ mạng quản trị"],notes:[["rr","Một máy RabbitMQ là điểm lỗi đơn. Khi máy dừng, bản ghi nhật ký và tin thông báo có thể mất.","Bật queue bền (durable) và publisher confirm. Dịch vụ đệm bản ghi cục bộ khi không gửi được. Có thể dùng máy Log Server thứ hai để chạy cụm 2 máy.",[C.mon]],["dk","Đặt giới hạn độ dài cho queue nhật ký.","Khi Consumer nhật ký chậm, queue nhật ký không chiếm hết bộ nhớ và không làm chậm queue thông báo."]],src:T},
+ctb:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET worker (consumer RabbitMQ)",sw:"5 phần mềm",role:["Consumer thông báo: nhận tin từ queue thông báo của RabbitMQ.","Gửi theo kênh: email, SMS, FCM, APNs.","Ghi kết quả gửi. Gửi lại khi lỗi, theo số lần đặt trước.","Chạy nhiều bản khi gửi hàng loạt."],srv:"Pod trên Kubernetes. TKCT chưa có.",port:["Gọi ra <code>443</code> tới FCM, APNs","Gọi ra <code>587</code> tới máy chủ email"],src:"Người dùng yêu cầu ngày 14/12/2026: Thông báo tập trung đẩy vào Kafka hoặc RabbitMQ, rồi có consumer."},
+redis:{z:"Vùng ứng dụng nghiệp vụ",tech:"Redis",sw:"Cổng, CMS, QL DNNVV, CSDL HTX",role:["Bộ đệm dùng chung, nằm trong khu Công nghệ nền tảng. Một cụm Redis cho cả Cổng và hệ thống xử lý hồ sơ, tách theo tiền tố khóa.","Xác thực tập trung: phiên đăng nhập, khóa tài khoản tạm khi đăng nhập sai.","API Gateway người dùng và API Gateway cán bộ: bộ đếm giới hạn tần suất.","Eform: định nghĩa theo phiên bản. Báo cáo (Cổng): số liệu tổng hợp.","Phân hệ cấu hình, mã hóa: tham số không bí mật.","Không đệm: tin tức, ở cả Redis và CDN (người dùng quyết định ngày 15/12/2026); giá trị bí mật đã giải mã (QĐ 742, Phụ lục mục 4.4); nội dung hồ sơ và dữ liệu cá nhân; dữ liệu xử lý hồ sơ (bước, kết quả) vì phải luôn đúng.","Có thể đệm thêm danh mục dùng chung của dịch vụ Báo cáo, danh mục. Sơ đồ chưa vẽ đường này."],srv:"Máy chủ Cache.",size:["Cache: 3 máy, 24 vCPU, 96 GB RAM, 150 GB OS (TKCT)."],port:["<code>6379</code> chỉ mạng BE"],src:T},
+db:{z:"Vùng ứng dụng nghiệp vụ",tech:"Oracle Database 19c, RAC",sw:"Cổng TTDN, Cổng HTX, QL DNNVV, CSDL HTX",role:["Một CSDL vật lý (một cụm Oracle) chứa 2 schema. Sơ đồ vẽ một khối từ ngày 15/12/2026.","Schema Cổng: nội dung, định nghĩa eform, hồ sơ phía Cổng (path tới JSON chi tiết trên Object Storage và các cột báo cáo), trạng thái do Job parser ghi về, hàng đợi gửi (outbox) cho Job parser.","Schema nghiệp vụ: hồ sơ (path tới JSON chi tiết), bước xử lý, danh mục, báo cáo; bảng kết quả tĩnh theo nghiệp vụ; hàng đợi gửi kho (outbox) cho Job kết quả cho kho.","Kiến trúc động: trong lúc xử lý, hồ sơ lưu ở dạng tệp JSON trên Object Storage. Khi hồ sơ xử lý xong hẳn, hệ thống mới ghi kết quả vào bảng kết quả tĩnh theo từng nghiệp vụ (người dùng quyết định ngày 15/12/2026).","Các nhóm dữ liệu của sheet \u201cDs_ Dữ liệu\u201d: phân loại DNNVV, DNNVV trọng tâm, hỗ trợ DNNVV, sự kiện, phản ánh, nhà cung cấp, thông tin tổ hợp tác, HTX, LHHTX. Danh sách đang được rà soát."],srv:"Một cụm Database Server cho cả Cổng và hệ thống xử lý hồ sơ. Mỗi schema một service Oracle riêng.",size:["Database Server Cổng TTDN: 3 máy, 288 vCPU, 384 GB RAM, 4.000 GB DATA (TKCT).","DATA1: Oracle RAC 2 node, mỗi máy 96 vCPU, 128 GB RAM, Oracle Database 19c, 2.000 GB SAN-SSD (DNNVV.xlsx, SizingSum).","DATA2: Oracle Data Guard, failover, 96 vCPU, 128 GB RAM (DNNVV.xlsx, SizingSum).","TKCT để trống dòng Database Server của QL DNNVV. Gộp cụm lấp chỗ trống này."],port:["<code>1521</code> chỉ mạng BE"],notes:[["dk","Gộp cụm máy chủ, không gộp bảng. Mỗi bên chỉ đọc, ghi schema của mình. Job parser vẫn gọi API Xử lý hồ sơ, không đọc thẳng bảng của schema nghiệp vụ.","Base Cổng và base xử lý hồ sơ triển khai thành nhiều phần mềm. Dùng chung bảng thì sửa một bên làm hỏng bên kia."],["dk","Tách tải bằng Oracle Resource Manager: mỗi schema một service và một nhóm tài nguyên.","Lượng truy cập Cổng tăng mạnh vào hạn nộp không làm chậm cán bộ xử lý hồ sơ."],["dk","Tính lại sizing cụm Oracle cho tải của cả Cổng và hệ thống xử lý hồ sơ.","Tải QL DNNVV: 1.250 CCU đỉnh, 50 TPS (TKCT). Tải Cổng TTDN: 5.600 CCU đỉnh, 150 TPS (TKCT).",[C.dbql]]],src:T+"; sizing DNNVV.xlsx, sheet SizingSum"},
+s3:{z:"Vùng ứng dụng nghiệp vụ",tech:"Object Storage (S3)",sw:"Cổng, CMS, QL DNNVV, CSDL HTX, Nhật ký",role:["Chỉ dịch vụ Tệp đọc, ghi Object Storage. Các dịch vụ khác gọi dịch vụ Tệp.","Tệp đính kèm hồ sơ, tệp kết quả, ảnh tin bài, video e-learning, nhật ký lưu dài hạn.","JSON chi tiết hồ sơ (từ ngày 15/12/2026). CSDL chỉ lưu path. Tệp base64 trong JSON được tách ra thành tệp riêng trước khi lưu JSON."],srv:"Dịch vụ S3 Cloud tại TTDLQG (C12).",size:["Tổng nhu cầu S3: 25.000 GB (TKCT).","Object Storage dùng chung DNNVV và HTX: 25.041 GB (DNNVV.xlsx, SizingSum)."],port:["<code>443</code> HTTPS, API S3"],src:"TKCT, giả định dung lượng dữ liệu; sizing DNNVV.xlsx"},
+job_o:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET worker",sw:"Cổng TTDN, Cổng HTX, QL DNNVV, CSDL HTX",role:["Chiều đi: đọc hàng đợi gửi trong Schema Cổng, gọi API Xử lý hồ sơ để tạo hồ sơ. Job chỉ chuyển path của JSON hồ sơ và path tệp.","Chiều về: gọi API Xử lý hồ sơ định kỳ, lấy trạng thái, kết quả; ghi vào Schema Cổng; báo Thông báo tập trung.","Hai hệ thống cùng vùng nên Job gọi API trực tiếp, không qua diode.","Gửi bản ghi mỗi lần chạy vào queue nhật ký của RabbitMQ."],srv:"App Server - BE của Cổng TTDN, pod trên Kubernetes.",port:["Không mở cổng nhận","Gọi API Xử lý hồ sơ <code>5201</code>","<code>8080</code> chỉ cho <code>/health/ready</code>"]},
+diode:{z:"Ranh giới vùng ứng dụng và vùng kho",tech:"BSG (phương án chính), Data Diode hoặc giải pháp tương đương",sw:"—",role:["Job kết quả cho kho ở vùng ứng dụng đẩy gói qua BSG (người dùng quyết định ngày 15/12/2026). Tiếp nhận dữ liệu gửi xác nhận về qua BSG.","Dữ liệu nghiệp vụ chỉ đi một hướng: từ vùng ứng dụng vào vùng kho. Hướng ngược lại chỉ có xác nhận.","Vùng ứng dụng không đọc được dữ liệu trong vùng kho."],srv:"Thiết bị vật lý. Bảng máy chủ của TKCT không có dòng cho Data Diode/BSG.",port:["Theo thiết bị được chọn"],notes:[["dk","Chọn BSG để có xác nhận gói.","Khi có xác nhận, không cần cơ chế đánh số gói và gửi lại bằng tay."],["rr","Nếu Cục chọn Data Diode, đường truyền là một chiều vật lý. Tiếp nhận dữ liệu không gửi xác nhận về được.","Phương án dự phòng: một job ở vùng ứng dụng đẩy gói một chiều; đánh số gói liên tục; vùng kho phát hiện số thiếu; cán bộ vận hành gửi lại theo danh sách số thiếu.",[C.bb1c]],["rr","C12 cấp hạ tầng ảo hóa và chưa có thiết bị Data Diode/BSG. Chưa có phương án đấu nối thiết bị vật lý với hạ tầng C12.","Cục gửi văn bản tới C12 và A05 để làm rõ.",[C.bbc12]],["rr","Nếu dự án tự mua thiết bị, phải bổ sung hạng mục đầu tư và thủ tục mua sắm. Tiến độ chung có thể chậm.","Đưa phương án thiết bị và phương án tương đương vào BCNCKT tháng 12/2026.",[C.bbrr]],["ch","Cục chọn BSG hay Data Diode? Nếu không có thiết bị, Cục chọn giải pháp kiểm soát rủi ro tương đương nào?","Lựa chọn quyết định bên mở phiên và cách xác nhận. Giải pháp tương đương phải có giải trình đáp ứng ATTT cấp độ 4 (TCVN 14423:2026).",[C.bbtt]]],src:BB+"; "+C.g2bsg.s},
+bgv:{z:"Internet",tech:"Cổng hiện tại của Cục",sw:"Nguồn tham khảo nội dung khi BA thiết kế menu, trang con và trang chủ của Cổng TTDN. Hệ thống mới không lấy dữ liệu từ trang này.",role:["Menu: Giới thiệu; Tin tức và sự kiện; Doanh nghiệp nhỏ và vừa; Doanh nghiệp nhà nước; Diễn đàn; Đăng nhập, Đăng ký; Tiếng Việt, English.","Trang chủ: banner cẩm nang, 4 ô (báo cáo ngành, tư vấn viên, DNNN, kết nối DN), popup khảo sát, liên kết ASEAN ACCESS, Cổng ĐKDN, mạng đấu thầu.","Văn bản pháp luật nằm ở trang riêng policyinfor.business.gov.vn.","Chân trang: chính sách hỗ trợ, cơ quan hỗ trợ, hợp tác quốc tế, đầu tư khởi nghiệp, tài liệu, sơ đồ cổng."],notes:[["rr","Cổng hiện tại có bản tiếng Anh và mục hiệp hội. Hai mục có trong UC nhưng Figma chưa có.","Bổ sung các màn này vào Figma.",[C.uc,C.bgv]],["ch","Cổng mới có cần các mục ngoài UC: Doanh nghiệp nhà nước, Diễn đàn, Hợp tác quốc tế, Quỹ đầu tư khởi nghiệp?","Các mục này có trên cổng hiện tại nhưng không có trong danh sách UC. Có thể làm dạng trang con tĩnh trên CMS.",[C.bgv]]],link:"https://business.gov.vn/",src:"business.gov.vn"},
+qlweb:{z:"Vùng ứng dụng nghiệp vụ",tech:"ReactJS",sw:"QL DNNVV; CSDL HTX (cùng mã, khác cấu hình)",role:["Tiếp nhận, xử lý, phân công, phê duyệt, trả kết quả.","Cấu hình luồng.","Cán bộ dùng qua Internet, sau WAF, đăng nhập 2FA.","Eform Renderer (chỉ xem) dựng khối “Dữ liệu kê khai” trong màn xử lý hồ sơ: hồ sơ chỉ lưu JSON theo tên trường; Renderer lấy định nghĩa đúng phiên bản từ dịch vụ Eform để hiện nhãn, nhóm, thứ tự, trường ẩn hiện như người nộp đã thấy.","CSDL HTX (cùng base): chuyên viên tự nhập khai báo HTX, nên Renderer chạy ở chế độ nhập."],srv:"Web Server - FE của QL DNNVV.",size:["Web Server - FE QL DNNVV: 2 máy, 16 vCPU, 32 GB RAM, 100 GB OS (TKCT).","Tải QL DNNVV: 114 cơ quan + 500 khác, 1.250 CCU đỉnh, 50 TPS (TKCT)."],port:["<code>443</code> công khai qua WAF","<code>8080</code> máy chủ tệp tĩnh sau cân bằng tải"],notes:[["dk","Giới hạn tần suất đăng nhập, ghi audit log mọi thao tác trên hồ sơ.","QL DNNVV mở ra Internet theo phương án họp 10/12/2026.",[C.bbkt]]],src:T+"; TKCT, giả định tải; "+BB},
+luong:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET API",sw:"QL DNNVV, CSDL HTX",role:["Cấu hình luồng theo thủ tục.","Phân công: giao cho nhóm, người chuyển chọn, lãnh đạo phân công, tự động.","Hàng chờ, ủy quyền, hạn xử lý (SLA)."],srv:"App Server - BE của QL DNNVV, pod trên Kubernetes.",size:["App Server - BE QL DNNVV: 4 máy, 64 vCPU, 128 GB RAM, 200 GB OS (TKCT)."],port:["<code>5202</code> API nội bộ"],notes:[["rr","TKCT ghi kiến trúc microservice. Dự toán chấm hệ số Xử lý phân tán mức 4 vì dùng microservices.","Tách Luồng, phân công thành dịch vụ riêng để khớp tài liệu khi nghiệm thu.",[C.tkct,C.tcf]]],src:T+"; dự toán QL DNNVV, sheet TCF"},
+bc:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET API",sw:"QL DNNVV, CSDL HTX",role:["Báo cáo từ các cột cơ bản của eform.","Báo cáo, thống kê, dashboard đọc bảng tổng hợp do Job báo cáo tạo sẵn.","Danh mục dùng chung cho cả 5 phần mềm. Cổng đọc danh mục qua API, không giữ bản sao.","Báo cáo vận hành dùng Schema nghiệp vụ. Phân tích chuyên sâu dùng Kho dữ liệu ở giai đoạn sau."],srv:"App Server - BE của QL DNNVV.",size:["App Server - BE QL DNNVV: 4 máy, 64 vCPU, 128 GB RAM (TKCT)."],port:["<code>5203</code> API nội bộ"],src:T},
+xl:{z:"Vùng ứng dụng nghiệp vụ",tech:".NET API",sw:"QL DNNVV, CSDL HTX",role:["Hồ sơ, bước, ý kiến, kết quả.","Đọc JSON chi tiết hồ sơ qua dịch vụ Tệp theo path. Trong lúc xử lý, Schema nghiệp vụ chỉ lưu path, bước và ý kiến.","Khi hồ sơ xử lý xong hẳn, ghi kết quả vào bảng kết quả tĩnh theo nghiệp vụ. Bảng này là nguồn cho Job kết quả cho kho và báo cáo nghiệp vụ.","Nhận hồ sơ do Job parser tạo; cấp trạng thái, kết quả cho Job parser.","Khi thủ tục hoàn tất, ghi kết quả chính thức vào hàng đợi gửi kho. Job kết quả cho kho đọc hàng đợi này.","Gọi Thông báo tập trung để báo cán bộ: hồ sơ mới, được phân công, sắp hết hạn.","Chức năng riêng của từng hệ thống xử lý."],srv:"App Server - BE của QL DNNVV.",size:["App Server - BE QL DNNVV: 4 máy, 64 vCPU, 128 GB RAM (TKCT)."],port:["<code>5201</code> API nội bộ"],src:T},
+gw_tich:{z:"Vùng ứng dụng nghiệp vụ",tech:"Sản phẩm API Gateway",sw:"Cổng TTDN, Cổng HTX, QL DNNVV, CSDL HTX",role:["Kết nối ra ngoài theo 3 kênh: ESB của hệ thống ĐKDN; LGSP Bộ Tài chính; NDXP/NDOP.","Cổng TTDN: xác thực thông tin doanh nghiệp (ESB); lấy tình hình xử lý TTHC (LGSP, NDXP/NDOP).","Cổng HTX: đồng bộ dữ liệu HTX từ hệ thống đăng ký HTX (ESB) và từ CSDL chuyên ngành (LGSP, NDXP/NDOP).","QL DNNVV: đồng bộ danh mục ngành nghề (ESB); cung cấp thông tin DNNVV cho hệ thống khai thác và chia sẻ CSDL PTDN (ESB).","CSDL HTX: cung cấp 06 API chia sẻ dữ liệu HTX cho cơ quan có thẩm quyền (LGSP, NDXP/NDOP).","Xác thực tập trung: tra CSDL Bộ Tài chính tìm doanh nghiệp có người đại diện là người đăng nhập (người dùng quyết định ngày 15/12/2026); kiểm tra thông tin công dân khi quản trị cấp tài khoản (quy trình CTTDN_05). Gateway gọi LGSP Bộ Tài chính. Bộ Tài chính kết nối CSDL quốc gia về dân cư qua NDXP/NDOP.","App Mobile không kết nối trực tiếp ra ngoài.","OAuth2 client credentials hoặc khóa API, giới hạn IP nguồn, nhật ký giao dịch."],srv:"Cụm API Gateway (bản triển khai cho tích hợp).",size:["Cụm API Gateway: 3 máy, 24 vCPU, 48 GB RAM (TKCT)."],port:["<code>8443</code> nhận lời gọi từ hệ thống ngoài","Gọi ra <code>443</code> tới ESB, LGSP, NDXP/NDOP"],src:"TKCT 14.12.2026: mục Phương án kết nối, tích hợp, chia sẻ dữ liệu (bảng luồng dữ liệu kết nối, danh sách API); "+T},
+u_cb:{z:"Internet",tech:"Trình duyệt",sw:"QL DNNVV, CSDL HTX",role:["Cán bộ Cục và cơ quan hỗ trợ xử lý hồ sơ qua Internet.","Đăng nhập bằng tài khoản Xác thực tập trung, bắt buộc 2FA."],size:["QL DNNVV: 114 cơ quan + 500 khác, 1.250 CCU đỉnh, 50 TPS (TKCT)."],notes:[["dk","Bắt buộc 2FA cho mọi tài khoản cán bộ. Khoá tài khoản sau số lần đăng nhập sai.","Cán bộ dùng QL DNNVV qua Internet theo phương án họp 10/12/2026. Mật khẩu một lớp không đủ cho ATTT cấp độ 4.",[C.bbkt]]],src:BB+"; TKCT, giả định tải"},
+api_kq:{z:"Vùng ứng dụng nghiệp vụ",tech:"Job chạy theo lịch (.NET worker)",sw:"QL DNNVV, CSDL HTX",role:["Job, không phải API (người dùng quyết định ngày 15/12/2026). Job chạy theo lịch, không nhận yêu cầu từ ngoài.","Đọc kết quả chưa gửi trong hàng đợi gửi kho, đóng gói kết quả chính thức và tệp kết quả.","Đẩy gói qua BSG tới Tiếp nhận dữ liệu ở vùng kho. Khi nhận xác nhận, đánh dấu bản ghi là đã gửi. Không có xác nhận thì lần sau gửi lại."],srv:"App Server - BE của QL DNNVV, pod trên Kubernetes.",port:["Không mở cổng nhận","Gọi ra cổng của thiết bị BSG"],notes:[["dk","Chỉ gửi kết quả đã hoàn tất thủ tục, có giá trị pháp lý. Không gửi hồ sơ đang xử lý.","Phạm vi dữ liệu vào kho theo phương án họp 10/12/2026.",[C.bb1c]],["dk","Gói có mã gói và tổng kiểm tra (checksum). Gửi lại một gói thì kho không ghi trùng.","Kho dùng mã gói để bỏ gói đã nhận."],["ch","Cục có chấp nhận vùng ứng dụng đẩy gói vào vùng kho qua BSG không?","Mô hình Gói 2 (tham khảo ngày 12/12/2026) để vùng kho mở phiên và lấy kết quả. Sơ đồ đổi sang job đẩy gói theo yêu cầu ngày 15/12/2026."]],src:BB+"; người dùng yêu cầu ngày 15/12/2026"},
+rcv:{z:"Vùng kho dữ liệu",tech:".NET worker",sw:"Kho dữ liệu",role:["Nhận gói do Job kết quả cho kho đẩy qua BSG.","Kiểm tra checksum, bỏ gói trùng theo mã gói.","Ghi kết quả vào Kho dữ liệu, lưu tệp kết quả, rồi gửi xác nhận qua BSG."],srv:"Chưa có trong TKCT. Cần bổ sung tài nguyên cho vùng kho.",port:["Chỉ nhận gói từ thiết bị BSG"],notes:[["dk","Vùng ứng dụng không đọc được dữ liệu trong vùng kho. Chỉ gói kết quả đi vào; xác nhận đi ra qua BSG.","Đáp ứng yêu cầu một chiều của phương án họp 10/12/2026."]],src:BB+"; "+C.g2bsg.s},
+kho_db:{z:"Vùng kho dữ liệu",tech:"CSDL (chưa chọn)",sw:"Kho dữ liệu",role:["Lưu kết quả hồ sơ có giá trị pháp lý.","Theo danh sách dữ liệu (sheet \u201cDs_ Dữ liệu\u201d), dữ liệu vào kho là kết quả của các thủ tục đã hoàn tất. Danh sách đang được rà soát.","Nguồn cho lớp Lakehouse và phân tích chuyên sâu ở giai đoạn sau."],srv:"Chưa có trong TKCT. Cần bổ sung tài nguyên cho vùng kho.",notes:[["rr","TKCT và DNNVV.xlsx chưa có tài nguyên cho kho dữ liệu.","Tính sizing kho khi rà soát dự toán (việc của KD7, Chi nhánh Hà Nội, Teca IT).",[C.bbkt]]],src:BB},
+kho_s3:{z:"Vùng kho dữ liệu",tech:"Object Storage",sw:"Kho dữ liệu",role:["Tệp kết quả kèm theo kết quả hồ sơ."],srv:"Chưa có trong TKCT. Cần bổ sung tài nguyên cho vùng kho.",src:BB},
+pt:{z:"Vùng kho dữ liệu",tech:"Chưa chọn",sw:"Giai đoạn sau",role:["Phân tích dữ liệu chuyên sâu.","Ứng dụng AI.","Cây sức khỏe doanh nghiệp.","Đọc lớp Gold của Lakehouse."],notes:[["dk","Không làm trong phạm vi hiện tại. Kho dữ liệu chỉ cần lưu đủ kết quả để giai đoạn sau dùng.","Biên bản xếp các việc này vào giai đoạn tiếp theo.",[C.bbmr]]],src:BB},
+lh:{z:"Vùng kho dữ liệu",tech:"Lakehouse (chưa chọn)",sw:"Giai đoạn sau",role:["Bronze: dữ liệu thô nhận từ kho.","Silver: dữ liệu đã làm sạch, chuẩn hóa.","Gold: dữ liệu sẵn sàng cho phân tích, AI."],notes:[["ch","Cục có dùng kiến trúc Lakehouse 3 lớp như Gói 2 không?","Mô hình Gói 2 có Data Lakehouse 3 lớp. Biên bản 10/12/2026 chỉ ghi kho dữ liệu và phân tích ở giai đoạn sau. Khối này chỉ để tham khảo."]],src:G2LBL},
+u_k:{z:"Mạng WAN",tech:"Trình duyệt, công cụ phân tích",sw:"Giai đoạn sau",role:["Cán bộ phân tích truy cập vùng kho qua mạng WAN, không qua Internet."],notes:[["ch","Cán bộ nào được truy cập vùng kho? Mạng WAN nào kết nối tới vùng kho?","Mô hình Gói 2 cho cán bộ vùng trong truy cập qua WAN. Biên bản 10/12/2026 chưa ghi điểm này."]],src:G2LBL},
+mon_k:{z:"Vùng kho dữ liệu",tech:"Thu số liệu, nhật ký",sw:"Vùng kho",role:["Giám sát, kiểm tra sức khỏe dịch vụ, nhật ký riêng cho vùng kho.","Vùng kho không gửi số liệu giám sát ra vùng ứng dụng. BSG chỉ cho gói kết quả đi vào và xác nhận đi ra."],srv:"Chưa có trong TKCT. Cần bổ sung tài nguyên cho vùng kho."},
+dr:{z:"Trung tâm dự phòng",tech:"Hạ tầng hiện có của Bộ Tài chính",sw:"5 phần mềm",role:["Chạy dự phòng khi hệ thống chính tại C12 dừng.","Quy mô dự kiến 30–70% năng lực hệ thống chính.","Sao chép: CSDL (Oracle Data Guard), Object Storage, cấu hình và bản cài đặt."],srv:"Hạ tầng hiện có của Bộ Tài chính. Phần thiếu do Cục thuê ngoài dự án.",size:["DATA2: Oracle Data Guard, failover, 96 vCPU, 128 GB RAM (DNNVV.xlsx, SizingSum)."],notes:[["dk","Thiết lập DR Site trước khi đưa hệ thống vào vận hành chính thức.","ATTT cấp độ 4 yêu cầu trung tâm dự phòng. C12 dự kiến đến năm 2028 mới có hạ tầng dự phòng tập trung.",[C.bbdr,C.bbdr2]],["ch","Hạ tầng hiện có của Bộ Tài chính đáp ứng được bao nhiêu? Phần thiếu cần thuê là gì?","Chi nhánh Hà Nội đang khảo sát. Kết quả quyết định sizing DR Site."]],src:BB+"; sizing DNNVV.xlsx"},
+ext:{z:"Ngoài hệ thống",tech:"ESB ĐKDN, LGSP Bộ Tài chính, NDXP/NDOP; VNeID, ký số đi kênh riêng",sw:"—",role:["Hệ thống ngoài đã biết: VNeID, hệ thống ĐKDN (qua ESB), dịch vụ ký số công vụ, LGSP Bộ Tài chính, NDXP/NDOP, CSDL quốc gia về dân cư, CSDL Bộ Tài chính. Sơ đồ ghi tên các hệ thống này trên khối.","ESB của hệ thống ĐKDN: hệ thống do Cục quản lý (đăng ký doanh nghiệp, đăng ký HTX, hệ thống khai thác và chia sẻ CSDL PTDN).","LGSP: hệ thống của Bộ Tài chính (giải quyết TTHC, CSDL thuế, hải quan).","NDXP/NDOP: hệ thống của bộ, ngành khác (CSDL dân cư, Cổng Dịch vụ công quốc gia, Trung tâm dữ liệu quốc gia C12).","VNeID: kết nối theo hướng dẫn của Bộ Công an, cho đăng nhập. Cá nhân đăng nhập bằng VNeID; chưa có tài khoản thì hệ thống tạo mới.","CSDL Bộ Tài chính: tra doanh nghiệp có người đại diện là người đăng nhập, để liên kết vào tài khoản (người dùng yêu cầu ngày 15/12/2026).","Dịch vụ chứng thực chữ ký số chuyên dùng công vụ: QL DNNVV gọi API ký số, kiểm tra chữ ký.","Dịch vụ gửi tin: FCM (Google), APNs (Apple), máy chủ email, cổng SMS. Consumer thông báo gọi các dịch vụ này.","Sẵn sàng kết nối, ngoài phạm vi Dự án: kho dữ liệu dùng chung Bộ Tài chính, danh mục điện tử dùng chung, CSDL tổng hợp quốc gia, CSDL dân cư.","Kiểm tra thông tin công dân (quy trình CTTDN_05, khi quản trị cấp tài khoản): phần mềm gọi LGSP Bộ Tài chính. Bộ Tài chính kết nối CSDL quốc gia về dân cư qua NDXP/NDOP (người dùng xác nhận 15/12/2026).","Bảng luồng dữ liệu kết nối của TKCT 14.12 chưa có dòng cho kết nối này."],port:["<code>443</code> HTTPS"],src:"TKCT 14.12.2026: mục Phương án kết nối, tích hợp, chia sẻ dữ liệu, bảng luồng dữ liệu kết nối (11 dòng) và hình sơ đồ kết nối"}
+};
+
+const SYM={
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6 6.5h.01M8.5 6.5h.01"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+cube:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/>',
+gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+gw:'<path d="M3 9h18M17 5l4 4-4 4M21 15H3M7 11l-4 4 4 4"/>',
+shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+pulse:'<path d="M2 12h5l2-5 4 10 2-5h7"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>',
+search:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
+mq:'<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M7 7v10M12 7v10M17 7v10"/>',
+doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>',
+cloud:'<path d="M7 19h10a4 4 0 000-8 6 6 0 00-11.5 1.5A3.5 3.5 0 007 19z"/>',
+key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h10M18 12v4M21 12v3"/>',
+bell:'<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>',
+file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
+form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
+folder:'<path d="M3 6h7l2 2h9v11H3z"/>',
+news:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M6 8h12M6 12h6M6 16h6"/><rect x="14" y="11" width="4" height="5"/>',
+flow:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7 8l4 8M17 8l-4 8"/>',
+report:'<path d="M6 3h12v18H6z"/><path d="M9 17v-4M12 17v-7M15 17v-2"/>',
+diode:'<path d="M2 12h5M17 12h5"/><path d="M7 6l10 6-10 6z"/><path d="M17 6v12"/>',
+tree:'<rect x="9" y="3" width="6" height="4"/><rect x="3" y="16" width="6" height="4"/><rect x="15" y="16" width="6" height="4"/><path d="M12 7v4H6v5M12 11h6v5"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V4H3v13h5"/>',
+bucket:'<path d="M4 6h16l-2 14H6z"/><ellipse cx="12" cy="6" rx="8" ry="2"/>'
+};
+const ICON={esrch:"search",job_bc:"gear",kk:"web",u_cms:"user",u_web:"user",u_mob:"user",u_cb:"user",waf:"shield",cms:"web",cong:"web",app:"phone",qlweb:"web",gw_pub:"gw",gw_cb:"gw",gw_tich:"gw",mon:"chart",jlog:"gear",elk:"doc",search:"search",nd:"news",sso:"key",cfg:"lock",mq:"mq",ctb:"gear",sl:"gear",ef:"form",hs:"folder",bcc:"report",tep:"file",tb:"bell",redis:"bolt",db:null,s3:"bucket",job_o:"gear",luong:"flow",bc:"report",xl:"cube",api_kq:"cube",bgv:"web",diode:"diode",ext:"cloud",pt:"chart",u_k:"user",lh:"folder",rcv:"gear",mon_k:"pulse",kho_db:null,kho_s3:"bucket",dr:"copy"};
+const CYL=new Set(["esrch","redis","db","s3","kho_db","kho_s3","lh"]);
+const ic=(n,x,y,sz)=>n?`<svg class="ic" x="${x}" y="${y}" width="${sz}" height="${sz}" viewBox="0 0 24 24">${SYM[n]}</svg>`:"";
+const svg=document.getElementById("dg");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let h='<defs>'+[["ah","var(--ink)"],["ahh","var(--hi)"],["aho","var(--or)"],["ahy","var(--yl)"]].map(([i,c])=>`<marker id="${i}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:${c}"/></marker>`).join("")+'</defs>';
+h+='<rect class="zo" x="10" y="44" width="1472" height="1152" rx="14"/><text class="zl" x="26" y="70">Vùng ứng dụng nghiệp vụ · Internet, DMZ</text>';
+h+='<rect class="zi" x="10" y="1320" width="1472" height="220" rx="14"/><text class="zl" x="26" y="1342">Vùng kho dữ liệu · bảo mật cao, ATTT cấp độ 4</text>';
+h+='<rect class="tier" x="22" y="144" width="1441.1" height="138" rx="10"/><text class="tl" x="1457.1" y="154" text-anchor="end">FE</text>';
+h+='<rect class="tier" x="22" y="310" width="1441.1" height="870" rx="10"/><text class="tl" x="1457.1" y="321" text-anchor="end">BE</text>';
+h+='<rect class="kv" x="30" y="380" width="1104" height="510" rx="10"/><text class="kl" x="40" y="396">Dịch vụ ứng dụng</text>';
+h+='<rect class="kv" x="1156" y="380" width="296" height="600" rx="10"/><text class="kl" x="1166" y="396">Công nghệ nền tảng · sản phẩm bên ngoài</text>';
+h+='<rect class="kv" x="30" y="1054" width="1422" height="116" rx="10"/><text class="kl" x="40" y="1070">Lưu trữ dữ liệu</text>';
+h+='<rect class="grp" x="38" y="406" width="1088" height="92" rx="8"/><text class="gl" x="48" y="420">Dịch vụ dùng chung</text>';
+h+='<rect class="grp" x="38" y="524" width="1088" height="92" rx="8"/><text class="gl" x="48" y="538">Dịch vụ Cổng TTĐT</text>';
+h+='<rect class="grp" x="38" y="642" width="780" height="90" rx="8"/><text class="gl" x="48" y="656">Dịch vụ xử lý hồ sơ · QL DNNVV, CSDL HTX</text>';
+h+='<rect class="grp" x="38" y="798" width="1088" height="80" rx="8"/><text class="gl" x="48" y="812">Job, consumer</text>';
+h+='<g class="edge deco"><path d="M413,354 L413,378" marker-end="url(#ah)"/></g><g class="edge deco"><path d="M962,354 L962,378" marker-end="url(#ah)"/></g><g class="edge deco"><path d="M1290,354 L1290,378" marker-end="url(#ah)"/></g>';
+h+='<g id="edges">'+E.map(e=>{
+  const d="M"+e.p.map(p=>p.join(",")).join(" L");
+  const lab="";
+  return `<g class="edge${e.k?" "+e.k:""}${e.always?" always":""}${e.hid?" hid":""}${OVS.has(e.id)?" ovs":""}" data-e="${e.id}"><path d="${d}" marker-end="url(#${e.k==="o"?"aho":"ah"})"/>${lab}</g>`}).join("")+'</g>';
+const TECH={};
+h+='<g id="blocks">'+B.map(([id])=>{
+  const b=BK[id];let s=`<g class="blk ${b.cls}" data-b="${id}" tabindex="0" role="button" aria-label="${esc(b.t)}">`;
+  const pill=b.cls==="u",cyl=CYL.has(id),icn=ICON[id];
+  let top=b.y;
+  if(cyl){const ry=Math.min(10,b.h/7),x=b.x,y=b.y,w=b.w,hh=b.h;
+    s+=`<path class="r" d="M${x},${y+ry} A${w/2},${ry} 0 0 1 ${x+w},${y+ry} V${y+hh-ry} A${w/2},${ry} 0 0 1 ${x},${y+hh-ry} Z"/><path class="cyl-top" d="M${x},${y+ry} A${w/2},${ry} 0 0 0 ${x+w},${y+ry}"/>`;top=b.y+ry*1.4}
+  else s+=`<rect class="r" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${pill?13:8}"/>`;
+  if(cyl){const tx=b.x+(icn?30:14),fit=!b.sub.length||(b.t.length*7.4+b.sub.join(" · ").length*6+(icn?44:28))<b.w;
+    if(fit){const my=b.y+b.h/2+6;s+=ic(icn,b.x+10,my-12,15);
+      s+=`<text x="${tx}" y="${my}"><tspan class="t">${esc(b.t)}</tspan>${b.sub.length?`<tspan class="st" dx="8">${esc(b.sub.join(" · "))}</tspan>`:""}</text>`}
+    else{let yy=b.y+b.h/2+6-7*b.sub.length;s+=ic(icn,b.x+10,yy-12,15);s+=`<text class="t" x="${tx}" y="${yy}">${esc(b.t)}</text>`;
+      for(const l of b.sub){yy+=14;s+=`<text class="st" x="${tx}" y="${yy}">${esc(l)}</text>`}}}
+  else if(!b.sub.length&&!b.ch.length){const tw=b.t.length*(pill?6.4:b.cls==="g"?7.2:b.cls==="m"?7.0:6.6);const cx=b.x+b.w/2+(icn?9:0);
+    s+=ic(icn,cx-tw/2-20,b.y+b.h/2-8,15);
+    s+=`<text class="${pill?"ut":"t"}" x="${cx}" y="${b.y+b.h/2+4.5}" text-anchor="middle">${esc(b.t)}</text>`}
+  else{const tx=b.x+(icn?30:10);s+=ic(icn,b.x+9,top+5,16);s+=`<text class="t" x="${tx}" y="${top+18}">${esc(b.t)}</text>`;let yy=top+33;
+    for(const l of b.sub){s+=`<text class="st" x="${tx}" y="${yy}">${esc(l)}</text>`;yy+=14}
+    let cx=b.x+10,cy=yy-2;const all=b.ch.map(c=>[c,0]).concat(b.ach.map(c=>[c,1]));
+    for(const[c,a]of all){const cw=14+c.length*5.8;if(cx+cw>b.x+b.w-8){cx=b.x+10;cy+=22}
+      s+=`<rect class="${a?"ca":"c"}" x="${cx.toFixed(0)}" y="${cy}" width="${cw.toFixed(0)}" height="18" rx="9"/><text class="ct" x="${(cx+7).toFixed(0)}" y="${cy+13}"${a?' style="font-weight:600"':""}>${esc(c)}</text>`;cx+=cw+5}}
+  if(TECH[id]){const tw=TECH[id].length*5.3+12,tx=b.x+b.w-tw-10;s+=`<g class="tg"><rect x="${tx.toFixed(0)}" y="${b.y-7}" width="${tw.toFixed(0)}" height="14" rx="7"/><text x="${(tx+tw/2).toFixed(0)}" y="${b.y+3.5}" text-anchor="middle">${esc(TECH[id])}</text></g>`}
+  return s+"</g>"}).join("")+'</g>';
+h+='<g id="ovl"><defs><marker id="aov" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--ink)"/></marker></defs><path class="ova" d="M413,354 L413,378" marker-end="url(#aov)"/><text class="ovt" x="421" y="371">yêu cầu đã kiểm tra token, quyền</text><path class="ova" d="M962,354 L962,378" marker-end="url(#aov)"/><text class="ovt" x="970" y="371">yêu cầu đã kiểm tra token 2FA, quyền</text><path class="ova" d="M1134,518 L1156,518" marker-end="url(#aov)"/><text class="ovt" x="1162" y="522">phiên, bộ đếm, đệm, chỉ mục</text><path class="ova" d="M1134,780 L1156,780" marker-end="url(#aov)" marker-start="url(#aov)"/><text class="ovt" x="1162" y="784">tin thông báo, bản ghi nhật ký</text><path class="ova" d="M560,890 L560,1054" marker-end="url(#aov)" marker-start="url(#aov)"/><text class="ovt" x="568" y="976">hồ sơ (path JSON), bước, kết quả, tài khoản, cấu hình, tệp</text><path class="ova" d="M1110,890 L1110,1010 L1440,1010 L1440,1204" marker-end="url(#aov)"/><text class="ovt" x="1176" y="1003">yêu cầu và kết quả tra cứu: ĐKDN, công dân, HTX</text><path class="ova" d="M1080,890 L1080,1030 L1200,1030 L1200,1214" marker-end="url(#aov)"/><text class="ovt" x="1208" y="1110">gói kết quả chính thức, mã gói, checksum</text><path class="ova" d="M1159,1254 L1159,1320" marker-end="url(#aov)"/><text class="ovt" x="1151" y="1276" text-anchor="end">gói một chiều; xác nhận</text></g>';
+h+='<g id="stepn"></g><text id="meas" class="lbt" x="-999" y="-999"></text>';
+svg.innerHTML=h;
+function fixChips(){svg.querySelectorAll(".blk").forEach(g=>{const b=BK[g.dataset.b];const R=[...g.querySelectorAll("rect.c,rect.ca")],T=[...g.querySelectorAll("text.ct")];if(!R.length)return;
+  let cx=b.x+10,cy=+R[0].getAttribute("y");R.forEach((r,k)=>{const w=T[k].getComputedTextLength()+14;if(cx+w>b.x+b.w-8&&cx>b.x+10){cx=b.x+10;cy+=22}
+    r.setAttribute("x",cx.toFixed(0));r.setAttribute("y",cy);r.setAttribute("width",w.toFixed(0));T[k].setAttribute("x",(cx+7).toFixed(0));T[k].setAttribute("y",cy+13);cx+=w+5;
+    if(cy+18>b.y+b.h-2)(window.__chipov=window.__chipov||[]).push(b.id)})})}
+fixChips();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fixChips();apply()});
+
+let selB=null,selF=null;
+const panel=document.getElementById("panel");
+function stepNo(f){let c=0;return f.s.map(x=>{if(x[3]){c=parseInt(x[3]);return x[3]}return String(++c)})}
+function lbls(items){const G=document.getElementById("stepn"),M=document.getElementById("meas");G.innerHTML="";const used=[];
+  const tl=t=>{M.textContent=t;return M.getComputedTextLength()};
+  const hitB=r=>B.some(b=>r.x<b[1]+b[3]&&r.x+r.w>b[1]&&r.y<b[2]+b[4]&&r.y+r.h>b[2]);
+  const hitU=r=>used.some(u=>r.x<u.x+u.w+3&&r.x+r.w+3>u.x&&r.y<u.y+u.h+2&&r.y+r.h+2>u.y);
+  const FR=[.5,.4,.6,.3,.7,.2,.8,.12,.88,.05,.95];
+  for(const it of items){const pa=svg.querySelector(`.edge[data-e="${it.id}"] path`);if(!pa)continue;
+    const Lt=pa.getTotalLength(),bw=it.n?Math.max(17,tl(it.n)*0.95+9):0,tw=it.t?tl(it.t)+10:0,gap=bw&&tw?3:0,w=bw+gap+tw;
+    const box=(q,dx=0,dy=0)=>({x:q.x-(bw?bw/2:w/2)+dx,y:q.y-8.5+dy,w,h:17,q,o:dx||dy});let r=null;
+    const ok=c=>c.x>2&&c.x+c.w<1490&&!hitB(c)&&!hitU(c);
+    const OFF=[[w/2+8,0],[-(w/2+8),0],[0,-22],[0,22],[w/2+8,-22],[-(w/2+8),-22],[w/2+8,22],[-(w/2+8),22],[0,-44],[0,44]];
+    for(const f of FR){const c=box(pa.getPointAtLength(Lt*f));if(ok(c)){r=c;break}}
+    if(!r)outer:for(const[dx,dy]of OFF)for(const f of FR){const c=box(pa.getPointAtLength(Lt*f),dx,dy);if(ok(c)){r=c;break outer}}
+    if(!r){window.__lw=(window.__lw||[]);window.__lw.push(it.id);for(const f of FR){const c=box(pa.getPointAtLength(Lt*f));if(!hitU(c)){r=c;break}}}
+    if(!r)r=box(pa.getPointAtLength(Lt*.5));used.push(r);let h="";
+    if(r.o){const cx=Math.max(r.x,Math.min(r.q.x,r.x+r.w)),cy=r.q.y<r.y?r.y:r.q.y>r.y+17?r.y+17:r.y+8.5;h+=`<line class="ld" x1="${r.q.x}" y1="${r.q.y}" x2="${cx}" y2="${cy}"/>`}
+    if(bw)h+=`<g class="sn"><rect x="${r.x}" y="${r.y}" width="${bw}" height="17" rx="8.5"/><text x="${r.x+bw/2}" y="${r.y+12.2}" text-anchor="middle">${esc(it.n)}</text></g>`;
+    if(tw)h+=`<g class="lb"><rect x="${r.x+bw+gap}" y="${r.y}" width="${tw}" height="17" rx="4"/><text class="lbt" x="${r.x+bw+gap+5}" y="${r.y+12.2}">${esc(it.t)}</text></g>`;
+    G.insertAdjacentHTML("beforeend",h)}}
+const PASS=new Set(["waf","gw_pub","gw_cb","gw_tich","diode"]);
+const kindOf=(id,f)=>{if(f){const st=f.s.find(x=>x[0]===id);if(st&&st[4])return st[4]}return EK[id].k==="pull"?"pull":"push"};
+function callsOf(b){const out=[],inn=[],seen=new Set(),fs=flowsOf(b);
+  const add=(arr,e,via)=>{if(seen.has(e.id))return;seen.add(e.id);arr.push({e,via})};
+  const fwd=(e,via)=>{for(const f of fs){const st=f.s.map(x=>EK[x[0]]);if(!st.includes(e))continue;
+      st.forEach(y=>{if(y.f===e.t&&!seen.has(y.id)){add(out,y,via.concat(e.t));if(PASS.has(y.t))fwd(y,via.concat(e.t))}})}
+    if(e.t==="gw_cb"&&(b==="cms"||b==="qlweb"))E.forEach(y=>{if(y.f==="gw_cb"&&y.id.startsWith(b==="cms"?"ga_":"gn_"))add(out,y,via.concat("gw_cb"))})};
+  const bwd=(e,via)=>{for(const f of fs){const st=f.s.map(x=>EK[x[0]]);if(!st.includes(e))continue;
+      st.forEach(y=>{if(y.t===e.f&&!seen.has(y.id)){add(inn,y,via.concat(e.f));if(PASS.has(y.f))bwd(y,via.concat(e.f))}})}};
+  const pb=PASS.has(b);
+  for(const e of E)if(e.f===b||(e.via||[]).includes(b)){add(out,e,[]);if(!pb&&PASS.has(e.t))fwd(e,[])}
+  for(const e of E)if(e.t===b){add(inn,e,[]);if(!pb&&PASS.has(e.f))bwd(e,[])}
+  return {out,inn}}
+function apply(){
+  let act=null;
+  if(selF)act=new Set(FK[selF].s.map(x=>x[0]));
+  else if(selB){const c=callsOf(selB);act=new Set([...c.out,...c.inn].map(x=>x.e.id))}
+  const actB=new Set();
+  if(act){for(const id of act){const e=EK[id];actB.add(e.f);actB.add(e.t);(e.via||[]).forEach(v=>actB.add(v))}}
+  if(selB)actB.add(selB);
+  const any=!!act||!!selB;
+  const FS=selF?FK[selF]:null;
+  svg.querySelectorAll(".edge").forEach(g=>{const id=g.dataset.e,on=!!act&&act.has(id),pl=on&&kindOf(id,FS)==="pull";g.classList.toggle("on",on);g.classList.toggle("pl",pl);g.classList.toggle("off",any&&!on);
+    g.querySelector("path").setAttribute("marker-end",`url(#${on?(pl?"ahy":"ahh"):"ah"})`)});
+  svg.querySelectorAll(".blk").forEach(g=>{const id=g.dataset.b;g.classList.toggle("sel",id===selB);g.classList.toggle("dim",any&&!actB.has(id))});
+  svg.classList.toggle("ov",!any);
+  let items=[];
+  if(selF){const m={},NO=stepNo(FK[selF]);FK[selF].s.forEach(([id,,d],k)=>{const o=m[id]=m[id]||{n:[],t:[]};o.n.push(NO[k]);const v=d||EK[id].l;if(v&&!o.t.includes(v))o.t.push(v)});
+    items=Object.entries(m).map(([id,o])=>({id,n:o.n.join(", "),t:o.t.join(" / ")}))}
+  else if(selB){const c=callsOf(selB);items=[...c.out,...c.inn].filter(x=>x.e.l).map(x=>({id:x.e.id,t:x.e.l}))}
+  else if(act)items=[...act].filter(id=>EK[id].l).map(id=>({id,t:EK[id].l}));
+  else items=OVL_LBL.map(id=>({id,t:EK[id].l}));
+  lbls(items);
+}
+const NK={dk:["Điều kiện","Lý do"],rr:["Rủi ro","Cách giảm"],ch:["Câu hỏi cho Cục","Vì sao hỏi"]};
+const flowBtns=fs=>`<div class="fl">${fs.map(f=>`<button data-f="${f.id}" class="${selF===f.id?"on":""}">${esc(f.t)}<small>${esc(f.d)}</small></button>`).join("")}</div>`;
+const nm=id=>BK[id].t.split(" · ")[0];
+const stepsHtml=f=>{const NO=stepNo(f);return `<ol class="steps">${f.s.map(([e,t,d],k)=>{const x=EK[e];const kd=kindOf(e,f);return `<li data-b="${x.t}"><span class="sno">${NO[k]}</span><span class="kd ${kd==="pull"?"pl":""}">${kd==="pull"?"lấy":"đẩy"}</span><b>${esc(nm(x.f))} → ${esc(nm(x.t))}.</b> ${esc(t)}${(d||x.l)?`<span class="dt">Dữ liệu: ${esc(d||x.l)}</span>`:""}</li>`}).join("")}</ol>`};
+function overview(){
+  return `<h2>Kiến trúc theo phương án họp 10/12/2026: một vùng ứng dụng nghiệp vụ, kho dữ liệu sau Data Diode/BSG</h2>
+  <p>Cổng TTĐT, CMS, App và QL DNNVV nằm chung vùng ứng dụng nghiệp vụ. Cán bộ xử lý hồ sơ qua Internet, đăng nhập 2FA. Job parser chuyển hồ sơ giữa Cổng và hệ thống xử lý bằng API trong cùng vùng. Khi thủ tục hoàn tất, Job kết quả cho kho đẩy kết quả chính thức qua BSG vào vùng kho. Dữ liệu chỉ đi vào kho; xác nhận trả về qua BSG. DR Site đặt trên hạ tầng hiện có của Bộ Tài chính.</p>
+  <div class="kpi"><div><b>1</b>vùng ứng dụng nghiệp vụ</div><div><b>Job đẩy kết quả</b>qua BSG</div><div><b>2 + 1</b>API Gateway: người dùng, cán bộ, tích hợp</div><div><b>30–70%</b>năng lực DR Site</div></div>
+  <h3>Luồng dữ liệu</h3>${flowBtns(F)}
+  <h3>Năm phần mềm dùng các khối</h3>
+  <ul><li><b>Cổng TTDN, Cổng HTX:</b> Cổng TTĐT, CMS, Nội dung, Eform, Hồ sơ. Cùng mã, khác cấu hình.</li><li><b>Mobile:</b> App React Native mở Cổng TTĐT.</li><li><b>QL DNNVV, CSDL HTX:</b> QL DNNVV web, Xử lý hồ sơ, Luồng, Báo cáo, Job kết quả cho kho. Cùng mã, khác cấu hình.</li><li><b>Dùng chung:</b> Xác thực tập trung, Phân hệ cấu hình, mã hóa, Eform, Tệp, Thông báo tập trung, các API Gateway, giám sát, nhật ký, Job sao lưu.</li></ul>
+  <h3>Câu hỏi mở cho Cục</h3>
+  <ul><li>Cục chọn BSG (có xác nhận gói) hay Data Diode (một chiều, không xác nhận)? C12 có cấp được thiết bị không? <button class="lk" data-go="diode">Data Diode / BSG</button></li><li>Kho có dùng Lakehouse 3 lớp như Gói 2 không? Cán bộ nào truy cập vùng kho qua WAN? <button class="lk" data-go="lh">Lớp Lakehouse</button></li><li>Hạ tầng hiện có của Bộ Tài chính đáp ứng DR Site đến mức nào? <button class="lk" data-go="dr">DR Site</button></li><li>Tài nguyên cho vùng kho dữ liệu chưa có trong TKCT. <button class="lk" data-go="kho_db">Kho dữ liệu</button></li><li>Cổng mới có cần các mục ngoài UC đang có trên business.gov.vn? <button class="lk" data-go="bgv">business.gov.vn</button></li><li>YCKT cấm ứng dụng lai (WebView). <button class="lk" data-go="app">App Mobile</button></li></ul>
+  <p class="leg" style="margin-top:14px">Nguồn phương án: Biên bản tóm tắt cuộc họp 10/12/2026. Lớp Lakehouse, cán bộ qua WAN: tham khảo mô hình triển khai Gói 2. Port là dự kiến. Số cổng của sản phẩm bên thứ ba đổi theo sản phẩm được chọn.</p>`;
+}
+function blockView(id){
+  const b=BK[id],i=I[id]||{},fs=flowsOf(id);
+  let s=`<button class="back" data-go="">← Tổng quan</button><h2>${esc(nm(id))}</h2>
+  <div class="meta"><span class="tag">${esc(i.z||"")}</span><span class="tag">${esc(i.tech||"")}</span></div>`;
+  if(i.sw)s+=`<h3>Phần mềm dùng khối</h3><p>${esc(i.sw)}</p>`;
+  if(i.role)s+=`<h3>Trách nhiệm</h3><ul>${i.role.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`;
+  if(i.srv||i.size||i.port){s+=`<h3>Triển khai</h3><table class="dep">`;
+    if(i.srv)s+=`<tr><th>Máy chủ (đề xuất)</th><td>${esc(i.srv)}</td></tr>`;
+    if(i.size)s+=`<tr><th>Sizing theo tài liệu</th><td><ul>${i.size.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></td></tr>`;
+    if(i.port)s+=`<tr><th>Port dự kiến</th><td><ul>${i.port.map(x=>`<li>${x}</li>`).join("")}</ul></td></tr>`;
+    s+=`</table>`}
+  if(i.notes)s+=`<h3>Điều kiện, rủi ro, câu hỏi</h3><p class="leg">Điều kiện: việc nhóm phải làm để kiến trúc chạy đúng. Rủi ro: điểm có thể gây lỗi hoặc không nghiệm thu được. Câu hỏi: điểm Cục phải quyết định.</p>${i.notes.map(([k,t,w,c])=>`<div class="note ${k}"><span class="nk">${NK[k][0]}</span> ${esc(t)}${w?`<div class="nw"><b>${NK[k][1]}:</b> ${esc(w)}</div>`:""}${(c||[]).map(x=>`<blockquote class="cite">“${esc(x.q)}”<cite>${esc(x.s)}${x.u?` · <a class="lk" href="${esc(x.u)}" target="_blank" rel="noopener">mở nguồn</a>`:""}</cite></blockquote>`).join("")}</div>`).join("")}`;
+  {const c=callsOf(id),li=(x,end)=>`<li><span class="kd ${kindOf(x.e.id)==="pull"?"pl":""}">${kindOf(x.e.id)==="pull"?"lấy":"đẩy"}</span><b>${esc(nm(x.e[end]))}</b>${x.via.length?` <small>(qua ${x.via.map(v=>esc(nm(v))).join(", ")})</small>`:""}${x.e.l?`: ${esc(x.e.l)}`:""}</li>`;
+    const o=c.out.filter(x=>!PASS.has(x.e.t)||PASS.has(id)||x.via.length===0),n=c.inn.filter(x=>!PASS.has(x.e.f)||PASS.has(id)||x.via.length===0);
+    if(o.length)s+=`<h3>Khối này gọi tới (${o.length})</h3><ul class="calls">${o.map(x=>li(x,"t")).join("")}</ul>`;
+    if(n.length)s+=`<h3>Khối gọi tới khối này (${n.length})</h3><ul class="calls">${n.map(x=>li(x,"f")).join("")}</ul>`}
+  if(fs.length)s+=`<h3>Luồng dữ liệu qua khối (${fs.length})</h3>`+flowBtns(fs);
+  if(selF&&fs.some(f=>f.id===selF))s+=`<h3>Các bước của luồng “${esc(FK[selF].t)}”</h3>`+stepsHtml(FK[selF]);
+  if(i.link)s+=`<h3>Liên kết</h3><a class="lk" href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.link)}</a>`;
+  if(i.src)s+=`<h3>Nguồn</h3><p style="font-size:14px">${esc(i.src)}</p>`;
+  return s;
+}
+function flowView(){const f=FK[selF];return `<button class="back" data-go="">← Tổng quan</button><h2>${esc(f.t)}</h2><p>${esc(f.d)}</p><h3>Các bước</h3>${stepsHtml(f)}<h3>Luồng khác</h3>${flowBtns(F.filter(x=>x.id!==f.id))}`}
+function draw(){panel.innerHTML=selB?blockView(selB):selF?flowView():overview();apply()}
+function pick(id){if(selB===id){selB=null;selF=null}else{selB=id;selF=null}draw()}
+svg.addEventListener("click",e=>{const g=e.target.closest(".blk");if(g){g.blur();pick(g.dataset.b)}});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".blk");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(g.dataset.b)}});
+panel.addEventListener("click",e=>{
+  const fb=e.target.closest("button[data-f]");if(fb){selF=selF===fb.dataset.f?null:fb.dataset.f;draw();return}
+  const go=e.target.closest("[data-go]");if(go){selB=go.dataset.go||null;selF=null;draw();return}
+  const li=e.target.closest(".steps li");if(li){selB=li.dataset.b;draw()}
+});
+document.getElementById("reset").onclick=()=>{selB=null;selF=null;draw()};
+draw();
+}
+</script>
+</body>
+</html>
