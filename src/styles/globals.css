@@ -36,11 +36,21 @@ body::before {
   z-index: 1000;
 }
 
-/* App (Capacitor): bỏ footer ở mọi khổ (user 15/12), kể cả máy tính bảng rộng hơn 860px.
-   Lớp .is-native-app do NativeAppBridge gắn lên <html> sau khi chạy, nên web không bị ảnh hưởng.
+/* Trong WebView của app React Native (mobile/): app đã có thanh tiêu đề và tab đáy native, nên ẩn
+   toàn bộ khung web (header, menu, thanh tiêu đề trang con, tab đáy, footer), chỉ giữ nội dung.
+   Lớp .in-app do app gắn lên <html> trước khi trang vẽ (không nháy khung web), web thường không có.
+   !important: các khối @media phía dưới đặt display cho những phần này.
    Đặt đầu file: cuối file đang có khối CSS hở ngoặc (sau lần gộp canh/dev), rule đặt sau đó bị lồng sai, không chạy. */
-.is-native-app .site-footer {
-  display: none;
+.in-app .site-header,
+.in-app .mobile-appbar,
+.in-app .mobile-tabbar,
+.in-app .site-footer {
+  display: none !important;
+}
+
+/* Không còn tab đáy web nên bỏ khoảng chừa cho nó; WebView nằm trong vùng an toàn của app. */
+.in-app body {
+  padding-bottom: env(safe-area-inset-bottom) !important;
 }
 
 /* Điện thoại: điều hướng bằng tab đáy, footer web dài không cần. Máy tính trên web giữ footer.

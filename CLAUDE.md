@@ -2,6 +2,47 @@
 
 # Quy ước bắt buộc
 
+## Cấu trúc repo: 2 project, 1 repo
+Repo chứa **2 project build riêng**, liên hệ với nhau qua URL và tin nhắn, KHÔNG import code của nhau:
+
+```
+BASE/
+├── src/, public/, package.json ...   ← (1) WEB: Cổng TTĐT tin tức, Next.js (SSR). Toàn bộ quy ước bên dưới áp cho phần này.
+│   ├── core/constants/app-bridge.ts        hợp đồng web ↔ app (class in-app, NATIVE_ROUTES, kiểu tin nhắn)
+│   ├── core/utils/helpers/platform.ts      isInApp(), postToApp(): nơi DUY NHẤT web biết mình đang trong app
+│   ├── shared/providers/AppBridge.tsx      chỉ chạy trong WebView: chặn link sang màn native, báo app đổi trang
+│   └── styles/globals.css (đầu file)       .in-app ...: ẩn header / tab đáy / footer của web khi nằm trong app
+├── mobile/                           ← (2) APP: React Native (Expo SDK 58, Expo Router, gluestack-ui v5 + NativeWind v5).
+│   │                                       package.json, tsconfig, CLAUDE.md riêng. Cấu trúc src/ CHIA GIỐNG WEB:
+│   ├── src/app/                            route mỏng: (tabs)/index, tin-tuc, ho-tro = WebView · thu-tuc, them = native
+│   ├── src/config/env.ts                   WEB_URL (đọc EXPO_PUBLIC_WEB_URL), giống config/env.ts của web
+│   ├── src/core/constants/app-bridge.ts    BẢN CHÉP hợp đồng (khớp src/core/constants/app-bridge.ts của web)
+│   ├── src/core/{services,types,utils}/    dữ liệu, kiểu, hàm thuần (vd slugify.ts chép từ web)
+│   ├── src/shared/components/ui/           gluestack + App* (AppButton, AppSearch, AppSelect...) cùng tên với web
+│   ├── src/shared/components/webview/      PortalWebView: WebView mở trang web
+│   ├── src/layouts/header/AppHeader.tsx    header navy chung
+│   ├── src/features/<tinh-nang>/           màn theo tính năng, cùng tên thư mục với web (vd thu-tuc-hanh-chinh)
+│   ├── src/styles/                         global.css (token NativeWind) + theme.ts, màu khớp --brand-* của web
+│   ├── .env                                dev: http://localhost:3000 (commit; Android emulator tự đổi sang 10.0.2.2)
+│   ├── .env.production                     phát hành: domain https của web (commit; đang tạm https://example.com)
+│   └── .env.local                          (không commit) ghi đè trên máy mình, vd IP LAN khi chạy điện thoại thật
+└── docs/mobile-app.md                ← chi tiết kiến trúc app, cách chạy, bảng khác biệt web/app
+```
+
+**Mối liên hệ web ↔ app** (theo sơ đồ kiến trúc, người dùng chốt 15/12/2026: App Mobile là React Native,
+WebView CHỈ mở 3 màn của Cổng TTĐT tin tức):
+- App KHÔNG chứa code Next.js. 3 màn **Trang chủ `/`, Tin tức `/tin-tuc`, Doanh nghiệp `/ho-tro-doanh-nghiep`**
+  (chuyển hướng sang Hồ sơ doanh nghiệp) là WebView mở **web đang chạy** (dev: `npm run dev` ở gốc; phát hành: domain
+  thật). Giao diện điện thoại của 3 màn này do WEB làm responsive theo Figma; KHÔNG làm lại bằng native. Sửa ở `src/`
+  là app đổi theo, không phải sửa / nộp lại app. Web tắt thì 3 màn đó báo "Không kết nối được".
+- Phần còn lại (Thủ tục hành chính / kê khai eform, nộp hồ sơ, Hồ sơ của tôi, Tài khoản / đăng nhập SSO, Thông báo,
+  Eform Renderer RN, push FCM/APNs) làm **native trong `mobile/`**, gọi API qua API Gateway người dùng.
+- App → web: trước khi trang tải, app gắn class `in-app` lên `<html>` (web ẩn khung của nó, app có tab đáy và thanh tiêu đề
+  native) và thêm `CongDNNVVApp` vào user agent.
+- Web → app: `postToApp()` gửi `navigate` (bấm link tới path trong `NATIVE_ROUTES` → app mở màn native),
+  `openExternal` (link ra ngoài domain → trình duyệt hệ thống), `route` (đổi trang → app đặt tiêu đề, hiện nút ‹).
+- Web vẫn chạy bình thường ngoài app: mọi thứ trên chỉ có hiệu lực khi có class `in-app` / `window.ReactNativeWebView`.
+
 ## Render
 - Page và layout mặc định là **Server Component**. KHÔNG đặt `'use client'` cho page/layout.
 - antd chỉ dùng qua `src/shared/components/ui/`:
@@ -66,17 +107,22 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật `docs/file-map.md` 
 - Mỗi commit một việc; không gộp sửa lỗi với refactor không liên quan.
 - Trước khi commit: `npm run lint` và `npm run build` phải qua.
 
-## Mobile app (Capacitor)
-ĐỌC `docs/mobile-app.md` trước khi sửa bất cứ thứ gì liên quan đến app hoặc thêm màn hình mới.
-- App iOS/Android dùng lại giao diện web: WebView mở web đã deploy (`server.url`), không export tĩnh.
-  Mọi trang phải chạy tốt ở khổ điện thoại (375px) vì app hiển thị chính trang đó.
-- Không dựa vào hover hay kéo thả cho thao tác chính: trong app không có chuột, kéo thả HTML5 không chạy trên cảm ứng.
-- Phân biệt app/web chỉ qua `core/utils/helpers/platform.ts`; giao diện khác trong app dùng CSS `.is-native-app`
-  (không rẽ nhánh lúc render, tránh lệch hydrate). Tính năng native gom một lớp, component không import plugin trực tiếp.
-- Bảng "Khác biệt web và app" trong `docs/mobile-app.md`: xử lý xong mục nào thì cập nhật cột Trạng thái.
+## Mobile app (React Native + WebView)
+ĐỌC `docs/mobile-app.md` trước khi sửa bất cứ thứ gì liên quan đến app, 3 màn web nhúng, hoặc thêm màn hình mới.
+- Làm việc trong `mobile/` thì theo `mobile/CLAUDE.md` + `mobile/AGENTS.md` (Expo đổi API theo từng SDK: đọc docs đúng
+  phiên bản; cài thư viện bằng `npx expo install`; không sửa `mobile/ios`, `mobile/android` bằng tay). Không import file
+  từ `src/` vào `mobile/` hay ngược lại.
+- Đổi hợp đồng tin nhắn (tên class, kiểu tin nhắn, đường dẫn native): sửa CÙNG LÚC `src/core/constants/app-bridge.ts`
+  và `mobile/src/core/constants/app-bridge.ts`. Thêm màn native mà web có link tới: thêm path vào `NATIVE_ROUTES`
+  (khớp cả trang con) ở web, và `nativeHrefFor` ở app.
+- Đổi path của 3 trang nhúng (`/`, `/tin-tuc`, `/ho-tro-doanh-nghiep`) phải sửa cả `mobile/src/app/(tabs)/` (+ redirect 308 ở web).
+- Chỉ màn nào sơ đồ kiến trúc ghi native mới làm native trong `mobile/`; màn thuộc 3 màn WebView thì sửa ở web, kể cả
+  khi có thiết kế Figma cho điện thoại.
+- Giao diện khác trong app: CSS `.in-app ...` đặt ở ĐẦU globals.css; logic khác: `isInApp()` / `postToApp()` trong
+  `core/utils/helpers/platform.ts`, chỉ gọi phía client (useEffect, sự kiện). Không rẽ nhánh lúc render (lệch hydrate).
+- Mọi trang web phải chạy tốt ở khổ điện thoại (375px). Không dựa vào hover hay kéo thả cho thao tác chính.
 - Tooltip dùng `AppTooltip`; bảng có link trong hàng đặt `rowHoverable={!touch}` (iOS nuốt lần chạm đầu nếu trang đổi khi "rê chuột").
 - Chọn ngày dùng `AppInputDate`; ô nhập giữ chữ ≥ 16px trên cảm ứng (iOS tự phóng to trang nếu nhỏ hơn).
-- Sửa `capacitor.config.ts` hoặc cài plugin Capacitor: chạy `npm run cap:sync`.
 
 ## Không thêm khi chưa được yêu cầu
 dark mode, i18n, state management, CMS, database, analytics, test framework, Tailwind.
@@ -89,5 +135,6 @@ dark mode, i18n, state management, CMS, database, analytics, test framework, Tai
 - `npm run dev`: dev server
 - `npm run build`: build production
 - `npm run lint`: ESLint
-- `npm run cap:sync`: chép cấu hình + plugin sang `android/`, `ios/` (đặt `CAP_SERVER_URL` để đổi web app mở)
-- `npm run cap:ios` / `npm run cap:android`: mở project native bằng Xcode / Android Studio
+- App (trong `mobile/`): `npm install` (lần đầu), `npx expo start` rồi bấm `i` (iOS simulator) / `a` (Android);
+  web phải đang chạy `npm run dev`; địa chỉ web ở `mobile/.env` (localhost, Android emulator tự đổi sang 10.0.2.2;
+  máy thật ghi IP LAN vào `mobile/.env.local`). Kiểm tra: `npx tsc --noEmit` trong `mobile/`.

@@ -67,10 +67,8 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/styles/theme.ts` | Theme antd (màu chủ đạo, bo góc, font) |
 | `src/styles/globals.css` | CSS toàn cục: biến màu `--brand-*`, khung header/menu/footer, class component App*, SectionCard, trang chủ |
 | `src/shared/providers/AntdProvider.tsx` | ConfigProvider (theme, locale vi), dayjs locale vi, `<App>` cho `App.useApp()`; cảm ứng: chữ ô nhập 16px |
-| `capacitor.config.ts` | Cấu hình mobile app Capacitor: appId, `server.url` (env `CAP_SERVER_URL`), trang mất mạng |
-| `mobile/www/` | Trang tĩnh của app: `offline.html` (mất mạng), `index.html` (bắt buộc có) |
-| `android/`, `ios/` | Project native do Capacitor sinh ra; mở bằng `npm run cap:android` / `npm run cap:ios` |
-| `src/shared/providers/NativeAppBridge.tsx` | Chỉ chạy trong app: class `is-native-app` trên `<html>`, nút Back Android |
+| `mobile/` | App React Native (Expo, project riêng: package.json, tsconfig, CLAUDE.md riêng); 3 màn (Trang chủ, Tin tức, Doanh nghiệp) là WebView mở web này, còn lại native. Xem `mobile/CLAUDE.md`, docs/mobile-app.md |
+| `src/shared/providers/AppBridge.tsx` | Chỉ chạy trong WebView của app: chặn link sang màn native / ra ngoài, báo app khi đổi trang |
 
 ## core: logic không có giao diện
 | File | Dùng để làm gì |
@@ -121,7 +119,8 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/core/utils/helpers/seo-metadata.ts` | `buildMetadata`, `absoluteUrl` |
 | `src/core/utils/helpers/seo-schema.ts` | Builder JSON-LD: Organization, WebSite, BreadcrumbList, Article, Event |
 | `src/core/utils/helpers/slugify.ts` | `normalizeText` (bỏ dấu, tìm không dấu), `slugify` (tạo URL) |
-| `src/core/utils/helpers/platform.ts` | `isNativeApp()`, `getPlatform()`: nơi DUY NHẤT phân biệt app/web (chỉ đúng phía client) |
+| `src/core/utils/helpers/platform.ts` | `isInApp()`, `postToApp()`: nơi DUY NHẤT phân biệt app/web, gửi tin nhắn cho app (chỉ đúng phía client) |
+| `src/core/constants/app-bridge.ts` | Hợp đồng web ↔ app React Native: class `in-app`, `NATIVE_ROUTES`, kiểu tin nhắn (bản chép: `mobile/src/core/constants/app-bridge.ts`) |
 
 ## shared: component dùng chung
 | File | Dùng để làm gì |
@@ -218,3 +217,26 @@ Thêm, xoá hay đổi vai trò một file thì cập nhật bảng này cùng l
 | `src/features/market-info/SupplierDetail.tsx` | Chi tiết nhà cung cấp: thẻ thông tin + giới thiệu, ấn phẩm (tìm, sắp xếp theo ngày, bảng + phân trang trên web; thẻ + "Tải thêm" trên điện thoại) |
 | `src/features/market-info/PublicationDetail.tsx`, `PublicationActions.tsx` | Chi tiết ấn phẩm / báo cáo: thẻ chính (thông tin, mô tả, bìa) + 2 khối liên quan (server); nút Tải về / Xem trực tuyến (client) |
 
+## mobile/: app React Native (project riêng, xem `mobile/CLAUDE.md`, `docs/mobile-app.md`)
+App không chứa code web; 3 màn (Trang chủ, Tin tức, Doanh nghiệp) là WebView mở web này, các màn khác native (gluestack-ui + NativeWind).
+`mobile/src/` chia thư mục giống `src/` của web. Liên hệ với web qua `src/core/constants/app-bridge.ts` (web) ↔
+`mobile/src/core/constants/app-bridge.ts` (app, bản chép), sửa một bên thì sửa cả hai.
+
+| File | Dùng để làm gì |
+|---|---|
+| `mobile/src/app/_layout.tsx` | CSS toàn app, GluestackUIProvider, Stack gốc |
+| `mobile/src/app/(tabs)/_layout.tsx` | Tab đáy native 5 mục |
+| `mobile/src/app/(tabs)/index.tsx`, `tin-tuc.tsx`, `ho-tro.tsx` | 3 màn WebView: `/`, `/tin-tuc`, `/ho-tro-doanh-nghiep` |
+| `mobile/src/app/(tabs)/thu-tuc.tsx`, `them.tsx` | Tab native: Thủ tục (khung tạm), Thêm |
+| `mobile/src/app/tai-khoan.tsx`, `thong-bao.tsx`, `ho-so-cua-toi.tsx`, `dang-phat-trien.tsx` | Màn native mở chồng (khung tạm) |
+| `mobile/src/config/env.ts` | `WEB_URL` (từ env; Android đổi localhost → 10.0.2.2) |
+| `mobile/src/core/constants/app-bridge.ts` | Bản chép hợp đồng, kiểm tra tin nhắn, `nativeHrefFor` (path web → route native) |
+| `mobile/src/core/utils/helpers/slugify.ts` | `normalizeText` (chép từ web) |
+| `mobile/src/shared/components/ui/actionsheet`, `button`, `input`, `select`, `gluestack-ui-provider` | Component gluestack-ui (CLI thêm vào, sửa được) |
+| `mobile/src/shared/components/ui/AppButton.tsx`, `AppSearch.tsx`, `AppSelect.tsx` | Nút, ô tìm, ô chọn (trượt từ đáy), cùng tên vai trò với App* của web |
+| `mobile/src/shared/components/ui/SectionTitle.tsx`, `EmptyState.tsx`, `NativePlaceholder.tsx` | Tiêu đề khối vạch đỏ, trạng thái rỗng, khung tạm màn chưa làm |
+| `mobile/src/shared/components/webview/PortalWebView.tsx` | WebView dùng chung: gắn `in-app`, nhận tin nhắn, quay lại, kéo tải lại, mất mạng |
+| `mobile/src/layouts/header/AppHeader.tsx` | Header gradient navy chung mọi màn (‹, tiêu đề, Tìm kiếm, Thông báo) |
+| `mobile/src/styles/global.css`, `theme.ts` | Token màu NativeWind (`bg-brand`, `text-ink`...) và `colors` cho code TS; khớp `--brand-*` của web |
+| `mobile/.env`, `mobile/.env.production` | Địa chỉ web khi dev (localhost) / khi phát hành (domain https); `.env.local` ghi đè trên máy, không commit |
+| `mobile/app.json`, `babel.config.js`, `metro.config.js`, `postcss.config.mjs` | Cấu hình Expo, NativeWind v5 (lưu ý trong `mobile/CLAUDE.md`) |

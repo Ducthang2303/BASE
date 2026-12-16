@@ -1,22 +1,29 @@
 /**
- * Nơi DUY NHẤT trả lời "đang chạy trong app (Capacitor) hay trên web".
- * Component cần hành vi khác giữa app và web (tải file, mở link, ẩn builder...) gọi hàm ở đây,
- * không tự kiểm tra user agent hay window.Capacitor rải rác. Xem docs/mobile-app.md.
+ * Nơi DUY NHẤT trả lời "trang đang chạy trong WebView của app React Native hay trên web",
+ * và gửi tin nhắn cho app. Component cần hành vi khác trong app gọi hàm ở đây, không tự kiểm tra
+ * user agent hay window.ReactNativeWebView rải rác. Hợp đồng tin nhắn: core/constants/app-bridge.ts.
  *
- * Chỉ dùng phía client: trên server (SSR) luôn trả về web, nên đừng dùng để quyết định
- * nội dung render ban đầu (sẽ lệch hydrate). Muốn khác giao diện thì dùng CSS theo class
- * `is-native-app` trên <html> (gắn bởi NativeAppBridge) hoặc kiểm tra trong useEffect.
+ * Chỉ dùng phía client: trên server (SSR) luôn trả về false, nên đừng dùng để quyết định nội dung
+ * render ban đầu (sẽ lệch hydrate). Muốn khác giao diện thì dùng CSS theo class `.in-app` trên <html>
+ * (app gắn trước khi trang vẽ) hoặc kiểm tra trong useEffect / trình xử lý sự kiện.
  */
-import { Capacitor } from '@capacitor/core'
+import { IN_APP_CLASS, type WebToAppMessage } from '@/core/constants/app-bridge'
 
-export type AppPlatform = 'web' | 'ios' | 'android'
-
-/** true khi trang đang mở trong app iOS/Android (WebView của Capacitor). */
-export function isNativeApp(): boolean {
-  return typeof window !== 'undefined' && Capacitor.isNativePlatform()
+declare global {
+  interface Window {
+    /** Do react-native-webview tiêm vào trang; chỉ có trong app. */
+    ReactNativeWebView?: { postMessage: (message: string) => void }
+  }
 }
 
-/** 'ios' | 'android' trong app, 'web' trên trình duyệt và trên server. */
-export function getPlatform(): AppPlatform {
-  return isNativeApp() ? (Capacitor.getPlatform() as AppPlatform) : 'web'
+/** true khi trang đang mở trong WebView của app React Native. */
+export function isInApp(): boolean {
+  if (typeof window === 'undefined') return false
+  return !!window.ReactNativeWebView || document.documentElement.classList.contains(IN_APP_CLASS)
+}
+
+/** Gửi tin nhắn cho app; trên web không làm gì. */
+export function postToApp(message: WebToAppMessage): void {
+  if (typeof window === 'undefined') return
+  window.ReactNativeWebView?.postMessage(JSON.stringify(message))
 }

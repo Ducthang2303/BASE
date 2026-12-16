@@ -1,107 +1,132 @@
-# Mobile app (Capacitor)
+# Mobile app (React Native + WebView)
 
-Khách yêu cầu có mobile app iOS/Android. App **dùng lại giao diện web**: bản responsive của web
-hiển thị trong WebView của Capacitor. Tài liệu này ghi cách làm đã chốt, khung đã dựng, và những
-khác biệt web/app còn phải xử lý. Sửa code liên quan đến app thì đọc file này trước.
+Theo sơ đồ kiến trúc: **App Mobile là React Native** (thư mục `mobile/`, dựng bằng Expo). Phần lớn màn
+làm native (điều hướng, Thủ tục hành chính, Thông báo, Eform Renderer RN, FCM/APNs). **3 màn là WebView**
+mở trang của Cổng TTĐT tin tức (web Next.js ở thư mục gốc): trang chủ, tin tức, doanh nghiệp (người dùng chốt 15/12/2026).
+Sửa code liên quan đến app hoặc 3 màn đó thì đọc file này trước. Cấu trúc thư mục và quy ước code của app:
+`mobile/CLAUDE.md`.
 
 ## Đã chốt
 
-- **Capacitor, app mở web đã deploy** (`server.url` trong `capacitor.config.ts`).
-  - Người dùng vẫn tải app từ App Store / Google Play như app bình thường. Mở app ra là trang web
-    của mình, không có thanh địa chỉ.
-  - Web và app dùng chung một bản web: sửa web là app đổi theo, không phải nộp lại store.
-    Chỉ nộp lại khi đổi phần native (`android/`, `ios/`, plugin, icon, quyền).
-  - Cần web chạy trên một domain thật (https) thì app mới có chỗ để mở.
-- **Không đóng gói web vào app (static export):** project dùng `proxy.ts` và route render trên
-  server (`/bieu-mau/[id]`...), không chạy được với `output: 'export'`. Muốn đổi phải sửa route và
-  chuyển kiểm tra đăng nhập xuống client, ảnh hưởng SEO của web.
-- **Rủi ro cần biết:**
-  - Tài liệu Capacitor ghi `server.url` chủ yếu cho lúc phát triển. Dùng chính thức thì mình tự
-    lo mất mạng (đã có trang báo lỗi) và tốc độ mở app.
-  - Apple hay từ chối app chỉ là "web bọc lại" (App Store Review Guideline 4.2). Phải có tính
-    năng native thật, nhất là **thông báo đẩy**, trước khi nộp.
+- **React Native, dựng bằng Expo** (SDK 58, Expo Router), nằm trong `mobile/` của repo này; có
+  `package.json`, `tsconfig.json` riêng, không dùng chung build với Next.
+- **3 màn WebView**: Trang chủ `/`, Tin tức `/tin-tuc` (gồm sự kiện), Doanh nghiệp `/ho-tro-doanh-nghiep` (chuyển hướng
+  sang Hồ sơ doanh nghiệp). Giao diện điện thoại (vd Figma "MH - Hồ sơ doanh nghiệp") do web làm responsive, KHÔNG làm lại
+  bằng native. Sửa 3 trang này trên web là app đổi theo, không phải nộp lại store.
+- **Giao diện native**: gluestack-ui v5 + NativeWind v5 (Tailwind v4); cấu trúc `mobile/src/` chia giống web
+  (config, core, shared, layouts, features, styles), xem `mobile/CLAUDE.md`.
+- **Màn native**: Thủ tục (`/thu-tuc-hanh-chinh`), Hồ sơ của tôi, Tài khoản (`/login`), Thông báo.
+  Hiện là khung tạm (`NativePlaceholder`), làm thật sau.
+- **Bỏ Capacitor** (bản trước bọc cả web thành app): lệch kiến trúc, đã gỡ `ios/`, `android/`,
+  `capacitor.config.ts`, plugin `@capacitor/*`. Footer, header, tab đáy web trong app nay do class `in-app` ẩn.
 
-## Khung đã dựng
+## Cách web và app nói chuyện
+
+| Chiều | Cách | Dùng để |
+|---|---|---|
+| App → web | Script chạy trước khi trang tải (`injectedJavaScriptBeforeContentLoaded`) gắn class `in-app` lên `<html>` | CSS web ẩn header, menu, thanh tiêu đề trang con, tab đáy, footer (app có thanh tiêu đề và tab đáy native) |
+| App → web | Đuôi user agent `CongDNNVVApp` | Server nhận biết request từ app nếu cần |
+| Web → app | `window.ReactNativeWebView.postMessage(JSON)` qua `postToApp()` | `navigate` (mở màn native), `openExternal` (trình duyệt hệ thống), `route` (đổi trang: tiêu đề) |
+
+- Hợp đồng tin nhắn: `src/core/constants/app-bridge.ts` (web) và bản chép `mobile/src/core/constants/app-bridge.ts` (app).
+  **Sửa một bên thì sửa cả hai** (hai project build riêng nên không import chéo).
+- Link tới màn native: `AppBridge` (web) chặn click ở pha capture, vì Next chuyển trang phía client
+  (History API) nên WebView không thấy để tự chặn. Path khớp `NATIVE_ROUTES` → gửi `navigate`; app tra
+  `nativeHrefFor()` ra route native, không có thì mở màn "Đang phát triển".
+- Link ra ngoài domain → `openExternal`; app mở bằng trình duyệt hệ thống. Chuyển trang tải lại cả trang
+  ra ngoài domain cũng bị chặn ở app (`onShouldStartLoadWithRequest`), iframe trong trang vẫn tải bình thường.
+
+## File chính
 
 | File | Vai trò |
 |---|---|
-| `capacitor.config.ts` | appId, appName, `server.url` (env `CAP_SERVER_URL`), trang lỗi, chừa tai thỏ iOS |
-| `mobile/www/offline.html` | Trang hiện khi không tải được web (mất mạng, server lỗi) |
-| `mobile/www/index.html` | Capacitor bắt buộc có; chỉ hiện nếu thiếu `server.url` |
-| `mobile/www/server-url.js` | Sinh tự động khi `cap sync` (không commit): địa chỉ web cho nút "Thử lại" của trang mất mạng |
-| `android/`, `ios/` | Project native do `npx cap add` sinh ra; mở bằng Android Studio / Xcode |
-| `src/core/utils/helpers/platform.ts` | `isNativeApp()`, `getPlatform()`: nơi DUY NHẤT phân biệt app/web |
-| `src/shared/providers/NativeAppBridge.tsx` | Gắn ở root layout: class `is-native-app` trên `<html>`, nút Back Android |
-
-| `src/shared/hooks/useIsTouch.ts` | `useIsTouch()`: màn cảm ứng (`pointer: coarse`), dùng cho cách tương tác khác trên điện thoại |
-| `src/shared/components/ui/AppTooltip.tsx` | Tooltip, trên cảm ứng bỏ đi (iOS nuốt lần chạm đầu) |
-| `src/shared/components/ui/WheelDatePicker.tsx` | Bảng trượt từ đáy, cuộn cột Ngày / Tháng / Năm (AppInputDate dùng trên cảm ứng) |
-
-Plugin đã cài: `@capacitor/app` (nút Back, thoát app), `@capacitor/keyboard` (bàn phím co khung app
-thay vì đẩy trang; bật thanh ‹ › Xong trên iOS).
-Quyền iOS đã khai báo trong `ios/App/App/Info.plist`: camera, micro (chụp ảnh / quay video đính kèm).
+| `mobile/src/app/_layout.tsx` | Stack gốc: nhóm tab + màn native mở chồng (Hồ sơ của tôi, Tài khoản, Thông báo, Đang phát triển) |
+| `mobile/src/app/(tabs)/_layout.tsx` | Tab đáy native 5 mục (cùng mục với tab đáy web trên điện thoại) |
+| `mobile/src/app/(tabs)/index.tsx`, `tin-tuc.tsx`, `ho-tro.tsx` | 3 màn WebView |
+| `mobile/src/shared/components/ui/` | Component gluestack + App* (AppButton, AppSearch, AppSelect), SectionTitle, EmptyState |
+| `mobile/src/layouts/header/AppHeader.tsx` | Header gradient navy chung mọi màn |
+| `mobile/src/app/(tabs)/thu-tuc.tsx`, `them.tsx` | Tab native: Thủ tục (khung tạm), Thêm (danh sách màn native) |
+| `mobile/src/shared/components/webview/PortalWebView.tsx` | WebView dùng chung: gắn `in-app`, nhận tin nhắn, nút ‹ / Back Android lùi trong WebView, kéo xuống tải lại, màn mất mạng |
+| `mobile/src/shared/components/ui/NativePlaceholder.tsx` | Khung tạm cho màn native chưa làm |
+| `mobile/src/core/constants/app-bridge.ts` | Bản chép hợp đồng + script gắn trang + bảng path web → route native |
+| `mobile/src/config/env.ts` | `WEB_URL` (từ `mobile/.env`; Android tự đổi localhost → 10.0.2.2), màu thương hiệu |
+| `mobile/.env` | `EXPO_PUBLIC_WEB_URL=http://localhost:3000` khi dev (commit); máy thật ghi đè bằng `mobile/.env.local` (không commit) |
+| `mobile/.env.production` | `EXPO_PUBLIC_WEB_URL` của bản phát hành (commit; đang tạm `https://example.com`, thay bằng domain chính thức) |
+| `src/core/constants/app-bridge.ts` | Hợp đồng phía web: `IN_APP_CLASS`, `APP_USER_AGENT`, `NATIVE_ROUTES`, kiểu tin nhắn |
+| `src/core/utils/helpers/platform.ts` | `isInApp()`, `postToApp()`: nơi DUY NHẤT web phân biệt app/web |
+| `src/shared/providers/AppBridge.tsx` | Gắn ở root layout: chặn link sang màn native / ra ngoài, báo app khi đổi trang |
+| `src/styles/globals.css` (đầu file) | `.in-app ...`: ẩn khung web trong WebView |
+| `src/shared/hooks/useIsTouch.ts`, `AppTooltip.tsx`, `WheelDatePicker.tsx`, chữ 16px ở `AntdProvider` | Thao tác cảm ứng cho web (dùng cả trên Safari/Chrome điện thoại lẫn trong WebView) |
 
 ## Chạy thử
 
-1. Chạy web: `npm run dev`.
-2. Chọn địa chỉ app sẽ mở rồi đồng bộ cấu hình sang project native:
-   - Simulator iOS: mặc định `http://localhost:3000`, chạy thẳng `npm run cap:sync`.
-   - Android emulator (không thấy localhost của máy): `CAP_SERVER_URL=http://10.0.2.2:3000 npm run cap:sync`.
-   - Điện thoại thật: dùng IP máy trong mạng LAN, vd `CAP_SERVER_URL=http://192.168.1.10:3000 npm run cap:sync`.
-3. Mở project native và bấm Run:
-   - `npm run cap:ios` → Xcode.
-   - `npm run cap:android` → Android Studio (cần cài Android Studio + JDK; máy hiện chưa có Java).
-4. Bản phát hành: `CAP_SERVER_URL=https://<domain thật> npm run cap:sync`, đổi `appId` trong
-   `capacitor.config.ts` (đổi một lần trước khi lên store, sau đó không đổi được), thêm icon và
-   màn hình chờ.
+1. Ở thư mục gốc: `npm run dev` (web, cổng 3000).
+2. Ở `mobile/`: `npm install` (lần đầu), rồi `npx expo start` và bấm `i` (iOS simulator) / `a` (Android emulator),
+   hoặc quét QR bằng Expo Go trên điện thoại thật.
+   - `react-native-webview` có sẵn trong Expo Go nên chưa cần development build.
+   - Lần đầu chạy trên simulator, Expo tự tải Expo Go (~150MB).
+   - Địa chỉ web lấy từ `mobile/.env` (đã commit: `EXPO_PUBLIC_WEB_URL=http://localhost:3000`), pull về là chạy.
+     Android emulator: app tự đổi `localhost` → `10.0.2.2` (máy tính nhìn từ emulator), không cần sửa.
+     Điện thoại thật: tạo `mobile/.env.local` (không commit) ghi IP máy trong LAN, vd `http://192.168.1.10:3000`.
+3. Bản phát hành: build bằng EAS (`npx eas-cli@latest build`), đổi `bundleIdentifier` / `package`
+   (đang tạm `com.example.congdnnvv`) trong `mobile/app.json`. Địa chỉ web lấy từ `mobile/.env.production`
+   (Expo tự nạp khi build production, NODE_ENV=production): thay `https://example.com` bằng domain chính thức,
+   khớp `NEXT_PUBLIC_SITE_URL` của web.
 
-Sửa `capacitor.config.ts` hay cài plugin mới thì chạy lại `npm run cap:sync`.
+### File env của app
 
-Lưu ý khi chạy thử với `npm run dev`: lần đầu mở một trang, Next phải biên dịch nên có thể quá lâu
-và app hiện trang "Không kết nối được". Đợi vài giây rồi bấm "Thử lại". Bản deploy không bị vậy.
+| File | Khi nào dùng | Commit |
+|---|---|---|
+| `mobile/.env` | `npx expo start` (dev) | Có: chỉ là `http://localhost:3000` |
+| `mobile/.env.production` | Build production (EAS build, `npx expo export`) | Có: domain công khai, không bí mật |
+| `mobile/.env.local` | Ghi đè trên máy mình (vd IP LAN cho điện thoại thật) | Không (mobile/.gitignore bỏ qua `.env*.local`) |
+
+Chỉ biến bắt đầu bằng `EXPO_PUBLIC_` mới vào được app, và bị nhúng thẳng vào bundle: KHÔNG đặt bí mật
+(khoá API, mật khẩu) trong các file này. Gốc repo bỏ qua `.env*`; `.gitignore` có ngoại lệ cho 2 file trên.
+Thứ tự ưu tiên khi build production (theo `@expo/env`): `.env.production.local` > `.env.local` > `.env.production` > `.env`;
+build trên máy có `.env.local` thì file đó đè `.env.production`, build trên EAS thì không.
 
 ## Khác biệt web và app phải xử lý
 
-Giao diện dùng lại được, nhưng nhiều thao tác trong app chạy khác trên web.
+Phía web (màn WebView, và web trên điện thoại nói chung):
 
-| Thao tác | Trên web | Trong app | Cách xử lý | Trạng thái |
-|---|---|---|---|---|
-| Nút Back | Nút của trình duyệt | Nút Back / vuốt cạnh của Android, iOS | Quay lại trang trước; hết lịch sử mới thoát app | Đã làm (Android, `NativeAppBridge`) |
-| Mất mạng | Trình duyệt tự báo | Màn hình trắng | Trang "Không kết nối được" | Đã làm (`offline.html`) |
-| Tai thỏ, thanh trạng thái | Không ảnh hưởng | Nội dung bị che, cuộn lên đè giờ/pin | `viewport-fit=cover` (layout) + `env(safe-area-inset-*)` và dải nền che thanh trạng thái (globals.css); iOS `contentInset: 'never'`; Android dùng mặc định SystemBars của Capacitor | Đã làm (iOS simulator), Android chưa thử |
-| Link ra ngoài | Mở tab mới | Mở đè lên app hoặc không mở | Capacitor mặc định mở domain khác bằng trình duyệt hệ thống; link nội bộ ở lại trong app | Mặc định, cần kiểm tra `target="_blank"` |
-| Rê chuột (hover, tooltip) | Có | Không có chuột | Thông tin quan trọng phải hiện sẵn hoặc bấm mới xem; tooltip chỉ là phụ (dùng AppTooltip) | Builder e-form: đã có dòng mô tả dưới mỗi trường. Màn khác: chưa rà |
-| Kéo thả | Có | Kéo thả HTML5 không chạy trên cảm ứng | Builder e-form ≤ 860px: nút "+" nổi mở modal chọn loại trường (chọn được bước và vị trí), menu ⋮ Lên / Xuống / Chuyển bước / Xoá, nút "Xem trước" mở màn phủ kín (giữ câu trả lời thử, mở đúng bước đang sửa). Máy tính giữ kéo thả 3 cột | Đã làm |
-| Tải file xuống | Trình duyệt tự lưu | Bấm tải thường không có gì xảy ra | Plugin Filesystem / Share (vd tải file đính kèm trong bài nộp e-form) | Chưa làm |
-| Tải file lên / chọn ảnh | Hộp chọn file | iOS tự hiện: Thư viện ảnh / Chụp ảnh / Chọn tệp. Ảnh điện thoại 2–5MB | Ô `<input type=file>` có sẵn là đủ, không cần plugin. Ảnh thu nhỏ ≤ 1600px JPEG trước khi kiểm tra dung lượng (FileInput). Quyền camera / micro trong Info.plist | Đã làm (iOS simulator: chọn từ thư viện được). Android chưa thử |
-| Bàn phím | Không che nội dung | Che ô đang nhập; iOS đẩy cả trang làm dải thanh trạng thái trôi | Plugin Keyboard `resize: 'native'` + NativeAppBridge cuộn ô đang nhập lên giữa khi bàn phím mở | Đã làm (iOS) |
-| Tự phóng to khi nhập | Không | iOS phóng to cả trang khi chạm ô có chữ < 16px, trang lệch phải kéo ngang | Chữ trong ô nhập 16px trên cảm ứng (token antd trong AntdProvider, `touchInputFontSize` ở styles/theme.ts) | Đã làm |
-| Chọn ngày | Lịch nổi antd | Lịch nổi bật bàn phím che lịch; ô ngày gốc iOS chỉ là lịch nổi | AppInputDate trên cảm ứng mở WheelDatePicker (bảng từ đáy, cuộn cột). Kiểu khoảng ngày vẫn lịch antd, không bật bàn phím | Đã làm |
-| Footer | Hiện cuối trang (máy tính); ẩn ở khổ ≤ 860px | Không cần: điều hướng bằng tab đáy | `.is-native-app .site-footer { display: none }` trong globals.css, ẩn ở mọi khổ màn hình | Đã làm |
-| Hiệu ứng rê chuột | Có | iOS coi lần chạm đầu là rê chuột; nếu trang đổi (tooltip, hàng bảng đổi màu) thì cú bấm bị nuốt | AppTooltip bỏ tooltip trên cảm ứng; bảng `rowHoverable={!touch}` | Đã làm cho e-form |
-| Đăng nhập | Cookie trình duyệt | Cookie riêng trong WebView; có thể dùng vân tay / Face ID | Kiểm tra token còn giữ sau khi tắt app | Chưa làm (chưa có đăng nhập thật) |
-| Kéo xuống để tải lại | Trình duyệt có sẵn | Không có | Thêm nếu cần cho trang tin | Chưa làm |
-| Thông báo đẩy | Không có | Có | Plugin Push Notifications + backend gửi thông báo. Cần để qua duyệt App Store | Chưa làm |
-| Bảng (danh sách form, bài nộp) | Đủ rộng | Màn hình hẹp | Đổi sang dạng thẻ ở khổ điện thoại | Chưa làm |
+| Thao tác | Trong WebView / điện thoại | Cách xử lý | Trạng thái |
+|---|---|---|---|
+| Khung web chồng khung app | Hai thanh tiêu đề, hai tab đáy, footer dài | Class `in-app` + CSS ẩn khung web | Đã làm |
+| Link sang màn native / ra ngoài | Next chuyển trang trong WebView | `AppBridge` chặn, báo app | Đã làm |
+| Tiêu đề, nút quay lại | Thanh tiêu đề native không biết trang đang xem | Web gửi `route`; app đặt tiêu đề, hiện nút ‹ khi WebView lùi được | Đã làm |
+| Tự phóng to khi nhập | iOS phóng to trang khi chạm ô chữ < 16px | Chữ ô nhập 16px trên cảm ứng (AntdProvider, `touchInputFontSize`) | Đã làm |
+| Chọn ngày | Lịch nổi antd bị bàn phím che | AppInputDate mở WheelDatePicker trên cảm ứng | Đã làm |
+| Rê chuột | iOS nuốt lần chạm đầu nếu trang đổi khi "rê chuột" | AppTooltip; bảng `rowHoverable={!touch}` | Đã làm cho e-form |
+| Kéo thả | Không chạy trên cảm ứng | Builder e-form ≤ 860px: nút "+", menu ⋮, xem trước phủ kín | Đã làm |
+| Chọn ảnh / file | Ảnh điện thoại 2–5MB | `<input type=file>` có sẵn; FileInput thu nhỏ ảnh ≤ 1600px | Đã làm (web). App RN: khai báo quyền camera trong `app.json` khi dùng |
+| Đăng nhập | WebView cần biết người dùng | App truyền token (header / cookie) cho WebView | Chưa làm (chưa có đăng nhập thật) |
+| Tải file xuống | Bấm tải trong WebView không lưu được | App nhận tin nhắn tải file và lưu / chia sẻ bằng native | Chưa làm |
+
+Phía app (native):
+
+| Việc | Trạng thái |
+|---|---|
+| Tab đáy, điều hướng, 3 màn WebView, màn mất mạng, kéo xuống tải lại, Back Android, header chung | Đã làm |
+| Nền giao diện native: gluestack-ui + NativeWind, AppButton / AppSearch / AppSelect / SectionTitle / EmptyState | Đã làm |
+| Thủ tục hành chính, Hồ sơ của tôi, Tài khoản, Thông báo | Khung tạm |
+| Eform Renderer (RN), thông báo đẩy FCM/APNs, đăng nhập + truyền token | Chưa làm |
 
 ## Quy tắc khi code
 
-- Phân biệt app/web **chỉ qua** `isNativeApp()` / `getPlatform()` (`core/utils/helpers/platform.ts`),
-  không tự kiểm tra user agent hay `window.Capacitor`.
-- Hai hàm đó chỉ đúng ở phía client (trên server luôn là web). Muốn giao diện khác trong app thì
-  dùng CSS theo class `.is-native-app` / `.platform-ios` / `.platform-android` trên `<html>`,
-  hoặc kiểm tra trong `useEffect`, để không lệch hydrate.
-- Gọi tính năng native (lưu file, camera, push...) gom vào một lớp, vd `core/services/native.ts`,
-  trên web lớp đó chạy theo cách của trình duyệt. Component không import plugin Capacitor trực tiếp.
-- Import plugin bằng `import()` động khi có thể, để không đưa code native vào bundle web.
-- Mỗi màn hình mới: thử ở khổ điện thoại (375px) và trong app; không dựa vào hover hay kéo thả.
-- Tooltip dùng `AppTooltip`, không dùng `Tooltip` antd trực tiếp; bảng có link trong hàng đặt `rowHoverable={!touch}`.
-- Chọn ngày dùng `AppInputDate` (tự đổi sang bánh xe trên cảm ứng); không tự đặt DatePicker antd.
-- Ô nhập antd mới (Input, Select...) đã tự lên 16px trên cảm ứng qua AntdProvider; control tự viết thì giữ chữ ≥ 16px.
+- Web phân biệt app/web **chỉ qua** `isInApp()` / `postToApp()` (`core/utils/helpers/platform.ts`).
+  Hai hàm chỉ đúng phía client; giao diện khác trong app dùng CSS `.in-app ...` (đặt ở đầu globals.css),
+  không rẽ nhánh lúc render (lệch hydrate).
+- Thêm màn native mới mà web có link tới: thêm path vào `NATIVE_ROUTES` (web) và `nativeHrefFor` (app).
+- Đổi hợp đồng tin nhắn: sửa cả `src/core/constants/app-bridge.ts` và `mobile/src/core/constants/app-bridge.ts`.
+- Mỗi màn web mới: thử ở khổ điện thoại (375px); không dựa vào hover hay kéo thả.
+- Tooltip dùng `AppTooltip`; bảng có link trong hàng đặt `rowHoverable={!touch}`; chọn ngày dùng `AppInputDate`;
+  ô nhập giữ chữ ≥ 16px trên cảm ứng.
+- Trong `mobile/`: theo `mobile/AGENTS.md` (Expo đổi API theo từng SDK, đọc docs đúng phiên bản; cài thư viện
+  bằng `npx expo install`; không sửa `ios/`, `android/` bằng tay).
 
-## Còn phải chốt với khách
+## Còn phải chốt
 
-- Màn hình nào có trong app. Gợi ý: đọc tin, điền form, xem thông báo, tài khoản; builder e-form
-  và trang quản trị chỉ dùng trên web.
-- Domain chính thức và `appId` (vd `vn.<tên-đơn-vị>.portal`).
-- Có cần thông báo đẩy, đăng nhập bằng vân tay / Face ID không.
+- `bundleIdentifier` / `package` chính thức (vd `vn.<don-vi>.congdnnvv`), domain web chính thức.
+- Cách truyền token đăng nhập cho WebView (cookie dùng chung hay header), luồng đăng nhập SSO nếu có.
+- Danh sách đầy đủ màn native và path web tương ứng.

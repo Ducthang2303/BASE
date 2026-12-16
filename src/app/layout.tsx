@@ -2,7 +2,7 @@
  * Root layout: khung HTML chung cho mọi trang.
  * - Khai báo metadataBase + title template (mọi page kế thừa qua buildMetadata).
  * - Nạp font Inter, globals.css, AntdRegistry (trích CSS antd khi SSR, tránh FOUC) và AntdProvider (theme, locale vi).
- * - Render Header, <main>, Footer, GlobalLoader (overlay khi đang gọi API), NativeAppBridge (chỉ chạy trong app) và JSON-LD Organization + WebSite.
+ * - Render Header, <main>, Footer, GlobalLoader (overlay khi đang gọi API), AppBridge (chỉ chạy trong WebView của app) và JSON-LD Organization + WebSite.
  * Server Component: KHÔNG thêm 'use client'.
  */
 
@@ -13,7 +13,7 @@ import { siteConfig } from '@/core/constants/site'
 import { buildMetadata } from '@/core/utils/helpers/seo-metadata'
 import { organizationSchema, websiteSchema } from '@/core/utils/helpers/seo-schema'
 import { AntdProvider } from '@/shared/providers/AntdProvider'
-import { NativeAppBridge } from '@/shared/providers/NativeAppBridge'
+import { AppBridge } from '@/shared/providers/AppBridge'
 import { JsonLd } from '@/shared/components/seo/JsonLd'
 import { GlobalLoader } from '@/shared/components/ui/GlobalLoader'
 import { Header } from '@/layouts/header/Header'
@@ -33,14 +33,16 @@ export const metadata: Metadata = {
 }
 
 /**
- * viewport-fit=cover: trang phủ cả vùng tai thỏ để app (Capacitor, iOS) tự chừa bằng
- * env(safe-area-inset-*) trong globals.css; nếu không, nội dung cuộn lên đè thanh trạng thái.
+ * viewport-fit=cover: trang phủ cả vùng tai thỏ (Safari điện thoại khi xoay ngang, WebView của app)
+ * và tự chừa bằng env(safe-area-inset-*) trong globals.css; nếu không, nội dung đè thanh trạng thái.
  */
 export const viewport: Viewport = { viewportFit: 'cover' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={inter.variable}>
+    // suppressHydrationWarning: app React Native gắn class `in-app` lên <html> trước khi React hydrate
+    // (để ẩn khung web ngay từ đầu), React thấy class khác bản server nên cảnh báo; chỉ áp cho thẻ này.
+    <html lang="vi" className={inter.variable} suppressHydrationWarning>
       <body>
         <AntdRegistry>
           <AntdProvider>
@@ -48,8 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main className="container site-main">{children}</main>
             <Footer />
             <GlobalLoader />
-            {/* Chỉ chạy trong app Capacitor (nút Back, class is-native-app); trên web không làm gì. */}
-            <NativeAppBridge />
+            {/* Chỉ chạy trong WebView của app React Native (chặn link sang màn native, báo tiêu đề). */}
+            <AppBridge />
           </AntdProvider>
         </AntdRegistry>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
