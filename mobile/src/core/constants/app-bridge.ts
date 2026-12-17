@@ -8,6 +8,8 @@ import type { Href } from 'expo-router'
 
 export const IN_APP_CLASS = 'in-app'
 export const APP_USER_AGENT = 'CongDNNVVApp'
+/** Tên biến mã nonce trên `window` khung chính (giải thích ở bản web). */
+export const APP_NONCE_KEY = '__CONG_DNNVV_APP_NONCE__'
 
 export type WebToAppMessage =
   | { type: 'navigate'; path: string }
@@ -18,7 +20,23 @@ export type WebToAppMessage =
  * Chạy trước khi trang tải (injectedJavaScriptBeforeContentLoaded): gắn class để CSS của web ẩn khung
  * web (header, tab đáy, footer) ngay từ đầu, không nháy. `true;` cuối: WebView iOS cần biểu thức trả về.
  */
-export const INJECT_BEFORE_LOAD = `document.documentElement.classList.add('${IN_APP_CLASS}'); true;`
+export const buildInjectBeforeLoad = (nonce: string) =>
+  `document.documentElement.classList.add('${IN_APP_CLASS}');` +
+  // Không ghi đè / không liệt kê được: script khác trong trang khó đổi mã; iframe khác origin không đọc được.
+  `Object.defineProperty(window, '${APP_NONCE_KEY}', { value: '${nonce}', writable: false, enumerable: false });` +
+  ` true;`
+
+/**
+ * Mã ngẫu nhiên cho mỗi WebView. Ưu tiên crypto.getRandomValues (nếu runtime có); không có thì ghép
+ * Math.random: mã chỉ cần iframe lạ không đoán được, iframe không quan sát được trạng thái PRNG của app.
+ */
+export function createNonce(): string {
+  const bytes = new Uint8Array(16)
+  const c = (globalThis as { crypto?: { getRandomValues?: (a: Uint8Array) => Uint8Array } }).crypto
+  if (c?.getRandomValues) c.getRandomValues(bytes)
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256)
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+}
 
 /**
  * Path web (NATIVE_ROUTES phía web) → màn native của app. Web gửi `navigate` khi người dùng bấm link
@@ -41,7 +59,7 @@ export function nativeHrefFor(path: string): Href | null {
  * Đọc tin nhắn từ web; kiểm tra đủ kiểu từng trường, tin sai dạng thì bỏ (dữ liệu từ trang web là
  * dữ liệu không tin cậy: script khác trong trang cũng có thể postMessage).
  */
-export function parseMessage(data: string): WebToAppMessage | null {
+export function parseMessage(data: string, nonce: string): WebToAppMessage | null {
   let raw: unknown
   try {
     raw = JSON.parse(data)
@@ -50,6 +68,8 @@ export function parseMessage(data: string): WebToAppMessage | null {
   }
   if (!raw || typeof raw !== 'object') return null
   const m = raw as Record<string, unknown>
+  // Thiếu / sai mã: tin từ iframe hoặc trang lạ, bỏ qua (xem APP_NONCE_KEY).
+  if (m.nonce !== nonce) return null
   if (m.type === 'navigate' && typeof m.path === 'string' && m.path.startsWith('/')) return { type: 'navigate', path: m.path }
   if (m.type === 'openExternal' && typeof m.url === 'string') return { type: 'openExternal', url: m.url }
   if (m.type === 'route' && typeof m.path === 'string' && typeof m.title === 'string')

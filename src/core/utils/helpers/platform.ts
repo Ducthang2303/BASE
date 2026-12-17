@@ -7,12 +7,14 @@
  * render ban đầu (sẽ lệch hydrate). Muốn khác giao diện thì dùng CSS theo class `.in-app` trên <html>
  * (app gắn trước khi trang vẽ) hoặc kiểm tra trong useEffect / trình xử lý sự kiện.
  */
-import { IN_APP_CLASS, type WebToAppMessage } from '@/core/constants/app-bridge'
+import { APP_NONCE_KEY, IN_APP_CLASS, type WebToAppMessage } from '@/core/constants/app-bridge'
 
 declare global {
   interface Window {
     /** Do react-native-webview tiêm vào trang; chỉ có trong app. */
     ReactNativeWebView?: { postMessage: (message: string) => void }
+    /** Mã app gắn vào khung chính trước khi trang tải; xem APP_NONCE_KEY. */
+    [APP_NONCE_KEY]?: string
   }
 }
 
@@ -22,8 +24,8 @@ export function isInApp(): boolean {
   return !!window.ReactNativeWebView || document.documentElement.classList.contains(IN_APP_CLASS)
 }
 
-/** Gửi tin nhắn cho app; trên web không làm gì. */
+/** Gửi tin nhắn cho app (kèm mã nonce app cấp, thiếu mã app bỏ qua); trên web không làm gì. */
 export function postToApp(message: WebToAppMessage): void {
   if (typeof window === 'undefined') return
-  window.ReactNativeWebView?.postMessage(JSON.stringify(message))
+  window.ReactNativeWebView?.postMessage(JSON.stringify({ ...message, nonce: window[APP_NONCE_KEY] }))
 }

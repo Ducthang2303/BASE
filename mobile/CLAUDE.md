@@ -62,7 +62,8 @@ mobile/
   push FCM/APNs (hiện nhiều màn là khung tạm).
 - Hợp đồng web ↔ app: `src/core/constants/app-bridge.ts` là BẢN CHÉP của `../src/core/constants/app-bridge.ts`.
   Sửa một bên thì sửa cả hai. Không import file từ `../src` (hai project build riêng).
-- Tin nhắn từ web là dữ liệu không tin cậy: chỉ nhận từ đúng origin của `WEB_URL`, kiểm tra kiểu trong `parseMessage`,
+- Tin nhắn từ web là dữ liệu không tin cậy: chỉ nhận từ đúng origin của `WEB_URL` VÀ kèm đúng mã nonce mỗi WebView
+  (gắn vào `window` khung chính, iframe không có; `APP_NONCE_KEY`), kiểm tra kiểu trong `parseMessage`,
   mở link ngoài qua `safeExternalUrl` (chỉ http, https, mailto, tel).
 
 ## Quy ước

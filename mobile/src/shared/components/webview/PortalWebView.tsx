@@ -3,12 +3,12 @@
  * Trang chủ, Tin tức, Hỗ trợ DN. Phần còn lại của app là màn native.
  *
  * - Gắn class `in-app` trước khi trang tải: web ẩn header, tab đáy, footer của nó (app có của riêng).
- * - Nhận tin nhắn từ web (src/bridge.ts): `navigate` → mở màn native, `openExternal` → trình duyệt
+ * - Nhận tin nhắn từ web (core/constants/app-bridge.ts), chỉ khi kèm đúng mã nonce của WebView này: `navigate` → mở màn native, `openExternal` → trình duyệt
  *   hệ thống, `route` → đặt tiêu đề thanh trên theo trang đang xem.
  * - Header chung (AppHeader): tiêu đề theo trang web gửi sang; nút ‹ lùi trong WebView. Vuốt cạnh (iOS), Back (Android).
  * - Lỗi mạng: màn báo lỗi có nút Thử lại; kéo xuống để tải lại.
  */
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, BackHandler, Linking, Pressable, StyleSheet, Text, View } from 'react-native'
 import { WebView, type WebViewNavigation } from 'react-native-webview'
 
@@ -20,7 +20,7 @@ import { AppHeader } from '@/layouts/header/AppHeader'
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { WEB_URL } from '@/config/env'
 import { colors } from '@/styles/theme'
-import { APP_USER_AGENT, INJECT_BEFORE_LOAD, nativeHrefFor, parseMessage, safeExternalUrl } from '@/core/constants/app-bridge'
+import { APP_USER_AGENT, buildInjectBeforeLoad, createNonce, nativeHrefFor, parseMessage, safeExternalUrl } from '@/core/constants/app-bridge'
 
 /** Origin của web; so khớp chính xác (startsWith dễ bị lừa: localhost:3000.evil.com). */
 const WEB_ORIGIN = new URL(WEB_URL).origin
@@ -49,6 +49,9 @@ export function PortalWebView({ path, rootTitle }: Props) {
   const webView = useRef<Web>(null)
   const [canGoBack, setCanGoBack] = useState(false)
   const [title, setTitle] = useState(rootTitle)
+  // Mã cố định suốt đời WebView (tiêm lại mỗi lần trang tải); iframe không có mã nên không điều khiển được app.
+  const nonce = useMemo(createNonce, [])
+  const injectBeforeLoad = useMemo(() => buildInjectBeforeLoad(nonce), [nonce])
 
   // Android: nút Back lùi trong WebView trước; hết lịch sử mới để hệ điều hành xử lý (thoát/đổi tab).
   useFocusEffect(
@@ -65,7 +68,8 @@ export function PortalWebView({ path, rootTitle }: Props) {
   const onMessage = (data: string, fromUrl: string) => {
     // Chỉ nghe trang của Cổng; trang lạ (nếu lọt vào WebView) không điều khiển được app.
     if (!isWebOrigin(fromUrl)) return
-    const msg = parseMessage(data)
+    // URL ở trên là của khung chính, không chứng minh được người gửi; mã nonce mới là kiểm tra chính.
+    const msg = parseMessage(data, nonce)
     if (!msg) return
     if (msg.type === 'navigate') router.push(nativeHrefFor(msg.path) ?? '/dang-phat-trien')
     else if (msg.type === 'openExternal') openExternal(msg.url)
@@ -89,7 +93,9 @@ export function PortalWebView({ path, rootTitle }: Props) {
       ref={webView}
       source={{ uri: `${WEB_URL}${path}` }}
       style={styles.web}
-      injectedJavaScriptBeforeContentLoaded={INJECT_BEFORE_LOAD}
+      injectedJavaScriptBeforeContentLoaded={injectBeforeLoad}
+      // Chỉ khung chính có mã; iframe (video, bản đồ bên thứ ba) không được tiêm.
+      injectedJavaScriptBeforeContentLoadedForMainFrameOnly
       applicationNameForUserAgent={APP_USER_AGENT}
       onMessage={(e) => onMessage(e.nativeEvent.data, e.nativeEvent.url)}
       onNavigationStateChange={(s) => setCanGoBack(s.canGoBack)}

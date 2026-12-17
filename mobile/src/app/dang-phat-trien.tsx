@@ -1,4 +1,4 @@
-/** Màn dự phòng: web báo mở màn native mà app chưa có trong bảng nativeHrefFor (src/bridge.ts). */
+/** Màn dự phòng: web báo mở màn native mà app chưa có trong bảng nativeHrefFor (core/constants/app-bridge.ts). */
 import { View } from 'react-native'
 import { router } from 'expo-router'
 import { AppHeader } from '@/layouts/header/AppHeader'
